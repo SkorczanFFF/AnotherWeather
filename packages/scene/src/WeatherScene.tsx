@@ -6,6 +6,7 @@ import { TONE_EXPOSURE } from "./core/constants";
 import { FrameRateGate } from "./core/FrameRateGate";
 import { initialTier, lowerTier, QUALITY, type QualityBudget, type QualityTier } from "./core/quality";
 import { SceneDriver } from "./core/SceneDriver";
+import { SkySample } from "./core/SkySample";
 import { createSceneSignals, SceneSignalsProvider } from "./core/sceneSignals";
 import { UiBacklight } from "./core/UiBacklight";
 import { useCoverColumn } from "./core/useCoverColumn";
@@ -37,6 +38,8 @@ export interface WeatherSceneViewProps {
   showPerf: boolean;
   /** Increment to force a lightning strike. */
   lightningNonce: number;
+  /** Given the drawn sky every few seconds (core/SkySample), for the page to start the next visit in it. */
+  onSkySample?: (colors: string[]) => void;
 }
 
 interface WeatherSceneProps extends WeatherSceneViewProps {
@@ -54,7 +57,7 @@ interface SceneRootProps extends Omit<WeatherSceneViewProps, "quality"> {
  * order, so the camera moves first, then SceneDriver computes this frame's
  * signals, then every layer reads them.
  */
-function SceneRoot({ params, budget, isMobile, parallax, showPerf, lightningNonce }: SceneRootProps) {
+function SceneRoot({ params, budget, isMobile, parallax, showPerf, lightningNonce, onSkySample }: SceneRootProps) {
   const signals = useMemo(createSceneSignals, []);
   const size = useThree((s) => s.size);
   const aspect = size.width / Math.max(1, size.height);
@@ -89,6 +92,7 @@ function SceneRoot({ params, budget, isMobile, parallax, showPerf, lightningNonc
       <LensFlare source="sun" />
       <LensFlare source="moon" />
       <FrostGlass params={params} />
+      {onSkySample && <SkySample onSample={onSkySample} />}
 
       {showPerf && (
         <>

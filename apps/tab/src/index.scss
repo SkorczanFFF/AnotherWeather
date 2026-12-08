@@ -2,12 +2,21 @@
 @use "@yaw/ui/styles/glass" as *;
 @use "./styles/tokens" as *;
 
+// With no recent sky to start from (public/sky.js): the browser's light or dark, as its own new tab.
+@media (prefers-color-scheme: light) {
+  html {
+    background: var(--start-light);
+  }
+}
+
 :root {
   // Chance of precipitation in the forecast strip.
   --rain: oklch(0.84 0.08 230);
   // Dialogs open under the corner row (and the bookmarks bar), in line with the page's sides.
   --dialog-top: calc(62px + var(--bookmarks-h, 0px));
   --dialog-side: #{$page-pad};
+  // Light, yet dark enough for the page's white text, which comes in before the scene.
+  --start-light: oklch(0.66 0.02 250);
 }
 
 // The page over the scene: weather and search in the middle, the forecast along the bottom.

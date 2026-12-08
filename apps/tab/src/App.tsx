@@ -17,6 +17,7 @@ import { usePlaceName } from "./hooks/usePlaceName";
 import { pageLang, savePlace, useSettings } from "./hooks/useSettings";
 import { useSkyTime } from "./hooks/useSkyTime";
 import { useWeatherCache } from "./hooks/useWeatherCache";
+import { rememberSky } from "./platform/lastSky";
 import { TAB_TEXT } from "./text";
 
 /** The new tab page: the live weather scene, weather and search over it, and the debug menu on F7. */
@@ -53,7 +54,7 @@ const App = (): React.ReactElement => {
       <div className="App">
         {/* Mounted once the settings and the cached weather are in: a tier switch or an
           eased-in weather change right after the start would cost more than the wait. */}
-        {settings && ready && <WeatherSceneContainer {...debug.scene} />}
+        {settings && ready && <WeatherSceneContainer {...debug.scene} onSkySample={rememberSky} />}
         {settings?.location && (
           <main className="page">
             {settings.bookmarksBar && <BookmarksBar />}
