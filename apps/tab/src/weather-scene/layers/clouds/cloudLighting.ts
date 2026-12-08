@@ -43,6 +43,7 @@ export function createCloudLight(): CloudLight {
 const ADAPT_POWER = 0.35;
 const ADAPT_MAX = 2.2;
 const moonColor = new Color();
+const UP = new Vector3(0, 1, 0);
 
 export function cloudLighting(
   s: SceneSignals,
@@ -50,8 +51,10 @@ export function cloudLighting(
   out: CloudLight,
 ): CloudLight {
   // Key light: the sun keeps lighting cloud bases ~6° after it sets
-  // (that's the red underside glow), then the moon takes over.
-  const sunVis = MathUtils.smoothstep(s.sunAltDeg, -6, 2);
+  // (that's the red underside glow), then the moon takes over. Where it
+  // can't get under the deck (underLit), the base sees only the grey light
+  // through it, fading with the day.
+  const sunVis = MathUtils.lerp(s.day, MathUtils.smoothstep(s.sunAltDeg, -6, 2), s.underLit);
   // Sun and moon crossfade: a switch would jump ~6× in brightness at dusk.
   // The light march uses the real altitude (signals.sunLightDir); the phase
   // (silver lining, forward glow) the full display direction, so it sits
@@ -60,17 +63,22 @@ export function cloudLighting(
   const moonEnergy = 1.4 * s.moonIntensity * (1 - sunVis);
   const lightColor = out.lightColor
     .copy(CLOUD_SUN_LOW)
-    .lerp(CLOUD_SUN_HIGH, MathUtils.smoothstep(s.sunAltDeg, -3, 22))
+    .lerp(CLOUD_SUN_HIGH, 1 - (1 - MathUtils.smoothstep(s.sunAltDeg, -3, 22)) * s.underLit)
     .multiplyScalar(sunEnergy);
   lightColor.add(moonColor.copy(CLOUD_MOON).multiplyScalar(moonEnergy));
+  // A low sun that can't get under the deck lights it through the top: from above,
+  // with no silver lining or forward glow round the hidden disc.
+  const through = (1 - s.underLit) * s.lowSun;
   const lightDir = out.lightDir
     .copy(s.sunLightDir)
+    .lerp(UP, through)
     .multiplyScalar(sunEnergy)
     .addScaledVector(s.moonLightDir, moonEnergy);
   if (lightDir.lengthSq() < 1e-8) lightDir.copy(s.sunLightDir);
   lightDir.normalize();
   const phaseDir = out.phaseDir
     .copy(s.sunDir)
+    .lerp(UP, through)
     .multiplyScalar(sunEnergy)
     .addScaledVector(s.moonDir, moonEnergy);
   if (phaseDir.lengthSq() < 1e-8) phaseDir.copy(s.sunDir);

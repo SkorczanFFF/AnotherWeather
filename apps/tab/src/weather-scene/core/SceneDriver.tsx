@@ -67,7 +67,7 @@ export function SceneDriver({ params, frame }: SceneDriverProps) {
       relativeAzimuth(moonAz.current, facing),
       s,
     );
-    updateSkyLight(s, params);
+    updateSkyLight(s, params, Math.min(delta, MAX_DT));
 
     // --- wind with gusts ---
     const { speedMs, gustMs, fromDeg } = params.wind;
