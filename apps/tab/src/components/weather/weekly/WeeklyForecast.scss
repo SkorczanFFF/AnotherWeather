@@ -1,0 +1,124 @@
+@use "../../../styles/glass" as *;
+@use "../../../styles/tokens" as *;
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+  gap: 10px;
+
+  .day {
+    padding: 14px 12px;
+    border-radius: var(--radius-sm);
+    @include liquid-glass;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+    transition: transform 0.25s $ease-out,
+      --glass-lift 0.25s, $glass-glow-transition, border-color 0.25s;
+
+    &:hover {
+      --glass-lift: 0.06;
+      border-color: var(--stroke-strong);
+      transform: translateY(-2px);
+    }
+    &.active {
+      --glass-lift: 0.04;
+      border-color: var(--stroke-strong);
+    }
+  }
+
+  .day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .day-name {
+    @include mono-label(11px, 0.08em);
+    color: var(--fg-dim);
+  }
+
+  .day-date {
+    @include mono-label(10px, 0.04em, false);
+    color: var(--fg-faint);
+  }
+
+  .day-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .day-icon {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    color: var(--fg);
+    filter: drop-shadow(0 2px 6px oklch(0 0 0 / 0.3));
+  }
+
+  .day-temps {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .day-hi {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .day-lo {
+    font-size: 13px;
+    color: var(--fg-mute);
+  }
+
+  .day-extra {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--fg-dim);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 2px;
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--stroke);
+    }
+    .row:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .k {
+      @include mono-label(9.5px, 0.06em);
+      color: var(--fg-faint);
+    }
+    .v { color: var(--fg-dim); }
+  }
+}
+
+@include below($bp-tablet) {
+  .forecast { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@include below($bp-phone) {
+  .forecast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forecast .day {
+    transition: none;
+    &:hover { transform: none; }
+  }
+}

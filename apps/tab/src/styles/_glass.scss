@@ -1,0 +1,69 @@
+// Liquid glass and cursor reveal — see CLAUDE.md › UI conventions.
+// `--scene-light` darkens the backdrop so white text keeps its contrast over a
+// bright sky. Hover/active raise `--glass-lift`; replacing `background` would drop the tint.
+// The reveal glow fades in and out; a component with its own `transition` list adds this to it.
+$glass-glow-transition: --glass-glow 0.35s ease;
+
+// Owns `::after` (can't decorate input/select/img). `$position: null` for an
+// element that is already absolute/fixed. Components that declare their own
+// `transition` list must add `$glass-glow-transition` to it.
+@mixin glass-reveal($position: relative) {
+  --glass-spot: 1;
+  position: $position;
+  transition: $glass-glow-transition;
+
+  // Drawn inside the padding box so `overflow: hidden` boxes don't clip it.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: radial-gradient(
+      var(--glass-reveal) circle at var(--mx, -999px) var(--my, -999px),
+      oklch(1 0 0 / calc(0.55 + var(--glass-glow) * 0.35)),
+      oklch(1 0 0 / calc(0.12 + var(--glass-glow) * 0.1)) 55%,
+      transparent 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { --glass-glow: 1; }
+  }
+}
+
+@mixin liquid-glass($blur: var(--glass-blur), $position: relative) {
+  @include glass-reveal($position);
+  // Top layer: inner glow under the cursor while hovered.
+  background:
+    radial-gradient(
+      220px circle at var(--mx, -999px) var(--my, -999px),
+      oklch(1 0 0 / calc(var(--glass-glow) * 0.16)),
+      oklch(1 0 0 / calc(var(--glass-glow) * 0.05)) 45%,
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      oklch(1 0 0 / calc(0.13 + var(--glass-lift, 0))),
+      oklch(1 0 0 / calc(0.03 + var(--glass-lift, 0) * 0.5)) 50%,
+      oklch(1 0 0 / calc(0.07 + var(--glass-lift, 0)))
+    ),
+    oklch(0.24 0.025 250 / calc(0.08 + var(--scene-light) * 0.26));
+  border: 1px solid oklch(1 0 0 / calc(0.18 + var(--glass-glow) * 0.12));
+  backdrop-filter: blur($blur) saturate(1.7) brightness(calc(1 - var(--scene-light) * 0.28));
+  -webkit-backdrop-filter: blur($blur) saturate(1.7) brightness(calc(1 - var(--scene-light) * 0.28));
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.35),
+    inset 0 -1px 1px oklch(1 0 0 / 0.06),
+    inset 0 0 16px oklch(1 0 0 / 0.05),
+    0 14px 36px -16px oklch(0 0 0 / calc(0.4 + var(--scene-light) * 0.2));
+}
