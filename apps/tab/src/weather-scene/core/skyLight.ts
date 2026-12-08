@@ -29,11 +29,17 @@ import {
 const smoothstep = MathUtils.smoothstep;
 const scratch = new Color();
 const scratchDusk = new Color();
-/** underLit eases like the cloud shell: a refetch that closes the deck at dusk mustn't snap the light. */
-const UNDER_EASE = 3;
+/** The dusk factors ease like the cloud shell: a refetch at dusk mustn't snap the light. */
+const DUSK_EASE = 3;
+/** Eases from the first frame's value (signals start at −1). */
+const ease = (current: number, target: number, dt: number): number =>
+  current < 0 ? target : MathUtils.damp(current, target, DUSK_EASE, dt);
+const EARTH_RADIUS_M = 6_371_000;
+/** Refraction at the horizon (~0.6°) plus the deck's reach towards the sun in the frame, degrees. */
+const SHADOW_SLACK_DEG = 1;
 
 /**
- * Writes day, night, warmth, lowSun, underLit, sunDisc, moonDisc, overcast, cloudFill, haze, horizonColor,
+ * Writes day, night, warmth, lowSun, underLit, underDeck, air, cloudShadowDeg, sunDisc, moonDisc, overcast, cloudFill, haze, horizonColor,
  * sunColor, moonIntensity, hemiSky and hemiGround. Needs this frame's
  * sunAlt, moonAlt and moonFraction.
  */
@@ -41,6 +47,7 @@ export function updateSkyLight(s: SceneSignals, params: SceneParams, dt: number)
   const a = s.sunAltDeg;
   daylight(s, a);
   deckShading(s, params.clouds);
+  cloudShadow(s, params, dt);
   hazeAndHorizon(s, params, a, dt);
   lightColours(s, a);
 }
@@ -70,23 +77,40 @@ function deckShading(s: SceneSignals, clouds: SceneParams["clouds"]): void {
   s.cloudFill = deckRamp(clouds, 0.55, 0.7);
 }
 
+/** Earth's shadow climbs as the sun sinks: a deck h metres up leaves it at √(2h/R) of solar depression. */
+// One key light lights every layer, so cirrus over a low deck goes dark with the deck.
+function cloudShadow(s: SceneSignals, params: SceneParams, dt: number): void {
+  const { clouds, cloudPhysics } = params;
+  // Blended, not switched: a deck thinning past ~10 % doesn't jump the cutoff.
+  const deckM = MathUtils.lerp(
+    cloudPhysics.highAltM,
+    cloudPhysics.deckBaseM,
+    smoothstep(clouds.low + clouds.mid, 0.05, 0.2),
+  );
+  const shadowDeg = MathUtils.RAD2DEG * Math.sqrt((2 * deckM) / EARTH_RADIUS_M) + SHADOW_SLACK_DEG;
+  s.cloudShadowDeg = ease(s.cloudShadowDeg, shadowDeg, dt);
+}
+
 function hazeAndHorizon(s: SceneSignals, params: SceneParams, a: number, dt: number): void {
   const { fog, temperatureC } = params;
   // Koschmieder — 95 % extinction at the visibility distance.
   const heat = heatShimmer(temperatureC);
   const visibility = effectiveVisibilityM(fog.visibilityM, temperatureC);
   s.haze = MathUtils.clamp(1 - (Math.log10(visibility) - 2.5) / 1.9, 0, 1);
-  // Under a closed deck the low sun's way in is a gap far off at the horizon: below ~7 km
-  // visibility the air swallows that light, above ~20 km a third of the glow is left.
+  // The low sun's light crosses ~100 km of the lowest air to reach the clouds: below ~3 km
+  // visibility none of it arrives, from ~15 km all of it. Under a closed deck its way in is
+  // a gap far off at the horizon besides: below ~7 km none, above ~20 km a third of the glow.
+  s.air = ease(s.air, 1 - smoothstep(s.haze, 0.12, 0.5), dt);
   const clearAir = 1 - smoothstep(s.haze, 0.05, 0.3);
-  const underLit = 1 - s.overcast * (1 - 0.3 * clearAir);
-  s.underLit = s.underLit < 0 ? underLit : MathUtils.damp(s.underLit, underLit, UNDER_EASE, dt);
+  s.underDeck = ease(s.underDeck, 1 - s.overcast * (1 - 0.3 * clearAir), dt);
+  s.underLit = s.underDeck * s.air;
 
   // Warm from a low sun down through twilight, dimming until night takes over —
   // not keyed to `warmth`, which is back to 0 by −8° while the horizon still glows.
+  // Mist mutes it to a pale glow.
   const horizon = s.horizonColor
     .copy(DAY_HAZE)
-    .lerp(TWILIGHT, 1 - smoothstep(a, 2, 18))
+    .lerp(TWILIGHT, (1 - smoothstep(a, 2, 18)) * (0.3 + 0.7 * s.air))
     .multiplyScalar(1 - 0.55 * (1 - smoothstep(a, -8, 0)));
   horizon.lerp(NIGHT_HAZE, s.night);
   if (heat > 0) horizon.lerp(HEAT_HAZE, heat * 0.5 * s.day);
@@ -113,7 +137,8 @@ function lightColours(s: SceneSignals, a: number): void {
     (0.25 + 0.75 * s.moonFraction) *
     0.45 *
     (1 - 0.7 * s.overcast);
-  s.hemiSky.copy(HEMI_NIGHT).lerp(HEMI_DAY, s.day);
+  // The twilight sky still lights clouds in Earth's shadow, fading out by −8°.
+  s.hemiSky.copy(HEMI_NIGHT).lerp(HEMI_DAY, Math.max(s.day, 0.35 * smoothstep(a, -8, -1)));
   s.hemiSky.lerp(scratch.copy(HEMI_OVERCAST).multiplyScalar(0.25 + 0.75 * s.day), s.overcast * 0.7);
   s.hemiGround.copy(GROUND_NIGHT).lerp(GROUND_DAY, s.day);
 }
