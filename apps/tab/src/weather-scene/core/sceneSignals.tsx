@@ -52,7 +52,7 @@ export interface SceneSignals {
   /** 0..1 horizon haze / fog strength (sky overlay). */
   haze: number;
   horizonColor: Color;
-  /** The overcast's own grey, by day, dusk and night: the sky's veil and a closed potato deck. */
+  /** The overcast's own grey, by day, dusk and night: the sky's veil. */
   overcastColor: Color;
   sunColor: Color;
   /** sunColor sRGB-encoded, for layers that draw in display space (glow, flare, god rays). */
@@ -66,14 +66,13 @@ export interface SceneSignals {
   /** Wind at low/mid cloud level (850 hPa) and at cirrus level (300 hPa), m/s, world. */
   windVelocityLow: Vector3;
   windVelocityHigh: Vector3;
-  /** Accumulated displacement of those air masses, metres. */
-  windOffsetLow: Vector3;
+  /** Accumulated displacement of the 300 hPa air mass (the cirrus), metres. */
   windOffsetHigh: Vector3;
   /** 0..~0.8 lightning flash envelope (Thunder: double-flash envelope × distance peak ≤ 1). */
   flash: number;
   /** World position of the current bolt (for lighting the right cloud), valid while flash > 0. */
   flashPosition: Vector3;
-  /** This frame's resolved cloud target (a = cover over the screen); NO_CLOUD_COVER on the potato deck or a clear sky. */
+  /** This frame's resolved cloud target (a = cover over the screen); NO_CLOUD_COVER with a clear sky. */
   cloudCover: Texture;
 }
 
@@ -117,7 +116,6 @@ export function createSceneSignals(): SceneSignals {
     windVelocity: new Vector3(),
     windVelocityLow: new Vector3(),
     windVelocityHigh: new Vector3(),
-    windOffsetLow: new Vector3(),
     windOffsetHigh: new Vector3(),
     flash: 0,
     flashPosition: new Vector3(),

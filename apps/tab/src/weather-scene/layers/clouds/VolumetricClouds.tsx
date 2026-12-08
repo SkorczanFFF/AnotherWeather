@@ -66,7 +66,7 @@ export function VolumetricClouds({ params, budget }: VolumetricCloudsProps) {
   useEffect(() => () => composite.dispose(), [composite]);
   const rayPasses = useMemo(() => ({ rays, composite, targets }), [rays, composite, targets]);
 
-  // The potato deck has no cloud target: readers see no occlusion.
+  // Unmounted there's no cloud target: readers see no occlusion.
   useEffect(
     () => () => {
       s.cloudCover = NO_CLOUD_COVER;

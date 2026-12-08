@@ -83,7 +83,6 @@ export function SceneDriver({ params, frame }: SceneDriverProps) {
     const { windLow, windHigh } = params.cloudPhysics;
     windVelocity(windLow.fromDeg, Math.max(MIN_DRIFT_MS, windLow.speedMs), facing, s.windVelocityLow);
     windVelocity(windHigh.fromDeg, Math.max(MIN_DRIFT_MS, windHigh.speedMs), facing, s.windVelocityHigh);
-    s.windOffsetLow.addScaledVector(s.windVelocityLow, dt);
     s.windOffsetHigh.addScaledVector(s.windVelocityHigh, dt);
   });
 

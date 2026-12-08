@@ -54,7 +54,7 @@ const SHELL_KEY_SET = {
 export const SHELL_KEYS = Object.keys(SHELL_KEY_SET) as Exclude<keyof ShellTargets, DerivedKey>[];
 
 /** How dark storms and precipitation make the clouds, 0..1: a storm 1, heavy rain or snow up to 0.6. */
-export const stormDim = (params: SceneParams): number =>
+const stormDim = (params: SceneParams): number =>
   params.thunder ? 1 : Math.min(0.6, params.precip.rainMmH / 12 + params.precip.snowCmH / 6);
 
 /** Fills in the derived fields from the eased ones (in place). */

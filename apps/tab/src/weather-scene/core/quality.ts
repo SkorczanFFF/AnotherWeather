@@ -1,10 +1,11 @@
 /** Quality tiers, lowest first. */
-export const QUALITY_TIERS = ["potato", "low", "medium", "high"] as const;
+export const QUALITY_TIERS = ["potato", "lite", "low", "medium", "high"] as const;
 export type QualityTier = (typeof QUALITY_TIERS)[number];
 
-// Per-tier budgets; PerformanceMonitor steps the tier down to "potato" (flat cloud
-// deck). Particle counts are simultaneous maxima at full intensity: emission rate
-// = count × intensity / mean life.
+// Per-tier budgets; PerformanceMonitor steps the tier down one at a time. Every tier
+// draws the same sky: the lowest two render the canvas under the CSS pixel size
+// (a frame costs ∝ its pixels — every full-screen layer at once). Particle counts are
+// simultaneous maxima at full intensity: emission rate = count × intensity / mean life.
 
 export interface VolumetricBudget {
   /** Cloud render-target size relative to the canvas (per axis). */
@@ -22,16 +23,19 @@ export interface VolumetricBudget {
 }
 
 export interface QualityBudget {
+  /** Canvas pixels per CSS pixel, at most; under 1 the browser scales the canvas up. */
   dprMax: number;
   fps: number;
-  /** null → flat CloudDeck fallback. */
-  volumetric: VolumetricBudget | null;
+  volumetric: VolumetricBudget;
   rain: number;
   snow: number;
   hail: number;
   stars: number;
   sparkles: number;
 }
+
+/** Low's clouds, which lite keeps at its smaller canvas (the target is a share of it). */
+const LOW_CLOUDS: VolumetricBudget = { scale: 0.33, steps: 32, lightSteps: 4, noiseSize: 64, maxDistance: 40000, raySamples: 16 };
 
 export const QUALITY: Record<QualityTier, QualityBudget> = {
   high: {
@@ -57,17 +61,27 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
   low: {
     dprMax: 1,
     fps: 30,
-    volumetric: { scale: 0.33, steps: 32, lightSteps: 4, noiseSize: 64, maxDistance: 40000, raySamples: 16 },
+    volumetric: LOW_CLOUDS,
     rain: 450,
     snow: 300,
     hail: 80,
     stars: 500,
     sparkles: 90,
   },
-  potato: {
-    dprMax: 1,
+  lite: {
+    dprMax: 0.75,
     fps: 30,
-    volumetric: null,
+    volumetric: LOW_CLOUDS,
+    rain: 380,
+    snow: 250,
+    hail: 70,
+    stars: 450,
+    sparkles: 75,
+  },
+  potato: {
+    dprMax: 0.5,
+    fps: 30,
+    volumetric: { scale: 0.33, steps: 24, lightSteps: 2, noiseSize: 64, maxDistance: 30000, raySamples: 8 },
     rain: 300,
     snow: 200,
     hail: 60,
@@ -78,7 +92,7 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
 
 /** GLSL loop bound for the light march (loops need a constant bound). */
 export const MAX_LIGHT_STEPS = Math.max(
-  ...Object.values(QUALITY).map((b) => b.volumetric?.lightSteps ?? 0),
+  ...Object.values(QUALITY).map((b) => b.volumetric.lightSteps),
 );
 
 export function initialTier(isMobile: boolean): QualityTier {
@@ -91,5 +105,5 @@ export function lowerTier(tier: QualityTier): QualityTier {
 
 /** GLSL loop bound for the god-ray march. */
 export const MAX_RAY_SAMPLES = Math.max(
-  ...Object.values(QUALITY).map((b) => b.volumetric?.raySamples ?? 0),
+  ...Object.values(QUALITY).map((b) => b.volumetric.raySamples),
 );

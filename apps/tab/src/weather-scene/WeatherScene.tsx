@@ -18,7 +18,6 @@ import { SunGlow } from "./layers/SunGlow";
 import { LensFlare } from "./layers/LensFlare";
 import { StarField } from "./layers/StarField";
 import { Moon } from "./layers/Moon";
-import { CloudDeck } from "./layers/CloudDeck";
 import { VolumetricClouds } from "./layers/clouds/VolumetricClouds";
 import { Precipitation } from "./layers/precip/Precipitation";
 import { Thunder } from "./layers/Thunder";
@@ -86,11 +85,7 @@ function SceneRoot({
       <Suspense fallback={null}>
         <Moon />
       </Suspense>
-      {budget.volumetric ? (
-        <VolumetricClouds params={params} budget={budget.volumetric} />
-      ) : (
-        <CloudDeck params={params} frame={frame} />
-      )}
+      <VolumetricClouds params={params} budget={budget.volumetric} />
 
       <Precipitation params={params} frame={frame} budget={budget} />
       <Thunder
@@ -146,7 +141,7 @@ export function WeatherScene({ params, quality, ...view }: WeatherSceneProps) {
           near: CAMERA_NEAR,
           far: CAMERA_FAR,
         }}
-        dpr={[1, budget.dprMax]}
+        dpr={[Math.min(1, budget.dprMax), budget.dprMax]}
         gl={{ alpha: false, antialias: !isMobile }}
         onCreated={({ gl }) => {
           gl.toneMappingExposure = TONE_EXPOSURE;

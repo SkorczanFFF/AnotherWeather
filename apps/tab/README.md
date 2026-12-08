@@ -21,7 +21,7 @@ Don't get wet — check the weather first!
 - **Parallax** — the camera shifts slightly with device tilt on phones (iOS asks for permission on the first tap) and with the mouse elsewhere
 - **Adaptive liquid glass** — cards darken and firm up their text as the sky behind them brightens; edges light up near the cursor
 - **Silent refresh** — data reloads every 15 minutes without a loader; a failed refresh keeps the data on screen
-- **Quality tiers** — phones start on `low`, desktops on `high`; the scene steps down (high → medium → low → a flat cloud deck instead of the volumetric clouds) when the frame rate can't keep up
+- **Quality tiers** — phones start on `low`, desktops on `high`; the scene steps down (high → medium → low → lite → potato) when the frame rate can't keep up; every tier draws the same sky, the lowest two at a lower render resolution
 - **Debug menu** — F7 (or 5 quick taps on the footer status on phones): weather presets, time and date, every scene input, cloud physics pins and readout, quality tier and parallax pins, perf readout, forced lightning
 
 ## How the Weather Scene Works

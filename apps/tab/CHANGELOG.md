@@ -5,6 +5,7 @@ Notable changes, newest first. Dates are commit dates; history before 2026-10 is
 ## Unreleased
 
 ### Changed (scene)
+- One sky on every quality tier: `potato` keeps the volumetric clouds (the flat cloud deck, which drew other clouds in other places, is gone) and renders at half the CSS resolution; a new `lite` tier between it and `low` at 0.75. A frame's cost follows its pixel count, so the lowest tier now costs less than half of the old flat deck (37 ms against 83 on SwiftShader at 1280×720). The lens flare skips the parts of the frame it doesn't reach, and the cloud composite skips the god-ray taps while there are none.
 - Twilight: a deep blue sky over a warm horizon glow through the blue hour, instead of a dull grey with a pale band at the bottom.
 - The moon no longer spends the middle of the night behind the cards (it crosses the content column in minutes, not hours), stays on the far side from the sun through the whole twilight, and fades out when low over the horizon by day.
 - Overcast at dusk: the horizon and the sky veil under the red-lit deck turn dark and warm instead of a pale grey band; the sun's disc no longer shows through the ground haze after sunset.

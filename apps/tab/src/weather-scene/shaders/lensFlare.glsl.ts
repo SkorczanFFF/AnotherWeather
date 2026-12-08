@@ -55,6 +55,8 @@ float hexDist(vec2 p) {
 }
 
 void main() {
+  // Cloud over the source puts out the whole flare (vClear is the same at every vertex).
+  if (vClear < 0.002) discard;
   vec2 aspect = vec2(uAspect, 1.0);
   vec2 p = (vUv - 0.5) * aspect;
   vec2 s = (uSource - 0.5) * aspect;
@@ -64,21 +66,27 @@ void main() {
     vec2 d = (p - s * AT[i]) / RADIUS[i];
     // Odd ghosts carry the aperture's hexagon; a bright rim, a softer fill.
     float r = (i % 2 == 1) ? hexDist(d) : length(d);
+    if (r >= 1.0) continue;
     float shape = (1.0 - smoothstep(0.82, 1.0, r)) * (0.45 + 0.55 * smoothstep(0.55, 0.98, r));
     col += TINT[i] * shape * GAIN[i];
   }
   // Ghosts dim as the source nears the centre (the axis collapses) — as in a lens.
   col *= smoothstep(0.0, 0.2, length(s));
 
-  // Faint rainbow ring round the source.
+  // Faint rainbow ring round the source. The ring and the spikes are skipped
+  // where they'd add under a twentieth of a display step (most of the frame).
   float ds = length(p - s);
-  float ring = exp(-pow((ds - 0.42) / 0.035, 2.0));
-  col += mix(vec3(1.0, 0.45, 0.35), vec3(0.4, 0.6, 1.0), smoothstep(0.38, 0.46, ds)) * ring * 0.16;
+  float dr = (ds - 0.42) / 0.035;
+  if (abs(dr) < 3.5) {
+    col += mix(vec3(1.0, 0.45, 0.35), vec3(0.4, 0.6, 1.0), smoothstep(0.38, 0.46, ds)) * exp(-dr * dr) * 0.16;
+  }
 
   // Diffraction spikes: six thin rays from the source, fading fast.
-  float ang = atan(p.y - s.y, p.x - s.x);
-  float spikes = pow(abs(cos(ang * 3.0)), 60.0) * exp(-ds * 12.0) * uSpikes;
-  col += vec3(1.0, 0.95, 0.85) * spikes * 0.75;
+  if (ds < 0.5) {
+    float ang = atan(p.y - s.y, p.x - s.x);
+    float spikes = pow(abs(cos(ang * 3.0)), 60.0) * exp(-ds * 12.0) * uSpikes;
+    col += vec3(1.0, 0.95, 0.85) * spikes * 0.75;
+  }
 
   gl_FragColor = vec4(col * uColor * vClear, 1.0);
 }

@@ -60,15 +60,6 @@ export function halfWidthAt(f: ViewFrame, d: number, y: number): number {
   return Math.max(0, depth) * f.tanH;
 }
 
-/**
- * Nearest horizontal distance at which an object whose LOWEST point is at
- * height `y` (> 0) can still be inside the frame. Anything closer is above
- * the top edge.
- */
-export function nearestVisibleDistance(f: ViewFrame, y: number): number {
-  return Math.max(0, y) / f.tanTop;
-}
-
 /** Near-field volume for precipitation particles. */
 export interface PrecipVolume {
   dNear: number;

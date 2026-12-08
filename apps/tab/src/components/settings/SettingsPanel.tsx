@@ -14,6 +14,7 @@ const SKY_LABELS: Record<Sky, string> = { live: "Live", day: "Day", sunset: "Sun
 const QUALITY_LABELS: Record<Settings["quality"], string> = {
   auto: "Auto",
   potato: "Potato",
+  lite: "Lite",
   low: "Low",
   medium: "Medium",
   high: "High",

@@ -18,13 +18,18 @@ void main() {
   // Shadow lanes dim the sky behind (not the clouds casting them) through the
   // output alpha, at most by SHADOW_MAX.
   const float SHADOW_MAX = 0.25;
-  // 4 bilinear taps half a texel out: a tent over the rays target that hides
-  // the march's per-pixel jitter (it shows as dots in contrasty lanes).
-  vec2 o = 0.5 * uRayTexel;
-  vec2 shaft = 0.25 * (texture2D(uRays, vUv + vec2(-o.x, -o.y)).rg + texture2D(uRays, vUv + vec2(o.x, -o.y)).rg
-    + texture2D(uRays, vUv + vec2(-o.x, o.y)).rg + texture2D(uRays, vUv + o).rg);
-  vec3 rays = RAY_MAX * (1.0 - exp(-uRayColor * shaft.r / RAY_MAX)) * (1.0 - 0.6 * a);
-  float shadow = SHADOW_MAX * (1.0 - exp(-uRayShadow * shaft.g / SHADOW_MAX)) * (1.0 - a);
+  vec3 rays = vec3(0.0);
+  float shadow = 0.0;
+  // drawRays() zeroes uRayShadow while there are no shafts (night, fog): no taps then.
+  if (uRayShadow > 0.0) {
+    // 4 bilinear taps half a texel out: a tent over the rays target that hides
+    // the march's per-pixel jitter (it shows as dots in contrasty lanes).
+    vec2 o = 0.5 * uRayTexel;
+    vec2 shaft = 0.25 * (texture2D(uRays, vUv + vec2(-o.x, -o.y)).rg + texture2D(uRays, vUv + vec2(o.x, -o.y)).rg
+      + texture2D(uRays, vUv + vec2(-o.x, o.y)).rg + texture2D(uRays, vUv + o).rg);
+    rays = RAY_MAX * (1.0 - exp(-uRayColor * shaft.r / RAY_MAX)) * (1.0 - 0.6 * a);
+    shadow = SHADOW_MAX * (1.0 - exp(-uRayShadow * shaft.g / SHADOW_MAX)) * (1.0 - a);
+  }
   if (a + shadow < 0.002 && max(rays.r, max(rays.g, rays.b)) < 0.002) discard;
   // Un-premultiply BEFORE tone mapping and sRGB encoding: encoding premultiplied
   // colour inflates thin edges (sRGB's linear toe is ×12.92) into white outlines.

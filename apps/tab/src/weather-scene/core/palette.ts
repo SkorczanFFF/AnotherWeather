@@ -47,12 +47,6 @@ export const CLOUD_NIGHT_GLOW = new Color(0.03, 0.022, 0.017);
 /** Lightning lighting a cloud from inside (linear, GLSL in the march). */
 export const CLOUD_LIGHTNING = new Color(0.8, 0.85, 1.0);
 
-// Potato-tier deck (CloudDeck): lit day/night, the shade multiplier, storm grey.
-export const DECK_DAY_LIT = new Color("#f4f6f9");
-export const DECK_NIGHT_LIT = new Color("#2b3244");
-export const DECK_SHADE = new Color("#7d8796");
-export const DECK_STORM = new Color("#3c4049");
-
 // Sky overlay literals (linear, GLSL in SkyGrade): the ground band under the horizon and the lightning flash.
 export const SKY_GROUND = new Color(0.012, 0.014, 0.018);
 export const SKY_FLASH = new Color(0.86, 0.9, 1.0);
