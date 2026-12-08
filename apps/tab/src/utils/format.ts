@@ -29,20 +29,40 @@ export const formatTemperature = (value: number, units: Units): string =>
 const WET_NAMES: Record<WetKind, string> = { drizzle: "Drizzle", rain: "Rain", snow: "Snow", thunder: "Storms" };
 
 /** "Snow from 18:00", "Rain until 17:00", "Dry for the next 12 hours". */
-export const formatOutlook = (outlook: Outlook): string => {
+export const formatOutlook = (outlook: Outlook, format: TimeFormat): string => {
   if (outlook.change === "none") {
     const what = outlook.kind ? WET_NAMES[outlook.kind] : "Dry";
     return `${what} for the next ${outlook.hours} hour${outlook.hours === 1 ? "" : "s"}`;
   }
-  const at = formatClockTime(new Date(outlook.at * 1000));
+  const at = formatClockTime(new Date(outlook.at * 1000), format);
   return `${WET_NAMES[outlook.kind]} ${outlook.change === "start" ? "from" : "until"} ${at}`;
 };
 
 // The computer's own clock, in the browser's language: also the forecast's hours, so they read alike.
-const CLOCK_TIME = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+export type TimeFormat = "24h" | "12h";
+
+/** The browser locale's own clock. */
+export const localeTimeFormat = (): TimeFormat => {
+  const cycle = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hourCycle;
+  return cycle === "h11" || cycle === "h12" ? "12h" : "24h";
+};
+
+const CLOCK_TIME: Record<TimeFormat, Intl.DateTimeFormat> = {
+  "24h": new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", hourCycle: "h23" }),
+  "12h": new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", hourCycle: "h12" }),
+};
 const CLOCK_DATE = new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "long" });
-export const formatClockTime = (date: Date): string => CLOCK_TIME.format(date);
+export const formatClockTime = (date: Date, format: TimeFormat): string => CLOCK_TIME[format].format(date);
 export const formatClockDate = (date: Date): string => CLOCK_DATE.format(date);
+
+/** A country code's name in the browser's language; a code Intl doesn't know stays a code. */
+export const formatCountry = (code: string): string => {
+  try {
+    return new Intl.DisplayNames(undefined, { type: "region" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+};
 
 export const formatSpeed = (value: number, units: Units): string =>
   `${value.toFixed()} ${UNITS[units].speedLabel}`;

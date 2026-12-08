@@ -1,0 +1,310 @@
+@use "../../styles/glass" as *;
+@use "../../styles/tokens" as *;
+
+// The top corner: plain text and an icon, so the search stays the one glass thing on the page.
+.corner {
+  position: absolute;
+  top: 14px;
+  right: clamp(16px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.corner-link,
+.corner-button {
+  border-radius: 999px;
+  color: var(--fg-dim);
+  transition: color 0.2s, background 0.2s;
+
+  &:hover {
+    color: var(--fg);
+    background: var(--fill);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fg-dim);
+    outline-offset: 2px;
+  }
+}
+
+.corner-link {
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.corner-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  // Chrome's gear, warmed towards the place pin's orange; full orange when pointed at.
+  color: color-mix(in oklch, var(--accent-warm) 55%, var(--fg-dim));
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  &:hover,
+  &[aria-expanded="true"] { color: var(--accent-warm-hover); }
+}
+
+// Pinned under the corner button (in a portal on <body>, z-index at the root); the overlay
+// scrolls, not the glass (see .location-prompt).
+.settings {
+  position: fixed;
+  inset: 0;
+  z-index: $z-settings;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 62px clamp(16px, 4vw, 48px) 16px;
+  overflow-y: auto;
+}
+
+.settings-panel {
+  @include liquid-glass;
+  width: min(380px, 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 6px 20px 18px;
+  border-radius: var(--radius);
+  color: var(--fg);
+  transform-origin: top right;
+  animation: settings-in 0.24s $ease-out backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 6px;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+
+.settings-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-right: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fg-mute);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    color: var(--fg);
+    background: var(--fill);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fg-dim);
+    outline-offset: 1px;
+  }
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 0;
+
+  & + & { border-top: 1px solid var(--stroke); }
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.settings-row--wide {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.settings-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 15px;
+}
+
+.settings-hint,
+.settings-place {
+  font-size: 13px;
+  color: var(--fg-mute);
+}
+
+.settings-place {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-dim);
+}
+
+.settings-segments {
+  @include glass-reveal;
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--fill);
+
+  label {
+    position: relative;
+    flex: 1;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  span {
+    display: block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: var(--fg-mute);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+
+  input:hover + span { color: var(--fg); }
+
+  input:checked + span {
+    color: var(--fg);
+    background: var(--fill-hover);
+    box-shadow: inset 0 0 0 1px var(--stroke-strong);
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid var(--fg-dim);
+    outline-offset: 1px;
+  }
+
+  .settings-row--wide & span { padding-inline: 4px; }
+}
+
+.settings-switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--fill-strong);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--fg-mute);
+    transition: transform 0.2s $ease-out, background 0.2s;
+  }
+
+  // The warm accent of the place pin: on is the lit state.
+  &:checked {
+    border-color: transparent;
+    background: color-mix(in oklch, var(--accent-warm) 75%, transparent);
+
+    &::before {
+      transform: translateX(18px);
+      background: var(--fg);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fg-dim);
+    outline-offset: 2px;
+  }
+}
+
+.settings-text-button {
+  @include glass-reveal;
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--fg);
+  font: 500 13px var(--font-sans);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, $glass-glow-transition;
+
+  &:hover {
+    background: var(--fill-hover);
+    border-color: var(--stroke-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fg-dim);
+    outline-offset: 2px;
+  }
+}
+
+.settings-error {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.settings-note {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--stroke);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--fg-mute);
+}
+
+@keyframes settings-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}

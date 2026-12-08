@@ -6,6 +6,7 @@ import {
   formatOutlook,
   formatTempValue,
   tempSymbol,
+  type TimeFormat,
 } from "../../utils/format";
 import { outlook } from "../../weather/outlook";
 import type { Units, WeatherData } from "../../weather/types";
@@ -16,10 +17,12 @@ interface WeatherNowProps {
   /** null until the first forecast is in: the clock alone. */
   weather: WeatherData | null;
   units: Units;
+  timeFormat: TimeFormat;
+  showClock: boolean;
 }
 
 /** Above the search box: the temperature, what it's doing and what comes next, and the clock. */
-export const WeatherNow = ({ weather, units }: WeatherNowProps): React.ReactElement => {
+export const WeatherNow = ({ weather, units, timeFormat, showClock }: WeatherNowProps): React.ReactElement => {
   const now = useMinute();
   const next = weather && outlook(weather.weather_code, weather.hourly, now.getTime() / 1000);
 
@@ -38,14 +41,16 @@ export const WeatherNow = ({ weather, units }: WeatherNowProps): React.ReactElem
                 {weather.details} in {weather.name}
               </span>
             </p>
-            {next && <p className="now-next">{formatOutlook(next)}</p>}
+            {next && <p className="now-next">{formatOutlook(next, timeFormat)}</p>}
           </div>
         </>
       )}
-      <p className="now-clock">
-        <time dateTime={now.toISOString()}>{formatClockTime(now)}</time>
-        <span className="now-date">{formatClockDate(now)}</span>
-      </p>
+      {showClock && (
+        <p className="now-clock">
+          <time dateTime={now.toISOString()}>{formatClockTime(now, timeFormat)}</time>
+          <span className="now-date">{formatClockDate(now)}</span>
+        </p>
+      )}
     </section>
   );
 };

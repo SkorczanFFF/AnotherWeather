@@ -4,6 +4,7 @@ import { DebugMenu } from "./components/debug-menu/DebugMenu";
 import { ForecastStrip } from "./components/forecast-strip/ForecastStrip";
 import { LocationPrompt } from "./components/location-prompt/LocationPrompt";
 import { SearchBox } from "./components/search/SearchBox";
+import { SettingsMenu } from "./components/settings/SettingsMenu";
 import { WeatherNow } from "./components/weather-now/WeatherNow";
 import { useDebugToggle } from "./hooks/useDebugToggle";
 import { useGlassSpotlight } from "./hooks/useGlassSpotlight";
@@ -51,16 +52,22 @@ const App = (): React.ReactElement => {
         <main className="page">
           {/* The sun and moon keep to the sides of this column (useCoverColumn). */}
           <div className="page-center" data-scene-cover>
-            <WeatherNow weather={weather} units={weatherUnits} />
+            <WeatherNow
+              weather={weather}
+              units={weatherUnits}
+              timeFormat={settings.timeFormat}
+              showClock={settings.clock}
+            />
             <SearchBox />
           </div>
           <footer className="page-bottom">
-            {weather && <ForecastStrip weather={weather} />}
+            {weather && <ForecastStrip weather={weather} timeFormat={settings.timeFormat} />}
             <p className="page-credits">
               <a href="https://open-meteo.com/">Weather data by Open-Meteo</a>
               <a href="https://www.openstreetmap.org/copyright">Place names © OpenStreetMap</a>
             </p>
           </footer>
+          <SettingsMenu settings={settings} />
         </main>
       )}
       {/* Until a place is chosen the scene shows DEFAULT_LOCATION's live weather behind the card. */}

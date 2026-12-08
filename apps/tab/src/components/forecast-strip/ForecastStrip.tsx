@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useMinute } from "../../hooks/useMinute";
-import { formatClockTime, formatDegrees } from "../../utils/format";
+import { formatClockTime, formatDegrees, type TimeFormat } from "../../utils/format";
 import { codeInfo } from "../../weather/codes";
 import type { WeatherData } from "../../weather/types";
 import { WeatherIcon } from "../icons";
@@ -30,12 +30,12 @@ const BAR_MIN = 6;
 /** The plot spans at least this many degrees: a 2° evening drift stays a gentle slope. */
 const MIN_SPAN = 8;
 
-const hourColumns = (weather: WeatherData, nowSeconds: number): Column[] =>
+const hourColumns = (weather: WeatherData, nowSeconds: number, format: TimeFormat): Column[] =>
   weather.hourly
     .filter((h) => h.time > nowSeconds - 3600)
     .slice(0, HOURS)
     .map((h, i) => ({
-      label: i === 0 ? "Now" : formatClockTime(new Date(h.time * 1000)),
+      label: i === 0 ? "Now" : formatClockTime(new Date(h.time * 1000), format),
       code: h.code,
       isDay: h.is_day !== 0,
       temp: h.temp,
@@ -60,10 +60,15 @@ const lineSegment = (ys: number[], i: number): string => {
 };
 
 /** Along the bottom of the page: the coming hours (a temperature line) or days (low–high bars). */
-export const ForecastStrip = ({ weather }: { weather: WeatherData }): React.ReactElement => {
+interface ForecastStripProps {
+  weather: WeatherData;
+  timeFormat: TimeFormat;
+}
+
+export const ForecastStrip = ({ weather, timeFormat }: ForecastStripProps): React.ReactElement => {
   const [picked, setPicked] = useState<View>("hours");
   const now = useMinute();
-  const hours = hourColumns(weather, now.getTime() / 1000);
+  const hours = hourColumns(weather, now.getTime() / 1000, timeFormat);
   // A cache older than the fetched hours (a laptop waking offline) has days only.
   const view = hours.length ? picked : "days";
   const columns = view === "hours" ? hours : dayColumns(weather);

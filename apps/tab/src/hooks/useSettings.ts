@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { read, subscribe, write, type Area } from "../platform/storage";
+import { localeTimeFormat, type TimeFormat } from "../utils/format";
 import { QUALITY_TIERS, type QualityTier } from "../weather-scene/core/quality";
 import type { Place, Units } from "../weather/types";
 
@@ -12,6 +13,12 @@ export interface Settings {
   location: Place | null;
   /** Unless chosen: from the place's country, or the browser's region before there is a place. */
   units: Units;
+  /** Every time on the page; unless chosen, the browser locale's. */
+  timeFormat: TimeFormat;
+  /** The clock beside the weather. */
+  clock: boolean;
+  /** A Gmail link in the top corner, as on Chrome's own new tab. */
+  gmail: boolean;
   /** "auto": the device and the PerformanceMonitor decide. */
   quality: QualityTier | "auto";
   parallax: boolean;
@@ -21,6 +28,9 @@ export interface Settings {
 const AREA: Record<keyof Settings, Area> = {
   location: "sync",
   units: "sync",
+  timeFormat: "sync",
+  clock: "sync",
+  gmail: "sync",
   quality: "local",
   parallax: "local",
 };
@@ -41,6 +51,9 @@ function browserRegion(): string | undefined {
 const defaults = (location: Place | null): Settings => ({
   location,
   units: FAHRENHEIT.has(location?.countryCode ?? browserRegion() ?? "") ? "imperial" : "metric",
+  timeFormat: localeTimeFormat(),
+  clock: true,
+  gmail: true,
   quality: "auto",
   parallax: true,
 });
@@ -60,6 +73,9 @@ const isPlace = (value: unknown): boolean => {
 const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
   location: (v) => v === null || isPlace(v),
   units: (v) => v === "metric" || v === "imperial",
+  timeFormat: (v) => v === "24h" || v === "12h",
+  clock: (v) => typeof v === "boolean",
+  gmail: (v) => typeof v === "boolean",
   quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),
   parallax: (v) => typeof v === "boolean",
 };
