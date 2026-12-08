@@ -30,6 +30,11 @@ export interface HourlyForecast {
   /** Unix seconds */
   time: number;
   temp: number;
+  /** WMO weather code. */
+  code: number;
+  /** %, 0–100; absent where the model gives none. */
+  precip_prob?: number;
+  is_day: number;
 }
 
 export interface WeatherData {
@@ -50,7 +55,10 @@ export interface WeatherData {
   humidity: number;
   speed: number;
   details: string;
+  /** From tomorrow on. */
   daily: DailyWeather[];
+  /** Today as a whole (code: the day's worst). */
+  today?: DailyWeather;
   hourly: HourlyForecast[];
   weather_code: number;
   is_day: number;

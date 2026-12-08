@@ -25,7 +25,7 @@ export const LoaderPill = ({ label, visible, large = false }: LoaderPillProps): 
     <Spinner />
     {/* The visible label survives the fade-out; screen readers only get it while shown. */}
     <span className="loader-pill__label" aria-hidden="true">{label}</span>
-    <span className="loader-sr-only">{visible ? label : ""}</span>
+    <span className="sr-only">{visible ? label : ""}</span>
   </div>
 );
 

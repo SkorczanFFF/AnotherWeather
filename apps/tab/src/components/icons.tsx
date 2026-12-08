@@ -29,6 +29,13 @@ export const CloseIcon = ({ strokeWidth = 2 }: { strokeWidth?: number }): React.
   </LineIcon>
 );
 
+export const SearchIcon = (): React.ReactElement => (
+  <LineIcon strokeWidth={1.8}>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="m16 16 4.5 4.5" />
+  </LineIcon>
+);
+
 /** Map pin outline in a 24×24 viewBox. */
 export const PIN_PATH = "M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13Z";
 

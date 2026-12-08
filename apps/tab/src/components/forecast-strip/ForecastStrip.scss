@@ -1,0 +1,90 @@
+@use "../../styles/tokens" as *;
+
+// No card: the forecast sits on the scene's horizon, in the page's text halo.
+.strip {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.strip-views {
+  display: flex;
+  gap: 4px;
+
+  button {
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg-mute);
+    font: 500 13px var(--font-sans);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+
+    &:hover { color: var(--fg); }
+
+    &[aria-pressed="true"] {
+      color: var(--fg);
+      border-color: var(--stroke);
+      background: var(--fill);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fg-dim);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.strip-columns {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(56px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 4px;
+    color: var(--fg-dim);
+  }
+
+  .is-first { color: var(--fg); }
+}
+
+.strip-label {
+  @include mono-label(11px, 0.02em, false);
+  color: var(--fg-mute);
+
+  .is-first & { color: var(--fg); }
+}
+
+.strip-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.strip-temp {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 17px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.strip-low {
+  font-weight: 400;
+  color: var(--fg-mute);
+}
+
+.strip-precip {
+  min-height: 1em;
+  @include mono-label(11px, 0.02em, false);
+  color: var(--rain);
+}

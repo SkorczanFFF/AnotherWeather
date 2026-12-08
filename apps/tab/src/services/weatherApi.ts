@@ -83,6 +83,10 @@ export const CURRENT_FIELDS = [
 interface OpenMeteoHourlyData {
   time: string[];
   temperature_2m: number[];
+  weather_code: number[];
+  /** null where the model gives none. */
+  precipitation_probability: (number | null)[];
+  is_day: number[];
 }
 
 interface OpenMeteoDailyData {
@@ -98,7 +102,12 @@ interface OpenMeteoDailyData {
   uv_index_max: number[];
 }
 
-export const HOURLY_FIELDS = ["temperature_2m"] satisfies (keyof OpenMeteoHourlyData)[];
+export const HOURLY_FIELDS = [
+  "temperature_2m",
+  "weather_code",
+  "precipitation_probability",
+  "is_day",
+] satisfies (keyof OpenMeteoHourlyData)[];
 
 export const DAILY_FIELDS = [
   "temperature_2m_max",

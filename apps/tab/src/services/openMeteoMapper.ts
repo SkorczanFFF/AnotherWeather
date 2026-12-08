@@ -4,6 +4,7 @@ import { DateTime } from "luxon";
 import type {
   AtmosphereData,
   AtmosphereLevel,
+  DailyWeather,
   HourlyForecast,
   WeatherData,
 } from "../weather/types";
@@ -118,11 +119,10 @@ const mapAtmosphere = (data: OpenMeteoResponse): AtmosphereData => {
 
 export const mapForecast = (
   data: OpenMeteoResponse,
-): Pick<WeatherData, "timezone" | "daily" | "hourly"> => {
+): Pick<WeatherData, "timezone" | "daily" | "today" | "hourly"> => {
   const { timezone, daily, hourly } = data;
-  // Day 0 is today (shown by the hero); the rest is the forecast.
-  const weeklyData = daily.time.slice(1).map((date, index) => {
-    const i = index + 1;
+  const day = (i: number): DailyWeather => {
+    const date = daily.time[i];
     const code = daily.weather_code[i];
     const dtSec = localSeconds(date, timezone);
     return {
@@ -137,12 +137,17 @@ export const mapForecast = (
       wind_dir: daily.wind_direction_10m_dominant?.[i],
       uv_max: daily.uv_index_max?.[i] ?? 0,
     };
-  });
+  };
+  // Day 0 is today; the rest is the forecast.
+  const weeklyData = daily.time.slice(1).map((_, index) => day(index + 1));
 
   const hourlyData: HourlyForecast[] = (hourly?.time || []).map((iso, i) => ({
     time: localSeconds(iso, timezone),
     temp: hourly.temperature_2m[i],
+    code: hourly.weather_code[i],
+    precip_prob: hourly.precipitation_probability[i] ?? undefined,
+    is_day: hourly.is_day[i],
   }));
 
-  return { timezone, daily: weeklyData, hourly: hourlyData };
+  return { timezone, daily: weeklyData, today: daily.time.length ? day(0) : undefined, hourly: hourlyData };
 };

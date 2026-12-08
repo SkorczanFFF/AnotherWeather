@@ -1,0 +1,43 @@
+@use "../../styles/glass" as *;
+
+// The one glass element on the page: the thing you came to use.
+.search {
+  @include liquid-glass;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 60px;
+  padding: 0 24px;
+  border-radius: 999px;
+  color: var(--fg-mute);
+  transition: color 0.2s, $glass-glow-transition;
+
+  &:focus-within {
+    --glass-glow: 1;
+    color: var(--fg);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--fg);
+    font: 400 18px/1 var(--font-sans);
+    letter-spacing: 0.005em;
+    // The page's halo would smear typed text inside the glass.
+    text-shadow: none;
+
+    &::placeholder { color: var(--fg-mute); }
+    &::-webkit-search-cancel-button { display: none; }
+  }
+}

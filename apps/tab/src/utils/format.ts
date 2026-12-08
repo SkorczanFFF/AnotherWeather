@@ -1,6 +1,7 @@
 /** Display formatting: times in the location zone, temperatures, speeds, bearings, coordinates. */
 
 import { DateTime } from "luxon";
+import type { Outlook, WetKind } from "../weather/outlook";
 import type { Units } from "../weather/types";
 import { UNITS } from "../weather/units";
 
@@ -13,11 +14,35 @@ export const formatPlaceDetail = (place: { region?: string; country?: string }):
 
 export const tempSymbol = (units: Units): string => UNITS[units].tempSymbol;
 
-/** Rounded degrees without a unit; `|| 0` turns −0 into 0. */
-export const formatDegrees = (value: number): string => `${Math.round(value) || 0}°`;
+/** Rounded, with a true minus sign; `|| 0` turns −0 into 0. */
+export const formatTempValue = (value: number): string => {
+  const rounded = Math.round(value) || 0;
+  return rounded < 0 ? `−${-rounded}` : `${rounded}`;
+};
+
+/** Rounded degrees without a unit. */
+export const formatDegrees = (value: number): string => `${formatTempValue(value)}°`;
 
 export const formatTemperature = (value: number, units: Units): string =>
-  `${Math.round(value) || 0}${tempSymbol(units)}`;
+  `${formatTempValue(value)}${tempSymbol(units)}`;
+
+const WET_NAMES: Record<WetKind, string> = { drizzle: "Drizzle", rain: "Rain", snow: "Snow", thunder: "Storms" };
+
+/** "Snow from 18:00", "Rain until 17:00", "Dry for the next 12 hours". */
+export const formatOutlook = (outlook: Outlook): string => {
+  if (outlook.change === "none") {
+    const what = outlook.kind ? WET_NAMES[outlook.kind] : "Dry";
+    return `${what} for the next ${outlook.hours} hour${outlook.hours === 1 ? "" : "s"}`;
+  }
+  const at = formatClockTime(new Date(outlook.at * 1000));
+  return `${WET_NAMES[outlook.kind]} ${outlook.change === "start" ? "from" : "until"} ${at}`;
+};
+
+// The computer's own clock, in the browser's language: also the forecast's hours, so they read alike.
+const CLOCK_TIME = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+const CLOCK_DATE = new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "long" });
+export const formatClockTime = (date: Date): string => CLOCK_TIME.format(date);
+export const formatClockDate = (date: Date): string => CLOCK_DATE.format(date);
 
 export const formatSpeed = (value: number, units: Units): string =>
   `${value.toFixed()} ${UNITS[units].speedLabel}`;
