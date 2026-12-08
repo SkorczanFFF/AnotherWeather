@@ -14,6 +14,8 @@ $glass-glow-transition: --glass-glow 0.35s ease;
 
   // Drawn inside the padding box so `overflow: hidden` boxes don't clip it.
   &::after {
+    // `--glass-glow` doesn't inherit (nested glass stays unlit), but the ring is this element's own.
+    --glass-glow: inherit;
     content: "";
     position: absolute;
     inset: 0;
