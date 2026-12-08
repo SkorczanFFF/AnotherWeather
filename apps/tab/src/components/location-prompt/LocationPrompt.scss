@@ -1,0 +1,193 @@
+@use "../../styles/glass" as *;
+@use "../../styles/tokens" as *;
+
+// First-run place picker: one glass card over the scene.
+
+.location-prompt {
+  position: fixed;
+  inset: 0;
+  z-index: $z-location-prompt;
+  display: grid;
+  // Pinned near the top, so the card grows downwards and the field stays put while results come in.
+  place-items: start center;
+  padding: clamp(16px, 16vh, 140px) 16px 16px;
+  // The page scrolls, not the card: a scrolling glass element would carry its edge ring away.
+  overflow-y: auto;
+}
+
+.location-prompt-panel {
+  @include liquid-glass;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  color: var(--fg);
+  animation: location-prompt-in 0.6s $ease-out backwards;
+
+  @include below($bp-phone) {
+    --pad: 20px;
+  }
+}
+
+.location-prompt-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.location-prompt-lead {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--fg-dim);
+}
+
+.location-prompt-gps {
+  @include glass-reveal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--fill-strong);
+  color: var(--fg);
+  font: 500 15px var(--font-sans);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, $glass-glow-transition;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    color: var(--accent-warm);
+  }
+
+  .loader-spinner { --spinner-size: 17px; }
+
+  &:hover:not(:disabled) {
+    background: var(--fill-hover);
+    border-color: var(--stroke-strong);
+  }
+
+  &:disabled { cursor: progress; }
+}
+
+.location-prompt-notice {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--fg-dim);
+}
+
+.location-prompt-or {
+  @include mono-label(10px, 0.14em);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--fg-faint);
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--stroke);
+  }
+}
+
+.location-prompt-search {
+  @include glass-reveal;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--fill);
+  transition: border-color 0.2s, background 0.2s, $glass-glow-transition;
+
+  &:focus-within {
+    border-color: var(--stroke-strong);
+    background: var(--fill-strong);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--fg);
+    font: 15px var(--font-sans);
+
+    &::placeholder { color: var(--fg-mute); }
+    &::-webkit-search-cancel-button { display: none; }
+  }
+
+  .loader-spinner { --spinner-size: 15px; }
+}
+
+.location-prompt-results {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  button {
+    @include glass-reveal;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--fg);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, $glass-glow-transition;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--fill-hover);
+      border-color: var(--stroke);
+    }
+  }
+}
+
+.location-prompt-name {
+  font-size: 15px;
+}
+
+.location-prompt-detail {
+  @include mono-label(10.5px, 0.04em, $upper: false);
+  color: var(--fg-mute);
+}
+
+.location-prompt-privacy {
+  @include mono-label(10px, 0.02em, $upper: false);
+  margin: 2px 0 0;
+  color: var(--fg-faint);
+}
+
+@keyframes location-prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}

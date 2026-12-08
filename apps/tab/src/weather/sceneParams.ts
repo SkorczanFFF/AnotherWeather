@@ -1,6 +1,6 @@
 /** WeatherData + units → SceneParams (continuous values, SI units, no React); debug overrides in overrides.ts. */
 
-import type { Units, WeatherData } from "./types";
+import type { Place, Units, WeatherData } from "./types";
 import { codeInfo, fallsLiquid } from "./codes";
 import { applyOverrides, type SceneOverrides } from "./overrides";
 import { UNITS } from "./units";
@@ -54,7 +54,7 @@ export interface SceneParams {
 }
 
 /** The app's initial location; the scene uses it before the first fetch lands, not (0, 0). */
-export const DEFAULT_LOCATION = { name: "Katowice", lat: 50.26, lon: 19.02 };
+export const DEFAULT_LOCATION: Place = { name: "Katowice", lat: 50.26, lon: 19.02, countryCode: "PL" };
 
 function browserTimezone(): string {
   try {

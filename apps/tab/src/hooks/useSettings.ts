@@ -1,14 +1,7 @@
 import { useEffect, useState } from "react";
-import { read, subscribe, type Area } from "../platform/storage";
+import { read, subscribe, write, type Area } from "../platform/storage";
 import { QUALITY_TIERS, type QualityTier } from "../weather-scene/core/quality";
-import type { Units } from "../weather/types";
-
-/** A place the weather is shown for. */
-export interface SavedPlace {
-  name: string;
-  lat: number;
-  lon: number;
-}
+import type { Place, Units } from "../weather/types";
 
 /**
  * A setting joins when code reads it. A missing or invalid stored value falls back to
@@ -16,7 +9,8 @@ export interface SavedPlace {
  */
 export interface Settings {
   /** null until a place is chosen; the page shows DEFAULT_LOCATION meanwhile. */
-  location: SavedPlace | null;
+  location: Place | null;
+  /** Unless chosen: from the place's country, or the browser's region before there is a place. */
   units: Units;
   /** "auto": the device and the PerformanceMonitor decide. */
   quality: QualityTier | "auto";
@@ -32,29 +26,33 @@ const AREA: Record<keyof Settings, Area> = {
 };
 const KEYS = Object.keys(AREA) as (keyof Settings)[];
 
-/** °F and mph for a US browser locale; a tag Intl can't parse (Firefox takes any string) means metric. */
-function defaultUnits(): Units {
+/** Countries whose weather reports use °F (US with its territories, and a few others). */
+const FAHRENHEIT = new Set(["US", "PR", "GU", "VI", "AS", "MP", "UM", "BS", "BZ", "KY", "PW", "FM", "MH", "LR"]);
+
+/** A tag Intl can't parse (Firefox takes any string) has no region. */
+function browserRegion(): string | undefined {
   try {
-    return new Intl.Locale(navigator.language).region === "US" ? "imperial" : "metric";
+    return new Intl.Locale(navigator.language).region;
   } catch {
-    return "metric";
+    return undefined;
   }
 }
 
-const DEFAULTS: Settings = {
-  location: null,
-  units: defaultUnits(),
+const defaults = (location: Place | null): Settings => ({
+  location,
+  units: FAHRENHEIT.has(location?.countryCode ?? browserRegion() ?? "") ? "imperial" : "metric",
   quality: "auto",
   parallax: true,
-};
+});
 
 const isPlace = (value: unknown): boolean => {
-  const place = value as Partial<SavedPlace> | null;
-  const { lat, lon } = place ?? {};
+  const place = value as Partial<Place> | null;
+  const { lat, lon, countryCode } = place ?? {};
   return (
     typeof place?.name === "string" &&
     typeof lat === "number" && Math.abs(lat) <= 90 &&
-    typeof lon === "number" && Math.abs(lon) <= 180
+    typeof lon === "number" && Math.abs(lon) <= 180 &&
+    (countryCode === undefined || typeof countryCode === "string")
   );
 };
 
@@ -70,8 +68,21 @@ async function load(): Promise<Settings> {
   const keysIn = (area: Area) => KEYS.filter((key) => AREA[key] === area);
   const [sync, local] = await Promise.all([read("sync", keysIn("sync")), read("local", keysIn("local"))]);
   const stored: Record<string, unknown> = { ...sync, ...local };
-  const valid = KEYS.filter((key) => VALID[key](stored[key])).map((key) => [key, stored[key]]);
-  return { ...DEFAULTS, ...(Object.fromEntries(valid) as Partial<Settings>) };
+  const valid = Object.fromEntries(
+    KEYS.filter((key) => VALID[key](stored[key])).map((key) => [key, stored[key]]),
+  ) as Partial<Settings>;
+  return { ...defaults(valid.location ?? null), ...valid };
+}
+
+/** Stores each setting in its area; every open tab picks the change up through useSettings. */
+export async function saveSettings(patch: Partial<Settings>): Promise<void> {
+  const byArea: Record<Area, Record<string, unknown>> = { sync: {}, local: {} };
+  for (const [key, value] of Object.entries(patch)) byArea[AREA[key as keyof Settings]][key] = value;
+  await Promise.all(
+    (Object.keys(byArea) as Area[])
+      .filter((area) => Object.keys(byArea[area]).length > 0)
+      .map((area) => write(area, byArea[area])),
+  );
 }
 
 /** The settings, null until read; a change made in any tab applies at once. */
@@ -86,7 +97,7 @@ export function useSettings(): Settings | null {
         (loaded) => !cancelled && setSettings(loaded),
         (err) => {
           console.error("Settings unreadable, using the defaults:", err);
-          if (!cancelled) setSettings((prev) => prev ?? DEFAULTS);
+          if (!cancelled) setSettings((prev) => prev ?? defaults(null));
         },
       );
     reload();

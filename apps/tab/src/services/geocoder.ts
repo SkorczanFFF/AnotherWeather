@@ -1,98 +1,92 @@
-/** City name ↔ coordinates via OpenMeteo Geocoding + Nominatim reverse geocoding. */
+/** City search via Open-Meteo Geocoding; coordinates → place name via Nominatim. */
 
+import type { Place } from "../weather/types";
 import { WeatherError } from "./errors";
 
 const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const NOMINATIM_REVERSE_URL = "https://nominatim.openstreetmap.org/reverse";
+const MAX_MATCHES = 5;
+
+/** A search match, with what tells same-named places apart. */
+export interface CityMatch extends Place {
+  /** Region (state, voivodeship), when it differs from the name. */
+  region?: string;
+  country?: string;
+}
 
 interface GeocodingResult {
   name: string;
   latitude: number;
   longitude: number;
-  country_code: string;
-}
-
-interface ReverseGeocodeResult {
-  name: string;
-  countryCode: string;
+  country_code?: string;
+  country?: string;
+  admin1?: string;
+  population?: number;
+  feature_code?: string;
 }
 
 const getPreferredLanguage = (): string => (navigator.language || "en").split("-")[0].toLowerCase();
 
-/** Geocode city name to coordinates. Ranks by PPLC/PPLA then population; language fallback. */
-export const geocodeCity = async (
-  city: string,
-): Promise<GeocodingResult | null> => {
-  const trimmed = city.trim();
-  if (trimmed.length < 2) return null;
+/** Capitals, then regional capitals, then by population. */
+const rank = (r: GeocodingResult): number => {
+  const pop = r.population ?? 0;
+  const code = (r.feature_code || "").toUpperCase();
+  if (code === "PPLC") return 1e9 + pop;
+  if (code === "PPLA") return 1e8 + pop;
+  return pop;
+};
 
-  const trySearch = async (
-    language: string,
-  ): Promise<GeocodingResult | null> => {
+/** Up to 5 places matching `query`, in the browser's language (English when it knows none). */
+export const searchCities = async (query: string, signal?: AbortSignal): Promise<CityMatch[]> => {
+  const trimmed = query.trim();
+  if (trimmed.length < 2) return [];
+
+  const search = async (language: string): Promise<GeocodingResult[]> => {
     const url = new URL(GEOCODING_URL);
     url.searchParams.append("name", trimmed);
     url.searchParams.append("count", "25");
     url.searchParams.append("language", language);
 
-    const response = await fetch(url.toString());
+    const response = await fetch(url.toString(), { signal });
     if (!response.ok) {
-      throw new WeatherError(
-        `Geocoding API error: ${response.status} ${response.statusText}`,
-        "API_ERROR",
-      );
+      throw new WeatherError(`Geocoding API error: ${response.status} ${response.statusText}`, "API_ERROR");
     }
-
-    const data = await response.json();
-    if (!data.results || data.results.length === 0) return null;
-
-    const results = data.results as (GeocodingResult & {
-      population?: number;
-      feature_code?: string;
-    })[];
-    const rank = (r: (typeof results)[0]): number => {
-      const pop = r.population ?? 0;
-      const code = (r.feature_code || "").toUpperCase();
-      if (code === "PPLC") return 1e9 + pop;
-      if (code === "PPLA") return 1e8 + pop;
-      return pop;
-    };
-    results.sort((a, b) => rank(b) - rank(a));
-
-    const best = results[0];
-    return {
-      name: best.name,
-      latitude: best.latitude,
-      longitude: best.longitude,
-      country_code: best.country_code,
-    };
+    const data = (await response.json()) as { results?: GeocodingResult[] };
+    return data.results ?? [];
   };
 
   const lang = getPreferredLanguage();
-  let result = await trySearch(lang);
-  if (!result && lang !== "en") {
-    result = await trySearch("en");
-  }
-  return result;
+  let results = await search(lang);
+  if (results.length === 0 && lang !== "en") results = await search("en");
+
+  return results
+    .sort((a, b) => rank(b) - rank(a))
+    .slice(0, MAX_MATCHES)
+    .map((r) => ({
+      name: r.name,
+      lat: r.latitude,
+      lon: r.longitude,
+      countryCode: r.country_code?.toUpperCase() || undefined,
+      region: r.admin1 && r.admin1 !== r.name ? r.admin1 : undefined,
+      country: r.country,
+    }));
 };
+
+const REVERSE_TIMEOUT_MS = 8_000;
 
 /** Nominatim reverse geocode: (lat, lon) → place name and country. */
 export const reverseGeocode = async (
   lat: number,
   lon: number,
-): Promise<ReverseGeocodeResult | null> => {
+): Promise<{ name: string; countryCode?: string } | null> => {
   const url = new URL(NOMINATIM_REVERSE_URL);
   url.searchParams.set("lat", lat.toString());
   url.searchParams.set("lon", lon.toString());
   url.searchParams.set("format", "json");
   url.searchParams.set("addressdetails", "1");
 
-  const response = await fetch(url.toString(), {
-    headers: {
-      "User-Agent":
-        "YetAnotherWeatherApp/1.0 (weather app; reverse geocode for display name)",
-    },
-  });
-
+  // A stalled lookup must not hold the place back: without a name the coordinates stand in.
+  const response = await fetch(url.toString(), { signal: AbortSignal.timeout(REVERSE_TIMEOUT_MS) });
   if (!response.ok) return null;
   const data = (await response.json()) as {
     address?: {
@@ -108,16 +102,7 @@ export const reverseGeocode = async (
   const addr = data?.address;
   if (!addr) return null;
 
-  const name =
-    addr.city ??
-    addr.town ??
-    addr.village ??
-    addr.municipality ??
-    addr.state ??
-    addr.country ??
-    null;
-  const countryCode = (addr.country_code ?? "").toUpperCase();
+  const name = addr.city ?? addr.town ?? addr.village ?? addr.municipality ?? addr.state ?? addr.country;
   if (!name) return null;
-
-  return { name, countryCode };
+  return { name, countryCode: addr.country_code?.toUpperCase() || undefined };
 };

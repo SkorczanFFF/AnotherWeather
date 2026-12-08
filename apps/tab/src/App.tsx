@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { WeatherSceneContainer } from "./weather-scene/WeatherSceneContainer";
 import { DebugMenu } from "./components/debug-menu/DebugMenu";
+import { LocationPrompt } from "./components/location-prompt/LocationPrompt";
 import { useDebugToggle } from "./hooks/useDebugToggle";
 import { useGlassSpotlight } from "./hooks/useGlassSpotlight";
-import { useSettings } from "./hooks/useSettings";
+import { saveSettings, useSettings } from "./hooks/useSettings";
 import { useWeatherCache } from "./hooks/useWeatherCache";
 import { DEFAULT_LOCATION, mapToSceneParams } from "./weather/sceneParams";
 import { pinned, type SceneOverrides } from "./weather/overrides";
@@ -41,6 +42,12 @@ const App = (): React.ReactElement => {
           parallax={pinned(debugOverrides?.parallax) ?? (settings.parallax ? DEFAULT_PARALLAX : 0)}
           showPerf={debugOpen && showPerf}
           lightningNonce={lightningNonce}
+        />
+      )}
+      {/* Until a place is chosen the scene shows DEFAULT_LOCATION's live weather behind the card. */}
+      {settings && !settings.location && (
+        <LocationPrompt
+          onPick={(location) => saveSettings({ location })}
         />
       )}
       <DebugMenu

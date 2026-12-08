@@ -7,6 +7,10 @@ import { UNITS } from "../weather/units";
 export const formatToLocalTime = (secs: number, zone: string, format: string): string =>
   DateTime.fromSeconds(secs).setZone(zone).toFormat(format);
 
+/** "Missouri, United States": the parts of a place under its name that are known. */
+export const formatPlaceDetail = (place: { region?: string; country?: string }): string =>
+  [place.region, place.country].filter(Boolean).join(", ");
+
 export const tempSymbol = (units: Units): string => UNITS[units].tempSymbol;
 
 /** Rounded degrees without a unit; `|| 0` turns −0 into 0. */

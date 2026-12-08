@@ -1,6 +1,8 @@
 import { type RefObject, useEffect, useRef } from "react";
 
-const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+// Disabled controls can't take focus: as the first or last stop they would break the Tab trap.
+const FOCUSABLE =
+  'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
 /** Open dialogs, newest last: only the top one handles Tab and Escape. */
 const openDialogs: HTMLElement[] = [];

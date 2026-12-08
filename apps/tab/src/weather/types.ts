@@ -1,9 +1,12 @@
 /** Weather domain types (API data as the app uses it). Scene parameters live in sceneParams.ts, WMO codes in codes.ts. */
 
-export interface WeatherQuery {
-  q?: string;
-  lat?: number;
-  lon?: number;
+/** A place the weather is shown for, named when it was chosen (no geocoding per fetch). */
+export interface Place {
+  name: string;
+  lat: number;
+  lon: number;
+  /** ISO 3166-1 alpha-2, upper case. */
+  countryCode?: string;
 }
 
 export type Units = "metric" | "imperial";

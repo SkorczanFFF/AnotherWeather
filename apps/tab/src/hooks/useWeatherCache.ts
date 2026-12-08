@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { read, subscribe, write } from "../platform/storage";
 import { fetchWeather } from "../services/weatherService";
-import type { Units, WeatherData } from "../weather/types";
-import type { SavedPlace } from "./useSettings";
+import type { Place, Units, WeatherData } from "../weather/types";
 
 /** Hash of WeatherData's source (vite.config.ts): same sources, same tag, so builds stay reproducible. */
 declare const __WEATHER_SHAPE__: string;
 
 /** Current conditions and the hourly chart's "now" go stale without a refetch. */
 const REFRESH_MS = 15 * 60_000;
+/** With nothing fetched for this place yet (just picked), the scene shows another place's sky: retry sooner. */
+const RETRY_MS = 60_000;
 const CACHE_KEY = "weather";
 /** A stalled socket must not hold back every later refresh. */
 const FETCH_TIMEOUT_MS = 30_000;
@@ -35,15 +36,15 @@ interface WeatherCacheState {
  * The cached weather first, refetched once it is 15 minutes old, and only while the tab
  * is visible; coming back to the tab or online again retries a stale or failed one.
  */
-export function useWeatherCache(place: SavedPlace | null, units: Units | null): WeatherCacheState {
+export function useWeatherCache(place: Place | null, units: Units | null): WeatherCacheState {
   const [shown, setShown] = useState<{ data: WeatherData; units: Units } | null>(null);
   const [ready, setReady] = useState(false);
-  const lat = place?.lat;
-  const lon = place?.lon;
+  // Primitives, so a re-read of the same settings doesn't restart the effect.
+  const { lat, lon, name, countryCode } = place ?? {};
 
   useEffect(() => {
-    if (lat == null || lon == null || units == null) return;
-    const target = `${lat},${lon},${units}`;
+    if (lat == null || lon == null || name == null || units == null) return;
+    const target = `${lat},${lon},${units},${name},${countryCode ?? ""}`;
     let cancelled = false;
     let fetchedAt = 0;
     let attemptedAt = 0;
@@ -64,7 +65,7 @@ export function useWeatherCache(place: SavedPlace | null, units: Units | null): 
     const schedule = () => {
       window.clearTimeout(timer);
       if (cancelled || !visible()) return;
-      const due = Math.max(fetchedAt, attemptedAt) + REFRESH_MS - Date.now();
+      const due = (fetchedAt ? Math.max(fetchedAt, attemptedAt) + REFRESH_MS : attemptedAt + RETRY_MS) - Date.now();
       timer = window.setTimeout(refresh, Math.min(Math.max(due, 0), REFRESH_MS));
     };
 
@@ -74,7 +75,7 @@ export function useWeatherCache(place: SavedPlace | null, units: Units | null): 
       attemptedAt = Date.now();
       try {
         const data = await Promise.race([
-          fetchWeather({ lat, lon, units }),
+          fetchWeather({ name, lat, lon, countryCode }, units),
           new Promise<never>((_, reject) =>
             window.setTimeout(() => reject(new Error("Weather fetch timed out")), FETCH_TIMEOUT_MS),
           ),
@@ -121,7 +122,7 @@ export function useWeatherCache(place: SavedPlace | null, units: Units | null): 
       window.removeEventListener("online", refreshIfStale);
       unsubscribe();
     };
-  }, [lat, lon, units]);
+  }, [lat, lon, name, countryCode, units]);
 
   return { weather: shown?.data ?? null, weatherUnits: shown?.units ?? "metric", ready };
 }
