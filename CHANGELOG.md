@@ -5,6 +5,7 @@ Notable changes, newest first. Dates are commit dates; history before 2026-10 is
 ## Unreleased
 
 ### Changed (scene)
+- Sunrise and sunset follow the air and the cloud height: mist mutes the glow under any deck (a broken deck in 3 km mist is grey, no longer orange), and low clouds go dark once Earth's shadow reaches them (~2° after sunset for a deck 1 km up, ~4° for cirrus) instead of glowing red until −6°.
 - Overcast at dusk in poor visibility (a winter stratus deck in mist or snow) stays grey: no red cloud base, haze or veil. The low sun gets under a closed deck only through a far gap at the horizon, and hazy air swallows that light; with good visibility a third of the glow is left, and a broken deck keeps its red sunset.
 - Twilight: a deep blue sky over a warm horizon glow through the blue hour, instead of a dull grey with a pale band at the bottom.
 - The moon no longer spends the middle of the night behind the cards (it crosses the content column in minutes, not hours), stays on the far side from the sun through the whole twilight, and fades out when low over the horizon by day.

@@ -50,11 +50,13 @@ export function cloudLighting(
   shell: Pick<ShellTargets, "coverage" | "opticalDepth" | "gloom" | "hazeDist">,
   out: CloudLight,
 ): CloudLight {
-  // Key light: the sun keeps lighting cloud bases ~6° after it sets
-  // (that's the red underside glow), then the moon takes over. Where it
-  // can't get under the deck (underLit), the base sees only the grey light
-  // through it, fading with the day.
-  const sunVis = MathUtils.lerp(s.day, MathUtils.smoothstep(s.sunAltDeg, -6, 2), s.underLit);
+  // Key light: the sun keeps lighting cloud bases after it sets until Earth's
+  // shadow reaches the deck (that's the red underside glow: ~2° for a low deck,
+  // ~4° for cirrus), then the twilight sky (ambient) and later the moon. Where
+  // its light can't reach the clouds (underLit), they see only grey light,
+  // fading with the day.
+  const shadow = s.cloudShadowDeg;
+  const sunVis = MathUtils.lerp(s.day, MathUtils.smoothstep(s.sunAltDeg, -shadow, 1.5 - shadow), s.underLit);
   // Sun and moon crossfade: a switch would jump ~6× in brightness at dusk.
   // The light march uses the real altitude (signals.sunLightDir); the phase
   // (silver lining, forward glow) the full display direction, so it sits
@@ -67,8 +69,8 @@ export function cloudLighting(
     .multiplyScalar(sunEnergy);
   lightColor.add(moonColor.copy(CLOUD_MOON).multiplyScalar(moonEnergy));
   // A low sun that can't get under the deck lights it through the top: from above,
-  // with no silver lining or forward glow round the hidden disc.
-  const through = (1 - s.underLit) * s.lowSun;
+  // with no silver lining or forward glow round the hidden disc (mist only dims it).
+  const through = (1 - s.underDeck) * s.lowSun;
   const lightDir = out.lightDir
     .copy(s.sunLightDir)
     .lerp(UP, through)
