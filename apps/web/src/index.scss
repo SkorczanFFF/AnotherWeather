@@ -1,107 +1,15 @@
-@use "./styles/glass" as *;
+@use "@yaw/ui/styles/base";
+@use "@yaw/ui/styles/glass" as *;
 @use "./styles/tokens" as *;
 
 :root {
-  --font-sans: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-
-  // 0 at night … 1 for a white overcast/fog at noon. <UiBacklight> overrides
-  // it inline from the scene; this is the fallback without a scene.
-  --scene-light: 0.4;
-
-  // Secondary text and hairlines firm up as the sky behind them brightens.
-  --fg: oklch(0.985 0.005 95);
-  --fg-dim: oklch(0.985 0.005 95 / calc(0.72 + var(--scene-light) * 0.1));
-  --fg-mute: oklch(0.985 0.005 95 / calc(0.52 + var(--scene-light) * 0.16));
-  --fg-faint: oklch(0.985 0.005 95 / calc(0.28 + var(--scene-light) * 0.2));
-  --stroke: oklch(1 0 0 / calc(0.14 + var(--scene-light) * 0.06));
-  --stroke-strong: oklch(1 0 0 / 0.22);
-  --fill: oklch(1 0 0 / 0.06);
-  --fill-strong: oklch(1 0 0 / 0.10);
-  --fill-hover: oklch(1 0 0 / 0.14);
-
-  --accent-warm: oklch(0.82 0.14 62);
-  --accent-warm-hover: oklch(0.86 0.16 62);
   --accent-good: oklch(0.80 0.14 145);
-  --danger: oklch(0.78 0.14 30);
-  // Opaque base of the dark panels (map drawer, its popups); tint with color-mix.
-  --panel: oklch(0.18 0.02 240);
   // A see-through panel blurs this hard, or the cards under it read through.
   --panel-blur: 32px;
 
   --gap: 20px;
-  --pad: 28px;
-  --radius: 22px;
-  --radius-sm: 14px;
   --hero-temp-size: clamp(88px, 14vw, 168px);
   --blur: 6px;
-  --glass-blur: 16px;
-  // Reach of the cursor reveal: the lit ring's radius, and how far useGlassSpotlight feeds the cursor.
-  --glass-reveal: 160px;
-}
-
-// Registered so the glass lift/glow can transition; non-inherited so a lit card
-// never lights nested glass, and `--glass-spot` marks only the element itself.
-@property --glass-lift {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@property --glass-glow {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@property --glass-spot {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@include below($bp-tablet) {
-  // Every glass card re-blurs the live canvas each frame; keep it cheaper on phones.
-  :root {
-    --glass-blur: 12px;
-  }
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  min-height: 100vh;
-  color: var(--fg);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  letter-spacing: -0.005em;
-  overflow-x: hidden;
-  background: transparent;
-}
-
-.App {
-  position: relative;
-  min-height: 100vh;
-
-  .weather-scene-container {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-  }
 }
 
 .shell {

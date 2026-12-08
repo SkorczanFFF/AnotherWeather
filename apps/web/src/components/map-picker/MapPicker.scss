@@ -1,5 +1,5 @@
 /* biome-ignore-all lint/complexity/noImportantStyles: overrides of Leaflet's own styles */
-@use "../../styles/glass" as *;
+@use "@yaw/ui/styles/glass" as *;
 @use "../../styles/tokens" as *;
 
 .map-picker-backdrop {

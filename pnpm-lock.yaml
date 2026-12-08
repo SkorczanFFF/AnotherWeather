@@ -241,6 +241,9 @@ importers:
       '@yaw/scene':
         specifier: workspace:*
         version: link:../../packages/scene
+      '@yaw/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       luxon:
         specifier: 'catalog:'
         version: 3.7.2
@@ -290,6 +293,9 @@ importers:
       '@yaw/scene':
         specifier: workspace:*
         version: link:../../packages/scene
+      '@yaw/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       leaflet:
         specifier: 1.9.4
         version: 1.9.4
@@ -379,6 +385,8 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 8.3.4(@types/node@24.19.2)(sass-embedded@1.105.1)(sass@1.105.1)
+
+  packages/ui: {}
 
 packages:
 

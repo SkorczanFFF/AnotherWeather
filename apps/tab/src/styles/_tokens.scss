@@ -1,29 +1,13 @@
-// Layout breakpoints and shared text recipes (colours live as CSS custom
-// properties in index.scss).
-$bp-tablet: 720px;
-$bp-phone: 440px;
+@forward "@yaw/ui/styles/tokens";
 
 // The page's side padding, which the top corners keep too, and the forecast strip's width.
 $page-pad: clamp(16px, 4vw, 48px);
 $strip-width: 1080px;
 $bookmarks-h: 36px;
 
-// Decelerating ease for entrances and slides.
-$ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-
-// Stacking order of the fixed layers over the page.
-$z-refresh-pill: 50;
+// The tab's own fixed layers.
 $z-location-prompt: 100;
 $z-dialog: 100;
-$z-map-drawer: 8000;
-$z-debug-menu: 9000;
-$z-debug-stats: 9998;
-
-@mixin below($bp) {
-  @media (max-width: $bp) {
-    @content;
-  }
-}
 
 // Text or an icon over the scene with no box until hovered (the corners, the bookmarks bar).
 @mixin plain-control($focus-offset: 2px) {
@@ -68,15 +52,5 @@ $z-debug-stats: 9998;
   &:focus-visible {
     outline: 2px solid var(--fg-dim);
     outline-offset: -2px;
-  }
-}
-
-// Small label in Geist Mono, uppercase unless `$upper: false`; colour is up to the caller.
-@mixin mono-label($size: 11px, $spacing: 0.06em, $upper: true) {
-  font-family: var(--font-mono);
-  font-size: $size;
-  letter-spacing: $spacing;
-  @if $upper {
-    text-transform: uppercase;
   }
 }

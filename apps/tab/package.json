@@ -6,6 +6,7 @@
     "@fontsource/chakra-petch": "5.3.1",
     "@fontsource/geist-mono": "5.3.1",
     "@yaw/scene": "workspace:*",
+    "@yaw/ui": "workspace:*",
     "luxon": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
