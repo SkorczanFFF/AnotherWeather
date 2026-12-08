@@ -56,7 +56,7 @@ export interface SceneParams {
 /** The app's initial location; the scene uses it before the first fetch lands, not (0, 0). */
 export const DEFAULT_LOCATION: Place = { name: "Katowice", lat: 50.26, lon: 19.02, countryCode: "PL" };
 
-function browserTimezone(): string {
+export function browserTimezone(): string {
   try {
     return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   } catch {
@@ -146,7 +146,11 @@ export function mapToSceneParams(
   weather: WeatherData | null,
   units: Units,
   overrides: SceneOverrides | null | undefined,
+  /** The sky setting's held instant (useSkyTime), null = the real clock. */
+  heldTime: number | null = null,
 ): SceneParams {
   const base = weather ? fromWeather(weather, units) : DEFAULT_PARAMS;
-  return overrides ? applyOverrides(base, overrides) : base;
+  const params = overrides ? applyOverrides(base, overrides) : base;
+  // A debug pin of the hour or date beats the sky setting.
+  return params.time !== null || heldTime === null ? params : { ...params, time: heldTime };
 }

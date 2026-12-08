@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { read, subscribe, write, type Area } from "../platform/storage";
 import { localeTimeFormat, type TimeFormat } from "../utils/format";
 import { QUALITY_TIERS, type QualityTier } from "../weather-scene/core/quality";
+import { SKIES, type Sky } from "../weather/sky";
 import type { Place, Units } from "../weather/types";
 
 /**
@@ -19,6 +20,8 @@ export interface Settings {
   clock: boolean;
   /** A Gmail link in the top corner, as on Chrome's own new tab. */
   gmail: boolean;
+  /** The moment the scene shows, with the live weather. */
+  sky: Sky;
   /** "auto": the device and the PerformanceMonitor decide. */
   quality: QualityTier | "auto";
   parallax: boolean;
@@ -31,6 +34,7 @@ const AREA: Record<keyof Settings, Area> = {
   timeFormat: "sync",
   clock: "sync",
   gmail: "sync",
+  sky: "sync",
   quality: "local",
   parallax: "local",
 };
@@ -54,6 +58,7 @@ const defaults = (location: Place | null): Settings => ({
   timeFormat: localeTimeFormat(),
   clock: true,
   gmail: true,
+  sky: "live",
   quality: "auto",
   parallax: true,
 });
@@ -76,6 +81,7 @@ const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
   timeFormat: (v) => v === "24h" || v === "12h",
   clock: (v) => typeof v === "boolean",
   gmail: (v) => typeof v === "boolean",
+  sky: (v) => SKIES.includes(v as Sky),
   quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),
   parallax: (v) => typeof v === "boolean",
 };

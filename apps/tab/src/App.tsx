@@ -9,8 +9,9 @@ import { WeatherNow } from "./components/weather-now/WeatherNow";
 import { useDebugToggle } from "./hooks/useDebugToggle";
 import { useGlassSpotlight } from "./hooks/useGlassSpotlight";
 import { saveSettings, useSettings } from "./hooks/useSettings";
+import { useSkyTime } from "./hooks/useSkyTime";
 import { useWeatherCache } from "./hooks/useWeatherCache";
-import { DEFAULT_LOCATION, mapToSceneParams } from "./weather/sceneParams";
+import { browserTimezone, DEFAULT_LOCATION, mapToSceneParams } from "./weather/sceneParams";
 import { pinned, type SceneOverrides } from "./weather/overrides";
 import { DEFAULT_PARALLAX } from "./weather-scene/core/worldFrame";
 
@@ -26,13 +27,15 @@ const App = (): React.ReactElement => {
   const [debugOverrides, setDebugOverrides] = useState<SceneOverrides | null>(null);
   const [showPerf, setShowPerf] = useState(true);
   const [lightningNonce, setLightningNonce] = useState(0);
+  const place = settings?.location ?? DEFAULT_LOCATION;
+  const heldTime = useSkyTime(settings?.sky ?? "live", place.lat, place.lon, weather?.timezone || browserTimezone());
   const currentParams = useMemo(
-    () => mapToSceneParams(weather, weatherUnits, null),
-    [weather, weatherUnits],
+    () => mapToSceneParams(weather, weatherUnits, null, heldTime),
+    [weather, weatherUnits, heldTime],
   );
   const effectiveParams = useMemo(
-    () => mapToSceneParams(weather, weatherUnits, debugOverrides),
-    [weather, weatherUnits, debugOverrides],
+    () => mapToSceneParams(weather, weatherUnits, debugOverrides, heldTime),
+    [weather, weatherUnits, debugOverrides, heldTime],
   );
 
   return (

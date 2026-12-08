@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useDialogFocus } from "../../hooks/useDialogFocus";
 import { saveSettings, type Settings } from "../../hooks/useSettings";
 import { formatCountry } from "../../utils/format";
+import type { Sky } from "../../weather/sky";
 import type { Place } from "../../weather/types";
 import { CloseIcon, SettingsIcon } from "../icons";
 import { PlacePicker } from "../place-picker/PlacePicker";
@@ -10,25 +11,24 @@ import "./SettingsMenu.scss";
 
 const GMAIL_URL = "https://mail.google.com/mail/";
 
-const QUALITY_OPTIONS: Option<Settings["quality"]>[] = [
-  { value: "auto", label: "Auto" },
-  { value: "potato", label: "Potato" },
-  { value: "low", label: "Low" },
-  { value: "medium", label: "Medium" },
-  { value: "high", label: "High" },
-];
-
-interface Option<T> {
-  value: T;
-  label: string;
-}
+// One label per value, in order; a value added to a setting's type fails the build here until labelled.
+const UNITS_LABELS: Record<Settings["units"], string> = { metric: "°C, km/h", imperial: "°F, mph" };
+const TIME_LABELS: Record<Settings["timeFormat"], string> = { "24h": "24-hour", "12h": "12-hour" };
+const SKY_LABELS: Record<Sky, string> = { live: "Live", day: "Day", sunset: "Sunset", night: "Night" };
+const QUALITY_LABELS: Record<Settings["quality"], string> = {
+  auto: "Auto",
+  potato: "Potato",
+  low: "Low",
+  medium: "Medium",
+  high: "High",
+};
 
 /** One of a few, as native radios: the arrow keys move between them. */
-function Choice<T extends string>({ label, hint, value, options, onChange, wide = false }: {
+function Choice<T extends string>({ label, hint, value, labels, onChange, wide = false }: {
   label: string;
   hint?: string;
   value: T;
-  options: Option<T>[];
+  labels: Record<T, string>;
   onChange: (value: T) => void;
   /** Label above, options across the panel. */
   wide?: boolean;
@@ -41,15 +41,10 @@ function Choice<T extends string>({ label, hint, value, options, onChange, wide 
         {hint && <span className="settings-hint">{hint}</span>}
       </span>
       <div className="settings-segments" role="radiogroup" aria-labelledby={`${name}-label`}>
-        {options.map((option) => (
-          <label key={option.value}>
-            <input
-              type="radio"
-              name={name}
-              checked={value === option.value}
-              onChange={() => onChange(option.value)}
-            />
-            <span>{option.label}</span>
+        {(Object.keys(labels) as T[]).map((option) => (
+          <label key={option}>
+            <input type="radio" name={name} checked={value === option} onChange={() => onChange(option)} />
+            <span>{labels[option]}</span>
           </label>
         ))}
       </div>
@@ -170,10 +165,7 @@ function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () 
           <Choice
             label="Units"
             value={shown.units}
-            options={[
-              { value: "metric", label: "°C, km/h" },
-              { value: "imperial", label: "°F, mph" },
-            ]}
+            labels={UNITS_LABELS}
             onChange={(units) => save({ units })}
           />
         </section>
@@ -182,10 +174,7 @@ function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () 
           <Choice
             label="Time"
             value={shown.timeFormat}
-            options={[
-              { value: "24h", label: "24-hour" },
-              { value: "12h", label: "12-hour" },
-            ]}
+            labels={TIME_LABELS}
             onChange={(timeFormat) => save({ timeFormat })}
           />
           <Toggle label="Clock" checked={shown.clock} onChange={(clock) => save({ clock })} />
@@ -194,10 +183,18 @@ function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () 
 
         <section className="settings-group">
           <Choice
+            label="Sky"
+            hint="Live follows the clock. The others hold today's sky at that moment, with the live weather."
+            value={shown.sky}
+            labels={SKY_LABELS}
+            onChange={(sky) => save({ sky })}
+            wide
+          />
+          <Choice
             label="Scene quality"
             hint="Auto steps down when frames drop."
             value={shown.quality}
-            options={QUALITY_OPTIONS}
+            labels={QUALITY_LABELS}
             onChange={(quality) => save({ quality })}
             wide
           />
@@ -215,7 +212,7 @@ function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () 
           </p>
         )}
         <p className="settings-note">
-          Place, units, time and links follow your Chrome profile. The scene settings stay on this computer.
+          Scene quality and parallax stay on this computer. Everything else follows your Chrome profile.
         </p>
       </div>
     </div>
