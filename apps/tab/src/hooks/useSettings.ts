@@ -113,15 +113,19 @@ export function useSettings(): Settings | null {
 
   useEffect(() => {
     let cancelled = false;
+    // Only the newest read applies: an older one finishing later would bring back stale values.
+    let latest = 0;
     // Re-reading instead of applying the change can't miss one that lands during the first read.
-    const reload = () =>
+    const reload = () => {
+      const n = ++latest;
       load().then(
-        (loaded) => !cancelled && setSettings(loaded),
+        (loaded) => !cancelled && n === latest && setSettings(loaded),
         (err) => {
           console.error("Settings unreadable, using the defaults:", err);
-          if (!cancelled) setSettings((prev) => prev ?? defaults(null));
+          if (!cancelled && n === latest) setSettings((prev) => prev ?? defaults(null));
         },
       );
+    };
     reload();
     const unsubscribe = subscribe((_area, changes) => {
       if (KEYS.some((key) => key in changes)) reload();

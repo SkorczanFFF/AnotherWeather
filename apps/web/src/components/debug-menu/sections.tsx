@@ -42,6 +42,7 @@ export function TimeSection() {
   const sunAlt = SunCalc.getPosition(new Date(time), e.lat, e.lon).altitude;
   const moon = SunCalc.getMoonIllumination(new Date(time));
   const hourValue = typeof o.hour === "number" ? o.hour : null;
+  const pinned = hourValue !== null || (typeof o.date === "string" && o.date !== "auto");
   const local = DateTime.fromMillis(time).setZone(e.timezone);
   const liveHour = local.hour + local.minute / 60;
   return (
@@ -50,7 +51,7 @@ export function TimeSection() {
         <label>
           Local hour{" "}
           <span className="debug-menu-current">
-            ({hourValue === null ? "live" : "pinned"} {formatToLocalTime(time / 1000, e.timezone, "HH:mm")})
+            ({pinned ? "pinned" : "live"} {formatToLocalTime(time / 1000, e.timezone, "HH:mm")})
           </span>
         </label>
         <div className="debug-menu-row">
@@ -63,7 +64,7 @@ export function TimeSection() {
             onChange={(ev) => set("hour", parseFloat(ev.target.value))}
           />
           <OptionButton active={hourValue === null} onClick={() => set("hour", "auto")}>
-            live
+            auto
           </OptionButton>
         </div>
       </div>
