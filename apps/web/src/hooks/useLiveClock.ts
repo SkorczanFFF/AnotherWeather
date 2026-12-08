@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { formatToLocalTime } from "../utils/format";
+import { formatToLocalTime } from "@yaw/scene/utils/format";
 
 interface LiveClock {
   /** "Friday, 16 October 2026" in the location's zone. */

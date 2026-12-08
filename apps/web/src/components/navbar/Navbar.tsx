@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { toast } from "react-toastify";
-import { WeatherQuery, Units } from "../../weather/types";
-import { UNITS } from "../../weather/units";
+import type { Units } from "@yaw/scene/weather/types";
+import type { WeatherQuery } from "../../services/place";
+import { UNITS } from "@yaw/scene/weather/units";
 import { Spinner } from "../loader/Loader";
 import { LineIcon, PinIcon } from "../icons";
 import "./Navbar.scss";

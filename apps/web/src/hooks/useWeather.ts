@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { WeatherError } from "../services/errors";
-import { fetchWeather } from "../services/weatherService";
-import type { Units, WeatherData, WeatherQuery } from "../weather/types";
+import { WeatherError } from "@yaw/scene/services/errors";
+import { fetchWeather } from "@yaw/scene/services/weatherService";
+import type { Units, WeatherData } from "@yaw/scene/weather/types";
+import { resolvePlace, type WeatherQuery } from "../services/place";
 
 /** Loaders stay up at least this long, so a fast fetch doesn't flash them. */
 const MIN_LOADING_MS = 500;
@@ -47,7 +48,7 @@ export function useWeather(query: WeatherQuery, units: Units): WeatherState {
       setError(null);
       const startedAt = Date.now();
       try {
-        const data = await fetchWeather({ ...query, units });
+        const data = await fetchWeather(await resolvePlace(query), units);
         if (!cancelled) show(data);
       } catch (err) {
         if (cancelled) return;
@@ -69,7 +70,7 @@ export function useWeather(query: WeatherQuery, units: Units): WeatherState {
     // Silent refresh: no loader, and a failure keeps the shown data.
     const refresh = window.setInterval(async () => {
       try {
-        const data = await fetchWeather({ ...query, units });
+        const data = await fetchWeather(await resolvePlace(query), units);
         if (!cancelled) show(data);
       } catch (err) {
         console.warn(err);

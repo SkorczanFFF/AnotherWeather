@@ -1,6 +1,6 @@
 import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { clamp } from "../../utils/math";
+import { clamp } from "@yaw/scene/utils/math";
 
 /** Drawer width, dragged from its left edge between `min` and `max` px. */
 export function useDrawerResize(min: number, max: number) {

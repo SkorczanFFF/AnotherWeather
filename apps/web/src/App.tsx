@@ -5,18 +5,19 @@ import { type LoadSource, Navbar } from "./components/navbar/Navbar";
 import { CurrentWeather } from "./components/weather/current/CurrentWeather";
 import { HourlyChart } from "./components/weather/hourly/HourlyChart";
 import { WeeklyForecast } from "./components/weather/weekly/WeeklyForecast";
-import { WeatherSceneContainer } from "./weather-scene/WeatherSceneContainer";
+import { WeatherSceneContainer } from "@yaw/scene/weather-scene/WeatherSceneContainer";
 import { DebugMenu } from "./components/debug-menu/DebugMenu";
 import { MapPicker } from "./components/map-picker/MapPicker";
 import { LoaderPanel, LoaderPill } from "./components/loader/Loader";
 import { useDebugToggle } from "./hooks/useDebugToggle";
 import { useGlassSpotlight } from "./hooks/useGlassSpotlight";
 import { useWeather } from "./hooks/useWeather";
-import { DEFAULT_LOCATION, mapToSceneParams } from "./weather/sceneParams";
-import { pinned, type SceneOverrides } from "./weather/overrides";
-import { DEFAULT_PARALLAX } from "./weather-scene/core/worldFrame";
-import { formatCoords, formatGmtOffset, formatLatLon, tempSymbol } from "./utils/format";
-import type { Units, WeatherQuery } from "./weather/types";
+import { DEFAULT_LOCATION, mapToSceneParams } from "@yaw/scene/weather/sceneParams";
+import { pinned, type SceneOverrides } from "@yaw/scene/weather/overrides";
+import { DEFAULT_PARALLAX } from "@yaw/scene/weather-scene/core/worldFrame";
+import { formatCoords, formatGmtOffset, formatLatLon, tempSymbol } from "@yaw/scene/utils/format";
+import type { Units } from "@yaw/scene/weather/types";
+import type { WeatherQuery } from "./services/place";
 
 const describeQuery = (query: WeatherQuery): string =>
   query.q

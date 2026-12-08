@@ -1,7 +1,7 @@
 import React, { useMemo, useRef } from "react";
-import type { SceneParams } from "../../weather/sceneParams";
-import type { SceneOverrides } from "../../weather/overrides";
-import { WEATHER_PRESETS } from "../../weather/scenePresets";
+import type { SceneParams } from "@yaw/scene/weather/sceneParams";
+import type { SceneOverrides } from "@yaw/scene/weather/overrides";
+import { WEATHER_PRESETS } from "@yaw/scene/weather/scenePresets";
 import { CloseIcon, LineIcon } from "../icons";
 import { useDialogFocus } from "../../hooks/useDialogFocus";
 import { DebugContext, type DebugState } from "./helpers";

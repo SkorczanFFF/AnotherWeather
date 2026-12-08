@@ -4,18 +4,15 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@react-three/drei": "catalog:",
-    "@react-three/fiber": "catalog:",
     "@vercel/analytics": "2.0.1",
+    "@yaw/scene": "workspace:*",
     "leaflet": "1.9.4",
     "luxon": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-leaflet": "5.0.0",
     "react-toastify": "11.1.0",
-    "suncalc": "catalog:",
-    "three": "catalog:",
-    "three.quarks": "catalog:"
+    "suncalc": "catalog:"
   },
   "devDependencies": {
     "@types/leaflet": "1.9.22",
@@ -23,7 +20,6 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@types/three": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "sass-embedded": "catalog:",
     "typescript": "catalog:",

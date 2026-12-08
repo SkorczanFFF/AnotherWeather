@@ -4,8 +4,8 @@ import {
   formatSpeed,
   formatUv,
   toCardinal,
-} from "../../../utils/format";
-import { DailyWeather, Units } from "../../../weather/types";
+} from "@yaw/scene/utils/format";
+import { DailyWeather, Units } from "@yaw/scene/weather/types";
 import { WeatherIcon } from "../../icons";
 import "./WeeklyForecast.scss";
 

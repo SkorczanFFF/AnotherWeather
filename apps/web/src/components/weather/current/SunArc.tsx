@@ -1,7 +1,7 @@
 import React, { useId } from "react";
-import { formatToLocalTime } from "../../../utils/format";
-import { clamp01 } from "../../../utils/math";
-import type { WeatherData } from "../../../weather/types";
+import { formatToLocalTime } from "@yaw/scene/utils/format";
+import { clamp01 } from "@yaw/scene/utils/math";
+import type { WeatherData } from "@yaw/scene/weather/types";
 
 const DAY_SECONDS = 24 * 60 * 60;
 
