@@ -65,11 +65,12 @@ const App = (): React.ReactElement => {
           </div>
           <footer className="page-bottom">
             {weather && <ForecastStrip weather={weather} timeFormat={settings.timeFormat} />}
-            <p className="page-credits">
-              <a href="https://open-meteo.com/">Weather data by Open-Meteo</a>
-              <a href="https://www.openstreetmap.org/copyright">Place names © OpenStreetMap</a>
-            </p>
           </footer>
+          {/* Out to the page's right edge, under the corner's icons. */}
+          <p className="page-credits">
+            <a href="https://open-meteo.com/">Weather data by Open-Meteo</a>
+            <a href="https://www.openstreetmap.org/copyright">Place names © OpenStreetMap</a>
+          </p>
           <Corner settings={settings} />
         </main>
       )}

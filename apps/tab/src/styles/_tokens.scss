@@ -3,6 +3,10 @@
 $bp-tablet: 720px;
 $bp-phone: 440px;
 
+// The page's side padding, which the top corners keep too, and the forecast strip's width.
+$page-pad: clamp(16px, 4vw, 48px);
+$strip-width: 1080px;
+
 // Decelerating ease for entrances and slides.
 $ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 

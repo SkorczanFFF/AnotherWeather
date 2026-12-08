@@ -6,7 +6,7 @@
 .corner {
   position: absolute;
   top: 14px;
-  right: clamp(16px, 4vw, 48px);
+  right: $page-pad;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -54,15 +54,11 @@
   &[aria-expanded="true"] { color: var(--fg); }
 }
 
-// Chrome's gear, warmed towards the place pin's orange; full orange when pointed at.
+// Chrome's gear, alone in the top-left corner, coloured as the links on the right.
 .corner-settings {
   position: absolute;
   top: 14px;
-  left: clamp(16px, 4vw, 48px);
-  color: color-mix(in oklch, var(--accent-warm) 55%, var(--fg-dim));
-
-  &:hover,
-  &[aria-expanded="true"] { color: var(--accent-warm-hover); }
+  left: $page-pad;
 }
 
 // The launcher: Google's product icons, three across, as in Chrome's.

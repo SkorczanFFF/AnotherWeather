@@ -12,7 +12,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 62px clamp(16px, 4vw, 48px) 16px;
+  padding: 62px $page-pad 16px;
   overflow-y: auto;
 }
 

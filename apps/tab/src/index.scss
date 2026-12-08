@@ -139,8 +139,8 @@ body {
   display: grid;
   // minmax(0, …): the strip scrolls sideways instead of widening the page.
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-  padding: 24px clamp(16px, 4vw, 48px) 16px;
+  grid-template-rows: 1fr auto auto;
+  padding: 24px $page-pad 16px;
   // A soft dark halo under all text, only as strong as the sky is bright.
   text-shadow:
     0 1px 2px oklch(0 0 0 / calc(var(--scene-light) * 0.35)),
@@ -157,18 +157,32 @@ body {
 
 .page-bottom {
   justify-self: center;
-  width: min(1080px, 100%);
+  width: min($strip-width, 100%);
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+// In the bottom-right corner, as Google's links sit in the top-right one; under the strip at
+// the page's right edge once the centred strip leaves no room (~200 px and a gap) beside it.
 .page-credits {
+  position: absolute;
+  right: $page-pad;
+  bottom: 16px;
   display: flex;
-  justify-content: flex-end;
-  gap: 16px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
   margin: 0;
   @include mono-label(10.5px, 0.02em, false);
+
+  @include below($strip-width + 2 * (48px + 224px)) {
+    position: static;
+    justify-self: end;
+    flex-direction: row;
+    gap: 16px;
+    margin-top: 16px;
+  }
 
   a {
     color: var(--fg-faint);
