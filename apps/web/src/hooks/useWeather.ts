@@ -1,13 +1,11 @@
 import { WeatherError } from "@yaw/weather/services/errors";
-import { fetchWeather } from "@yaw/weather/services/weatherService";
+import { fetchWeather, REFRESH_MS } from "@yaw/weather/services/weatherService";
 import type { Units, WeatherData } from "@yaw/weather/types";
 import { useEffect, useState } from "react";
 import { resolvePlace, type WeatherQuery } from "../services/place";
 
 /** Loaders stay up at least this long, so a fast fetch doesn't flash them. */
 const MIN_LOADING_MS = 500;
-/** Current conditions and the hourly chart's "now" go stale without a refetch. */
-const REFRESH_MS = 15 * 60_000;
 
 const errorMessage = (err: unknown): string => {
   const code = err instanceof WeatherError ? err.code : null;

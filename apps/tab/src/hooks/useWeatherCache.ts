@@ -1,4 +1,4 @@
-import { fetchWeather } from "@yaw/weather/services/weatherService";
+import { fetchWeather, REFRESH_MS } from "@yaw/weather/services/weatherService";
 import type { Place, Units, WeatherData } from "@yaw/weather/types";
 import { useEffect, useState } from "react";
 import { read, subscribe, write } from "../platform/storage";
@@ -6,13 +6,9 @@ import { read, subscribe, write } from "../platform/storage";
 /** Hash of WeatherData's source (vite.config.ts): same sources, same tag, so builds stay reproducible. */
 declare const __WEATHER_SHAPE__: string;
 
-/** Current conditions and the hourly chart's "now" go stale without a refetch. */
-const REFRESH_MS = 15 * 60_000;
 /** With nothing fetched for this place yet (just picked), the scene shows another place's sky: retry sooner. */
 const RETRY_MS = 60_000;
 const CACHE_KEY = "weather";
-/** A stalled socket must not hold back every later refresh. */
-const FETCH_TIMEOUT_MS = 30_000;
 
 /** The last forecast, in storage.local: a new tab shows it at once, and one refetch serves every tab. */
 interface CachedWeather {
@@ -74,12 +70,7 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
       fetching = true;
       attemptedAt = Date.now();
       try {
-        const data = await Promise.race([
-          fetchWeather({ name, lat, lon, countryCode }, units),
-          new Promise<never>((_, reject) =>
-            window.setTimeout(() => reject(new Error("Weather fetch timed out")), FETCH_TIMEOUT_MS),
-          ),
-        ]);
+        const data = await fetchWeather({ name, lat, lon, countryCode }, units);
         if (cancelled) return;
         const entry: CachedWeather = { shape: __WEATHER_SHAPE__, target, fetchedAt: Date.now(), data };
         take(entry, true);

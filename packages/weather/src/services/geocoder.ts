@@ -36,10 +36,15 @@ const rank = (r: GeocodingResult): number => {
   return pop;
 };
 
+/** A stalled lookup must not hold back a first load or the place picker. */
+const GEOCODE_TIMEOUT_MS = 8_000;
+
 /** Up to 5 places matching `query`, in the browser's language (English when it knows none). */
 export const searchCities = async (query: string, signal?: AbortSignal): Promise<CityMatch[]> => {
   const trimmed = query.trim();
   if (trimmed.length < 2) return [];
+  const timeout = AbortSignal.timeout(GEOCODE_TIMEOUT_MS);
+  const signals = signal ? AbortSignal.any([signal, timeout]) : timeout;
 
   const search = async (language: string): Promise<GeocodingResult[]> => {
     const url = new URL(GEOCODING_URL);
@@ -47,7 +52,7 @@ export const searchCities = async (query: string, signal?: AbortSignal): Promise
     url.searchParams.append("count", "25");
     url.searchParams.append("language", language);
 
-    const response = await fetch(url.toString(), { signal });
+    const response = await fetch(url.toString(), { signal: signals });
     if (!response.ok) {
       throw new WeatherError(`Geocoding API error: ${response.status} ${response.statusText}`, "API_ERROR");
     }
@@ -72,8 +77,6 @@ export const searchCities = async (query: string, signal?: AbortSignal): Promise
     }));
 };
 
-const REVERSE_TIMEOUT_MS = 8_000;
-
 /** Nominatim reverse geocode: (lat, lon) → place name and country. */
 export const reverseGeocode = async (
   lat: number,
@@ -86,7 +89,7 @@ export const reverseGeocode = async (
   url.searchParams.set("addressdetails", "1");
 
   // A stalled lookup must not hold the place back: without a name the coordinates stand in.
-  const response = await fetch(url.toString(), { signal: AbortSignal.timeout(REVERSE_TIMEOUT_MS) });
+  const response = await fetch(url.toString(), { signal: AbortSignal.timeout(GEOCODE_TIMEOUT_MS) });
   if (!response.ok) return null;
   const data = (await response.json()) as {
     address?: {

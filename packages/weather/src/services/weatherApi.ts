@@ -3,6 +3,8 @@
 import { WeatherError } from "./errors";
 
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
+/** A stalled socket must not hold back every later refresh. */
+const FETCH_TIMEOUT_MS = 30_000;
 
 interface OpenMeteoCurrentData {
   temperature_2m: number;
@@ -149,9 +151,13 @@ export const getForecast = async (searchParams: OpenMeteoQueryParams): Promise<O
   const url = new URL(FORECAST_URL);
   for (const [key, value] of Object.entries(searchParams)) url.searchParams.append(key, String(value));
 
-  const response = await fetch(url.toString());
+  const response = await fetch(url.toString(), { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
   // Open-Meteo reports bad requests as HTTP 400 with { error: true, reason }.
-  const data = await response.json().catch(() => null);
+  // A body that isn't JSON is the server's fault; a read cut short (the timeout) is the network's.
+  const data = await response.json().catch((err) => {
+    if (!(err instanceof SyntaxError)) throw err;
+    return null;
+  });
   if (!response.ok || !data || data.error) {
     const reason = data?.reason ?? `${response.status} ${response.statusText}`;
     throw new WeatherError(`API error: ${reason}`, "API_ERROR");

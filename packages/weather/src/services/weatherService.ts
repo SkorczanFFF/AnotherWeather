@@ -5,6 +5,8 @@ import { UNITS } from "../units";
 import { mapCurrent, mapForecast } from "./openMeteoMapper";
 import { CURRENT_FIELDS, DAILY_FIELDS, getForecast, HOURLY_FIELDS } from "./weatherApi";
 
+/** Current conditions and the hourly chart's "now" go stale without a refetch. */
+export const REFRESH_MS = 15 * 60_000;
 /** Forecast tiles after today. */
 const FORECAST_DAYS = 6;
 
