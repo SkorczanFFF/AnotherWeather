@@ -17,6 +17,10 @@ import {
   HEMI_OVERCAST,
   NIGHT_HAZE,
   RIME_FOG,
+  SKY_OVERCAST_DAY,
+  SKY_OVERCAST_DIM,
+  SKY_OVERCAST_DUSK,
+  SKY_OVERCAST_NIGHT,
   SUN_HIGH,
   SUN_LOW,
   TWILIGHT,
@@ -40,7 +44,7 @@ const SHADOW_SLACK_DEG = 1;
 
 /**
  * Writes day, night, warmth, lowSun, underLit, underDeck, air, cloudShadowDeg, sunDisc, moonDisc, overcast, cloudFill, haze, horizonColor,
- * sunColor, moonIntensity, hemiSky and hemiGround. Needs this frame's
+ * overcastColor, sunColor, moonIntensity, hemiSky and hemiGround. Needs this frame's
  * sunAlt, moonAlt and moonFraction.
  */
 export function updateSkyLight(s: SceneSignals, params: SceneParams, dt: number): void {
@@ -127,8 +131,13 @@ function hazeAndHorizon(s: SceneSignals, params: SceneParams, a: number, dt: num
   if (params.thunder) horizon.multiplyScalar(0.72);
 }
 
-/** Light colours for the clouds. */
+/** Light colours for the clouds, and the overcast's grey. */
 function lightColours(s: SceneSignals, a: number): void {
+  // Red at dusk only where the low sun gets under the deck (underLit), as the horizon.
+  s.overcastColor
+    .copy(SKY_OVERCAST_DAY)
+    .lerp(scratchDusk.copy(SKY_OVERCAST_DIM).lerp(SKY_OVERCAST_DUSK, s.underLit), s.lowSun)
+    .lerp(SKY_OVERCAST_NIGHT, s.night);
   s.sunColor.copy(SUN_LOW).lerp(SUN_HIGH, smoothstep(a, 0, 20));
   s.sunColorDisplay.copy(s.sunColor).convertLinearToSRGB();
   s.moonIntensity =
