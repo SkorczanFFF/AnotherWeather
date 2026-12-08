@@ -19,6 +19,7 @@
     "three.quarks": "0.17.1"
   },
   "devDependencies": {
+    "@types/chrome": "0.3.10",
     "@types/luxon": "3.7.6",
     "@types/node": "24.19.2",
     "@types/react": "19.3.0",

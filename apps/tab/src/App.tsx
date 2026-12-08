@@ -3,19 +3,20 @@ import { WeatherSceneContainer } from "./weather-scene/WeatherSceneContainer";
 import { DebugMenu } from "./components/debug-menu/DebugMenu";
 import { useDebugToggle } from "./hooks/useDebugToggle";
 import { useGlassSpotlight } from "./hooks/useGlassSpotlight";
-import { useWeather } from "./hooks/useWeather";
+import { useSettings } from "./hooks/useSettings";
+import { useWeatherCache } from "./hooks/useWeatherCache";
 import { DEFAULT_LOCATION, mapToSceneParams } from "./weather/sceneParams";
 import { pinned, type SceneOverrides } from "./weather/overrides";
 import { DEFAULT_PARALLAX } from "./weather-scene/core/worldFrame";
-import type { WeatherQuery } from "./weather/types";
-
-// Module-level, so useWeather's effect sees the same object every render.
-const QUERY: WeatherQuery = { q: DEFAULT_LOCATION.name };
 
 /** The new tab page: the live weather scene, and the debug menu on F7. */
 const App = (): React.ReactElement => {
   useGlassSpotlight();
-  const { weather, weatherUnits } = useWeather(QUERY, "metric");
+  const settings = useSettings();
+  const { weather, weatherUnits, ready } = useWeatherCache(
+    settings && (settings.location ?? DEFAULT_LOCATION),
+    settings?.units ?? null,
+  );
   const { open: debugOpen, setOpen: setDebugOpen } = useDebugToggle();
   const [debugOverrides, setDebugOverrides] = useState<SceneOverrides | null>(null);
   const [showPerf, setShowPerf] = useState(true);
@@ -31,13 +32,17 @@ const App = (): React.ReactElement => {
 
   return (
     <div className="App">
-      <WeatherSceneContainer
-        params={effectiveParams}
-        quality={pinned(debugOverrides?.quality)}
-        parallax={pinned(debugOverrides?.parallax) ?? DEFAULT_PARALLAX}
-        showPerf={debugOpen && showPerf}
-        lightningNonce={lightningNonce}
-      />
+      {/* Mounted once the settings and the cached weather are in: a tier switch or an
+          eased-in weather change right after the start would cost more than the wait. */}
+      {settings && ready && (
+        <WeatherSceneContainer
+          params={effectiveParams}
+          quality={pinned(debugOverrides?.quality) ?? (settings.quality === "auto" ? null : settings.quality)}
+          parallax={pinned(debugOverrides?.parallax) ?? (settings.parallax ? DEFAULT_PARALLAX : 0)}
+          showPerf={debugOpen && showPerf}
+          lightningNonce={lightningNonce}
+        />
+      )}
       <DebugMenu
         open={debugOpen}
         onClose={() => setDebugOpen(false)}

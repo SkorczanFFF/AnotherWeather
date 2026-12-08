@@ -1,10 +1,19 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 export default defineConfig({
   // Relative URLs: the extension serves the build from chrome-extension://<id>/.
   base: "./",
   plugins: [react()],
+  // Tags the weather cache with WeatherData's source: a changed shape drops the old cache,
+  // and the same sources build the same bundle (AMO rebuilds it from them).
+  define: {
+    __WEATHER_SHAPE__: JSON.stringify(
+      createHash("sha256").update(readFileSync("src/weather/types.ts")).digest("hex").slice(0, 12),
+    ),
+  },
   server: {
     port: 3000,
     open: true,
