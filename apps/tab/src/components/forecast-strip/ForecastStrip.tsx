@@ -20,8 +20,15 @@ interface Column {
 const HOURS = 12;
 /** Chances below this stay unshown: the strip only flags what may fall, %. */
 const SHOW_PRECIP = 30;
-/** How far the warmest column's temperature rises over the coldest one's, px. */
-const TRACE_PX = 14;
+/** The plot under the icons, px: hours draw a temperature line in it, days a low–high bar. */
+const PLOT_H = 84;
+/** Where the plotted temperatures may sit in it (the numbers need room above and below). */
+const PLOT_TOP = 22;
+const PLOT_BOTTOM = 62;
+/** A day's bar is at least this tall, px. */
+const BAR_MIN = 6;
+/** The plot spans at least this many degrees: a 2° evening drift stays a gentle slope. */
+const MIN_SPAN = 8;
 
 const hourColumns = (weather: WeatherData, nowSeconds: number): Column[] =>
   weather.hourly
@@ -45,7 +52,14 @@ const dayColumns = (weather: WeatherData): Column[] =>
     precip: d.precip_prob,
   }));
 
-/** Along the bottom of the page: the coming hours or days, the temperatures tracing their curve. */
+/** The line through one column: from halfway to its left neighbour, through its point, to halfway to the right one. */
+const lineSegment = (ys: number[], i: number): string => {
+  const left = (ys[Math.max(i - 1, 0)] + ys[i]) / 2;
+  const right = (ys[Math.min(i + 1, ys.length - 1)] + ys[i]) / 2;
+  return `M0 ${left} L50 ${ys[i]} L100 ${right}`;
+};
+
+/** Along the bottom of the page: the coming hours (a temperature line) or days (low–high bars). */
 export const ForecastStrip = ({ weather }: { weather: WeatherData }): React.ReactElement => {
   const [picked, setPicked] = useState<View>("hours");
   const now = useMinute();
@@ -53,9 +67,14 @@ export const ForecastStrip = ({ weather }: { weather: WeatherData }): React.Reac
   // A cache older than the fetched hours (a laptop waking offline) has days only.
   const view = hours.length ? picked : "days";
   const columns = view === "hours" ? hours : dayColumns(weather);
-  const temps = columns.map((c) => c.temp);
-  const min = Math.min(...temps);
-  const span = Math.max(...temps) - min || 1;
+
+  // One scale for the whole strip: the days' lows count too.
+  const all = columns.flatMap((c) => (c.low == null ? [c.temp] : [c.temp, c.low]));
+  const span = Math.max(Math.max(...all) - Math.min(...all), MIN_SPAN);
+  const min = (Math.max(...all) + Math.min(...all) - span) / 2;
+  const y = (t: number) => PLOT_BOTTOM - ((t - min) / span) * (PLOT_BOTTOM - PLOT_TOP);
+  const ys = columns.map((c) => y(c.temp));
+  const barBottom = (c: Column) => y(Math.min(c.low ?? c.temp, c.temp));
 
   return (
     <section className="strip" aria-label="Forecast">
@@ -72,15 +91,40 @@ export const ForecastStrip = ({ weather }: { weather: WeatherData }): React.Reac
           </button>
         ))}
       </div>
-      <ol className="strip-columns" style={{ "--columns": columns.length } as React.CSSProperties}>
+      <ol
+        className={`strip-columns is-${view}`}
+        style={{ "--columns": columns.length, "--plot-h": `${PLOT_H}px` } as React.CSSProperties}
+      >
         {columns.map((c, i) => (
           <li key={`${view}${i}`} className={i === 0 ? "is-first" : undefined}>
             <span className="strip-label">{c.label}</span>
             <WeatherIcon className="strip-icon" code={c.code} isDay={c.isDay} />
             <span className="sr-only">{codeInfo(c.code).label}</span>
-            <span className="strip-temp" style={{ translate: `0 ${(-(c.temp - min) / span) * TRACE_PX}px` }}>
-              {formatDegrees(c.temp)}
-              {c.low != null && <span className="strip-low">{formatDegrees(c.low)}</span>}
+            <span className="strip-plot">
+              {view === "hours" ? (
+                <>
+                  <svg viewBox={`0 0 100 ${PLOT_H}`} preserveAspectRatio="none" aria-hidden="true">
+                    <path d={lineSegment(ys, i)} vectorEffect="non-scaling-stroke" />
+                  </svg>
+                  <span className="strip-dot" style={{ top: ys[i] }} />
+                  <span className="strip-temp" style={{ top: ys[i] - 21 }}>
+                    {formatDegrees(c.temp)}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="strip-temp" style={{ top: ys[i] - 21 }}>
+                    {formatDegrees(c.temp)}
+                  </span>
+                  {/* Swapped or equal values still draw a bar down from the high, the low under it. */}
+                  <span className="strip-bar" style={{ top: ys[i], height: Math.max(barBottom(c) - ys[i], BAR_MIN) }} />
+                  {c.low != null && (
+                    <span className="strip-temp strip-low" style={{ top: Math.max(barBottom(c), ys[i] + BAR_MIN) + 3 }}>
+                      {formatDegrees(c.low)}
+                    </span>
+                  )}
+                </>
+              )}
             </span>
             <span className="strip-precip">{(c.precip ?? 0) >= SHOW_PRECIP ? `${c.precip}%` : ""}</span>
           </li>

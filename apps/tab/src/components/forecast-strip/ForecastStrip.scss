@@ -69,18 +69,61 @@
   height: 24px;
 }
 
+// The plot: numbers sit on the temperature line (hours) or at the ends of a low–high bar (days).
+.strip-plot {
+  position: relative;
+  align-self: stretch;
+  height: var(--plot-h);
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    path {
+      fill: none;
+      stroke: var(--fg-faint);
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+  }
+}
+
 .strip-temp {
-  display: flex;
-  gap: 6px;
-  margin-top: 16px;
-  font-size: 17px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 16px;
   font-weight: 500;
+  line-height: 18px;
   font-variant-numeric: tabular-nums;
 }
 
 .strip-low {
   font-weight: 400;
   color: var(--fg-mute);
+}
+
+.strip-dot {
+  position: absolute;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.strip-bar {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: linear-gradient(var(--fg), var(--fg-faint));
 }
 
 .strip-precip {

@@ -82,11 +82,12 @@ export const CURRENT_FIELDS = [
 
 interface OpenMeteoHourlyData {
   time: string[];
-  temperature_2m: number[];
-  weather_code: number[];
+  // Optional: a series the response leaves out drops the hourly forecast, not the whole one.
+  temperature_2m?: (number | null)[];
+  weather_code?: number[];
   /** null where the model gives none. */
-  precipitation_probability: (number | null)[];
-  is_day: number[];
+  precipitation_probability?: (number | null)[];
+  is_day?: number[];
 }
 
 interface OpenMeteoDailyData {

@@ -141,13 +141,23 @@ export const mapForecast = (
   // Day 0 is today; the rest is the forecast.
   const weeklyData = daily.time.slice(1).map((_, index) => day(index + 1));
 
-  const hourlyData: HourlyForecast[] = (hourly?.time || []).map((iso, i) => ({
-    time: localSeconds(iso, timezone),
-    temp: hourly.temperature_2m[i],
-    code: hourly.weather_code[i],
-    precip_prob: hourly.precipitation_probability[i] ?? undefined,
-    is_day: hourly.is_day[i],
-  }));
+  // A missing series drops the hourly forecast (the page falls back to days) rather than
+  // inventing clear skies or daylight; an hour without a temperature is left out.
+  const { temperature_2m: temps, weather_code: codes, is_day: days } = hourly ?? {};
+  const hourlyData: HourlyForecast[] =
+    temps && codes && days
+      ? hourly.time.flatMap((iso, i) =>
+          typeof temps[i] === "number" && typeof codes[i] === "number"
+            ? [{
+                time: localSeconds(iso, timezone),
+                temp: temps[i],
+                code: codes[i],
+                precip_prob: hourly.precipitation_probability?.[i] ?? undefined,
+                is_day: days[i],
+              }]
+            : [],
+        )
+      : [];
 
   return { timezone, daily: weeklyData, today: daily.time.length ? day(0) : undefined, hourly: hourlyData };
 };
