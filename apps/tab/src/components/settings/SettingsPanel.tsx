@@ -1,28 +1,26 @@
-import type { Sky } from "@yaw/scene/params/sky";
-import { Choice, Toggle } from "@yaw/ui/controls";
+import { Choice, Select, Toggle } from "@yaw/ui/controls";
 import { GlassDialog } from "@yaw/ui/glass-dialog";
 import { PlacePicker } from "@yaw/ui/place-picker";
+import { useLang } from "@yaw/ui/text";
 import { formatCountry } from "@yaw/weather/format";
+import { LANG_NAMES } from "@yaw/weather/lang";
+import { WEATHER_TEXT } from "@yaw/weather/text";
 import type { Place } from "@yaw/weather/types";
+import { UNITS } from "@yaw/weather/units";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
-import { type Settings, saveSettings } from "../../hooks/useSettings";
+import { placeName, type Settings, savePlace, saveSettings } from "../../hooks/useSettings";
+import { useText } from "../../text";
 import "./SettingsPanel.scss";
 
-// One label per value, in order; a value added to a setting's type fails the build here until labelled.
-const UNITS_LABELS: Record<Settings["units"], string> = { metric: "°C, km/h", imperial: "°F, mph" };
-const TIME_LABELS: Record<Settings["timeFormat"], string> = { "24h": "24-hour", "12h": "12-hour" };
-const SKY_LABELS: Record<Sky, string> = { live: "Live", day: "Day", sunset: "Sunset", night: "Night" };
-const QUALITY_LABELS: Record<Settings["quality"], string> = {
-  auto: "Auto",
-  potato: "Potato",
-  lite: "Lite",
-  low: "Low",
-  medium: "Medium",
-  high: "High",
-};
-
 export function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () => void }): React.ReactElement {
+  const lang = useLang();
+  const t = useText().settings;
+  // A unit symbol, then the speed unit as the language writes it.
+  const unitsLabels: Record<Settings["units"], string> = {
+    metric: `${UNITS.metric.tempSymbol}, ${WEATHER_TEXT[lang].speed.metric}`,
+    imperial: `${UNITS.imperial.tempSymbol}, ${WEATHER_TEXT[lang].speed.imperial}`,
+  };
   // Shown at once; storage confirms each value a moment later, in every tab.
   const [pending, setPending] = useState<Partial<Settings>>({});
   const [failed, setFailed] = useState(false);
@@ -52,22 +50,22 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
     setChangingPlace(false);
     changeButton.current?.focus();
   };
-  const pickPlace = async (location: Place) => {
-    await saveSettings({ location });
+  const pickPlace = async (place: Place) => {
+    await savePlace(place, lang);
     closePicker();
   };
 
   const place = settings.location;
   return (
-    <GlassDialog label="Settings" heading side="left" onClose={onClose} className="settings-panel">
+    <GlassDialog label={t.title} heading side="left" onClose={onClose} className="settings-panel">
       <section className="settings-group">
         <div className="control-row">
           <span className="control-label">
-            Place
+            {t.place}
             {place && (
               <span className="settings-place">
-                {place.name}
-                {place.countryCode && <span>, {formatCountry(place.countryCode)}</span>}
+                {placeName(place, lang)}
+                {place.countryCode && <span>, {formatCountry(place.countryCode, lang)}</span>}
               </span>
             )}
           </span>
@@ -78,7 +76,7 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
             aria-expanded={changingPlace}
             onClick={() => setChangingPlace((open) => !open)}
           >
-            {changingPlace ? "Cancel" : "Change"}
+            {changingPlace ? t.cancel : t.change}
           </button>
         </div>
         {changingPlace && (
@@ -93,26 +91,32 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
             <PlacePicker onPick={pickPlace} inputRef={placeInput} />
           </div>
         )}
-        <Choice label="Units" value={shown.units} labels={UNITS_LABELS} onChange={(units) => save({ units })} />
+        <Choice label={t.units} value={shown.units} labels={unitsLabels} onChange={(units) => save({ units })} />
       </section>
 
       <section className="settings-group">
+        <Select
+          label={t.language}
+          value={shown.lang}
+          labels={{ auto: t.languageAuto, ...LANG_NAMES }}
+          onChange={(next) => save({ lang: next })}
+        />
         <Choice
-          label="Time"
+          label={t.time}
           value={shown.timeFormat}
-          labels={TIME_LABELS}
+          labels={t.timeFormats}
           onChange={(timeFormat) => save({ timeFormat })}
         />
-        <Toggle label="Clock" checked={shown.clock} onChange={(clock) => save({ clock })} />
+        <Toggle label={t.clock} checked={shown.clock} onChange={(clock) => save({ clock })} />
         <Toggle
-          label="Google links"
-          hint="Gmail, Images, apps and your account, as on Chrome's new tab."
+          label={t.googleLinks}
+          hint={t.googleLinksHint}
           checked={shown.googleLinks}
           onChange={(googleLinks) => save({ googleLinks })}
         />
         <Toggle
-          label="Bookmarks bar"
-          hint="Your bookmarks along the top, as on Chrome's new tab. Off if Chrome always shows its own."
+          label={t.bookmarksBar}
+          hint={t.bookmarksBarHint}
           checked={shown.bookmarksBar}
           onChange={(bookmarksBar) => save({ bookmarksBar })}
         />
@@ -120,24 +124,24 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
 
       <section className="settings-group">
         <Choice
-          label="Sky"
-          hint="Live follows the clock. The others hold today's sky at that moment, with the live weather."
+          label={t.sky}
+          hint={t.skyHint}
           value={shown.sky}
-          labels={SKY_LABELS}
+          labels={t.skies}
           onChange={(sky) => save({ sky })}
           wide
         />
         <Choice
-          label="Scene quality"
-          hint="Auto steps down when frames drop."
+          label={t.quality}
+          hint={t.qualityHint}
           value={shown.quality}
-          labels={QUALITY_LABELS}
+          labels={t.qualities}
           onChange={(quality) => save({ quality })}
           wide
         />
         <Toggle
-          label="Parallax"
-          hint="The sky shifts a little with the cursor."
+          label={t.parallax}
+          hint={t.parallaxHint}
           checked={shown.parallax}
           onChange={(parallax) => save({ parallax })}
         />
@@ -145,12 +149,10 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
 
       {failed && (
         <p className="settings-error" role="status">
-          That change couldn't be saved. Try again.
+          {t.failed}
         </p>
       )}
-      <p className="settings-note">
-        Scene quality and parallax stay on this computer. Everything else follows your Chrome profile.
-      </p>
+      <p className="settings-note">{t.note}</p>
     </GlassDialog>
   );
 }

@@ -2,6 +2,7 @@ import { formatDegrees, formatToLocalTime, tempSymbol } from "@yaw/weather/forma
 import type { HourlyForecast, Units } from "@yaw/weather/types";
 import type React from "react";
 import { useId, useMemo } from "react";
+import { useText } from "../../../text";
 import "./HourlyChart.scss";
 
 interface HourlyChartProps {
@@ -19,6 +20,7 @@ const PAD_B = 28;
 const POINTS = 12;
 
 export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, units }) => {
+  const t = useText().hourly;
   const gradientId = `temp-grad${useId()}`;
   const slice = useMemo(() => {
     const nowSec = Date.now() / 1000;
@@ -62,8 +64,10 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, unit
   return (
     <section className="hourly">
       <div className="section-head">
-        <span className="section-title">Next {POINTS} hours</span>
-        <span className="section-hint">Temperature · {tempSymbol(units)}</span>
+        <span className="section-title">{t.title(POINTS)}</span>
+        <span className="section-hint">
+          {t.temperature} · {tempSymbol(units)}
+        </span>
       </div>
       <div className="chart">
         <svg className="chart-svg" aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">

@@ -3,6 +3,7 @@ import { PlacePicker } from "@yaw/ui/place-picker";
 import type { Place } from "@yaw/weather/types";
 import type React from "react";
 import { useId, useRef } from "react";
+import { useText } from "../../text";
 import "./LocationPrompt.scss";
 
 interface LocationPromptProps {
@@ -15,6 +16,7 @@ interface LocationPromptProps {
  * offers a city search that works without it. Can't be dismissed: the page needs a place.
  */
 export const LocationPrompt = ({ onPick }: LocationPromptProps): React.ReactElement => {
+  const t = useText().prompt;
   const panel = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const titleId = useId();
@@ -26,17 +28,14 @@ export const LocationPrompt = ({ onPick }: LocationPromptProps): React.ReactElem
       <div ref={panel} className="location-prompt-panel" role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <header>
           <h1 id={titleId} className="location-prompt-title">
-            Where's your weather?
+            {t.title}
           </h1>
-          <p className="location-prompt-lead">The scene shows the live sky over the place you choose.</p>
+          <p className="location-prompt-lead">{t.lead}</p>
         </header>
 
         <PlacePicker onPick={onPick} locateOnOpen inputRef={input} />
 
-        <p className="location-prompt-privacy">
-          Searches go only to Open-Meteo and OpenStreetMap. Your place is saved in your browser and syncs with your
-          profile.
-        </p>
+        <p className="location-prompt-privacy">{t.privacy}</p>
       </div>
     </div>
   );

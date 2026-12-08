@@ -1,6 +1,7 @@
 /** The device's position as a named place. */
 
 import { formatCoords } from "../format";
+import type { Lang } from "../lang";
 import type { Place } from "../types";
 import { reverseGeocode } from "./geocoder";
 
@@ -8,7 +9,7 @@ import { reverseGeocode } from "./geocoder";
 const round = (deg: number): number => Math.round(deg * 100) / 100;
 
 /** Rejects with the GeolocationPositionError (or an Error without the API). The wait for the user's answer has no timeout. */
-export async function locate(): Promise<Place> {
+export async function locate(lang: Lang): Promise<Place> {
   if (!("geolocation" in navigator)) throw new Error("Geolocation unavailable");
   const position = await new Promise<GeolocationPosition>((resolve, reject) =>
     navigator.geolocation.getCurrentPosition(resolve, reject, {
@@ -20,6 +21,6 @@ export async function locate(): Promise<Place> {
   const lat = round(position.coords.latitude);
   const lon = round(position.coords.longitude);
   // The name is fetched once here, then kept with the place.
-  const named = await reverseGeocode(lat, lon).catch(() => null);
+  const named = await reverseGeocode(lat, lon, lang).catch(() => null);
   return { name: named?.name ?? formatCoords(lat, lon), lat, lon, countryCode: named?.countryCode };
 }

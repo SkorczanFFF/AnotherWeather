@@ -3,6 +3,7 @@ import { clamp01 } from "@yaw/weather/math";
 import type { WeatherData } from "@yaw/weather/types";
 import type React from "react";
 import { useId } from "react";
+import { useText } from "../../../text";
 
 const DAY_SECONDS = 24 * 60 * 60;
 
@@ -19,11 +20,13 @@ const arcAt = (t: number) => ({
   y: (1 - t) * (1 - t) * ARC_Y + 2 * t * (1 - t) * ARC_PEAK_Y + t * t * ARC_Y,
 });
 
+type SunEvent = "sunrise" | "sunset";
+
 interface ArcWindow {
   mode: "day" | "night";
-  leftLabel: string;
+  leftLabel: SunEvent;
   leftTime: number;
-  rightLabel: string;
+  rightLabel: SunEvent;
   rightTime: number;
   /** 0..1 through the window. */
   progress: number;
@@ -34,9 +37,9 @@ function arcWindow(now: number, sunrise: number, sunset: number, nextSunrise?: n
   if (now >= sunrise && now < sunset) {
     return {
       mode: "day",
-      leftLabel: "Sunrise",
+      leftLabel: "sunrise",
       leftTime: sunrise,
-      rightLabel: "Sunset",
+      rightLabel: "sunset",
       rightTime: sunset,
       progress: clamp01((now - sunrise) / (sunset - sunrise || 1)),
     };
@@ -47,9 +50,9 @@ function arcWindow(now: number, sunrise: number, sunset: number, nextSunrise?: n
   const end = isAfterSunset ? (nextSunrise ?? sunrise + DAY_SECONDS) : sunrise;
   return {
     mode: "night",
-    leftLabel: "Sunset",
+    leftLabel: "sunset",
     leftTime: start,
-    rightLabel: "Sunrise",
+    rightLabel: "sunrise",
     rightTime: end,
     progress: clamp01((now - start) / (end - start || 1)),
   };
@@ -62,6 +65,7 @@ interface SunArcProps {
 
 /** The day's (or night's) arc with the sun or moon on it and the times at both ends. */
 export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds }) => {
+  const t = useText().sun;
   const clipId = `arc-clip${useId()}`;
   const arc = arcWindow(nowSeconds, weather.sunrise, weather.sunset, weather.next_sunrise);
   const point = arcAt(arc.progress);
@@ -69,7 +73,7 @@ export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds }) => {
     <div className={`sun-bar ${arc.mode === "night" ? "is-night" : "is-day"}`}>
       <div className="sun-end sun-end--start">
         <div>
-          <div className="sun-label">{arc.leftLabel}</div>
+          <div className="sun-label">{t[arc.leftLabel]}</div>
           <div>{formatToLocalTime(arc.leftTime, weather.timezone, "HH:mm")}</div>
         </div>
       </div>
@@ -104,7 +108,7 @@ export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds }) => {
       </div>
       <div className="sun-end sun-end--end">
         <div>
-          <div className="sun-label">{arc.rightLabel}</div>
+          <div className="sun-label">{t[arc.rightLabel]}</div>
           <div>{formatToLocalTime(arc.rightTime, weather.timezone, "HH:mm")}</div>
         </div>
       </div>

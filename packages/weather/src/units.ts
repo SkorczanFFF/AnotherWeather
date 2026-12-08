@@ -7,7 +7,6 @@ interface UnitSystem {
   temperatureApi: string;
   windApi: string;
   tempSymbol: string;
-  speedLabel: string;
   toCelsius: (t: number) => number;
   toMs: (speed: number) => number;
 }
@@ -17,7 +16,6 @@ export const UNITS: Record<Units, UnitSystem> = {
     temperatureApi: "celsius",
     windApi: "kmh",
     tempSymbol: "°C",
-    speedLabel: "km/h",
     toCelsius: (t) => t,
     toMs: (v) => v / 3.6,
   },
@@ -25,7 +23,6 @@ export const UNITS: Record<Units, UnitSystem> = {
     temperatureApi: "fahrenheit",
     windApi: "mph",
     tempSymbol: "°F",
-    speedLabel: "mph",
     toCelsius: (t) => ((t - 32) * 5) / 9,
     toMs: (v) => v * 0.44704,
   },

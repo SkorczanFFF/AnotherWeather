@@ -1,5 +1,6 @@
 import { useMinute } from "@yaw/ui/hooks/useMinute";
 import { WeatherIcon } from "@yaw/ui/icons";
+import { useLang } from "@yaw/ui/text";
 import {
   formatClockDate,
   formatClockTime,
@@ -9,25 +10,31 @@ import {
   tempSymbol,
 } from "@yaw/weather/format";
 import { outlook } from "@yaw/weather/outlook";
+import { codeLabel } from "@yaw/weather/text";
 import type { Units, WeatherData } from "@yaw/weather/types";
 import type React from "react";
+import { useText } from "../../text";
 import "./WeatherNow.scss";
 
 interface WeatherNowProps {
   /** null until the first forecast is in: the clock alone. */
   weather: WeatherData | null;
+  /** The saved place's name in the page's language. */
+  place: string;
   units: Units;
   timeFormat: TimeFormat;
   showClock: boolean;
 }
 
 /** Above the search box: the temperature, what it's doing and what comes next, and the clock. */
-export const WeatherNow = ({ weather, units, timeFormat, showClock }: WeatherNowProps): React.ReactElement => {
+export const WeatherNow = ({ weather, place, units, timeFormat, showClock }: WeatherNowProps): React.ReactElement => {
+  const lang = useLang();
+  const t = useText().now;
   const now = useMinute();
   const next = weather && outlook(weather.weather_code, weather.hourly, now.getTime() / 1000);
 
   return (
-    <section className="now" aria-label="Weather now">
+    <section className="now" aria-label={t.label}>
       {weather && (
         <>
           <p className="now-temp">
@@ -37,18 +44,16 @@ export const WeatherNow = ({ weather, units, timeFormat, showClock }: WeatherNow
           <div className="now-text">
             <p className="now-condition">
               <WeatherIcon className="now-icon" code={weather.weather_code} isDay={weather.is_day !== 0} />
-              <span>
-                {weather.details} in {weather.name}
-              </span>
+              <span>{t.condition(codeLabel(weather.weather_code, lang), place)}</span>
             </p>
-            {next && <p className="now-next">{formatOutlook(next, timeFormat)}</p>}
+            {next && <p className="now-next">{formatOutlook(next, timeFormat, lang)}</p>}
           </div>
         </>
       )}
       {showClock && (
         <p className="now-clock">
-          <time dateTime={now.toISOString()}>{formatClockTime(now, timeFormat)}</time>
-          <span className="now-date">{formatClockDate(now)}</span>
+          <time dateTime={now.toISOString()}>{formatClockTime(now, timeFormat, lang)}</time>
+          <span className="now-date">{formatClockDate(now, lang)}</span>
         </p>
       )}
     </section>

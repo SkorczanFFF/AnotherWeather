@@ -5,16 +5,18 @@ import type { Place } from "@yaw/weather/types";
 import React, { type RefObject, useEffect, useRef, useState } from "react";
 import { PinIcon } from "../icons";
 import { Spinner } from "../loader/Loader";
+import type { UiText } from "../locales/en";
+import { useLang, useUiText } from "../text";
 import "./PlacePicker.scss";
 
 /** Quiet time after the last keystroke before a search goes out. */
 const SEARCH_DELAY_MS = 300;
 
-const locateError = (err: unknown): string => {
+const locateError = (err: unknown, t: UiText["place"]): string => {
   const code = (err as GeolocationPositionError | null)?.code;
-  if (code === 1) return "Location access is blocked. Search for your city instead.";
-  if (code === 3) return "Finding your location took too long. Try again, or search for your city.";
-  return "Your location couldn't be found. Search for your city instead.";
+  if (code === 1) return t.blocked;
+  if (code === 3) return t.timedOut;
+  return t.notFound;
 };
 
 interface PlacePickerProps {
@@ -27,6 +29,9 @@ interface PlacePickerProps {
 
 /** The device's location, or a city search that works without it. */
 export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePickerProps): React.ReactElement => {
+  const lang = useLang();
+  const ui = useUiText();
+  const t = ui.place;
   const [locating, setLocating] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -48,11 +53,11 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
     closed.current = true;
     try {
       // Only the place itself is kept, not a match's region and country names.
-      await onPick({ name: place.name, lat: place.lat, lon: place.lon, countryCode: place.countryCode });
+      await onPick({ name: place.name, lat: place.lat, lon: place.lon, countryCode: place.countryCode, id: place.id });
     } catch (err) {
       console.error("Place not saved:", err);
       closed.current = false;
-      setNotice("Your place couldn't be saved. Try again.");
+      setNotice(t.notSaved);
     }
   };
 
@@ -64,10 +69,10 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
     setLocating(true);
     setNotice(null);
     try {
-      await choose(await locate());
+      await choose(await locate(lang));
     } catch (err) {
       console.warn("Location unavailable:", err);
-      if (!closed.current) setNotice(locateError(err));
+      if (!closed.current) setNotice(locateError(err, t));
     } finally {
       busy.current = false;
       setLocating(false);
@@ -93,7 +98,7 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
     const controller = new AbortController();
     setSearching(true);
     const timer = window.setTimeout(() => {
-      searchCities(trimmed, controller.signal).then(
+      searchCities(trimmed, lang, controller.signal).then(
         (found) => {
           setMatches(found);
           setSearching(false);
@@ -112,7 +117,7 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [query]);
+  }, [query, lang]);
 
   const onSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -124,7 +129,7 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
     <div className="place-picker">
       <button type="button" className="place-picker-gps" onClick={locateMe} disabled={locating}>
         {locating ? <Spinner /> : <PinIcon />}
-        <span>{locating ? "Locating…" : "Use my location"}</span>
+        <span>{locating ? t.locating : t.useLocation}</span>
       </button>
       {notice && (
         <p className="place-picker-notice" role="status">
@@ -133,7 +138,7 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
       )}
 
       <div className="or-rule" aria-hidden="true">
-        or
+        {ui.or}
       </div>
 
       <form className="place-picker-search" role="search" onSubmit={onSubmit}>
@@ -142,8 +147,8 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search for a city"
-          aria-label="Search for a city"
+          placeholder={t.search}
+          aria-label={t.search}
           autoComplete="off"
           spellCheck={false}
         />
@@ -151,10 +156,8 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
       </form>
 
       <div className="place-picker-results" aria-live="polite">
-        {searchFailed && <p className="place-picker-notice">Search is unavailable. Check your connection.</p>}
-        {!searchFailed && !searching && matches?.length === 0 && (
-          <p className="place-picker-notice">No matching places.</p>
-        )}
+        {searchFailed && <p className="place-picker-notice">{t.searchFailed}</p>}
+        {!searchFailed && !searching && matches?.length === 0 && <p className="place-picker-notice">{t.noMatches}</p>}
         {!!matches?.length && (
           <ul>
             {matches.map((match, i) => (

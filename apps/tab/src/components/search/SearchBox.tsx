@@ -1,21 +1,21 @@
+import { useLang } from "@yaw/ui/text";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
+import type { TabText } from "../../locales/en";
 import { aiModeUrl } from "../../platform/google";
 import { searchWeb } from "../../platform/search";
 import { canListen, listen } from "../../platform/voice";
+import { useText } from "../../text";
 import { LensIcon, MicIcon, SearchIcon, SparkIcon } from "../icons";
 import { LensDialog } from "./LensDialog";
 import "./SearchBox.scss";
 
-const PLACEHOLDER = "Search the web";
-const LISTENING = "Listening…";
-
 /** What a failed voice search says, by SpeechRecognitionErrorEvent code. */
-const voiceProblem = (code: string): string => {
-  if (code === "not-allowed" || code === "service-not-allowed") return "Microphone access is blocked";
-  if (code === "no-speech") return "Didn't catch that. Try again";
-  if (code === "audio-capture") return "No microphone found";
-  return "Voice search is unavailable";
+const voiceProblem = (code: string, t: TabText["search"]): string => {
+  if (code === "not-allowed" || code === "service-not-allowed") return t.micBlocked;
+  if (code === "no-speech") return t.noSpeech;
+  if (code === "audio-capture") return t.noMic;
+  return t.voiceUnavailable;
 };
 
 /**
@@ -23,10 +23,12 @@ const voiceProblem = (code: string): string => {
  * current tab, voice search, Google Lens and Google's AI Mode.
  */
 export const SearchBox = (): React.ReactElement => {
+  const lang = useLang();
+  const t = useText().search;
   const form = useRef<HTMLFormElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [text, setText] = useState("");
-  /** Replaces the placeholder while listening, or after a voice search fails. */
+  /** Replaces the placeholder: "listening", or the code of a voice search that failed. */
   const [status, setStatus] = useState<string | null>(null);
   const stopListening = useRef<(() => void) | null>(null);
   const [lensAnchor, setLensAnchor] = useState<DOMRect | null>(null);
@@ -71,24 +73,24 @@ export const SearchBox = (): React.ReactElement => {
       stopListening.current();
       return;
     }
-    setStatus(LISTENING);
+    setStatus("listening");
     // A start that fails ends at once, inside listen(): then there is nothing to stop.
     let ended = false;
-    const stop = listen({
+    const stop = listen(lang, {
       onText: (said, final) => {
         setText(said);
         if (final && said.trim()) searchWeb(said.trim());
       },
-      onError: (code) => setStatus(voiceProblem(code)),
+      onError: setStatus,
       onEnd: () => {
         ended = true;
         stopListening.current = null;
-        setStatus((shown) => (shown === LISTENING ? null : shown));
+        setStatus((shown) => (shown === "listening" ? null : shown));
       },
     });
     if (!ended) stopListening.current = stop;
   };
-  const listening = status === LISTENING;
+  const listening = status === "listening";
 
   return (
     <>
@@ -103,27 +105,21 @@ export const SearchBox = (): React.ReactElement => {
             setText(e.target.value);
             if (!listening) setStatus(null);
           }}
-          placeholder={status ?? PLACEHOLDER}
-          aria-label={PLACEHOLDER}
+          placeholder={listening ? t.listening : status ? voiceProblem(status, t) : t.placeholder}
+          aria-label={t.placeholder}
           autoComplete="off"
           spellCheck={false}
           enterKeyHint="search"
         />
         {canListen && (
-          <button
-            type="button"
-            className="search-tool"
-            aria-label="Search by voice"
-            aria-pressed={listening}
-            onClick={voice}
-          >
+          <button type="button" className="search-tool" aria-label={t.voice} aria-pressed={listening} onClick={voice}>
             <MicIcon />
           </button>
         )}
         <button
           type="button"
           className="search-tool"
-          aria-label="Search by image"
+          aria-label={t.image}
           aria-haspopup="dialog"
           aria-expanded={lensAnchor !== null}
           onClick={() => form.current && setLensAnchor(form.current.getBoundingClientRect())}
@@ -134,11 +130,11 @@ export const SearchBox = (): React.ReactElement => {
         <button
           type="button"
           className="search-ai"
-          aria-label="AI Mode"
+          aria-label={t.aiMode}
           onClick={() => window.location.assign(aiModeUrl(text.trim()))}
         >
           <SparkIcon />
-          <span>AI Mode</span>
+          <span>{t.aiMode}</span>
         </button>
       </form>
       {lensAnchor && <LensDialog anchor={lensAnchor} onClose={() => setLensAnchor(null)} />}

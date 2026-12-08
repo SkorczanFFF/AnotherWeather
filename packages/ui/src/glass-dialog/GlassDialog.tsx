@@ -2,6 +2,7 @@ import React, { type ReactNode, type RefObject, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useDialogFocus } from "../hooks/useDialogFocus";
 import { CloseIcon } from "../icons";
+import { useUiText } from "../text";
 import "./GlassDialog.scss";
 
 interface GlassDialogProps {
@@ -34,6 +35,7 @@ export const GlassDialog = ({
 }: GlassDialogProps): React.ReactElement => {
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  const ui = useUiText();
   useDialogFocus(true, panel, onClose, initialFocus);
 
   return createPortal(
@@ -59,7 +61,7 @@ export const GlassDialog = ({
         {heading && (
           <header className="glass-dialog-header">
             <h2 id={titleId}>{label}</h2>
-            <button type="button" className="glass-dialog-close" aria-label="Close" onClick={onClose}>
+            <button type="button" className="glass-dialog-close" aria-label={ui.close} onClick={onClose}>
               <CloseIcon strokeWidth={1.7} />
             </button>
           </header>

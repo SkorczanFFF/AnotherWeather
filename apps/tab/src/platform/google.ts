@@ -3,6 +3,8 @@
  * AI Mode and Lens. Web search itself goes through chrome.search (platform/search.ts).
  */
 
+import type { TabText } from "../locales/en";
+
 export const GMAIL_URL = "https://mail.google.com/mail/";
 export const IMAGES_URL = "https://www.google.com/imghp";
 export const ACCOUNT_URL = "https://myaccount.google.com/";
@@ -21,23 +23,24 @@ export const aiModeUrl = (text: string): string =>
 const icon = (product: string) => `https://www.gstatic.com/images/branding/product/2x/${product}_48dp.png`;
 
 export interface GoogleApp {
-  name: string;
+  /** Its name in the page's texts (`apps`). */
+  id: keyof TabText["apps"];
   url: string;
   icon: string;
 }
 
 /** The launcher (Search and the account have their own places). */
 export const GOOGLE_APPS: GoogleApp[] = [
-  { name: "Gmail", url: GMAIL_URL, icon: icon("gmail_2020q4") },
-  { name: "Drive", url: "https://drive.google.com/", icon: icon("drive_2020q4") },
-  { name: "Calendar", url: "https://calendar.google.com/", icon: icon("calendar_2020q4") },
-  { name: "Maps", url: "https://maps.google.com/", icon: icon("maps") },
-  { name: "YouTube", url: "https://www.youtube.com/", icon: icon("youtube") },
-  { name: "Photos", url: "https://photos.google.com/", icon: icon("photos") },
-  { name: "Meet", url: "https://meet.google.com/", icon: icon("meet_2020q4") },
-  { name: "Docs", url: "https://docs.google.com/", icon: icon("docs_2020q4") },
-  { name: "Translate", url: "https://translate.google.com/", icon: icon("translate") },
-  { name: "News", url: "https://news.google.com/", icon: icon("news") },
-  { name: "Keep", url: "https://keep.google.com/", icon: icon("keep_2020q4") },
-  { name: "Gemini", url: "https://gemini.google.com/", icon: icon("gemini") },
+  { id: "gmail", url: GMAIL_URL, icon: icon("gmail_2020q4") },
+  { id: "drive", url: "https://drive.google.com/", icon: icon("drive_2020q4") },
+  { id: "calendar", url: "https://calendar.google.com/", icon: icon("calendar_2020q4") },
+  { id: "maps", url: "https://maps.google.com/", icon: icon("maps") },
+  { id: "youtube", url: "https://www.youtube.com/", icon: icon("youtube") },
+  { id: "photos", url: "https://photos.google.com/", icon: icon("photos") },
+  { id: "meet", url: "https://meet.google.com/", icon: icon("meet_2020q4") },
+  { id: "docs", url: "https://docs.google.com/", icon: icon("docs_2020q4") },
+  { id: "translate", url: "https://translate.google.com/", icon: icon("translate") },
+  { id: "news", url: "https://news.google.com/", icon: icon("news") },
+  { id: "keep", url: "https://keep.google.com/", icon: icon("keep_2020q4") },
+  { id: "gemini", url: "https://gemini.google.com/", icon: icon("gemini") },
 ];

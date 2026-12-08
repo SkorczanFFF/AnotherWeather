@@ -1,10 +1,14 @@
 import { useMinute } from "@yaw/ui/hooks/useMinute";
 import { WeatherIcon } from "@yaw/ui/icons";
-import { codeInfo } from "@yaw/weather/codes";
-import { formatClockTime, formatDegrees, type TimeFormat } from "@yaw/weather/format";
+import { useLang } from "@yaw/ui/text";
+import { formatClockTime, formatDegrees, formatLocalDate, type TimeFormat } from "@yaw/weather/format";
+import type { Lang } from "@yaw/weather/lang";
+import { codeLabel } from "@yaw/weather/text";
 import type { WeatherData } from "@yaw/weather/types";
 import type React from "react";
 import { useState } from "react";
+import type { TabText } from "../../locales/en";
+import { useText } from "../../text";
 import "./ForecastStrip.scss";
 
 type View = "hours" | "days";
@@ -31,21 +35,27 @@ const BAR_MIN = 6;
 /** The plot spans at least this many degrees: a 2° evening drift stays a gentle slope. */
 const MIN_SPAN = 8;
 
-const hourColumns = (weather: WeatherData, nowSeconds: number, format: TimeFormat): Column[] =>
+const hourColumns = (
+  weather: WeatherData,
+  nowSeconds: number,
+  format: TimeFormat,
+  lang: Lang,
+  t: TabText["strip"],
+): Column[] =>
   weather.hourly
     .filter((h) => h.time > nowSeconds - 3600)
     .slice(0, HOURS)
     .map((h, i) => ({
-      label: i === 0 ? "Now" : formatClockTime(new Date(h.time * 1000), format),
+      label: i === 0 ? t.now : formatClockTime(new Date(h.time * 1000), format, lang),
       code: h.code,
       isDay: h.is_day !== 0,
       temp: h.temp,
       precip: h.precip_prob,
     }));
 
-const dayColumns = (weather: WeatherData): Column[] =>
+const dayColumns = (weather: WeatherData, lang: Lang, t: TabText["strip"]): Column[] =>
   (weather.today ? [weather.today, ...weather.daily] : weather.daily).map((d, i) => ({
-    label: i === 0 && weather.today ? "Today" : d.title,
+    label: i === 0 && weather.today ? t.today : formatLocalDate(d.time, weather.timezone, lang, { weekday: "short" }),
     code: d.code,
     isDay: true,
     temp: d.temp,
@@ -67,12 +77,14 @@ interface ForecastStripProps {
 }
 
 export const ForecastStrip = ({ weather, timeFormat }: ForecastStripProps): React.ReactElement => {
+  const lang = useLang();
+  const text = useText().strip;
   const [picked, setPicked] = useState<View>("hours");
   const now = useMinute();
-  const hours = hourColumns(weather, now.getTime() / 1000, timeFormat);
+  const hours = hourColumns(weather, now.getTime() / 1000, timeFormat, lang, text);
   // A cache older than the fetched hours (a laptop waking offline) has days only.
   const view = hours.length ? picked : "days";
-  const columns = view === "hours" ? hours : dayColumns(weather);
+  const columns = view === "hours" ? hours : dayColumns(weather, lang, text);
 
   // One scale for the whole strip: the days' lows count too.
   const all = columns.flatMap((c) => (c.low == null ? [c.temp] : [c.temp, c.low]));
@@ -83,7 +95,7 @@ export const ForecastStrip = ({ weather, timeFormat }: ForecastStripProps): Reac
   const barBottom = (c: Column) => y(Math.min(c.low ?? c.temp, c.temp));
 
   return (
-    <section className="strip" aria-label="Forecast">
+    <section className="strip" aria-label={text.label}>
       <div className="strip-views">
         {(["hours", "days"] as const).map((v) => (
           <button
@@ -93,7 +105,7 @@ export const ForecastStrip = ({ weather, timeFormat }: ForecastStripProps): Reac
             disabled={v === "hours" && !hours.length}
             onClick={() => setPicked(v)}
           >
-            {v === "hours" ? "Hours" : "Days"}
+            {text[v]}
           </button>
         ))}
       </div>
@@ -105,7 +117,7 @@ export const ForecastStrip = ({ weather, timeFormat }: ForecastStripProps): Reac
           <li key={`${view}${i}`} className={i === 0 ? "is-first" : undefined}>
             <span className="strip-label">{c.label}</span>
             <WeatherIcon className="strip-icon" code={c.code} isDay={c.isDay} />
-            <span className="sr-only">{codeInfo(c.code).label}</span>
+            <span className="sr-only">{codeLabel(c.code, lang)}</span>
             <span className="strip-plot">
               {view === "hours" ? (
                 <>

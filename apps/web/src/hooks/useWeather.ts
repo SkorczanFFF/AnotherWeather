@@ -1,17 +1,22 @@
+import type { Lang } from "@yaw/weather/lang";
 import { WeatherError } from "@yaw/weather/services/errors";
 import { fetchWeather, REFRESH_MS } from "@yaw/weather/services/weatherService";
 import type { Units, WeatherData } from "@yaw/weather/types";
 import { useEffect, useState } from "react";
+import type { WebText } from "../locales/en";
 import { resolvePlace, type WeatherQuery } from "../services/place";
 
 /** Loaders stay up at least this long, so a fast fetch doesn't flash them. */
 const MIN_LOADING_MS = 500;
 
-const errorMessage = (err: unknown): string => {
+/** What went wrong, as the page says it (`errors` in its texts). */
+export type WeatherProblem = keyof WebText["errors"];
+
+const problem = (err: unknown): WeatherProblem => {
   const code = err instanceof WeatherError ? err.code : null;
-  if (code === "GEOCODE_FAILED") return "City not found. Please check the name and try again.";
-  if (code === "API_ERROR") return "Weather service is temporarily unavailable.";
-  return "Network error. Please check your connection.";
+  if (code === "GEOCODE_FAILED") return "notFound";
+  if (code === "API_ERROR") return "unavailable";
+  return "network";
 };
 
 interface WeatherState {
@@ -22,15 +27,15 @@ interface WeatherState {
    */
   weatherUnits: Units;
   loading: boolean;
-  error: string | null;
+  error: WeatherProblem | null;
 }
 
-/** Fetches on every query/units change (a superseded request's result is dropped) and refreshes silently. */
-export function useWeather(query: WeatherQuery, units: Units): WeatherState {
+/** Fetches on every query, units or language change (a superseded request's result is dropped) and refreshes silently. */
+export function useWeather(query: WeatherQuery, units: Units, lang: Lang): WeatherState {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [weatherUnits, setWeatherUnits] = useState<Units>(units);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<WeatherProblem | null>(null);
 
   useEffect(() => {
     // A superseded request's late result and loading-finished must not touch the state.
@@ -46,12 +51,12 @@ export function useWeather(query: WeatherQuery, units: Units): WeatherState {
       setError(null);
       const startedAt = Date.now();
       try {
-        const data = await fetchWeather(await resolvePlace(query), units);
+        const data = await fetchWeather(await resolvePlace(query, lang), units);
         if (!cancelled) show(data);
       } catch (err) {
         if (cancelled) return;
         console.error(err);
-        setError(errorMessage(err));
+        setError(problem(err));
       } finally {
         const remaining = MIN_LOADING_MS - (Date.now() - startedAt);
         if (remaining > 0) {
@@ -68,7 +73,7 @@ export function useWeather(query: WeatherQuery, units: Units): WeatherState {
     // Silent refresh: no loader, and a failure keeps the shown data.
     const refresh = window.setInterval(async () => {
       try {
-        const data = await fetchWeather(await resolvePlace(query), units);
+        const data = await fetchWeather(await resolvePlace(query, lang), units);
         if (!cancelled) show(data);
       } catch (err) {
         console.warn(err);
@@ -79,7 +84,7 @@ export function useWeather(query: WeatherQuery, units: Units): WeatherState {
       cancelled = true;
       window.clearInterval(refresh);
     };
-  }, [query, units]);
+  }, [query, units, lang]);
 
   return { weather, weatherUnits, loading, error };
 }

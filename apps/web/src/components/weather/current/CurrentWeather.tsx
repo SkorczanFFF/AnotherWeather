@@ -1,8 +1,17 @@
 import { useMinute } from "@yaw/ui/hooks/useMinute";
 import { PinIcon, WeatherIcon } from "@yaw/ui/icons";
-import { formatTemperature, formatTempValue, formatToLocalTime, tempSymbol } from "@yaw/weather/format";
+import { useLang } from "@yaw/ui/text";
+import {
+  formatLocalDate,
+  formatTemperature,
+  formatTempValue,
+  formatToLocalTime,
+  tempSymbol,
+} from "@yaw/weather/format";
+import { codeLabel } from "@yaw/weather/text";
 import type { Units, WeatherData } from "@yaw/weather/types";
 import type React from "react";
+import { useText } from "../../../text";
 import { HeroStats } from "./HeroStats";
 import { SunArc } from "./SunArc";
 import "./CurrentWeather.scss";
@@ -13,6 +22,8 @@ interface CurrentWeatherProps {
 }
 
 export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }) => {
+  const lang = useLang();
+  const t = useText().hero;
   const nowSeconds = useMinute().getTime() / 1000;
 
   return (
@@ -21,7 +32,14 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }
         <span className="pin">
           <PinIcon strokeWidth={2} />
         </span>
-        <span>{formatToLocalTime(nowSeconds, weather.timezone, "cccc, dd LLLL yyyy")}</span>
+        <span>
+          {formatLocalDate(nowSeconds, weather.timezone, lang, {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })}
+        </span>
         <span className="sep" aria-hidden="true" />
         <span>{formatToLocalTime(nowSeconds, weather.timezone, "HH:mm")}</span>
       </div>
@@ -34,7 +52,7 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }
           </div>
           <div className="condition">
             <WeatherIcon className="cond-icon" code={weather.weather_code} isDay={weather.is_day !== 0} />
-            <span>{weather.details}</span>
+            <span>{codeLabel(weather.weather_code, lang)}</span>
           </div>
           <div className="temp">
             <span>{formatTempValue(weather.temp)}</span>
@@ -42,15 +60,15 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }
           </div>
           <div className="temp-sub">
             <span className="kv">
-              <span className="k">Feels</span>
+              <span className="k">{t.feels}</span>
               <span className="v">{formatTemperature(weather.feels_like, units)}</span>
             </span>
             <span className="kv">
-              <span className="k">High</span>
+              <span className="k">{t.high}</span>
               <span className="v">{formatTemperature(weather.temp_max, units)}</span>
             </span>
             <span className="kv">
-              <span className="k">Low</span>
+              <span className="k">{t.low}</span>
               <span className="v">{formatTemperature(weather.temp_min, units)}</span>
             </span>
           </div>

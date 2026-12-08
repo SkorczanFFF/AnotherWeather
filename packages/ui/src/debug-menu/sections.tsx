@@ -145,21 +145,21 @@ export function WindSection() {
           step={15}
           min={0}
           max={360}
-          current={`${Math.round(c.wind.fromDeg)} ${toCardinal(c.wind.fromDeg)}`}
+          current={`${Math.round(c.wind.fromDeg)} ${toCardinal(c.wind.fromDeg, "en")}`}
         />
       </div>
       <div className="debug-menu-group">
         <div className="debug-menu-button-group">
           {COMPASS.map((deg) => (
             <OptionButton key={deg} active={o.windFrom === deg} onClick={() => set("windFrom", deg)}>
-              {toCardinal(deg)}
+              {toCardinal(deg, "en")}
             </OptionButton>
           ))}
         </div>
         <div className="debug-menu-readout">
-          surface from {toCardinal(e.wind.fromDeg)} · 850 hPa {fmt(windLow.speedMs)} m/s from{" "}
-          {toCardinal(windLow.fromDeg)} → clouds drift {describeScreenDrift(windLow.fromDeg, facing)} · 300 hPa (cirrus){" "}
-          {fmt(windHigh.speedMs)} m/s from {toCardinal(windHigh.fromDeg)} (facing {facing})
+          surface from {toCardinal(e.wind.fromDeg, "en")} · 850 hPa {fmt(windLow.speedMs)} m/s from{" "}
+          {toCardinal(windLow.fromDeg, "en")} → clouds drift {describeScreenDrift(windLow.fromDeg, facing)} · 300 hPa
+          (cirrus) {fmt(windHigh.speedMs)} m/s from {toCardinal(windHigh.fromDeg, "en")} (facing {facing})
         </div>
       </div>
     </>

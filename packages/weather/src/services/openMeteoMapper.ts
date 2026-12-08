@@ -1,8 +1,7 @@
 /** API response → WeatherData. Display formatting lives in format.ts. */
 
 import { DateTime } from "luxon";
-import { codeForCover, codeInfo } from "../codes";
-import { formatToLocalTime } from "../format";
+import { codeForCover } from "../codes";
 import type { AtmosphereData, AtmosphereLevel, DailyWeather, HourlyForecast, WeatherData } from "../types";
 import { type OpenMeteoResponse, PRESSURE_LEVELS } from "./weatherApi";
 
@@ -39,7 +38,6 @@ export const mapCurrent = (
   } = current;
   const { temperature_2m_max, temperature_2m_min, sunrise, sunset } = daily;
   const weather_code = codeForCover(modelCode, cloud_cover);
-  const details = codeInfo(weather_code).label;
   const sunrise_time = localSeconds(sunrise[0], timezone);
   const sunset_time = localSeconds(sunset[0], timezone);
   const next_sunrise = sunrise[1] ? localSeconds(sunrise[1], timezone) : undefined;
@@ -62,7 +60,6 @@ export const mapCurrent = (
     sunrise: sunrise_time,
     sunset: sunset_time,
     next_sunrise,
-    details,
     speed,
     weather_code,
     is_day,
@@ -113,16 +110,11 @@ const mapAtmosphere = (data: OpenMeteoResponse): AtmosphereData => {
 export const mapForecast = (data: OpenMeteoResponse): Pick<WeatherData, "timezone" | "daily" | "today" | "hourly"> => {
   const { timezone, daily, hourly } = data;
   const day = (i: number): DailyWeather => {
-    const date = daily.time[i];
-    const code = daily.weather_code[i];
-    const dtSec = localSeconds(date, timezone);
     return {
-      title: formatToLocalTime(dtSec, timezone, "ccc"),
-      date: formatToLocalTime(dtSec, timezone, "dd LLL"),
+      time: localSeconds(daily.time[i], timezone),
       temp: daily.temperature_2m_max[i],
       temp_min: daily.temperature_2m_min[i],
-      code,
-      details: codeInfo(code).label,
+      code: daily.weather_code[i],
       precip_prob: daily.precipitation_probability_max?.[i] ?? 0,
       wind_max: daily.wind_speed_10m_max?.[i] ?? 0,
       wind_dir: daily.wind_direction_10m_dominant?.[i],

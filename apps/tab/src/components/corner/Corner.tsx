@@ -3,6 +3,7 @@ import type React from "react";
 import { useState } from "react";
 import type { Settings } from "../../hooks/useSettings";
 import { ACCOUNT_URL, GMAIL_URL, GOOGLE_APPS, IMAGES_URL } from "../../platform/google";
+import { useText } from "../../text";
 import { AccountIcon, AppsIcon, SettingsIcon } from "../icons";
 import { SettingsPanel } from "../settings/SettingsPanel";
 import "./Corner.scss";
@@ -12,6 +13,8 @@ import "./Corner.scss";
  * apps, the account), and this page's settings on the left.
  */
 export const Corner = ({ settings }: { settings: Settings }): React.ReactElement => {
+  const text = useText();
+  const t = text.corner;
   const [open, setOpen] = useState<"apps" | "settings" | null>(null);
   const close = () => setOpen(null);
 
@@ -20,22 +23,22 @@ export const Corner = ({ settings }: { settings: Settings }): React.ReactElement
       {settings.googleLinks && (
         <nav className="corner" aria-label="Google">
           <a className="corner-link" href={GMAIL_URL}>
-            Gmail
+            {text.apps.gmail}
           </a>
           <a className="corner-link" href={IMAGES_URL}>
-            Images
+            {t.images}
           </a>
           <button
             type="button"
             className="corner-button"
-            aria-label="Google apps"
+            aria-label={t.apps}
             aria-haspopup="dialog"
             aria-expanded={open === "apps"}
             onClick={() => setOpen("apps")}
           >
             <AppsIcon />
           </button>
-          <a className="corner-button" href={ACCOUNT_URL} aria-label="Google Account">
+          <a className="corner-button" href={ACCOUNT_URL} aria-label={t.account}>
             <AccountIcon />
           </a>
         </nav>
@@ -43,7 +46,7 @@ export const Corner = ({ settings }: { settings: Settings }): React.ReactElement
       <button
         type="button"
         className="corner-button corner-settings"
-        aria-label="Settings"
+        aria-label={t.settings}
         aria-haspopup="dialog"
         aria-expanded={open === "settings"}
         onClick={() => setOpen("settings")}
@@ -52,13 +55,13 @@ export const Corner = ({ settings }: { settings: Settings }): React.ReactElement
       </button>
 
       {open === "apps" && (
-        <GlassDialog label="Google apps" onClose={close} className="apps">
+        <GlassDialog label={t.apps} onClose={close} className="apps">
           <ul className="apps-grid">
             {GOOGLE_APPS.map((app) => (
               <li key={app.url}>
                 <a href={app.url}>
                   <img src={app.icon} alt="" width={40} height={40} />
-                  {app.name}
+                  {text.apps[app.id]}
                 </a>
               </li>
             ))}

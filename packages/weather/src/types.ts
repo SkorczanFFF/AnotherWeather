@@ -7,19 +7,19 @@ export interface Place {
   lon: number;
   /** ISO 3166-1 alpha-2, upper case. */
   countryCode?: string;
+  /** A searched place's GeoNames id: its name in another language is looked up by it. */
+  id?: number;
 }
 
 export type Units = "metric" | "imperial";
 
 export interface DailyWeather {
-  /** Short weekday, e.g. "Mon". */
-  title: string;
-  date: string;
+  /** The day's start at the place, Unix seconds. */
+  time: number;
   temp: number;
   temp_min: number;
   /** WMO weather code (most severe of the day). */
   code: number;
-  details: string;
   precip_prob: number;
   wind_max: number;
   wind_dir?: number;
@@ -54,7 +54,6 @@ export interface WeatherData {
   next_sunrise?: number;
   humidity: number;
   speed: number;
-  details: string;
   /** From tomorrow on. */
   daily: DailyWeather[];
   /** Today as a whole (code: the day's worst). */

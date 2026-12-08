@@ -9,6 +9,7 @@ import {
   readBar,
   subscribeBookmarks,
 } from "../../platform/bookmarks";
+import { useText } from "../../text";
 import { ChevronIcon, ChevronsIcon, FolderIcon } from "../icons";
 import "./BookmarksBar.scss";
 
@@ -18,7 +19,7 @@ const MENU_WIDTH = 280;
 const usable = (nodes: BookmarkNode[] = []) => nodes.filter((node) => !node.url?.startsWith("javascript:"));
 
 // Chrome allows empty titles: a link falls back to its address, a folder to a name of ours.
-const label = (node: BookmarkNode) => node.title || (node.url ?? "Untitled folder");
+const label = (node: BookmarkNode, untitled: string) => node.title || (node.url ?? untitled);
 
 function useBookmarkBar(): BookmarkBar | null {
   const [bar, setBar] = useState<BookmarkBar | null>(null);
@@ -65,6 +66,7 @@ interface Menu {
 
 /** The bookmarks bar Chrome shows only on its own new tab, along the top of this one. */
 export const BookmarksBar = (): React.ReactElement | null => {
+  const t = useText().bookmarks;
   const bar = useBookmarkBar();
   const items = useMemo(() => usable(bar?.items), [bar]);
   const list = useRef<HTMLUListElement>(null);
@@ -103,10 +105,10 @@ export const BookmarksBar = (): React.ReactElement | null => {
   const item = (node: BookmarkNode) => (
     <BarItem node={node} expanded={menu?.folder.id === node.id} onOpen={open(node)} />
   );
-  const more: BookmarkNode = { id: "more", title: "More bookmarks", children: items.slice(fit) };
+  const more: BookmarkNode = { id: "more", title: t.more, children: items.slice(fit) };
 
   return (
-    <nav className="bookmarks" aria-label="Bookmarks">
+    <nav className="bookmarks" aria-label={t.label}>
       <ul ref={list} className="bookmarks-items">
         {items.map((node, i) => (
           <li key={node.id} className={i < fit ? undefined : "is-out"}>
@@ -139,8 +141,9 @@ interface BarItemProps {
   onOpen: (e: React.MouseEvent<HTMLElement>) => void;
 }
 
-const BarItem = ({ node, expanded, onOpen }: BarItemProps): React.ReactElement =>
-  node.url ? (
+const BarItem = ({ node, expanded, onOpen }: BarItemProps): React.ReactElement => {
+  const { untitled } = useText().bookmarks;
+  return node.url ? (
     <a
       className="bookmarks-item"
       href={node.url}
@@ -155,7 +158,7 @@ const BarItem = ({ node, expanded, onOpen }: BarItemProps): React.ReactElement =
     <button
       type="button"
       className="bookmarks-item"
-      title={label(node)}
+      title={label(node, untitled)}
       aria-haspopup="dialog"
       aria-expanded={expanded}
       onClick={onOpen}
@@ -164,9 +167,12 @@ const BarItem = ({ node, expanded, onOpen }: BarItemProps): React.ReactElement =
       {node.title && <span>{node.title}</span>}
     </button>
   );
+};
 
 /** A folder's contents under its button; a subfolder replaces the list, its first row leads back. */
 const FolderMenu = ({ folder, at, onClose }: Menu & { onClose: () => void }): React.ReactElement => {
+  const t = useText().bookmarks;
+  const name = (node: BookmarkNode) => label(node, t.untitled);
   const [path, setPath] = useState([folder]);
   const list = useRef<HTMLUListElement>(null);
   const current = path[path.length - 1];
@@ -187,7 +193,7 @@ const FolderMenu = ({ folder, at, onClose }: Menu & { onClose: () => void }): Re
 
   return (
     <GlassDialog
-      label={label(current)}
+      label={name(current)}
       anchor={new DOMRect(left, at.bottom + 6, MENU_WIDTH, 0)}
       onClose={onClose}
       className="bookmarks-menu"
@@ -198,11 +204,11 @@ const FolderMenu = ({ folder, at, onClose }: Menu & { onClose: () => void }): Re
             <button
               type="button"
               className="bookmarks-row"
-              aria-label={`${label(current)}, back to ${label(parent)}`}
+              aria-label={t.back(name(current), name(parent))}
               onClick={() => setPath(path.slice(0, -1))}
             >
               <ChevronIcon className="bookmarks-back" />
-              <span>{label(current)}</span>
+              <span>{name(current)}</span>
             </button>
           </li>
         )}
@@ -217,18 +223,18 @@ const FolderMenu = ({ folder, at, onClose }: Menu & { onClose: () => void }): Re
                 onAuxClick={follow(node.url)}
               >
                 <Favicon url={node.url} />
-                <span>{label(node)}</span>
+                <span>{name(node)}</span>
               </a>
             ) : (
               <button type="button" className="bookmarks-row" onClick={() => setPath([...path, node])}>
                 <FolderIcon />
-                <span>{label(node)}</span>
+                <span>{name(node)}</span>
                 <ChevronIcon />
               </button>
             )}
           </li>
         ))}
-        {nodes.length === 0 && <li className="bookmarks-empty">(empty)</li>}
+        {nodes.length === 0 && <li className="bookmarks-empty">{t.empty}</li>}
       </ul>
     </GlassDialog>
   );

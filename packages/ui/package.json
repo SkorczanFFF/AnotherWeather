@@ -12,7 +12,8 @@
     "./loader": "./src/loader/Loader.tsx",
     "./controls": "./src/controls/Controls.tsx",
     "./glass-dialog": "./src/glass-dialog/GlassDialog.tsx",
-    "./place-picker": "./src/place-picker/PlacePicker.tsx"
+    "./place-picker": "./src/place-picker/PlacePicker.tsx",
+    "./text": "./src/text.tsx"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "5.3.1",

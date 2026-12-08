@@ -3,6 +3,8 @@
  * speech service, as its own new tab's voice search does). The first use asks for the microphone.
  */
 
+import { intlLocale, type Lang } from "@yaw/weather/lang";
+
 /** The part of SpeechRecognition used here (lib.dom has its events, not the class). */
 interface Recognizer {
   lang: string;
@@ -28,15 +30,15 @@ export interface ListenHandlers {
   onEnd: () => void;
 }
 
-/** Listens for one sentence in the browser's language; returns a function that stops it. */
-export function listen({ onText, onError, onEnd }: ListenHandlers): () => void {
+/** Listens for one sentence in the page's language; returns a function that stops it. */
+export function listen(lang: Lang, { onText, onError, onEnd }: ListenHandlers): () => void {
   if (!Speech) {
     onError("unsupported");
     onEnd();
     return () => {};
   }
   const recognizer = new Speech();
-  recognizer.lang = navigator.language;
+  recognizer.lang = intlLocale(lang);
   recognizer.interimResults = true;
   recognizer.onresult = (event) => {
     const text = Array.from(event.results, (result) => result[0].transcript).join("");

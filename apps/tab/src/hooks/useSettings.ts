@@ -1,9 +1,16 @@
 import { QUALITY_TIERS, type QualityTier } from "@yaw/scene/core/quality";
 import { SKIES, type Sky } from "@yaw/scene/params/sky";
 import { localeTimeFormat, type TimeFormat } from "@yaw/weather/format";
+import { browserLang, LANGS, type Lang } from "@yaw/weather/lang";
 import type { Place, Units } from "@yaw/weather/types";
 import { useEffect, useState } from "react";
 import { type Area, read, subscribe, write } from "../platform/storage";
+
+/** A chosen place, with its name in each language the page has shown it in. */
+export type SavedPlace = Place & { names?: Partial<Record<Lang, string>> };
+
+/** The place's name in `lang`, until it is looked up the one it was chosen with. */
+export const placeName = (place: SavedPlace, lang: Lang): string => place.names?.[lang] ?? place.name;
 
 /**
  * A setting joins when code reads it. A missing or invalid stored value falls back to
@@ -11,10 +18,12 @@ import { type Area, read, subscribe, write } from "../platform/storage";
  */
 export interface Settings {
   /** null until a place is chosen; the page shows DEFAULT_LOCATION meanwhile. */
-  location: Place | null;
+  location: SavedPlace | null;
   /** Unless chosen: from the place's country, or the browser's region before there is a place. */
   units: Units;
-  /** Every time on the page; unless chosen, the browser locale's. */
+  /** Every text, date and place name on the page; "auto": the browser's first language that is one of ours. */
+  lang: Lang | "auto";
+  /** Every time on the page; unless chosen, the language's. */
   timeFormat: TimeFormat;
   /** The clock beside the weather. */
   clock: boolean;
@@ -33,6 +42,7 @@ export interface Settings {
 const AREA: Record<keyof Settings, Area> = {
   location: "sync",
   units: "sync",
+  lang: "sync",
   timeFormat: "sync",
   clock: "sync",
   googleLinks: "sync",
@@ -55,10 +65,13 @@ function browserRegion(): string | undefined {
   }
 }
 
-const defaults = (location: Place | null): Settings => ({
+export const pageLang = (lang: Settings["lang"]): Lang => (lang === "auto" ? browserLang() : lang);
+
+const defaults = (location: SavedPlace | null, lang: Settings["lang"]): Settings => ({
   location,
   units: FAHRENHEIT.has(location?.countryCode ?? browserRegion() ?? "") ? "imperial" : "metric",
-  timeFormat: localeTimeFormat(),
+  lang,
+  timeFormat: localeTimeFormat(pageLang(lang)),
   clock: true,
   googleLinks: true,
   bookmarksBar: true,
@@ -68,15 +81,18 @@ const defaults = (location: Place | null): Settings => ({
 });
 
 const isPlace = (value: unknown): boolean => {
-  const place = value as Partial<Place> | null;
-  const { lat, lon, countryCode } = place ?? {};
+  const place = value as Partial<SavedPlace> | null;
+  const { lat, lon, countryCode, id, names } = place ?? {};
   return (
     typeof place?.name === "string" &&
     typeof lat === "number" &&
     Math.abs(lat) <= 90 &&
     typeof lon === "number" &&
     Math.abs(lon) <= 180 &&
-    (countryCode === undefined || typeof countryCode === "string")
+    (countryCode === undefined || typeof countryCode === "string") &&
+    (id === undefined || typeof id === "number") &&
+    (names === undefined ||
+      (typeof names === "object" && names !== null && Object.values(names).every((n) => typeof n === "string")))
   );
 };
 
@@ -84,6 +100,7 @@ const isPlace = (value: unknown): boolean => {
 const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
   location: (v) => v === null || isPlace(v),
   units: (v) => v === "metric" || v === "imperial",
+  lang: (v) => v === "auto" || LANGS.includes(v as Lang),
   timeFormat: (v) => v === "24h" || v === "12h",
   clock: (v) => typeof v === "boolean",
   googleLinks: (v) => typeof v === "boolean",
@@ -100,7 +117,7 @@ async function load(): Promise<Settings> {
   const valid = Object.fromEntries(
     KEYS.filter((key) => VALID[key](stored[key])).map((key) => [key, stored[key]]),
   ) as Partial<Settings>;
-  return { ...defaults(valid.location ?? null), ...valid };
+  return { ...defaults(valid.location ?? null, valid.lang ?? "auto"), ...valid };
 }
 
 /** Stores each setting in its area; every open tab picks the change up through useSettings. */
@@ -112,6 +129,19 @@ export async function saveSettings(patch: Partial<Settings>): Promise<void> {
       .filter((area) => Object.keys(byArea[area]).length > 0)
       .map((area) => write(area, byArea[area])),
   );
+}
+
+/** A newly chosen place, named in the language it was found in. */
+export const savePlace = (place: Place, lang: Lang): Promise<void> =>
+  saveSettings({ location: { ...place, names: { [lang]: place.name } } });
+
+/** Adds `place`'s `name` in `lang` if it is still the stored place: one picked meanwhile is never written over. */
+export async function namePlace(place: Place, lang: Lang, name: string): Promise<void> {
+  const { location } = await read(AREA.location, ["location"]);
+  if (!isPlace(location)) return;
+  const stored = location as SavedPlace;
+  if (stored.id !== place.id || stored.lat !== place.lat || stored.lon !== place.lon) return;
+  await saveSettings({ location: { ...stored, names: { ...stored.names, [lang]: name } } });
 }
 
 /** The settings, null until read; a change made in any tab applies at once. */
@@ -129,7 +159,7 @@ export function useSettings(): Settings | null {
         (loaded) => !cancelled && n === latest && setSettings(loaded),
         (err) => {
           console.error("Settings unreadable, using the defaults:", err);
-          if (!cancelled && n === latest) setSettings((prev) => prev ?? defaults(null));
+          if (!cancelled && n === latest) setSettings((prev) => prev ?? defaults(null, "auto"));
         },
       );
     };

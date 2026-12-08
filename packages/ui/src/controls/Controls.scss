@@ -1,7 +1,7 @@
 @use "../styles/glass" as *;
 @use "../styles/tokens" as *;
 
-// A labelled row with one of a few options (Choice) or an on/off switch (Toggle).
+// A labelled row with one of a few options (Choice), one of many (Select) or an on/off switch (Toggle).
 .control-row {
   display: flex;
   align-items: center;
@@ -81,6 +81,35 @@
 
   .control-row--wide & span {
     padding-inline: 4px;
+  }
+}
+
+.control-select {
+  appearance: none;
+  flex: none;
+  max-width: 60%;
+  padding: 6px 30px 6px 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  // A chevron of two half-filled squares: no icon to load, and it takes the token colour.
+  background:
+    linear-gradient(45deg, transparent 50%, var(--fg-mute) 50%) right 15px center / 5px 5px no-repeat,
+    linear-gradient(135deg, var(--fg-mute) 50%, transparent 50%) right 10px center / 5px 5px no-repeat,
+    var(--fill);
+  color: var(--fg);
+  font: 500 13px var(--font-sans);
+  // The open list is the browser's own: dark, like the panel.
+  color-scheme: dark;
+  cursor: pointer;
+  text-overflow: ellipsis;
+
+  &:hover {
+    background-color: var(--fill-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fg-dim);
+    outline-offset: 2px;
   }
 }
 

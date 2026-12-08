@@ -1,11 +1,15 @@
 import { GlassDialog } from "@yaw/ui/glass-dialog";
+import { useUiText } from "@yaw/ui/text";
 import type React from "react";
 import { useRef, useState } from "react";
 import { LENS_IMAGE_FIELD, LENS_UPLOAD_URL, lensByUrl } from "../../platform/google";
+import { useText } from "../../text";
 import { LensIcon } from "../icons";
 
 /** Google Lens as on Chrome's new tab, over the search box: drop or upload an image, or paste its link. */
 export const LensDialog = ({ anchor, onClose }: { anchor: DOMRect; onClose: () => void }): React.ReactElement => {
+  const t = useText().lens;
+  const ui = useUiText();
   const upload = useRef<HTMLFormElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -17,7 +21,7 @@ export const LensDialog = ({ anchor, onClose }: { anchor: DOMRect; onClose: () =
     const image = files[0];
     if (!file.current) return;
     if (!image?.type.startsWith("image/")) {
-      setNotice("That isn't an image. Try a JPG, PNG or WebP file.");
+      setNotice(t.notImage);
       // Picking the same file again must still say so.
       file.current.value = "";
       return;
@@ -38,7 +42,7 @@ export const LensDialog = ({ anchor, onClose }: { anchor: DOMRect; onClose: () =
       // Not a link: the notice below.
     }
     if (url?.protocol !== "https:" && url?.protocol !== "http:") {
-      setNotice("Paste a link that starts with https://");
+      setNotice(t.notLink);
       return;
     }
     window.location.assign(lensByUrl(url.href));
@@ -55,7 +59,7 @@ export const LensDialog = ({ anchor, onClose }: { anchor: DOMRect; onClose: () =
   };
 
   return (
-    <GlassDialog label="Search any image with Google Lens" heading anchor={anchor} onClose={onClose} className="lens">
+    <GlassDialog label={t.title} heading anchor={anchor} onClose={onClose} className="lens">
       <form
         ref={upload}
         className={`lens-drop${over ? " lens-drop--over" : ""}`}
@@ -76,9 +80,9 @@ export const LensDialog = ({ anchor, onClose }: { anchor: DOMRect; onClose: () =
       >
         <LensIcon />
         <p>
-          Drag an image here or{" "}
+          {t.drop.before}
           <label className="lens-upload">
-            upload a file
+            {t.drop.link}
             <input
               ref={file}
               className="sr-only"
@@ -88,11 +92,12 @@ export const LensDialog = ({ anchor, onClose }: { anchor: DOMRect; onClose: () =
               onChange={(e) => e.target.files?.length && send(e.target.files)}
             />
           </label>
+          {t.drop.after}
         </p>
       </form>
 
       <div className="or-rule" aria-hidden="true">
-        or
+        {ui.or}
       </div>
 
       {/* noValidate: our notice, not the browser's bubble, says what a link needs. */}
@@ -104,12 +109,12 @@ export const LensDialog = ({ anchor, onClose }: { anchor: DOMRect; onClose: () =
             setLink(e.target.value);
             setNotice(null);
           }}
-          placeholder="Paste image link"
-          aria-label="Image link"
+          placeholder={t.paste}
+          aria-label={t.linkLabel}
           autoComplete="off"
           spellCheck={false}
         />
-        <button type="submit">Search</button>
+        <button type="submit">{t.search}</button>
       </form>
       {/* Always there, so a screen reader hears the notice when it changes. */}
       <p className="lens-notice" role="status">

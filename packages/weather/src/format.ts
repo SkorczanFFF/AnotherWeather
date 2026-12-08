@@ -1,7 +1,9 @@
 /** Display formatting: times in the location zone, temperatures, speeds, bearings, coordinates. */
 
 import { DateTime } from "luxon";
-import type { Outlook, WetKind } from "./outlook";
+import { intlLocale, type Lang } from "./lang";
+import type { Outlook } from "./outlook";
+import { WEATHER_TEXT } from "./text";
 import type { Units } from "./types";
 import { UNITS } from "./units";
 
@@ -26,82 +28,84 @@ export const formatDegrees = (value: number): string => `${formatTempValue(value
 export const formatTemperature = (value: number, units: Units): string =>
   `${formatTempValue(value)}${tempSymbol(units)}`;
 
-const WET_NAMES: Record<WetKind, string> = { drizzle: "Drizzle", rain: "Rain", snow: "Snow", thunder: "Storms" };
-
-/** "Snow from 18:00", "Rain until 17:00", "Dry for the next 12 hours". */
-export const formatOutlook = (outlook: Outlook, format: TimeFormat): string => {
-  if (outlook.change === "none") {
-    const what = outlook.kind ? WET_NAMES[outlook.kind] : "Dry";
-    return `${what} for the next ${outlook.hours} hour${outlook.hours === 1 ? "" : "s"}`;
+// Intl builds a formatter slowly: one per locale and options, kept.
+const formatters = new Map<string, Intl.DateTimeFormat>();
+const dateFormat = (lang: Lang, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat => {
+  const locale = intlLocale(lang);
+  const key = `${locale} ${JSON.stringify(options)}`;
+  let format = formatters.get(key);
+  if (!format) {
+    format = new Intl.DateTimeFormat(locale, options);
+    formatters.set(key, format);
   }
-  const at = formatClockTime(new Date(outlook.at * 1000), format);
-  return `${WET_NAMES[outlook.kind]} ${outlook.change === "start" ? "from" : "until"} ${at}`;
+  return format;
 };
 
-// The computer's own clock, in the browser's language: also the forecast's hours, so they read alike.
 export type TimeFormat = "24h" | "12h";
 
-/** The browser locale's own clock. */
-export const localeTimeFormat = (): TimeFormat => {
-  const cycle = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hourCycle;
+/** The language's own clock (en-US 12 h, en-GB 24 h). */
+export const localeTimeFormat = (lang: Lang): TimeFormat => {
+  const cycle = dateFormat(lang, { hour: "numeric" }).resolvedOptions().hourCycle;
   return cycle === "h11" || cycle === "h12" ? "12h" : "24h";
 };
 
-const CLOCK_TIME: Record<TimeFormat, Intl.DateTimeFormat> = {
-  "24h": new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", hourCycle: "h23" }),
-  "12h": new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", hourCycle: "h12" }),
-};
-const CLOCK_DATE = new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "long" });
-export const formatClockTime = (date: Date, format: TimeFormat): string => CLOCK_TIME[format].format(date);
-export const formatClockDate = (date: Date): string => CLOCK_DATE.format(date);
+/** The computer's clock, or a place's with `timeZone`. */
+export const formatClockTime = (date: Date, format: TimeFormat, lang: Lang, timeZone?: string): string =>
+  dateFormat(lang, {
+    hour: "numeric",
+    minute: "2-digit",
+    hourCycle: format === "12h" ? "h12" : "h23",
+    timeZone,
+  }).format(date);
 
-/** A country code's name in the browser's language; a code Intl doesn't know stays a code. */
-export const formatCountry = (code: string): string => {
+/** "Tuesday, 8 December", the computer's day. */
+export const formatClockDate = (date: Date, lang: Lang): string =>
+  dateFormat(lang, { weekday: "long", day: "numeric", month: "long" }).format(date);
+
+/** A day or date at a place (Unix seconds in its zone), in the language's own order: "Tue", "8 Dec". */
+export const formatLocalDate = (
+  secs: number,
+  timeZone: string,
+  lang: Lang,
+  options: Intl.DateTimeFormatOptions,
+): string => dateFormat(lang, { ...options, timeZone }).format(secs * 1000);
+
+/** "Snow from 18:00", "Rain until 17:00", "Dry for the next 12 hours". */
+export const formatOutlook = (outlook: Outlook, format: TimeFormat, lang: Lang): string =>
+  WEATHER_TEXT[lang].outlook(
+    outlook,
+    outlook.change === "none" ? "" : formatClockTime(new Date(outlook.at * 1000), format, lang),
+  );
+
+/** A country code's name; a code Intl doesn't know stays a code. */
+export const formatCountry = (code: string, lang: Lang): string => {
   try {
-    return new Intl.DisplayNames(undefined, { type: "region" }).of(code) ?? code;
+    return new Intl.DisplayNames(intlLocale(lang), { type: "region" }).of(code) ?? code;
   } catch {
     return code;
   }
 };
 
-export const formatSpeed = (value: number, units: Units): string => `${value.toFixed()} ${UNITS[units].speedLabel}`;
+/** With the language's decimal separator: "1,5" in Polish. */
+export const formatDecimal = (value: number, digits: number, lang: Lang): string =>
+  value.toLocaleString(intlLocale(lang), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+export const formatSpeed = (value: number, units: Units, lang: Lang): string =>
+  `${value.toFixed()} ${WEATHER_TEXT[lang].speed[units]}`;
 
 /** UV index to one decimal; "—" when unknown. */
-export const formatUv = (uv?: number): string => (uv != null ? uv.toFixed(1) : "—");
+export const formatUv = (uv: number | undefined, lang: Lang): string => (uv != null ? formatDecimal(uv, 1, lang) : "—");
 
-const CARDINALS = [
-  "N",
-  "NNE",
-  "NE",
-  "ENE",
-  "E",
-  "ESE",
-  "SE",
-  "SSE",
-  "S",
-  "SSW",
-  "SW",
-  "WSW",
-  "W",
-  "WNW",
-  "NW",
-  "NNW",
-] as const;
-
-/** Degree bearing → 16-point compass label. `undefined`/`NaN` yields `""`. */
-export const toCardinal = (deg?: number): string => {
+/** Degree bearing → the language's compass point. `undefined`/`NaN` yields `""`. */
+export const toCardinal = (deg: number | undefined, lang: Lang): string => {
   if (deg == null || Number.isNaN(deg)) return "";
-  const idx = Math.round((deg % 360) / 22.5) % 16;
-  return CARDINALS[idx];
+  const points = WEATHER_TEXT[lang].cardinals;
+  return points[Math.round((deg % 360) / (360 / points.length)) % points.length];
 };
 
 /** "50.26, 19.02" */
 export const formatCoords = (lat: number, lon: number, digits = 2): string =>
   `${lat.toFixed(digits)}, ${lon.toFixed(digits)}`;
-
-/** "Lat 50.26 · Lon 19.02" */
-export const formatLatLon = (lat: number, lon: number, digits = 2): string =>
-  `Lat ${lat.toFixed(digits)} · Lon ${lon.toFixed(digits)}`;
 
 /** "GMT+2" for an IANA zone; "" when unknown. */
 export const formatGmtOffset = (timezone?: string): string => {

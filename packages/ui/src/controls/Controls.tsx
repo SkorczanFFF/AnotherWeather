@@ -38,6 +38,38 @@ export function Choice<T extends string>({
   );
 }
 
+/** One of many, as a native select. */
+export function Select<T extends string>({
+  label,
+  hint,
+  value,
+  labels,
+  onChange,
+}: {
+  label: string;
+  hint?: string;
+  value: T;
+  labels: Record<T, string>;
+  onChange: (value: T) => void;
+}): React.ReactElement {
+  const id = useId();
+  return (
+    <div className="control-row">
+      <label className="control-label" htmlFor={id}>
+        {label}
+        {hint && <span className="control-hint">{hint}</span>}
+      </label>
+      <select id={id} className="control-select" value={value} onChange={(e) => onChange(e.target.value as T)}>
+        {(Object.keys(labels) as T[]).map((option) => (
+          <option key={option} value={option}>
+            {labels[option]}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
 export function Toggle({
   label,
   hint,

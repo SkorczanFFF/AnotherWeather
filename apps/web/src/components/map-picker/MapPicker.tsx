@@ -5,8 +5,10 @@ import "leaflet/dist/leaflet.css";
 import { useDialogFocus } from "@yaw/ui/hooks/useDialogFocus";
 import { CloseIcon, LineIcon, PIN_PATH, PinIcon } from "@yaw/ui/icons";
 import { LoaderPill } from "@yaw/ui/loader";
-import { formatCoords, formatLatLon } from "@yaw/weather/format";
+import { useLang, useUiText } from "@yaw/ui/text";
+import { formatCoords, formatDecimal } from "@yaw/weather/format";
 import { DEFAULT_LOCATION } from "@yaw/weather/place";
+import { useText } from "../../text";
 import { useDrawerResize, useSlowTileLoading } from "./hooks";
 import "./MapPicker.scss";
 
@@ -58,6 +60,10 @@ function MapInvalidateSize({ drawerWidth }: { drawerWidth: number }) {
 }
 
 export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapPickerProps) {
+  const lang = useLang();
+  const ui = useUiText();
+  const text = useText();
+  const t = text.map;
   const [picked, setPicked] = useState<{ lat: number; lon: number } | null>(null);
   const { width: drawerWidth, onResizeMouseDown } = useDrawerResize(DRAWER_WIDTH_MIN, DRAWER_WIDTH_MAX);
   const { loading: tilesLoading, tileEvents } = useSlowTileLoading(open, TILES_LOADER_DELAY_MS);
@@ -84,14 +90,14 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
 
   return (
     <div className={`map-picker-backdrop ${open ? "map-picker-backdrop--open" : ""}`} aria-hidden={!open} inert={!open}>
-      <button type="button" className="map-picker-backdrop__overlay" onClick={onClose} aria-label="Close map panel" />
+      <button type="button" className="map-picker-backdrop__overlay" onClick={onClose} aria-label={t.closePanel} />
       <aside
         ref={drawerRef}
         className={`map-picker-drawer ${open ? "map-picker-drawer--open" : ""}`}
         style={{ width: drawerWidth }}
         role="dialog"
         aria-modal="true"
-        aria-label="Pick a location on the map"
+        aria-label={t.label}
       >
         <div
           className="map-picker-drawer__resize-handle"
@@ -109,8 +115,14 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
           <span className="map-picker-header__pin">
             <PinIcon />
           </span>
-          <h2>Pick location</h2>
-          <button ref={closeButtonRef} type="button" className="map-picker-close" onClick={onClose} aria-label="Close">
+          <h2>{t.title}</h2>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            className="map-picker-close"
+            onClick={onClose}
+            aria-label={ui.close}
+          >
             <CloseIcon strokeWidth={1.8} />
           </button>
         </header>
@@ -137,24 +149,26 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
                 )}
               </MapContainer>
               <div className="map-picker-loading">
-                <LoaderPill label="Loading map" visible={tilesLoading} />
+                <LoaderPill label={text.loading.map} visible={tilesLoading} />
               </div>
             </div>
           )}
           <div className="map-picker-actions">
             <div className="map-picker-coords" aria-live="polite">
-              <span className="k">Selected</span>
+              <span className="k">{t.selected}</span>
               {picked ? (
-                <span className="v">{formatLatLon(picked.lat, picked.lon, 3)}</span>
+                <span className="v">
+                  {text.footer.coords(formatDecimal(picked.lat, 3, lang), formatDecimal(picked.lon, 3, lang))}
+                </span>
               ) : (
-                <span className="v map-picker-coords--empty">Click on the map to pick</span>
+                <span className="v map-picker-coords--empty">{t.hint}</span>
               )}
             </div>
             <button type="button" className="map-picker-confirm" onClick={handleConfirm} disabled={!picked}>
               <LineIcon strokeWidth={2}>
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </LineIcon>
-              Use this location
+              {t.confirm}
             </button>
           </div>
         </div>

@@ -1,0 +1,116 @@
+import type { QualityTier } from "@yaw/scene/core/quality";
+import type { Sky } from "@yaw/scene/params/sky";
+import type { TimeFormat } from "@yaw/weather/format";
+
+/** The source: every other language has the same keys, or the build fails. */
+export const en = {
+  /** As Chrome titles its own new tab. */
+  title: "New Tab",
+  now: {
+    label: "Weather now",
+    /** Where "in {place}" would need the place's name inflected, the two are joined without it. */
+    condition: (condition: string, place: string): string => `${condition} in ${place}`,
+  },
+  strip: {
+    label: "Forecast",
+    hours: "Hours",
+    days: "Days",
+    now: "Now",
+    today: "Today",
+  },
+  search: {
+    placeholder: "Search the web",
+    listening: "Listening…",
+    voice: "Search by voice",
+    image: "Search by image",
+    /** Google's own name for it in the language. */
+    aiMode: "AI Mode",
+    micBlocked: "Microphone access is blocked",
+    noSpeech: "Didn't catch that. Try again",
+    noMic: "No microphone found",
+    voiceUnavailable: "Voice search is unavailable",
+  },
+  lens: {
+    title: "Search any image with Google Lens",
+    /** Around the upload link, in the language's order. */
+    drop: { before: "Drag an image here or ", link: "upload a file", after: "" },
+    paste: "Paste image link",
+    linkLabel: "Image link",
+    search: "Search",
+    notImage: "That isn't an image. Try a JPG, PNG or WebP file.",
+    notLink: "Paste a link that starts with https://",
+  },
+  corner: {
+    images: "Images",
+    apps: "Google apps",
+    account: "Google Account",
+    settings: "Settings",
+  },
+  /** Google's own names for its apps in the language. */
+  apps: {
+    gmail: "Gmail",
+    drive: "Drive",
+    calendar: "Calendar",
+    maps: "Maps",
+    youtube: "YouTube",
+    photos: "Photos",
+    meet: "Meet",
+    docs: "Docs",
+    translate: "Translate",
+    news: "News",
+    keep: "Keep",
+    gemini: "Gemini",
+  },
+  bookmarks: {
+    label: "Bookmarks",
+    more: "More bookmarks",
+    untitled: "Untitled folder",
+    back: (folder: string, parent: string): string => `${folder}, back to ${parent}`,
+    empty: "(empty)",
+  },
+  settings: {
+    title: "Settings",
+    place: "Place",
+    change: "Change",
+    cancel: "Cancel",
+    units: "Units",
+    language: "Language",
+    languageAuto: "Same as Chrome",
+    time: "Time",
+    timeFormats: { "24h": "24-hour", "12h": "12-hour" } as Record<TimeFormat, string>,
+    clock: "Clock",
+    googleLinks: "Google links",
+    googleLinksHint: "Gmail, Images, apps and your account, as on Chrome's new tab.",
+    bookmarksBar: "Bookmarks bar",
+    bookmarksBarHint: "Your bookmarks along the top, as on Chrome's new tab. Off if Chrome always shows its own.",
+    sky: "Sky",
+    skyHint: "Live follows the clock. The others hold today's sky at that moment, with the live weather.",
+    skies: { live: "Live", day: "Day", sunset: "Sunset", night: "Night" } as Record<Sky, string>,
+    quality: "Scene quality",
+    qualityHint: "Auto steps down when frames drop.",
+    qualities: {
+      auto: "Auto",
+      potato: "Potato",
+      lite: "Lite",
+      low: "Low",
+      medium: "Medium",
+      high: "High",
+    } as Record<QualityTier | "auto", string>,
+    parallax: "Parallax",
+    parallaxHint: "The sky shifts a little with the cursor.",
+    failed: "That change couldn't be saved. Try again.",
+    note: "Scene quality and parallax stay on this computer. Everything else follows your Chrome profile.",
+  },
+  prompt: {
+    title: "Where's your weather?",
+    lead: "The scene shows the live sky over the place you choose.",
+    privacy:
+      "Searches go only to Open-Meteo and OpenStreetMap. Your place is saved in your browser and syncs with your profile.",
+  },
+  credits: {
+    weather: "Weather data by Open-Meteo",
+    places: "Place names © OpenStreetMap",
+  },
+};
+
+export type TabText = typeof en;

@@ -1,29 +1,38 @@
 import { WeatherIcon } from "@yaw/ui/icons";
-import { formatDegrees, formatSpeed, formatUv, toCardinal } from "@yaw/weather/format";
+import { useLang } from "@yaw/ui/text";
+import { formatDegrees, formatLocalDate, formatSpeed, formatUv, toCardinal } from "@yaw/weather/format";
+import { codeLabel } from "@yaw/weather/text";
 import type { DailyWeather, Units } from "@yaw/weather/types";
 import type React from "react";
+import { useText } from "../../../text";
 import "./WeeklyForecast.scss";
 
 interface WeeklyForecastProps {
   items: DailyWeather[];
+  /** The place's: its days start at its midnight. */
+  timezone: string;
   units: Units;
 }
 
-export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ items, units }) => {
+export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ items, timezone, units }) => {
+  const lang = useLang();
+  const t = useText().weekly;
   return (
     <section
       className="forecast"
-      aria-label={`${items.length}-day forecast`}
+      aria-label={t.label(items.length)}
       style={{ "--days": items.length } as React.CSSProperties}
     >
       {items.map((d, i) => {
-        const cardinal = toCardinal(d.wind_dir);
-        const windText = `${formatSpeed(d.wind_max, units)}${cardinal ? ` ${cardinal}` : ""}`;
+        const cardinal = toCardinal(d.wind_dir, lang);
+        const windText = `${formatSpeed(d.wind_max, units, lang)}${cardinal ? ` ${cardinal}` : ""}`;
         return (
           <article key={i} className={`day${i === 0 ? " active" : ""}`}>
             <div className="day-head">
-              <span className="day-name">{d.title}</span>
-              <span className="day-date">{d.date}</span>
+              <span className="day-name">{formatLocalDate(d.time, timezone, lang, { weekday: "short" })}</span>
+              <span className="day-date">
+                {formatLocalDate(d.time, timezone, lang, { day: "numeric", month: "short" })}
+              </span>
             </div>
             <div className="day-body">
               <WeatherIcon className="day-icon" code={d.code} tinted />
@@ -34,20 +43,20 @@ export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ items, units }) 
             </div>
             <div className="day-extra">
               <div className="row">
-                <span className="k">{d.details}</span>
+                <span className="k">{codeLabel(d.code, lang)}</span>
               </div>
               <div className="row">
-                <span className="k">Precip</span>
+                <span className="k">{t.precip}</span>
                 <span className="v">{d.precip_prob}%</span>
               </div>
               <div className="row">
-                <span className="k">Wind</span>
+                <span className="k">{t.wind}</span>
                 <span className="v">{windText}</span>
               </div>
               {d.uv_max > 0 && (
                 <div className="row">
-                  <span className="k">UV max</span>
-                  <span className="v">{formatUv(d.uv_max)}</span>
+                  <span className="k">{t.uvMax}</span>
+                  <span className="v">{formatUv(d.uv_max, lang)}</span>
                 </div>
               )}
             </div>

@@ -1,7 +1,8 @@
 /** What the app asks the weather for (a searched name or a point on the map) → a named place. */
 
+import type { Lang } from "@yaw/weather/lang";
 import { WeatherError } from "@yaw/weather/services/errors";
-import { reverseGeocode, searchCities } from "@yaw/weather/services/geocoder";
+import { placeNameIn, reverseGeocode, searchCities } from "@yaw/weather/services/geocoder";
 import type { Place } from "@yaw/weather/types";
 
 export interface WeatherQuery {
@@ -11,32 +12,42 @@ export interface WeatherQuery {
 }
 
 /**
- * Resolved places per query: a name's coordinates and a point's name don't
- * change, so the silent refresh and a units switch go straight to the forecast.
- * Only named places are kept — a failed reverse lookup is retried next time.
+ * Resolved places per query, and their names per language: a name's coordinates and a point's name don't
+ * change, so the silent refresh and a units switch go straight to the forecast. Only named places are
+ * kept — a failed lookup is retried next time.
  */
 const places = new Map<string, Place>();
+const names = new Map<string, string>();
 
 const placeKey = ({ q, lat, lon }: WeatherQuery): string =>
   q && (lat == null || lon == null) ? `q:${q.trim().toLowerCase()}` : `${lat},${lon}`;
 
-export async function resolvePlace(query: WeatherQuery): Promise<Place> {
+export async function resolvePlace(query: WeatherQuery, lang: Lang): Promise<Place> {
   const key = placeKey(query);
+  const nameKey = `${lang} ${key}`;
   const cached = places.get(key);
-  if (cached) return cached;
+  // Found in another language: renamed by its id or point, as a search for "Nowy Jork" in English finds nothing.
+  if (cached) {
+    let name = names.get(nameKey);
+    if (name === undefined) {
+      name = (await placeNameIn(cached, lang).catch(() => null)) ?? undefined;
+      if (name) names.set(nameKey, name);
+    }
+    return { ...cached, name: name ?? cached.name };
+  }
 
   let place: Place;
   if (query.q && (query.lat == null || query.lon == null)) {
-    const [found] = await searchCities(query.q);
+    const [found] = await searchCities(query.q, lang);
     if (!found) {
       throw new WeatherError(`Could not find coordinates for city: ${query.q}`, "GEOCODE_FAILED");
     }
-    place = { name: found.name, lat: found.lat, lon: found.lon, countryCode: found.countryCode };
+    place = { name: found.name, lat: found.lat, lon: found.lon, countryCode: found.countryCode, id: found.id };
   } else if (query.lat != null && query.lon != null) {
     // Unnamed, the forecast takes its timezone's city as the name.
     place = { name: "", lat: query.lat, lon: query.lon };
     try {
-      const reverse = await reverseGeocode(query.lat, query.lon);
+      const reverse = await reverseGeocode(query.lat, query.lon, lang);
       if (reverse) place = { ...place, name: reverse.name, countryCode: reverse.countryCode };
     } catch {
       // Optional: the timezone's city stands in.
@@ -45,6 +56,9 @@ export async function resolvePlace(query: WeatherQuery): Promise<Place> {
     throw new WeatherError("Latitude and longitude are required", "GEOCODE_FAILED");
   }
 
-  if (place.name) places.set(key, place);
+  if (place.name) {
+    places.set(key, place);
+    names.set(nameKey, place.name);
+  }
   return place;
 }

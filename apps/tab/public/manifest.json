@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Yet Another Weather Tab",
-  "description": "A live 3D weather scene on every new tab.",
+  "description": "__MSG_description__",
+  "default_locale": "en",
   "version": "0.1.0",
   "minimum_chrome_version": "111",
   "permissions": ["storage", "search", "bookmarks", "favicon"],

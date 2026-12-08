@@ -1,21 +1,25 @@
 import { LineIcon, PinIcon } from "@yaw/ui/icons";
 import { Spinner } from "@yaw/ui/loader";
+import { LANG_NAMES, LANGS, type Lang } from "@yaw/weather/lang";
 import type { Units } from "@yaw/weather/types";
 import { UNITS } from "@yaw/weather/units";
 import type React from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import type { WeatherQuery } from "../../services/place";
+import { useText } from "../../text";
 import "./Navbar.scss";
 
 /** What started the current weather fetch — picks the loader, its label and which control spins. */
-export type LoadSource = "initial" | "search" | "location" | "map" | "units";
+export type LoadSource = "initial" | "search" | "location" | "map" | "units" | "language";
 
 interface NavbarProps {
   setQuery: (query: WeatherQuery, source: LoadSource) => void;
   onOpenMapPicker: () => void;
   units: Units;
   setUnits: (units: Units) => void;
+  lang: Lang;
+  setLang: (lang: Lang) => void;
   /** Source of the weather fetch in flight, if any. */
   pending: LoadSource | null;
 }
@@ -26,7 +30,17 @@ const UNIT_OPTIONS: Units[] = ["metric", "imperial"];
 const isValidCityName = (name: string): boolean =>
   name.length >= 2 && name.length <= 100 && /^[\p{L}\s\-'.]+$/u.test(name);
 
-export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, units, setUnits, pending }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  setQuery,
+  onOpenMapPicker,
+  units,
+  setUnits,
+  lang,
+  setLang,
+  pending,
+}) => {
+  const text = useText();
+  const t = text.navbar;
   const [city, setCity] = useState<string>("");
   const [locating, setLocating] = useState(false);
   const locBusy = locating || pending === "location";
@@ -37,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, units
     const trimmedCity = city.trim();
     if (!trimmedCity) return;
     if (!isValidCityName(trimmedCity)) {
-      toast.error("Please enter a valid city name.");
+      toast.error(text.toasts.invalidCity);
       return;
     }
     setQuery({ q: trimmedCity }, "search");
@@ -45,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, units
 
   const handleLocation = (): void => {
     if (!navigator.geolocation) {
-      toast.error("Geolocation is not supported by your browser.");
+      toast.error(text.toasts.noGeolocation);
       return;
     }
     setLocating(true);
@@ -57,11 +71,11 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, units
       (err) => {
         setLocating(false);
         const messages: Record<number, string> = {
-          1: "Location permission denied. Please enable it in browser settings.",
-          2: "Location unavailable. Please try again.",
-          3: "Location request timed out. Please try again.",
+          1: text.toasts.denied,
+          2: text.toasts.unavailable,
+          3: text.toasts.timedOut,
         };
-        toast.error(messages[err.code] || "Unable to get location.");
+        toast.error(messages[err.code] || text.toasts.failed);
       },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
     );
@@ -89,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, units
           onClick={handleLocation}
           disabled={locBusy}
           aria-busy={locBusy}
-          aria-label={locBusy ? "Locating…" : "Use my location"}
+          aria-label={locBusy ? t.locating : t.useLocation}
         >
           {locBusy ? <Spinner /> : <PinIcon strokeWidth={1.8} />}
         </button>
@@ -98,13 +112,13 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, units
             value={city}
             onChange={(e) => setCity(e.currentTarget.value)}
             type="text"
-            placeholder="Search city…"
-            aria-label="Search city"
+            placeholder={t.search}
+            aria-label={t.searchLabel}
           />
           <button
             type="submit"
             className="search-submit"
-            aria-label={searchBusy ? "Searching…" : "Search"}
+            aria-label={searchBusy ? t.searching : t.submit}
             aria-busy={searchBusy}
           >
             {searchBusy ? (
@@ -117,12 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, units
             )}
           </button>
         </div>
-        <button
-          type="button"
-          className="icon-btn map-btn"
-          onClick={onOpenMapPicker}
-          aria-label="Pick location from map"
-        >
+        <button type="button" className="icon-btn map-btn" onClick={onOpenMapPicker} aria-label={t.map}>
           <LineIcon strokeWidth={1.6}>
             <path d="M9 3 3 5.5v15.5L9 18l6 3 6-2.5V3l-6 2.5L9 3Z" />
             <path d="M9 3v15" />
@@ -132,7 +141,18 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, units
       </form>
 
       <div className="tools">
-        <div className="unit-toggle" role="group" aria-label="Units" aria-busy={pending === "units"}>
+        {/* The code shows; the native select over it lists every language in itself. */}
+        <label className="lang-select" aria-busy={pending === "language"}>
+          <span aria-hidden="true">{lang.split("-")[0]}</span>
+          <select aria-label={t.language} value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
+            {LANGS.map((option) => (
+              <option key={option} value={option}>
+                {LANG_NAMES[option]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <div className="unit-toggle" role="group" aria-label={t.units} aria-busy={pending === "units"}>
           {UNIT_OPTIONS.map((u) => (
             <button
               key={u}
