@@ -32,6 +32,7 @@ const RAIN_VOLUME: PrecipVolume = { dNear: 3, dFar: 40, pad: 1.5 };
 const SNOW_VOLUME: PrecipVolume = { dNear: 1.5, dFar: 30, pad: 1 };
 const HAIL_VOLUME: PrecipVolume = { dNear: 3, dFar: 30, pad: 1 };
 
+// biome-ignore format: a table, two lines per kind so the kinds compare at a glance
 export const KINDS: Record<Kind, KindDef> = {
   drizzle: {
     mode: RenderMode.StretchedBillBoard, texture: getDotTexture, volume: RAIN_VOLUME,

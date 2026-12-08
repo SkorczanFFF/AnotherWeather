@@ -54,8 +54,7 @@ Don't get wet — check the weather first!
 
 ## Prerequisites
 
-- **Node.js** 24 (use [nvm](https://github.com/nvm-sh/nvm) or [fnm](https://github.com/Schniz/fnm) to match)
-- **pnpm** 12 (`corepack enable pnpm` picks the version pinned in `packageManager`)
+- **pnpm** — any recent one: the repo pins pnpm 12 and Node.js 24 in `devEngines`, and pnpm downloads both for it. npm and yarn refuse to install it.
 - A WebGL-capable browser
 
 ## Getting Started
@@ -82,6 +81,7 @@ The dev server opens [http://localhost:3000](http://localhost:3000) in the brows
 | `pnpm build` | Type-check and build every app (this one into `apps/web/build/`) |
 | `pnpm preview` | Serve the production build |
 | `pnpm dev:tab` / `pnpm build:tab` | The same for the new-tab extension in `apps/tab` |
+| `pnpm check` / `pnpm fix` | Lint and format check with [Biome](https://biomejs.dev/) / apply its safe fixes |
 
 ## Project Structure
 

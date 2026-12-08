@@ -2,8 +2,17 @@
   "name": "yet-another-weather",
   "private": true,
   "packageManager": "pnpm@12.11.2",
-  "engines": {
-    "node": "24"
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.23.0",
+      "onFail": "download"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.11.2",
+      "onFail": "download"
+    }
   },
   "scripts": {
     "start": "pnpm --filter @yaw/web start",
@@ -11,6 +20,11 @@
     "build": "pnpm --recursive build",
     "preview": "pnpm --filter @yaw/web preview",
     "dev:tab": "pnpm --filter @yaw/tab dev",
-    "build:tab": "pnpm --filter @yaw/tab build"
+    "build:tab": "pnpm --filter @yaw/tab build",
+    "check": "biome check",
+    "fix": "biome check --write"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10"
   }
 }

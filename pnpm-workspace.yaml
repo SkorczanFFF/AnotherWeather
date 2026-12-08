@@ -30,3 +30,4 @@ allowBuilds:
   # Optional watcher of sass's pure-JS fallback (unknown platforms only);
   # its install script would compile from source. Never needed for builds.
   '@parcel/watcher': false
+saveExact: true

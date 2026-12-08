@@ -53,6 +53,7 @@ const preset = (
   o: Partial<typeof CALM>,
 ): WeatherPreset => ({ id, label, note, overrides: { ...CALM, ...o } });
 
+// biome-ignore format: the weather catalogue, one preset per row
 export const WEATHER_PRESETS: WeatherPreset[] = [
   preset("clear", "Clear", "Open sky, a trace of cirrus; sun glow, lens flare, stars at night.", { cloudHigh: 0.1 }),
   preset("few", "Few clouds", "Scattered fair-weather cumulus over a clear sky; god rays round the sun.", { cloudLow: 0.15, cloudMid: 0.2, cloudHigh: 0.3, cloudBase: 1100, cloudTop: 2000, cape: 200 }),

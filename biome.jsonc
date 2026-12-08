@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  // pnpm rewrites its workspace file in its own quote style; SVGs are image assets.
+  "files": { "includes": ["**", "!**/*.md", "!pnpm-workspace.yaml", "!**/*.svg", "!**/*.tsbuildinfo"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120, "lineEnding": "auto" },
+  "javascript": { "formatter": { "quoteStyle": "double" } },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      // Flags rules that set different properties: nearly every nested `&:hover` before a sibling block.
+      "style": { "noDescendingSpecificity": "off" },
+      // role="search" on a form and role="group" on a div are valid; <search> and <fieldset> bring their own styling.
+      "a11y": { "useSemanticElements": "off" }
+    }
+  },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } }
+}
