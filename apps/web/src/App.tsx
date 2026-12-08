@@ -1,13 +1,13 @@
 import { Analytics } from "@vercel/analytics/react";
-import { formatCoords, formatGmtOffset, formatLatLon, tempSymbol } from "@yaw/scene/utils/format";
-import { DEFAULT_LOCATION } from "@yaw/scene/weather/sceneParams";
-import type { Units } from "@yaw/scene/weather/types";
-import { DEFAULT_PARALLAX } from "@yaw/scene/weather-scene/core/worldFrame";
-import { WeatherSceneContainer } from "@yaw/scene/weather-scene/WeatherSceneContainer";
+import { DEFAULT_PARALLAX } from "@yaw/scene/core/worldFrame";
+import { WeatherSceneContainer } from "@yaw/scene/WeatherSceneContainer";
 import { DebugMenu } from "@yaw/ui/debug-menu";
 import { useSceneDebug } from "@yaw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@yaw/ui/hooks/useGlassSpotlight";
 import { LoaderPanel, LoaderPill } from "@yaw/ui/loader";
+import { formatCoords, formatGmtOffset, formatLatLon, tempSymbol } from "@yaw/weather/format";
+import { DEFAULT_LOCATION } from "@yaw/weather/place";
+import type { Units } from "@yaw/weather/types";
 import type React from "react";
 import { useState } from "react";
 import { ToastContainer } from "react-toastify";

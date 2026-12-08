@@ -14,10 +14,7 @@ export default defineConfig({
     __WEATHER_SHAPE__: JSON.stringify(
       createHash("sha256")
         .update(
-          readFileSync(new URL("../../packages/scene/src/weather/types.ts", import.meta.url), "utf8").replace(
-            /\r\n/g,
-            "\n",
-          ),
+          readFileSync(new URL("../../packages/weather/src/types.ts", import.meta.url), "utf8").replace(/\r\n/g, "\n"),
         )
         .digest("hex")
         .slice(0, 12),

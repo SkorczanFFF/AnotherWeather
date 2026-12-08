@@ -1,7 +1,7 @@
-import { pinned, type SceneOverrides } from "@yaw/scene/weather/overrides";
-import { mapToSceneParams } from "@yaw/scene/weather/sceneParams";
-import type { Units, WeatherData } from "@yaw/scene/weather/types";
-import type { QualityTier } from "@yaw/scene/weather-scene/core/quality";
+import type { QualityTier } from "@yaw/scene/core/quality";
+import { pinned, type SceneOverrides } from "@yaw/scene/params/overrides";
+import { mapToSceneParams } from "@yaw/scene/params/sceneParams";
+import type { Units, WeatherData } from "@yaw/weather/types";
 import { useMemo, useState } from "react";
 import { useDebugToggle } from "./useDebugToggle";
 

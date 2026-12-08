@@ -1,5 +1,5 @@
-import type { BoolOverrideKey, SceneOverrides } from "@yaw/scene/weather/overrides";
-import { perfStats } from "@yaw/scene/weather-scene/debug/perfStats";
+import { perfStats } from "@yaw/scene/debug/perfStats";
+import type { BoolOverrideKey, SceneOverrides } from "@yaw/scene/params/overrides";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useDebug } from "./helpers";

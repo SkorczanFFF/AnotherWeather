@@ -238,6 +238,9 @@ importers:
       '@yaw/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@yaw/weather':
+        specifier: workspace:*
+        version: link:../../packages/weather
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -281,6 +284,9 @@ importers:
       '@yaw/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@yaw/weather':
+        specifier: workspace:*
+        version: link:../../packages/weather
       leaflet:
         specifier: 1.9.4
         version: 1.9.4
@@ -330,6 +336,9 @@ importers:
       '@react-three/fiber':
         specifier: 'catalog:'
         version: 9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.186.1)
+      '@yaw/weather':
+        specifier: workspace:*
+        version: link:../weather
       luxon:
         specifier: 'catalog:'
         version: 3.7.2
@@ -373,6 +382,9 @@ importers:
       '@yaw/scene':
         specifier: workspace:*
         version: link:../scene
+      '@yaw/weather':
+        specifier: workspace:*
+        version: link:../weather
       luxon:
         specifier: 'catalog:'
         version: 3.7.2
@@ -389,6 +401,22 @@ importers:
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.4(@types/node@24.19.2)(sass-embedded@1.105.1)(sass@1.105.1)
+
+  packages/weather:
+    dependencies:
+      luxon:
+        specifier: 'catalog:'
+        version: 3.7.2
+    devDependencies:
+      '@types/luxon':
+        specifier: 'catalog:'
+        version: 3.7.6
       typescript:
         specifier: 'catalog:'
         version: 7.0.2

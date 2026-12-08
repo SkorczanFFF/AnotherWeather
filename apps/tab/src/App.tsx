@@ -1,9 +1,9 @@
-import { browserTimezone, DEFAULT_LOCATION } from "@yaw/scene/weather/sceneParams";
-import { DEFAULT_PARALLAX } from "@yaw/scene/weather-scene/core/worldFrame";
-import { WeatherSceneContainer } from "@yaw/scene/weather-scene/WeatherSceneContainer";
+import { DEFAULT_PARALLAX } from "@yaw/scene/core/worldFrame";
+import { WeatherSceneContainer } from "@yaw/scene/WeatherSceneContainer";
 import { DebugMenu } from "@yaw/ui/debug-menu";
 import { useSceneDebug } from "@yaw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@yaw/ui/hooks/useGlassSpotlight";
+import { browserTimezone, DEFAULT_LOCATION } from "@yaw/weather/place";
 import type React from "react";
 import { BookmarksBar } from "./components/bookmarks-bar/BookmarksBar";
 import { Corner } from "./components/corner/Corner";

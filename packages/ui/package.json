@@ -15,6 +15,7 @@
     "@fontsource/chakra-petch": "5.3.1",
     "@fontsource/geist-mono": "5.3.1",
     "@yaw/scene": "workspace:*",
+    "@yaw/weather": "workspace:*",
     "luxon": "catalog:",
     "react": "catalog:",
     "suncalc": "catalog:"

@@ -2,11 +2,11 @@ import L from "leaflet";
 import { useEffect, useRef, useState } from "react";
 import { MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { formatCoords, formatLatLon } from "@yaw/scene/utils/format";
-import { DEFAULT_LOCATION } from "@yaw/scene/weather/sceneParams";
 import { useDialogFocus } from "@yaw/ui/hooks/useDialogFocus";
 import { CloseIcon, LineIcon, PIN_PATH, PinIcon } from "@yaw/ui/icons";
 import { LoaderPill } from "@yaw/ui/loader";
+import { formatCoords, formatLatLon } from "@yaw/weather/format";
+import { DEFAULT_LOCATION } from "@yaw/weather/place";
 import { useDrawerResize, useSlowTileLoading } from "./hooks";
 import "./MapPicker.scss";
 

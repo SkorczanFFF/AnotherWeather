@@ -1,6 +1,6 @@
-import { formatCountry } from "@yaw/scene/utils/format";
-import type { Sky } from "@yaw/scene/weather/sky";
-import type { Place } from "@yaw/scene/weather/types";
+import type { Sky } from "@yaw/scene/params/sky";
+import { formatCountry } from "@yaw/weather/format";
+import type { Place } from "@yaw/weather/types";
 import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { type Settings, saveSettings } from "../../hooks/useSettings";

@@ -85,29 +85,38 @@ The dev server opens [http://localhost:3000](http://localhost:3000) in the brows
 
 ## Project Structure
 
-A pnpm workspace: the two apps share one scene package.
+A pnpm workspace: the two apps share the weather data, the scene and the UI, each a package.
 
 ```
 apps/
 ├── web/src/                   # This app
 │   ├── App.tsx                # Top-level state and layout
-│   ├── hooks/                 # useWeather (fetch + refresh), useDebugToggle, useGlassSpotlight, useLiveClock, useDialogFocus
+│   ├── hooks/useWeather.ts    # Fetch + refresh
 │   ├── services/place.ts      # A searched name or a map point → a named place
-│   ├── components/            # UI: navbar, current/hourly/weekly cards, map picker, loaders, debug menu, icons
-│   └── styles/                # Liquid-glass and token SCSS
+│   ├── components/            # UI: navbar, current/hourly/weekly cards, map picker
+│   └── styles/                # The app's own tokens
 └── tab/                       # The same sky on the browser's new tab page, as an extension
-packages/scene/src/            # @yaw/scene, used by both apps
-├── services/                  # Open-Meteo forecast, geocoding (Open-Meteo + Nominatim), API → app data mapping
-├── weather/                   # Domain: WMO codes, units, scene parameters, precipitation, fog, frost, cloud physics, debug overrides, presets
-├── utils/                     # Display formatting, math helpers
-└── weather-scene/
-    ├── WeatherSceneContainer.tsx  # Error boundary around the scene
-    ├── WeatherScene.tsx       # R3F canvas, quality tiers, layer mount order
-    ├── core/                  # World frame, view volumes, per-frame signals, scene driver, sun/moon placement, sky light, camera, quality, palette
-    ├── layers/                # Sky, sun glow, stars, moon, clouds/, precip/, thunder, lens flare, frost, diamond dust
-    ├── shaders/               # GLSL (clouds/ holds the volumetric passes)
-    ├── assets/                # Moon and snowflake textures
-    └── debug/                 # Perf probe
+packages/
+├── weather/src/               # @yaw/weather: the data, no 3D
+│   ├── services/              # Open-Meteo forecast, geocoding (Open-Meteo + Nominatim), API → app data mapping
+│   ├── types, units, codes    # Weather data, metric/imperial, the WMO table
+│   ├── outlook, place         # The "what's next" line, the default place
+│   └── format, math           # Display formatting, math helpers
+├── scene/src/                 # @yaw/scene: the 3D sky
+│   ├── WeatherSceneContainer.tsx  # Error boundary around the scene
+│   ├── WeatherScene.tsx       # R3F canvas, quality tiers, layer mount order
+│   ├── params/                # Weather → scene: parameters, precipitation, fog, frost, cloud physics, debug overrides, presets, the held sky
+│   ├── core/                  # World frame, view volumes, per-frame signals, scene driver, sun/moon placement, sky light, camera, quality, palette
+│   ├── layers/                # Sky, sun glow, stars, moon, clouds/, precip/, thunder, lens flare, frost, diamond dust
+│   ├── shaders/               # GLSL (clouds/ holds the volumetric passes)
+│   ├── assets/                # Moon and snowflake textures
+│   └── debug/                 # Perf probe
+└── ui/src/                    # @yaw/ui: the design system of both apps
+    ├── styles/                # Liquid glass, tokens, base styles
+    ├── icons.tsx, fonts.ts    # SVG icons, bundled fonts
+    ├── hooks/                 # Glass spotlight, dialog focus, the minute clock
+    ├── loader/                # Spinner and loading pills
+    └── debug-menu/            # The F7 scene debug menu and its wiring
 ```
 
 The history is in `CHANGELOG.md`.

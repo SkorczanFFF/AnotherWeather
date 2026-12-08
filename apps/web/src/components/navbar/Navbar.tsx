@@ -1,7 +1,7 @@
-import type { Units } from "@yaw/scene/weather/types";
-import { UNITS } from "@yaw/scene/weather/units";
 import { LineIcon, PinIcon } from "@yaw/ui/icons";
 import { Spinner } from "@yaw/ui/loader";
+import type { Units } from "@yaw/weather/types";
+import { UNITS } from "@yaw/weather/units";
 import type React from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";

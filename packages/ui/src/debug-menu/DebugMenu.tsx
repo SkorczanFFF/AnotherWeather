@@ -1,6 +1,6 @@
-import type { SceneOverrides } from "@yaw/scene/weather/overrides";
-import type { SceneParams } from "@yaw/scene/weather/sceneParams";
-import { WEATHER_PRESETS } from "@yaw/scene/weather/scenePresets";
+import type { SceneOverrides } from "@yaw/scene/params/overrides";
+import type { SceneParams } from "@yaw/scene/params/sceneParams";
+import { WEATHER_PRESETS } from "@yaw/scene/params/scenePresets";
 import type React from "react";
 import { useMemo, useRef } from "react";
 import { useDialogFocus } from "../hooks/useDialogFocus";

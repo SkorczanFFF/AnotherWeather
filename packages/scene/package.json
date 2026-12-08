@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./weather-scene/WeatherSceneContainer": "./src/weather-scene/WeatherSceneContainer.tsx",
+    "./WeatherSceneContainer": "./src/WeatherSceneContainer.tsx",
     "./*": "./src/*.ts"
   },
   "dependencies": {
+    "@yaw/weather": "workspace:*",
     "@react-three/drei": "catalog:",
     "@react-three/fiber": "catalog:",
     "luxon": "catalog:",

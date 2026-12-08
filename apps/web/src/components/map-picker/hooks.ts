@@ -1,4 +1,4 @@
-import { clamp } from "@yaw/scene/utils/math";
+import { clamp } from "@yaw/weather/math";
 import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 

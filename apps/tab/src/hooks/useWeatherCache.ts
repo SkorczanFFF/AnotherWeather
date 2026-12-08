@@ -1,5 +1,5 @@
-import { fetchWeather } from "@yaw/scene/services/weatherService";
-import type { Place, Units, WeatherData } from "@yaw/scene/weather/types";
+import { fetchWeather } from "@yaw/weather/services/weatherService";
+import type { Place, Units, WeatherData } from "@yaw/weather/types";
 import { useEffect, useState } from "react";
 import { read, subscribe, write } from "../platform/storage";
 

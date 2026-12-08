@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@yaw/scene": "workspace:*",
+    "@yaw/weather": "workspace:*",
     "@yaw/ui": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"

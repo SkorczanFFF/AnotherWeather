@@ -1,6 +1,6 @@
-import { WeatherError } from "@yaw/scene/services/errors";
-import { fetchWeather } from "@yaw/scene/services/weatherService";
-import type { Units, WeatherData } from "@yaw/scene/weather/types";
+import { WeatherError } from "@yaw/weather/services/errors";
+import { fetchWeather } from "@yaw/weather/services/weatherService";
+import type { Units, WeatherData } from "@yaw/weather/types";
 import { useEffect, useState } from "react";
 import { resolvePlace, type WeatherQuery } from "../services/place";
 

@@ -1,9 +1,9 @@
-import { formatToLocalTime, toCardinal } from "@yaw/scene/utils/format";
-import { getFrostAmount } from "@yaw/scene/weather/frost";
-import type { Auto } from "@yaw/scene/weather/overrides";
-import { WEATHER_PRESETS } from "@yaw/scene/weather/scenePresets";
-import { QUALITY_TIERS, type QualityTier } from "@yaw/scene/weather-scene/core/quality";
-import { DEFAULT_PARALLAX, facingFor } from "@yaw/scene/weather-scene/core/worldFrame";
+import { QUALITY_TIERS, type QualityTier } from "@yaw/scene/core/quality";
+import { DEFAULT_PARALLAX, facingFor } from "@yaw/scene/core/worldFrame";
+import { getFrostAmount } from "@yaw/scene/params/frost";
+import type { Auto } from "@yaw/scene/params/overrides";
+import { WEATHER_PRESETS } from "@yaw/scene/params/scenePresets";
+import { formatToLocalTime, toCardinal } from "@yaw/weather/format";
 import { DateTime } from "luxon";
 import { useId } from "react";
 import * as SunCalc from "suncalc";

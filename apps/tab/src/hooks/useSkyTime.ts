@@ -1,4 +1,4 @@
-import { type Sky, skyTime } from "@yaw/scene/weather/sky";
+import { type Sky, skyTime } from "@yaw/scene/params/sky";
 import { useEffect, useState } from "react";
 
 /** How often a held sky checks for a new day (a hidden tab catches up on return). */

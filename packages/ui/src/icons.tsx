@@ -1,4 +1,4 @@
-import { type CodeInfo, codeInfo, type Intensity } from "@yaw/scene/weather/codes";
+import { type CodeInfo, codeInfo, type Intensity } from "@yaw/weather/codes";
 import type React from "react";
 import { useId } from "react";
 

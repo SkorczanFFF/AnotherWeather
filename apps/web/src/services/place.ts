@@ -1,8 +1,8 @@
 /** What the app asks the weather for (a searched name or a point on the map) → a named place. */
 
-import { WeatherError } from "@yaw/scene/services/errors";
-import { reverseGeocode, searchCities } from "@yaw/scene/services/geocoder";
-import type { Place } from "@yaw/scene/weather/types";
+import { WeatherError } from "@yaw/weather/services/errors";
+import { reverseGeocode, searchCities } from "@yaw/weather/services/geocoder";
+import type { Place } from "@yaw/weather/types";
 
 export interface WeatherQuery {
   q?: string;

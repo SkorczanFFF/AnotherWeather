@@ -1,6 +1,6 @@
-import { formatDegrees, formatSpeed, formatUv, toCardinal } from "@yaw/scene/utils/format";
-import type { DailyWeather, Units } from "@yaw/scene/weather/types";
 import { WeatherIcon } from "@yaw/ui/icons";
+import { formatDegrees, formatSpeed, formatUv, toCardinal } from "@yaw/weather/format";
+import type { DailyWeather, Units } from "@yaw/weather/types";
 import type React from "react";
 import "./WeeklyForecast.scss";
 

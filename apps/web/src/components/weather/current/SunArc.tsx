@@ -1,6 +1,6 @@
-import { formatToLocalTime } from "@yaw/scene/utils/format";
-import { clamp01 } from "@yaw/scene/utils/math";
-import type { WeatherData } from "@yaw/scene/weather/types";
+import { formatToLocalTime } from "@yaw/weather/format";
+import { clamp01 } from "@yaw/weather/math";
+import type { WeatherData } from "@yaw/weather/types";
 import type React from "react";
 import { useId } from "react";
 

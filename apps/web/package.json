@@ -9,6 +9,7 @@
   "dependencies": {
     "@vercel/analytics": "2.0.1",
     "@yaw/scene": "workspace:*",
+    "@yaw/weather": "workspace:*",
     "@yaw/ui": "workspace:*",
     "leaflet": "1.9.4",
     "react": "catalog:",

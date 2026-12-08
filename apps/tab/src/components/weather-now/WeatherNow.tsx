@@ -1,3 +1,5 @@
+import { useMinute } from "@yaw/ui/hooks/useMinute";
+import { WeatherIcon } from "@yaw/ui/icons";
 import {
   formatClockDate,
   formatClockTime,
@@ -5,11 +7,9 @@ import {
   formatTempValue,
   type TimeFormat,
   tempSymbol,
-} from "@yaw/scene/utils/format";
-import { outlook } from "@yaw/scene/weather/outlook";
-import type { Units, WeatherData } from "@yaw/scene/weather/types";
-import { useMinute } from "@yaw/ui/hooks/useMinute";
-import { WeatherIcon } from "@yaw/ui/icons";
+} from "@yaw/weather/format";
+import { outlook } from "@yaw/weather/outlook";
+import type { Units, WeatherData } from "@yaw/weather/types";
 import type React from "react";
 import "./WeatherNow.scss";
 

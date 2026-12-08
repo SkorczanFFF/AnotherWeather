@@ -1,0 +1,16 @@
+{
+  "name": "@yaw/weather",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "luxon": "catalog:"
+  },
+  "devDependencies": {
+    "@types/luxon": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}
