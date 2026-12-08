@@ -67,8 +67,10 @@ export function useGlassSpotlight(): void {
         glass = Array.from(document.querySelectorAll<HTMLElement>(SCAN)).filter(isGlass);
         for (const el of lit) if (!glass.includes(el)) lit.delete(el);
       }
-      for (const el of glass) {
-        const rect = el.getBoundingClientRect();
+      // Every rect first: a read after a write would recalculate the styles once per element.
+      const rects = glass.map((el) => el.getBoundingClientRect());
+      glass.forEach((el, i) => {
+        const rect = rects[i];
         if (active && distanceTo(rect, x, y) < reach) {
           el.style.setProperty("--mx", `${(x - rect.left).toFixed(1)}px`);
           el.style.setProperty("--my", `${(y - rect.top).toFixed(1)}px`);
@@ -76,7 +78,7 @@ export function useGlassSpotlight(): void {
         } else if (lit.has(el)) {
           park(el);
         }
-      }
+      });
     };
 
     const schedule = () => {

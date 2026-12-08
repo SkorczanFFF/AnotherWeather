@@ -111,7 +111,7 @@
   }
 
   button {
-    @include glass-reveal;
+    @include glass-reveal-lit;
     width: 100%;
     display: flex;
     flex-direction: column;

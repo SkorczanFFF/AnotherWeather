@@ -1,7 +1,7 @@
 @use "@yaw/ui/styles/glass" as *;
 @use "../../styles/tokens" as *;
 
-// The top corners: plain text and icons, so the search stays the one glass thing on the page.
+// The top corners: plain text and icons, glass only while hovered, focused or open, so the search stays the one glass box on the page.
 // Google's links on the right, as on Chrome's new tab; this page's own settings on the left.
 .corner {
   position: absolute;

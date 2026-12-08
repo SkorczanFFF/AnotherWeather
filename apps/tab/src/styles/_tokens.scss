@@ -1,4 +1,5 @@
 @forward "@yaw/ui/styles/tokens";
+@use "@yaw/ui/styles/glass" as *;
 
 // The page's side padding, which the top corners keep too, and the forecast strip's width.
 $page-pad: clamp(16px, 4vw, 48px);
@@ -8,8 +9,9 @@ $bookmarks-h: 36px;
 // The tab's own fixed layers.
 $z-location-prompt: 100;
 
-// Text or an icon over the scene with no box until hovered (the corners, the bookmarks bar).
+// Text or an icon over the scene, glass only while hovered, focused or open (the corners, the bookmarks bar).
 @mixin plain-control($focus-offset: 2px) {
+  @include glass-on-hover;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -19,11 +21,10 @@ $z-location-prompt: 100;
   cursor: pointer;
   transition:
     color 0.2s,
-    background 0.2s;
+    $glass-glow-transition;
 
   &:hover {
     color: var(--fg);
-    background: var(--fill);
   }
 
   &:focus-visible {
@@ -34,6 +35,7 @@ $z-location-prompt: 100;
 
 // A row or tile in a glass panel (the apps launcher, the bookmarks menus).
 @mixin panel-item {
+  @include glass-reveal-lit;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -42,10 +44,15 @@ $z-location-prompt: 100;
   font-size: 13px;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    $glass-glow-transition;
 
+  // An inset edge, not a border: rows and tiles keep their size.
   &:hover {
     background: var(--fill-hover);
+    box-shadow: inset 0 0 0 1px var(--stroke);
   }
 
   &:focus-visible {

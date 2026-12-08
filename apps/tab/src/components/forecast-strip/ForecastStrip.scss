@@ -1,3 +1,4 @@
+@use "@yaw/ui/styles/glass" as *;
 @use "../../styles/tokens" as *;
 
 // No card: the forecast sits on the scene's horizon, in the page's text halo.
@@ -12,6 +13,7 @@
   gap: 4px;
 
   button {
+    @include glass-on-hover;
     padding: 6px 12px;
     border: 1px solid transparent;
     border-radius: 999px;
@@ -22,12 +24,14 @@
     transition:
       color 0.2s,
       border-color 0.2s,
-      background 0.2s;
+      background 0.2s,
+      $glass-glow-transition;
 
-    &:hover {
+    &:hover:not(:disabled) {
       color: var(--fg);
     }
 
+    // The chosen view keeps a plain mark: always-on glass would blur the scene every frame.
     &[aria-pressed="true"] {
       color: var(--fg);
       border-color: var(--stroke);

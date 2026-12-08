@@ -45,8 +45,12 @@ $glass-glow-transition: --glass-glow 0.35s ease;
   }
 }
 
-@mixin liquid-glass($blur: var(--glass-blur), $position: relative) {
-  @include glass-reveal($position);
+@function glass-backdrop($blur) {
+  @return blur($blur) saturate(1.7) brightness(calc(1 - var(--scene-light) * 0.28));
+}
+
+// The glass's tint, edge and depth; the backdrop filter is set beside it.
+@mixin glass-surface {
   // Top layer: inner glow under the cursor while hovered.
   background:
     radial-gradient(
@@ -63,10 +67,74 @@ $glass-glow-transition: --glass-glow 0.35s ease;
     ),
     oklch(0.24 0.025 250 / calc(0.08 + var(--scene-light) * 0.26));
   border: 1px solid oklch(1 0 0 / calc(0.18 + var(--glass-glow) * 0.12));
-  backdrop-filter: blur($blur) saturate(1.7) brightness(calc(1 - var(--scene-light) * 0.28));
   box-shadow:
     inset 0 1px 0 oklch(1 0 0 / 0.35),
     inset 0 -1px 1px oklch(1 0 0 / 0.06),
     inset 0 0 16px oklch(1 0 0 / 0.05),
     0 14px 36px -16px oklch(0 0 0 / calc(0.4 + var(--scene-light) * 0.2));
+}
+
+@mixin liquid-glass($blur: var(--glass-blur), $position: relative) {
+  @include glass-reveal($position);
+  @include glass-surface;
+  backdrop-filter: glass-backdrop($blur);
+}
+
+// Hovered (by a mouse; a tap leaves :hover behind), focused or open: when a control with no box at rest shows one.
+@mixin when-lit {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      @content;
+    }
+  }
+
+  &:focus-visible,
+  &[aria-expanded="true"] {
+    @content;
+  }
+}
+
+// The reveal ring only while lit: a ring round a control with no box would show a box that isn't there.
+@mixin glass-reveal-lit {
+  @include glass-reveal;
+
+  &::after {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  @include when-lit {
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+// Text or an icon over the scene with no box at rest: the glass fades in while it is lit. Drawn on
+// `::before`, whose backdrop filter stays `none` until then, so a row of these costs nothing while none is lit.
+@mixin glass-on-hover {
+  @include glass-reveal-lit;
+  isolation: isolate;
+
+  &::before {
+    @include glass-surface;
+    --glass-glow: inherit;
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    backdrop-filter: none;
+    opacity: 0;
+    transition:
+      opacity 0.25s,
+      backdrop-filter 0.25s;
+  }
+
+  @include when-lit {
+    &::before {
+      opacity: 1;
+      backdrop-filter: glass-backdrop(var(--glass-blur));
+    }
+  }
 }
