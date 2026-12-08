@@ -8,8 +8,9 @@ interface GlassDialogProps {
   /** Its name; with `heading`, also shown as its title next to a close button. */
   label: string;
   heading?: boolean;
-  /** Opens over this box (the search box); otherwise under the top corner. */
+  /** Opens over this box (the search box); otherwise under the top corner on this side. */
   anchor?: DOMRect;
+  side?: "left" | "right";
   onClose: () => void;
   /** The panel's own class (width, padding). */
   className: string;
@@ -25,6 +26,7 @@ export const GlassDialog = ({
   label,
   heading = false,
   anchor,
+  side = "right",
   onClose,
   className,
   initialFocus,
@@ -36,7 +38,7 @@ export const GlassDialog = ({
 
   return createPortal(
     <div
-      className="glass-dialog"
+      className={`glass-dialog${!anchor && side === "left" ? " glass-dialog--left" : ""}`}
       // Pressed outside the panel, not on the overlay's scrollbar; a drag that ends outside (selecting text) doesn't count.
       onPointerDown={(e) => e.target === e.currentTarget && e.clientX < e.currentTarget.clientWidth && onClose()}
       // A file dropped anywhere under a dialog mustn't replace the page with itself.

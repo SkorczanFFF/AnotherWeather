@@ -108,7 +108,7 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
 
   const place = settings.location;
   return (
-    <GlassDialog label="Settings" heading onClose={onClose} className="settings-panel">
+    <GlassDialog label="Settings" heading side="left" onClose={onClose} className="settings-panel">
 
         <section className="settings-group">
           <div className="settings-row">

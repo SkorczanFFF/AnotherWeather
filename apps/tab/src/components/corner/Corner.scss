@@ -1,7 +1,8 @@
 @use "../../styles/glass" as *;
 @use "../../styles/tokens" as *;
 
-// The top corner: plain text and an icon, so the search stays the one glass thing on the page.
+// The top corners: plain text and icons, so the search stays the one glass thing on the page.
+// Google's links on the right, as on Chrome's new tab; this page's own settings on the left.
 .corner {
   position: absolute;
   top: 14px;
@@ -55,6 +56,9 @@
 
 // Chrome's gear, warmed towards the place pin's orange; full orange when pointed at.
 .corner-settings {
+  position: absolute;
+  top: 14px;
+  left: clamp(16px, 4vw, 48px);
   color: color-mix(in oklch, var(--accent-warm) 55%, var(--fg-dim));
 
   &:hover,

@@ -31,6 +31,13 @@
   }
 }
 
+// Under the top-left corner (the settings).
+.glass-dialog--left {
+  justify-content: flex-start;
+
+  .glass-dialog-panel { transform-origin: top left; }
+}
+
 // Over its anchor, at the anchor's place and width (inline style).
 .glass-dialog-panel--anchored {
   position: absolute;

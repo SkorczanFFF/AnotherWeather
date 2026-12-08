@@ -11,15 +11,20 @@ export const LensDialog = ({ anchor, onClose }: { anchor: DOMRect; onClose: () =
   const [link, setLink] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
 
-  /** Posts the image to Lens: the tab goes to its results, as a search does. */
+  /** Posts the first image, and only it, to Lens: the tab goes to its results, as a search does. */
   const send = (files: FileList) => {
-    if (!files[0]?.type.startsWith("image/")) {
+    const image = files[0];
+    if (!file.current) return;
+    if (!image?.type.startsWith("image/")) {
       setNotice("That isn't an image. Try a JPG, PNG or WebP file.");
       // Picking the same file again must still say so.
-      if (file.current) file.current.value = "";
+      file.current.value = "";
       return;
     }
-    if (file.current && file.current.files !== files) file.current.files = files;
+    // A drop of several files mustn't send the rest along with the one checked.
+    const one = new DataTransfer();
+    one.items.add(image);
+    file.current.files = one.files;
     upload.current?.submit();
   };
 
