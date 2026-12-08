@@ -8,9 +8,9 @@ import {
 } from "@yaw/scene/utils/format";
 import { outlook } from "@yaw/scene/weather/outlook";
 import type { Units, WeatherData } from "@yaw/scene/weather/types";
+import { useMinute } from "@yaw/ui/hooks/useMinute";
+import { WeatherIcon } from "@yaw/ui/icons";
 import type React from "react";
-import { useMinute } from "../../hooks/useMinute";
-import { WeatherIcon } from "../icons";
 import "./WeatherNow.scss";
 
 interface WeatherNowProps {

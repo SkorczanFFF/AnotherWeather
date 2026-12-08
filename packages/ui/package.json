@@ -3,6 +3,17 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./styles/*": "./src/styles/_*.scss"
+    "./styles/*": "./src/styles/_*.scss",
+    "./icons": "./src/icons.tsx",
+    "./hooks/*": "./src/hooks/*.ts"
+  },
+  "dependencies": {
+    "@yaw/scene": "workspace:*",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
   }
 }

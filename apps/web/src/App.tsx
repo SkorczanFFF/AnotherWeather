@@ -5,6 +5,8 @@ import { DEFAULT_LOCATION, mapToSceneParams } from "@yaw/scene/weather/scenePara
 import type { Units } from "@yaw/scene/weather/types";
 import { DEFAULT_PARALLAX } from "@yaw/scene/weather-scene/core/worldFrame";
 import { WeatherSceneContainer } from "@yaw/scene/weather-scene/WeatherSceneContainer";
+import { useDebugToggle } from "@yaw/ui/hooks/useDebugToggle";
+import { useGlassSpotlight } from "@yaw/ui/hooks/useGlassSpotlight";
 import type React from "react";
 import { useMemo, useState } from "react";
 import { ToastContainer } from "react-toastify";
@@ -15,8 +17,6 @@ import { type LoadSource, Navbar } from "./components/navbar/Navbar";
 import { CurrentWeather } from "./components/weather/current/CurrentWeather";
 import { HourlyChart } from "./components/weather/hourly/HourlyChart";
 import { WeeklyForecast } from "./components/weather/weekly/WeeklyForecast";
-import { useDebugToggle } from "./hooks/useDebugToggle";
-import { useGlassSpotlight } from "./hooks/useGlassSpotlight";
 import { useWeather } from "./hooks/useWeather";
 import type { WeatherQuery } from "./services/place";
 

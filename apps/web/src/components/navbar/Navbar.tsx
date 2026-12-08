@@ -1,10 +1,10 @@
 import type { Units } from "@yaw/scene/weather/types";
 import { UNITS } from "@yaw/scene/weather/units";
+import { LineIcon, PinIcon } from "@yaw/ui/icons";
 import type React from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import type { WeatherQuery } from "../../services/place";
-import { LineIcon, PinIcon } from "../icons";
 import { Spinner } from "../loader/Loader";
 import "./Navbar.scss";
 

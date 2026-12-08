@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-/** Set to 1 (non-inherited, see index.scss) by the glass-reveal mixin. */
+/** Set to 1 (non-inherited, see _base.scss) by the glass-reveal mixin. */
 const SPOT_VAR = "--glass-spot";
 const MAP_PANE = ".leaflet-map-pane";
 /** Every element except the scene canvas and Leaflet's tiles and markers. */
@@ -36,7 +36,7 @@ function distanceTo(rect: DOMRect, x: number, y: number): number {
 export function useGlassSpotlight(): void {
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    // `--glass-reveal` (index.scss): past this distance an element's edge is dark.
+    // `--glass-reveal` (_base.scss): past this distance an element's edge is dark.
     const reach = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--glass-reveal"));
 
     let frame = 0;

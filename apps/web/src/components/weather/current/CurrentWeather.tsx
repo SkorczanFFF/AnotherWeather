@@ -1,8 +1,8 @@
-import { formatTemperature, formatTempValue, tempSymbol } from "@yaw/scene/utils/format";
+import { formatTemperature, formatTempValue, formatToLocalTime, tempSymbol } from "@yaw/scene/utils/format";
 import type { Units, WeatherData } from "@yaw/scene/weather/types";
+import { useMinute } from "@yaw/ui/hooks/useMinute";
+import { PinIcon, WeatherIcon } from "@yaw/ui/icons";
 import type React from "react";
-import { useLiveClock } from "../../../hooks/useLiveClock";
-import { PinIcon, WeatherIcon } from "../../icons";
 import { HeroStats } from "./HeroStats";
 import { SunArc } from "./SunArc";
 import "./CurrentWeather.scss";
@@ -13,7 +13,7 @@ interface CurrentWeatherProps {
 }
 
 export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }) => {
-  const live = useLiveClock(weather.timezone);
+  const nowSeconds = useMinute().getTime() / 1000;
 
   return (
     <section className="hero">
@@ -21,9 +21,9 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }
         <span className="pin">
           <PinIcon strokeWidth={2} />
         </span>
-        <span>{live.datePart}</span>
+        <span>{formatToLocalTime(nowSeconds, weather.timezone, "cccc, dd LLLL yyyy")}</span>
         <span className="sep" aria-hidden="true" />
-        <span>{live.timePart}</span>
+        <span>{formatToLocalTime(nowSeconds, weather.timezone, "HH:mm")}</span>
       </div>
 
       <div className="hero-core">
@@ -59,7 +59,7 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }
         <HeroStats weather={weather} units={units} />
       </div>
 
-      <SunArc weather={weather} nowSeconds={live.nowSeconds} />
+      <SunArc weather={weather} nowSeconds={nowSeconds} />
     </section>
   );
 };

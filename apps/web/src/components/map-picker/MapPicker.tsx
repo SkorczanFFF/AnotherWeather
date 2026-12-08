@@ -4,8 +4,8 @@ import { MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from "re
 import "leaflet/dist/leaflet.css";
 import { formatCoords, formatLatLon } from "@yaw/scene/utils/format";
 import { DEFAULT_LOCATION } from "@yaw/scene/weather/sceneParams";
-import { useDialogFocus } from "../../hooks/useDialogFocus";
-import { CloseIcon, LineIcon, PIN_PATH, PinIcon } from "../icons";
+import { useDialogFocus } from "@yaw/ui/hooks/useDialogFocus";
+import { CloseIcon, LineIcon, PIN_PATH, PinIcon } from "@yaw/ui/icons";
 import { LoaderPill } from "../loader/Loader";
 import { useDrawerResize, useSlowTileLoading } from "./hooks";
 import "./MapPicker.scss";
