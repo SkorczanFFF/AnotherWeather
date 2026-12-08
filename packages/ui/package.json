@@ -9,7 +9,10 @@
     "./hooks/*": "./src/hooks/*.ts",
     "./debug-menu": "./src/debug-menu/DebugMenu.tsx",
     "./debug-menu/useSceneDebug": "./src/debug-menu/useSceneDebug.ts",
-    "./loader": "./src/loader/Loader.tsx"
+    "./loader": "./src/loader/Loader.tsx",
+    "./controls": "./src/controls/Controls.tsx",
+    "./glass-dialog": "./src/glass-dialog/GlassDialog.tsx",
+    "./place-picker": "./src/place-picker/PlacePicker.tsx"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "5.3.1",
@@ -18,11 +21,13 @@
     "@yaw/weather": "workspace:*",
     "luxon": "catalog:",
     "react": "catalog:",
+    "react-dom": "catalog:",
     "suncalc": "catalog:"
   },
   "devDependencies": {
     "@types/luxon": "catalog:",
     "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:"
   }

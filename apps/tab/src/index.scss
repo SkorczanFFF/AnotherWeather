@@ -5,23 +5,9 @@
 :root {
   // Chance of precipitation in the forecast strip.
   --rain: oklch(0.84 0.08 230);
-}
-
-// "or" between two ways of doing one thing (place picker, Lens), on a hairline.
-.or-rule {
-  @include mono-label(10px, 0.14em);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--fg-faint);
-
-  &::before,
-  &::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--stroke);
-  }
+  // Dialogs open under the corner row (and the bookmarks bar), in line with the page's sides.
+  --dialog-top: calc(62px + var(--bookmarks-h, 0px));
+  --dialog-side: #{$page-pad};
 }
 
 // The page over the scene: weather and search in the middle, the forecast along the bottom.

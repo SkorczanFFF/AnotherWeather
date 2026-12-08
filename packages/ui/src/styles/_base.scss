@@ -99,6 +99,23 @@ body {
   }
 }
 
+// "or" between two ways of doing one thing (place picker, Lens), on a hairline.
+.or-rule {
+  @include mono-label(10px, 0.14em);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--fg-faint);
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--stroke);
+  }
+}
+
 // Read out, not shown.
 .sr-only {
   position: absolute;

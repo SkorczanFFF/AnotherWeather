@@ -1,7 +1,7 @@
-import { useDialogFocus } from "@yaw/ui/hooks/useDialogFocus";
-import { CloseIcon } from "@yaw/ui/icons";
 import React, { type ReactNode, type RefObject, useId, useRef } from "react";
 import { createPortal } from "react-dom";
+import { useDialogFocus } from "../hooks/useDialogFocus";
+import { CloseIcon } from "../icons";
 import "./GlassDialog.scss";
 
 interface GlassDialogProps {

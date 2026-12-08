@@ -1,8 +1,8 @@
 import { useDialogFocus } from "@yaw/ui/hooks/useDialogFocus";
+import { PlacePicker } from "@yaw/ui/place-picker";
 import type { Place } from "@yaw/weather/types";
 import type React from "react";
 import { useId, useRef } from "react";
-import { PlacePicker } from "../place-picker/PlacePicker";
 import "./LocationPrompt.scss";
 
 interface LocationPromptProps {

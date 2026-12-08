@@ -7,6 +7,7 @@ $bp-phone: 440px;
 $ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
 // Stacking order of the fixed layers over the page: each app slots its own under the debug menu.
+$z-dialog: 100;
 $z-debug-menu: 9000;
 $z-debug-stats: 9998;
 

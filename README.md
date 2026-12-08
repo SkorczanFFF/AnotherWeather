@@ -115,6 +115,9 @@ packages/
     ├── styles/                # Liquid glass, tokens, base styles
     ├── icons.tsx, fonts.ts    # SVG icons, bundled fonts
     ├── hooks/                 # Glass spotlight, dialog focus, the minute clock
+    ├── glass-dialog/          # The modal glass panel
+    ├── controls/              # Option and switch rows
+    ├── place-picker/          # The device's location or a city search
     ├── loader/                # Spinner and loading pills
     └── debug-menu/            # The F7 scene debug menu and its wiring
 ```

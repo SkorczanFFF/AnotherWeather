@@ -1,11 +1,12 @@
 import type { Sky } from "@yaw/scene/params/sky";
+import { Choice, Toggle } from "@yaw/ui/controls";
+import { GlassDialog } from "@yaw/ui/glass-dialog";
+import { PlacePicker } from "@yaw/ui/place-picker";
 import { formatCountry } from "@yaw/weather/format";
 import type { Place } from "@yaw/weather/types";
 import type React from "react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type Settings, saveSettings } from "../../hooks/useSettings";
-import { GlassDialog } from "../glass-dialog/GlassDialog";
-import { PlacePicker } from "../place-picker/PlacePicker";
 import "./SettingsPanel.scss";
 
 // One label per value, in order; a value added to a setting's type fails the build here until labelled.
@@ -20,71 +21,6 @@ const QUALITY_LABELS: Record<Settings["quality"], string> = {
   medium: "Medium",
   high: "High",
 };
-
-/** One of a few, as native radios: the arrow keys move between them. */
-function Choice<T extends string>({
-  label,
-  hint,
-  value,
-  labels,
-  onChange,
-  wide = false,
-}: {
-  label: string;
-  hint?: string;
-  value: T;
-  labels: Record<T, string>;
-  onChange: (value: T) => void;
-  /** Label above, options across the panel. */
-  wide?: boolean;
-}): React.ReactElement {
-  const name = useId();
-  return (
-    <div className={`settings-row${wide ? " settings-row--wide" : ""}`}>
-      <span className="settings-label" id={`${name}-label`}>
-        {label}
-        {hint && <span className="settings-hint">{hint}</span>}
-      </span>
-      <div className="settings-segments" role="radiogroup" aria-labelledby={`${name}-label`}>
-        {(Object.keys(labels) as T[]).map((option) => (
-          <label key={option}>
-            <input type="radio" name={name} checked={value === option} onChange={() => onChange(option)} />
-            <span>{labels[option]}</span>
-          </label>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Toggle({
-  label,
-  hint,
-  checked,
-  onChange,
-}: {
-  label: string;
-  hint?: string;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-}): React.ReactElement {
-  return (
-    <label className="settings-row">
-      <span className="settings-label">
-        {label}
-        {hint && <span className="settings-hint">{hint}</span>}
-      </span>
-      <input
-        className="settings-switch"
-        type="checkbox"
-        // biome-ignore lint/a11y/useAriaPropsForRole: a native checkbox carries its own checked state
-        role="switch"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-      />
-    </label>
-  );
-}
 
 export function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () => void }): React.ReactElement {
   // Shown at once; storage confirms each value a moment later, in every tab.
@@ -125,8 +61,8 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
   return (
     <GlassDialog label="Settings" heading side="left" onClose={onClose} className="settings-panel">
       <section className="settings-group">
-        <div className="settings-row">
-          <span className="settings-label">
+        <div className="control-row">
+          <span className="control-label">
             Place
             {place && (
               <span className="settings-place">

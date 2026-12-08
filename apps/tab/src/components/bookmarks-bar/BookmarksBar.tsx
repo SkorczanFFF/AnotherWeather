@@ -1,3 +1,4 @@
+import { GlassDialog } from "@yaw/ui/glass-dialog";
 import type React from "react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
@@ -8,7 +9,6 @@ import {
   readBar,
   subscribeBookmarks,
 } from "../../platform/bookmarks";
-import { GlassDialog } from "../glass-dialog/GlassDialog";
 import { ChevronIcon, ChevronsIcon, FolderIcon } from "../icons";
 import "./BookmarksBar.scss";
 

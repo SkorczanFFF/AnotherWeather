@@ -1,7 +1,7 @@
+import { GlassDialog } from "@yaw/ui/glass-dialog";
 import type React from "react";
 import { useRef, useState } from "react";
 import { LENS_IMAGE_FIELD, LENS_UPLOAD_URL, lensByUrl } from "../../platform/google";
-import { GlassDialog } from "../glass-dialog/GlassDialog";
 import { LensIcon } from "../icons";
 
 /** Google Lens as on Chrome's new tab, over the search box: drop or upload an image, or paste its link. */

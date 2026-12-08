@@ -7,7 +7,6 @@ $bookmarks-h: 36px;
 
 // The tab's own fixed layers.
 $z-location-prompt: 100;
-$z-dialog: 100;
 
 // Text or an icon over the scene with no box until hovered (the corners, the bookmarks bar).
 @mixin plain-control($focus-offset: 2px) {
