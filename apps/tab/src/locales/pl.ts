@@ -64,6 +64,7 @@ export const pl: TabText = {
   },
   settings: {
     title: "Ustawienia",
+    tabs: { general: "Ogólne", page: "Strona", scene: "Scena" },
     place: "Miejsce",
     change: "Zmień",
     cancel: "Anuluj",

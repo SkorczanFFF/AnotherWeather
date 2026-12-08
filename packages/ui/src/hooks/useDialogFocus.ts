@@ -4,6 +4,24 @@ import { type RefObject, useEffect, useRef } from "react";
 const FOCUSABLE =
   'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
+/** Tab stops a radio group has one of: its checked radio, else its first enabled one. */
+const isRadioStop = (radio: HTMLInputElement): boolean => {
+  const scope: ParentNode = radio.form ?? (radio.getRootNode() as ParentNode);
+  const group = [
+    ...scope.querySelectorAll<HTMLInputElement>(`input[type="radio"][name="${CSS.escape(radio.name)}"]`),
+  ].filter((r) => r.form === radio.form && !r.disabled);
+  return radio.checked || (!group.some((r) => r.checked) && group[0] === radio);
+};
+
+/** What Tab reaches: nothing inert (a hidden tab's panel), out of the order or a radio its group skips. */
+const focusables = (panel: HTMLElement): HTMLElement[] =>
+  [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+    (el) =>
+      !el.closest("[inert]") &&
+      el.tabIndex >= 0 &&
+      !(el instanceof HTMLInputElement && el.type === "radio" && el.name && !isRadioStop(el)),
+  );
+
 /** Open dialogs, newest last: only the top one handles Tab and Escape. */
 const openDialogs: HTMLElement[] = [];
 
@@ -29,9 +47,7 @@ export function useDialogFocus(
     if (!panel) return;
     trigger.current = document.activeElement as HTMLElement | null;
     openDialogs.push(panel);
-    const frame = requestAnimationFrame(() =>
-      (initialFocus?.current ?? panel.querySelector<HTMLElement>(FOCUSABLE) ?? panel).focus(),
-    );
+    const frame = requestAnimationFrame(() => (initialFocus?.current ?? focusables(panel)[0] ?? panel).focus());
 
     const onKey = (e: KeyboardEvent) => {
       if (openDialogs[openDialogs.length - 1] !== panel) return;
@@ -41,7 +57,7 @@ export function useDialogFocus(
         return;
       }
       if (e.key !== "Tab") return;
-      const focusable = panel.querySelectorAll<HTMLElement>(FOCUSABLE);
+      const focusable = focusables(panel);
       if (focusable.length === 0) {
         e.preventDefault();
         return;

@@ -8,14 +8,38 @@ import { WEATHER_TEXT } from "@yaw/weather/text";
 import type { Place } from "@yaw/weather/types";
 import { UNITS } from "@yaw/weather/units";
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { placeName, type Settings, savePlace, saveSettings } from "../../hooks/useSettings";
 import { useText } from "../../text";
 import "./SettingsPanel.scss";
 
+/** Thematic, in this order; every panel stays laid out, so the dialog keeps the tallest one's height. */
+const TABS = ["general", "page", "scene"] as const;
+type Tab = (typeof TABS)[number];
+
 export function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () => void }): React.ReactElement {
   const lang = useLang();
   const t = useText().settings;
+  const id = useId();
+  const [tab, setTab] = useState<Tab>("general");
+  const tabButtons = useRef<(HTMLButtonElement | null)[]>([]);
+  // Arrows, Home and End move between the tabs and open each (the WAI-ARIA tabs pattern).
+  const onTabKey = (e: React.KeyboardEvent) => {
+    const at = TABS.indexOf(tab);
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: TABS.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const next = (to + TABS.length) % TABS.length;
+    setTab(TABS[next]);
+    tabButtons.current[next]?.focus();
+  };
+  const panel = (name: Tab) => ({
+    id: `${id}-${name}-panel`,
+    role: "tabpanel",
+    "aria-labelledby": `${id}-${name}`,
+    className: "settings-group",
+    inert: tab !== name,
+  });
   // A unit symbol, then the speed unit as the language writes it.
   const unitsLabels: Record<Settings["units"], string> = {
     metric: `${UNITS.metric.tempSymbol}, ${WEATHER_TEXT[lang].speed.metric}`,
@@ -58,94 +82,122 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
   const place = settings.location;
   return (
     <GlassDialog label={t.title} heading side="left" onClose={onClose} className="settings-panel">
-      <section className="settings-group">
-        <div className="control-row">
-          <span className="control-label">
-            {t.place}
-            {place && (
-              <span className="settings-place">
-                {placeName(place, lang)}
-                {place.countryCode && <span>, {formatCountry(place.countryCode, lang)}</span>}
-              </span>
-            )}
-          </span>
+      <div
+        className="settings-tabs"
+        role="tablist"
+        aria-label={t.title}
+        style={{ "--tab": TABS.indexOf(tab), "--tabs": TABS.length } as React.CSSProperties}
+        onKeyDown={onTabKey}
+      >
+        {TABS.map((name, i) => (
           <button
-            ref={changeButton}
-            type="button"
-            className="settings-text-button"
-            aria-expanded={changingPlace}
-            onClick={() => setChangingPlace((open) => !open)}
-          >
-            {changingPlace ? t.cancel : t.change}
-          </button>
-        </div>
-        {changingPlace && (
-          // biome-ignore lint/a11y/noStaticElementInteractions: catches Escape from the picker, so it cancels the place change and useDialogFocus never hears it
-          <div
-            onKeyDown={(e) => {
-              if (e.key !== "Escape") return;
-              e.stopPropagation();
-              closePicker();
+            key={name}
+            ref={(el) => {
+              tabButtons.current[i] = el;
             }}
+            type="button"
+            role="tab"
+            id={`${id}-${name}`}
+            aria-selected={tab === name}
+            aria-controls={`${id}-${name}-panel`}
+            tabIndex={tab === name ? 0 : -1}
+            onClick={() => setTab(name)}
           >
-            <PlacePicker onPick={pickPlace} inputRef={placeInput} />
+            {t.tabs[name]}
+          </button>
+        ))}
+      </div>
+
+      <div className="settings-panels">
+        <section {...panel("general")}>
+          <div className="control-row">
+            <span className="control-label">
+              {t.place}
+              {place && (
+                <span className="settings-place">
+                  {placeName(place, lang)}
+                  {place.countryCode && <span>, {formatCountry(place.countryCode, lang)}</span>}
+                </span>
+              )}
+            </span>
+            <button
+              ref={changeButton}
+              type="button"
+              className="settings-text-button"
+              aria-expanded={changingPlace}
+              onClick={() => setChangingPlace((open) => !open)}
+            >
+              {changingPlace ? t.cancel : t.change}
+            </button>
           </div>
-        )}
-        <Choice label={t.units} value={shown.units} labels={unitsLabels} onChange={(units) => save({ units })} />
-      </section>
+          {changingPlace && (
+            // biome-ignore lint/a11y/noStaticElementInteractions: catches Escape from the picker, so it cancels the place change and useDialogFocus never hears it
+            <div
+              onKeyDown={(e) => {
+                if (e.key !== "Escape") return;
+                e.stopPropagation();
+                closePicker();
+              }}
+            >
+              <PlacePicker onPick={pickPlace} inputRef={placeInput} />
+            </div>
+          )}
+          <Choice label={t.units} value={shown.units} labels={unitsLabels} onChange={(units) => save({ units })} />
+          <Select
+            label={t.language}
+            value={shown.lang}
+            labels={{ auto: t.languageAuto, ...LANG_NAMES }}
+            onChange={(next) => save({ lang: next })}
+          />
+          <Choice
+            label={t.time}
+            value={shown.timeFormat}
+            labels={t.timeFormats}
+            onChange={(timeFormat) => save({ timeFormat })}
+          />
+        </section>
 
-      <section className="settings-group">
-        <Select
-          label={t.language}
-          value={shown.lang}
-          labels={{ auto: t.languageAuto, ...LANG_NAMES }}
-          onChange={(next) => save({ lang: next })}
-        />
-        <Choice
-          label={t.time}
-          value={shown.timeFormat}
-          labels={t.timeFormats}
-          onChange={(timeFormat) => save({ timeFormat })}
-        />
-        <Toggle label={t.clock} checked={shown.clock} onChange={(clock) => save({ clock })} />
-        <Toggle
-          label={t.googleLinks}
-          hint={t.googleLinksHint}
-          checked={shown.googleLinks}
-          onChange={(googleLinks) => save({ googleLinks })}
-        />
-        <Toggle
-          label={t.bookmarksBar}
-          hint={t.bookmarksBarHint}
-          checked={shown.bookmarksBar}
-          onChange={(bookmarksBar) => save({ bookmarksBar })}
-        />
-      </section>
+        <section {...panel("page")}>
+          <Toggle label={t.clock} checked={shown.clock} onChange={(clock) => save({ clock })} />
+          <Toggle
+            label={t.googleLinks}
+            hint={t.googleLinksHint}
+            checked={shown.googleLinks}
+            onChange={(googleLinks) => save({ googleLinks })}
+          />
+          <Toggle
+            label={t.bookmarksBar}
+            hint={t.bookmarksBarHint}
+            checked={shown.bookmarksBar}
+            onChange={(bookmarksBar) => save({ bookmarksBar })}
+          />
+        </section>
 
-      <section className="settings-group">
-        <Choice
-          label={t.sky}
-          hint={t.skyHint}
-          value={shown.sky}
-          labels={t.skies}
-          onChange={(sky) => save({ sky })}
-          wide
-        />
-        <Choice
-          label={t.quality}
-          hint={t.qualityHint}
-          value={shown.quality}
-          labels={t.qualities}
-          onChange={(quality) => save({ quality })}
-          wide
-        />
-        <Toggle
-          label={t.parallax}
-          hint={t.parallaxHint}
-          checked={shown.parallax}
-          onChange={(parallax) => save({ parallax })}
-        />
-      </section>
+        <section {...panel("scene")}>
+          <Choice
+            label={t.sky}
+            hint={t.skyHint}
+            value={shown.sky}
+            labels={t.skies}
+            onChange={(sky) => save({ sky })}
+            wide
+          />
+          <Choice
+            label={t.quality}
+            hint={t.qualityHint}
+            value={shown.quality}
+            labels={t.qualities}
+            onChange={(quality) => save({ quality })}
+            wide
+          />
+          <Toggle
+            label={t.parallax}
+            hint={t.parallaxHint}
+            checked={shown.parallax}
+            onChange={(parallax) => save({ parallax })}
+          />
+        </section>
+      </div>
 
       {failed && (
         <p className="settings-error" role="status">

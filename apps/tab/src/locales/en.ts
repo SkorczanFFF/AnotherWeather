@@ -72,6 +72,7 @@ export const en = {
   },
   settings: {
     title: "Settings",
+    tabs: { general: "General", page: "Page", scene: "Scene" },
     place: "Place",
     change: "Change",
     cancel: "Cancel",
