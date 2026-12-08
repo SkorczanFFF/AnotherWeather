@@ -1,11 +1,11 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
 import { Sparkles } from "@react-three/drei";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import type { Material, Points } from "three";
-import type { SceneParams } from "../../weather/sceneParams";
 import { hasDiamondDust } from "../../weather/frost";
-import { halfWidthAt, type ViewFrame } from "../core/viewVolume";
+import type { SceneParams } from "../../weather/sceneParams";
 import { RENDER_ORDER } from "../core/constants";
 import { DIAMOND_DUST } from "../core/palette";
+import { halfWidthAt, type ViewFrame } from "../core/viewVolume";
 
 interface DiamondDustProps {
   params: SceneParams;

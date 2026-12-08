@@ -8,12 +8,16 @@
   column-gap: 18px;
   padding: 0 6px 18px;
 
-  p { margin: 0; }
+  p {
+    margin: 0;
+  }
 
   @include below($bp-tablet) {
     grid-template-columns: auto minmax(0, 1fr);
 
-    .now-clock { display: none; }
+    .now-clock {
+      display: none;
+    }
   }
 }
 

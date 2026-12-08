@@ -1,6 +1,6 @@
-import React from "react";
 import { formatSpeed, formatTemperature, formatUv, toCardinal } from "@yaw/scene/utils/format";
 import type { Units, WeatherData } from "@yaw/scene/weather/types";
+import React from "react";
 import { CLOUD_PATH, LineIcon } from "../../icons";
 
 const uvLabel = (uv?: number): string => {
@@ -30,7 +30,13 @@ function stats(weather: WeatherData, units: Units): Stat[] {
   return [
     {
       label: "Wind",
-      icon: <><path d="M3 8h10a3 3 0 1 0-3-3" /><path d="M3 12h15a3 3 0 1 1-3 3" /><path d="M3 16h8" /></>,
+      icon: (
+        <>
+          <path d="M3 8h10a3 3 0 1 0-3-3" />
+          <path d="M3 12h15a3 3 0 1 1-3 3" />
+          <path d="M3 16h8" />
+        </>
+      ),
       value: formatSpeed(weather.speed, units),
       unit: ` ${toCardinal(weather.wind_direction) || "—"}`,
     },
@@ -42,7 +48,12 @@ function stats(weather: WeatherData, units: Units): Stat[] {
     },
     {
       label: "Pressure",
-      icon: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+      icon: (
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </>
+      ),
       value: `${weather.pressure.toFixed()}`,
       unit: " hPa",
     },
@@ -59,7 +70,12 @@ function stats(weather: WeatherData, units: Units): Stat[] {
     },
     {
       label: "Visibility",
-      icon: <><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></>,
+      icon: (
+        <>
+          <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+        </>
+      ),
       value: visibilityKm(weather.visibility),
       unit: " km",
     },
@@ -71,13 +87,27 @@ function stats(weather: WeatherData, units: Units): Stat[] {
     },
     {
       label: "Precip.",
-      icon: <><path d="M6 14a6 6 0 0 1 12 0" /><path d="M12 18v3" /><path d="M8 19l-1 2" /><path d="M16 19l1 2" /></>,
+      icon: (
+        <>
+          <path d="M6 14a6 6 0 0 1 12 0" />
+          <path d="M12 18v3" />
+          <path d="M8 19l-1 2" />
+          <path d="M16 19l1 2" />
+        </>
+      ),
       value: weather.precipitation != null ? weather.precipitation.toFixed(1) : "0.0",
       unit: " mm",
     },
     {
       label: "Dew point",
-      icon: <><path d="M4 14h16" /><path d="M7 14a5 5 0 0 1 10 0" /><path d="M12 4v4" /><path d="m9 6 3-3 3 3" /></>,
+      icon: (
+        <>
+          <path d="M4 14h16" />
+          <path d="M7 14a5 5 0 0 1 10 0" />
+          <path d="M12 4v4" />
+          <path d="m9 6 3-3 3 3" />
+        </>
+      ),
       value: weather.dew_point != null ? formatTemperature(weather.dew_point, units) : "—",
     },
   ];

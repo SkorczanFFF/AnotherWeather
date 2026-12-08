@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { BackSide, Color, type Mesh, MathUtils, ShaderMaterial } from "three";
-import { useSceneSignals } from "../core/sceneSignals";
-import { SKY_GRADE_FRAG, SKY_GRADE_VERT } from "../shaders/skyGrade.glsl";
+import { useEffect, useMemo, useRef } from "react";
+import { BackSide, Color, MathUtils, type Mesh, ShaderMaterial } from "three";
 import { RENDER_ORDER } from "../core/constants";
 import { SKY_NIGHT_HORIZON, SKY_NIGHT_ZENITH } from "../core/palette";
+import { useSceneSignals } from "../core/sceneSignals";
+import { SKY_GRADE_FRAG, SKY_GRADE_VERT } from "../shaders/skyGrade.glsl";
 
 /** One-draw sky overlay over drei <Sky> (see shaders/skyGrade.glsl.ts). */
 export function SkyGrade() {

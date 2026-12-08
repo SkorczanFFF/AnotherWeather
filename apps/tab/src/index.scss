@@ -59,12 +59,16 @@
 
 @include below($bp-tablet) {
   // Every glass card re-blurs the live canvas each frame; keep it cheaper on phones.
-  :root { --glass-blur: 12px; }
+  :root {
+    --glass-blur: 12px;
+  }
 }
 
 *,
 *::before,
-*::after { box-sizing: border-box; }
+*::after {
+  box-sizing: border-box;
+}
 
 html,
 body {
@@ -97,7 +101,6 @@ body {
     inset: 0;
     z-index: 0;
   }
-
 }
 
 // Read out, not shown.
@@ -188,7 +191,12 @@ body {
     color: var(--fg-faint);
     text-decoration: none;
 
-    &:hover { color: var(--fg-mute); }
-    &:focus-visible { outline: 1px solid var(--fg-dim); outline-offset: 2px; }
+    &:hover {
+      color: var(--fg-mute);
+    }
+    &:focus-visible {
+      outline: 1px solid var(--fg-dim);
+      outline-offset: 2px;
+    }
   }
 }

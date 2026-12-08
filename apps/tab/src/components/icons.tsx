@@ -1,5 +1,5 @@
+import { type CodeInfo, codeInfo, type Intensity } from "@yaw/scene/weather/codes";
 import React, { useId } from "react";
-import { codeInfo, type CodeInfo, type Intensity } from "@yaw/scene/weather/codes";
 
 interface LineIconProps {
   strokeWidth?: number;
@@ -109,8 +109,7 @@ interface CloudPlace {
 }
 
 const r2 = (v: number) => Math.round(v * 100) / 100;
-const cloudTransform = ({ cx, by, s }: CloudPlace) =>
-  `translate(${r2(cx - 12 * s)} ${r2(by - 18 * s)}) scale(${s})`;
+const cloudTransform = ({ cx, by, s }: CloudPlace) => `translate(${r2(cx - 12 * s)} ${r2(by - 18 * s)}) scale(${s})`;
 
 // Scaled shapes divide the stroke by their scale, so every line keeps the
 // icon's stroke width (non-scaling-stroke would pin it to screen pixels).
@@ -164,16 +163,9 @@ const Marks = ({ marks, dx = 0, strokeWidth }: { marks: Mark[]; dx?: number; str
         case "drop":
           return <path key={i} d={`M${r2(x + 0.6)} 18l-1.2 3.2`} />;
         case "dot":
-          return (
-            <path key={i} d={`M${x} ${i % 2 ? 21.6 : 18.6}v.01`} strokeWidth={strokeWidth * 1.5} />
-          );
+          return <path key={i} d={`M${x} ${i % 2 ? 21.6 : 18.6}v.01`} strokeWidth={strokeWidth * 1.5} />;
         case "flake":
-          return (
-            <path
-              key={i}
-              d={flake(x, i % 2 ? 21.4 : 19)}
-            />
-          );
+          return <path key={i} d={flake(x, i % 2 ? 21.4 : 19)} />;
       }
       return null;
     })}
@@ -182,8 +174,7 @@ const Marks = ({ marks, dx = 0, strokeWidth }: { marks: Mark[]; dx?: number; str
 
 const LEVEL: Record<Intensity, number> = { light: 1, moderate: 2, heavy: 3 };
 
-const repeat = (n: number, cycle: Mark[]): Mark[] =>
-  Array.from({ length: n }, (_, i) => cycle[i % cycle.length]);
+const repeat = (n: number, cycle: Mark[]): Mark[] => Array.from({ length: n }, (_, i) => cycle[i % cycle.length]);
 
 /** Falling marks for a precipitation code (null when it isn't one); count follows the intensity. */
 function precipMarks({ kind, intensity, freezing, grains }: CodeInfo): Mark[] | null {
@@ -255,17 +246,20 @@ export const WeatherIcon = ({
   } else if (c === 2) {
     body = occluded(celestial(15, 8.5, 3.2), { cx: 11, by: 20, s: 0.85 });
   } else if (c === 3) {
-    body = occluded(<Cloud place={{ cx: 15, by: 13, s: 0.6 }} sw={strokeWidth} />, { cx: 10.5, by: 20, s: 0.85 }, false);
+    body = occluded(
+      <Cloud place={{ cx: 15, by: 13, s: 0.6 }} sw={strokeWidth} />,
+      { cx: 10.5, by: 20, s: 0.85 },
+      false,
+    );
   } else if (info.kind === "fog") {
-    body =
-      !info.rime ? (
-        <path d="M3 8h13M5 12h15M3 16h11M16 16h5" />
-      ) : (
-        <>
-          <path d="M3 8h10M5 12h15M3 16h11M16 16h5" />
-          <path d={flake(19, 6.4)} />
-        </>
-      );
+    body = !info.rime ? (
+      <path d="M3 8h13M5 12h15M3 16h11M16 16h5" />
+    ) : (
+      <>
+        <path d="M3 8h10M5 12h15M3 16h11M16 16h5" />
+        <path d={flake(19, 6.4)} />
+      </>
+    );
   } else if (info.kind === "thunder") {
     // Hailstones beside the bolt: two with slight hail, three with heavy.
     body = (

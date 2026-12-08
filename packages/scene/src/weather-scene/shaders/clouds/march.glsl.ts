@@ -15,8 +15,8 @@
 // Cloud output is premultiplied: rgb = in-scattered radiance (pre-tonemap,
 // "sky units"), a = 1 − transmittance.
 
-import { EARTH_RADIUS_M } from "../../core/worldFrame";
 import { CLOUD_LIGHTNING } from "../../core/palette";
+import { EARTH_RADIUS_M } from "../../core/worldFrame";
 import { CIRRUS_ALPHA, FBM_WEIGHTS, glslColor, IGN, NOISE_RANK, REMAP } from "../chunks.glsl";
 import { BLOCK_OFFSET, VIEW_RAY } from "./common.glsl";
 import { CLOUD_DENSITY } from "./density.glsl";

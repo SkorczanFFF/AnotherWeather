@@ -1,22 +1,14 @@
-import { useEffect, useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
-import {
-  AdditiveBlending,
-  type Mesh,
-  MathUtils,
-  ShaderMaterial,
-  SRGBColorSpace,
-  Vector2,
-  Vector3,
-} from "three";
+import { useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
+import { AdditiveBlending, MathUtils, type Mesh, ShaderMaterial, SRGBColorSpace, Vector2, Vector3 } from "three";
 import moonMap from "../assets/moon.jpg";
-import { useSceneSignals } from "../core/sceneSignals";
-import { MOON_FRAG } from "../shaders/moon.glsl";
-import { BILLBOARD_VERT } from "../shaders/chunks.glsl";
 import { placeBillboard } from "../core/celestial";
 import { CELESTIAL_DISTANCE, RENDER_ORDER } from "../core/constants";
 import { MOON_DISC } from "../core/palette";
+import { useSceneSignals } from "../core/sceneSignals";
+import { BILLBOARD_VERT } from "../shaders/chunks.glsl";
+import { MOON_FRAG } from "../shaders/moon.glsl";
 
 /** Drawn ~4× the real 0.5° so it reads at phone sizes. */
 const ANGULAR_DIAMETER = MathUtils.degToRad(2.2);
@@ -27,10 +19,7 @@ export function Moon() {
   const s = useSceneSignals();
   const ref = useRef<Mesh>(null);
   const map = useTexture(moonMap);
-  const scratch = useMemo(
-    () => ({ sun: new Vector3(), moon: new Vector3(), dir2d: new Vector2() }),
-    [],
-  );
+  const scratch = useMemo(() => ({ sun: new Vector3(), moon: new Vector3(), dir2d: new Vector2() }), []);
 
   const material = useMemo(() => {
     map.colorSpace = SRGBColorSpace;
@@ -59,14 +48,8 @@ export function Moon() {
     const above = s.moonDisc;
     // Low over the horizon a daytime moon is lost in the haze altogether.
     const dayVisibility =
-      0.45 *
-      MathUtils.smoothstep(s.moonFraction, 0.05, 0.35) *
-      MathUtils.smoothstep(s.moonAltDeg, 2, 12);
-    const opacity =
-      above *
-      MathUtils.lerp(dayVisibility, 1, s.night) *
-      (1 - s.overcast) *
-      (1 - s.haze * 0.85);
+      0.45 * MathUtils.smoothstep(s.moonFraction, 0.05, 0.35) * MathUtils.smoothstep(s.moonAltDeg, 2, 12);
+    const opacity = above * MathUtils.lerp(dayVisibility, 1, s.night) * (1 - s.overcast) * (1 - s.haze * 0.85);
     mesh.visible = opacity > 0.01;
     if (!mesh.visible) return;
 

@@ -25,12 +25,7 @@ function hash2D(ix: number, iy: number, period: number, seed: number): number {
   return h / 4294967296;
 }
 
-function valueNoise(
-  x: number,
-  y: number,
-  period: number,
-  seed: number,
-): number {
+function valueNoise(x: number, y: number, period: number, seed: number): number {
   const xi = Math.floor(x);
   const yi = Math.floor(y);
   const xf = x - xi;
@@ -74,13 +69,7 @@ export function getCloudNoiseTexture(): DataTexture {
       data[y * TEX_SIZE + x] = MathUtils.clamp(Math.floor(v * 255), 0, 255);
     }
   }
-  const tex = new DataTexture(
-    data,
-    TEX_SIZE,
-    TEX_SIZE,
-    RedFormat,
-    UnsignedByteType,
-  );
+  const tex = new DataTexture(data, TEX_SIZE, TEX_SIZE, RedFormat, UnsignedByteType);
   tex.wrapS = RepeatWrapping;
   tex.wrapT = RepeatWrapping;
   tex.magFilter = LinearFilter;

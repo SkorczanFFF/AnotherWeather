@@ -1,13 +1,6 @@
-import type { EmissionState, EmitterShape, Particle, ShapeJSON } from "three.quarks";
 import type { Vector3 } from "three";
-import {
-  bottomAt,
-  halfWidthAt,
-  type PrecipVolume,
-  sampleDistance,
-  topAt,
-  type ViewFrame,
-} from "../../core/viewVolume";
+import type { EmissionState, EmitterShape, Particle, ShapeJSON } from "three.quarks";
+import { bottomAt, halfWidthAt, type PrecipVolume, sampleDistance, topAt, type ViewFrame } from "../../core/viewVolume";
 
 interface ViewVolumeEmitterOptions {
   frame: ViewFrame;

@@ -69,21 +69,13 @@ export function relativeAzimuth(azimuth: number, facing: Facing): number {
 }
 
 /** Unit vector for a relative azimuth + altitude (radians). */
-export function directionFromRelative(
-  relAz: number,
-  alt: number,
-  target = new Vector3(),
-): Vector3 {
+export function directionFromRelative(relAz: number, alt: number, target = new Vector3()): Vector3 {
   const c = Math.cos(alt);
   return target.set(Math.sin(relAz) * c, Math.sin(alt), -Math.cos(relAz) * c);
 }
 
 /** Compass bearing (degrees, 0 = N, clockwise) → horizontal world unit vector pointing that way. */
-function compassToWorld(
-  bearingDeg: number,
-  facing: Facing,
-  target = new Vector3(),
-): Vector3 {
+function compassToWorld(bearingDeg: number, facing: Facing, target = new Vector3()): Vector3 {
   const azimuth = MathUtils.degToRad(bearingDeg) - Math.PI;
   return directionFromRelative(relativeAzimuth(azimuth, facing), 0, target);
 }
@@ -92,11 +84,6 @@ function compassToWorld(
  * Wind velocity in world space (m/s, y = 0). `fromDeg` is where the wind
  * blows FROM, so the air moves the opposite way.
  */
-export function windVelocity(
-  fromDeg: number,
-  speedMs: number,
-  facing: Facing,
-  target = new Vector3(),
-): Vector3 {
+export function windVelocity(fromDeg: number, speedMs: number, facing: Facing, target = new Vector3()): Vector3 {
   return compassToWorld(fromDeg, facing, target).multiplyScalar(-speedMs);
 }

@@ -1,14 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { type Data3DTexture, MathUtils, Matrix4, type Mesh, Vector2, Vector3, type Vector4 } from "three";
 import type { SceneParams } from "../../../weather/sceneParams";
+import { MAX_DT, RENDER_ORDER } from "../../core/constants";
 import type { VolumetricBudget } from "../../core/quality";
 import { NO_CLOUD_COVER, useSceneSignals } from "../../core/sceneSignals";
 import { CAMERA_ALTITUDE_M, CLOUD_TIMELAPSE, METRES_PER_UNIT } from "../../core/worldFrame";
-import { MAX_DT, RENDER_ORDER } from "../../core/constants";
-import { getCloudNoise3D } from "./cloudNoise3D";
+import { COVER_FADE_IN } from "../../shaders/clouds/density.glsl";
+import { LAYER_MIN } from "../../shaders/clouds/layers.glsl";
 import { highDrift, lowDrift } from "./cloudDrift";
 import { cloudLighting, createCloudLight } from "./cloudLighting";
+import { getCloudNoise3D } from "./cloudNoise3D";
 import {
   createCloudTargets,
   createCompositeMaterial,
@@ -19,9 +21,7 @@ import {
   setShellUniforms,
 } from "./cloudPasses";
 import { drawRays } from "./godRays";
-import { SHELL_KEYS, shellTargets, type ShellTargets, withDerived } from "./shellTargets";
-import { COVER_FADE_IN } from "../../shaders/clouds/density.glsl";
-import { LAYER_MIN } from "../../shaders/clouds/layers.glsl";
+import { SHELL_KEYS, type ShellTargets, shellTargets, withDerived } from "./shellTargets";
 
 /** Shell fields eased between weathers (1/s): ~95 % of the way in a second. */
 const SHELL_EASE = 3;
@@ -133,10 +133,7 @@ export function VolumetricClouds({ params, budget }: VolumetricCloudsProps) {
     (u.uFullSize.value as Vector2).set(write.width, write.height);
     (u.uInvProj.value as Matrix4).copy(camera.projectionMatrixInverse);
     (u.uCamWorld.value as Matrix4).copy(camera.matrixWorld);
-    (u.uCamPos.value as Vector3)
-      .copy(camera.position)
-      .multiplyScalar(METRES_PER_UNIT)
-      .add(EYE_OFFSET);
+    (u.uCamPos.value as Vector3).copy(camera.position).multiplyScalar(METRES_PER_UNIT).add(EYE_OFFSET);
 
     setShellUniforms(march, sh);
     u.uSteps.value = budget.steps;
@@ -161,10 +158,7 @@ export function VolumetricClouds({ params, budget }: VolumetricCloudsProps) {
     u.uHazeDist.value = light.hazeDist;
 
     u.uFlash.value = s.flash;
-    (u.uFlashPos.value as Vector3)
-      .copy(s.flashPosition)
-      .multiplyScalar(METRES_PER_UNIT)
-      .add(EYE_OFFSET);
+    (u.uFlashPos.value as Vector3).copy(s.flashPosition).multiplyScalar(METRES_PER_UNIT).add(EYE_OFFSET);
 
     // Resolve: last frame's history (ping-pong) + this frame's march.
     const r = resolve.material.uniforms;

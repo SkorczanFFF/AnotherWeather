@@ -1,9 +1,9 @@
-import React, { useMemo, useRef } from "react";
-import type { SceneParams } from "@yaw/scene/weather/sceneParams";
 import type { SceneOverrides } from "@yaw/scene/weather/overrides";
+import type { SceneParams } from "@yaw/scene/weather/sceneParams";
 import { WEATHER_PRESETS } from "@yaw/scene/weather/scenePresets";
-import { CloseIcon, LineIcon } from "../icons";
+import React, { useMemo, useRef } from "react";
 import { useDialogFocus } from "../../hooks/useDialogFocus";
+import { CloseIcon, LineIcon } from "../icons";
 import { DebugContext, type DebugState } from "./helpers";
 import {
   AtmosphereSection,
@@ -87,13 +87,26 @@ export const DebugMenu: React.FC<DebugMenuProps> = ({
         <div className="debug-menu-header">
           <h2>Debug panel</h2>
           <div className="debug-menu-header-actions">
-            <button type="button" className="debug-menu-icon-btn" onClick={() => onOverridesChange(null)} title="Reset all to auto" aria-label="Reset all to auto">
+            <button
+              type="button"
+              className="debug-menu-icon-btn"
+              onClick={() => onOverridesChange(null)}
+              title="Reset all to auto"
+              aria-label="Reset all to auto"
+            >
               <LineIcon strokeWidth={2}>
                 <path d="M4 12a8 8 0 1 0 2.3-5.6" />
                 <path d="M4 4v4h4" />
               </LineIcon>
             </button>
-            <button ref={closeRef} type="button" className="debug-menu-icon-btn" onClick={onClose} title="Close" aria-label="Close debug menu">
+            <button
+              ref={closeRef}
+              type="button"
+              className="debug-menu-icon-btn"
+              onClick={onClose}
+              title="Close"
+              aria-label="Close debug menu"
+            >
               <CloseIcon />
             </button>
           </div>

@@ -101,5 +101,7 @@
 }
 
 @include below($bp-tablet) {
-  .hourly .chart { height: 120px; }
+  .hourly .chart {
+    height: 120px;
+  }
 }

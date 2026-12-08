@@ -45,7 +45,10 @@ export const LensDialog = ({ anchor, onClose }: { anchor: DOMRect; onClose: () =
 
   /** A file is uploaded; an image dragged from a web page comes as its link. */
   const drop = (data: DataTransfer) => {
-    const link = data.getData("text/uri-list").split("\n").find((line) => line && !line.startsWith("#"));
+    const link = data
+      .getData("text/uri-list")
+      .split("\n")
+      .find((line) => line && !line.startsWith("#"));
     if (!data.files.length && link) window.location.assign(lensByUrl(link.trim()));
     else send(data.files);
   };

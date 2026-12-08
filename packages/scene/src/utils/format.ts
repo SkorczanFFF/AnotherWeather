@@ -64,15 +64,28 @@ export const formatCountry = (code: string): string => {
   }
 };
 
-export const formatSpeed = (value: number, units: Units): string =>
-  `${value.toFixed()} ${UNITS[units].speedLabel}`;
+export const formatSpeed = (value: number, units: Units): string => `${value.toFixed()} ${UNITS[units].speedLabel}`;
 
 /** UV index to one decimal; "—" when unknown. */
 export const formatUv = (uv?: number): string => (uv != null ? uv.toFixed(1) : "—");
 
 const CARDINALS = [
-  "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
-  "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
+  "N",
+  "NNE",
+  "NE",
+  "ENE",
+  "E",
+  "ESE",
+  "SE",
+  "SSE",
+  "S",
+  "SSW",
+  "SW",
+  "WSW",
+  "W",
+  "WNW",
+  "NW",
+  "NNW",
 ] as const;
 
 /** Degree bearing → 16-point compass label. `undefined`/`NaN` yields `""`. */

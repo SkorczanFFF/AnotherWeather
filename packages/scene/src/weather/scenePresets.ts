@@ -3,8 +3,8 @@
  * draws, each with what it should show (the button's tooltip in the menu).
  */
 
-import type { SceneOverrides } from "./overrides";
 import { CLEAR_VISIBILITY_M } from "./fog";
+import type { SceneOverrides } from "./overrides";
 
 /**
  * Every weather-describing override key; presets pin all of them so live data
@@ -12,9 +12,7 @@ import { CLEAR_VISIBILITY_M } from "./fog";
  * "auto": with the clouds pinned it is estimated from thickness and
  * precipitation instead of the live radiation.
  */
-const CALM: Required<
-  Omit<SceneOverrides, "hour" | "date" | "opticalDepth" | "parallax" | "quality">
-> = {
+const CALM: Required<Omit<SceneOverrides, "hour" | "date" | "opticalDepth" | "parallax" | "quality">> = {
   cloudLow: 0,
   cloudMid: 0,
   cloudHigh: 0,
@@ -46,12 +44,12 @@ interface WeatherPreset {
   overrides: SceneOverrides;
 }
 
-const preset = (
-  id: string,
-  label: string,
-  note: string,
-  o: Partial<typeof CALM>,
-): WeatherPreset => ({ id, label, note, overrides: { ...CALM, ...o } });
+const preset = (id: string, label: string, note: string, o: Partial<typeof CALM>): WeatherPreset => ({
+  id,
+  label,
+  note,
+  overrides: { ...CALM, ...o },
+});
 
 // biome-ignore format: the weather catalogue, one preset per row
 export const WEATHER_PRESETS: WeatherPreset[] = [

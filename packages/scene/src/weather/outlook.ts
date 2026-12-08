@@ -1,6 +1,6 @@
 /** What changes next: precipitation starting or stopping in the coming hours. */
 
-import { codeInfo, type CodeInfo } from "./codes";
+import { type CodeInfo, codeInfo } from "./codes";
 import type { HourlyForecast } from "./types";
 
 export type WetKind = "drizzle" | "rain" | "snow" | "thunder";

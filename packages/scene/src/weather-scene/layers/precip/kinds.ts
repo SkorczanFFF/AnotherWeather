@@ -3,8 +3,8 @@
 
 import type { Texture } from "three";
 import { RenderMode } from "three.quarks";
-import type { SceneParams } from "../../../weather/sceneParams";
 import { clamp01 } from "../../../utils/math";
+import type { SceneParams } from "../../../weather/sceneParams";
 import type { QualityBudget } from "../../core/quality";
 import type { PrecipVolume, ViewFrame } from "../../core/viewVolume";
 import { getDotTexture, getSnowAtlas, SNOW_TILES } from "./textures";

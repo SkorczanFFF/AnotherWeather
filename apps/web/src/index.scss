@@ -62,12 +62,16 @@
 
 @include below($bp-tablet) {
   // Every glass card re-blurs the live canvas each frame; keep it cheaper on phones.
-  :root { --glass-blur: 12px; }
+  :root {
+    --glass-blur: 12px;
+  }
 }
 
 *,
 *::before,
-*::after { box-sizing: border-box; }
+*::after {
+  box-sizing: border-box;
+}
 
 html,
 body {
@@ -75,7 +79,9 @@ body {
   padding: 0;
 }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   min-height: 100vh;
@@ -96,7 +102,6 @@ body {
     inset: 0;
     z-index: 0;
   }
-
 }
 
 .shell {
@@ -215,9 +220,15 @@ body {
     color: var(--fg-dim);
     text-decoration: none;
     letter-spacing: 0.06em;
-    transition: color 0.2s, --glass-lift 0.2s, $glass-glow-transition;
+    transition:
+      color 0.2s,
+      --glass-lift 0.2s,
+      $glass-glow-transition;
 
-    svg { width: 14px; height: 14px; }
+    svg {
+      width: 14px;
+      height: 14px;
+    }
 
     &:hover {
       color: var(--fg);
@@ -228,22 +239,38 @@ body {
   .attrib {
     display: flex;
     gap: 14px;
-    span { color: var(--fg-mute); }
+    span {
+      color: var(--fg-mute);
+    }
   }
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .stack > * {
   animation: rise 0.6s $ease-out backwards;
 }
-.stack > *:nth-child(1) { animation-delay: 0.05s; }
-.stack > *:nth-child(2) { animation-delay: 0.15s; }
-.stack > *:nth-child(3) { animation-delay: 0.22s; }
-.stack > *:nth-child(4) { animation-delay: 0.30s; }
+.stack > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.stack > *:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.stack > *:nth-child(3) {
+  animation-delay: 0.22s;
+}
+.stack > *:nth-child(4) {
+  animation-delay: 0.3s;
+}
 
 @include below($bp-tablet) {
   .footer {
@@ -253,14 +280,20 @@ body {
       text-align: center;
       gap: 8px;
     }
-    .attrib { flex-wrap: wrap; justify-content: center; }
+    .attrib {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stack > * { animation: none; }
+  .stack > * {
+    animation: none;
+  }
   .stack .hero > *,
   .stack .hourly > *,
-  .stack .forecast .day > * { transition: none; }
+  .stack .forecast .day > * {
+    transition: none;
+  }
 }
-

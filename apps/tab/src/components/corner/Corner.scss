@@ -16,7 +16,9 @@
 .corner-button {
   border-radius: 999px;
   color: var(--fg-dim);
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
 
   &:hover {
     color: var(--fg);
@@ -51,7 +53,9 @@
     height: 22px;
   }
 
-  &[aria-expanded="true"] { color: var(--fg); }
+  &[aria-expanded="true"] {
+    color: var(--fg);
+  }
 }
 
 // Chrome's gear, alone in the top-left corner, coloured as the links on the right.
@@ -87,7 +91,9 @@
     text-decoration: none;
     transition: background 0.2s;
 
-    &:hover { background: var(--fill-hover); }
+    &:hover {
+      background: var(--fill-hover);
+    }
 
     &:focus-visible {
       outline: 2px solid var(--fg-dim);

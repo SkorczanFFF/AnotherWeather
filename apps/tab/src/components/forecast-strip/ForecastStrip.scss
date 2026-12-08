@@ -19,9 +19,14 @@
     color: var(--fg-mute);
     font: 500 13px var(--font-sans);
     cursor: pointer;
-    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background 0.2s;
 
-    &:hover { color: var(--fg); }
+    &:hover {
+      color: var(--fg);
+    }
 
     &[aria-pressed="true"] {
       color: var(--fg);
@@ -54,14 +59,18 @@
     color: var(--fg-dim);
   }
 
-  .is-first { color: var(--fg); }
+  .is-first {
+    color: var(--fg);
+  }
 }
 
 .strip-label {
   @include mono-label(11px, 0.02em, false);
   color: var(--fg-mute);
 
-  .is-first & { color: var(--fg); }
+  .is-first & {
+    color: var(--fg);
+  }
 }
 
 .strip-icon {

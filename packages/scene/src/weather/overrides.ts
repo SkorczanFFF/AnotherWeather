@@ -2,11 +2,11 @@
 
 import { DateTime } from "luxon";
 import { clamp, clamp01 } from "../utils/math";
+import type { QualityTier } from "../weather-scene/core/quality";
 import { dewPointFromHumidity, physicsFor } from "./cloudPhysics";
 import { RIME_VISIBILITY_M } from "./fog";
 import { finalizePrecip, type PrecipState } from "./precip";
 import type { CloudLayers, SceneParams } from "./sceneParams";
-import type { QualityTier } from "../weather-scene/core/quality";
 
 export type Auto<T> = T | "auto";
 
@@ -54,7 +54,14 @@ export interface SceneOverrides {
 
 /** Overrides that make it precipitate (they bring a deck to fall from). */
 const PRECIP_KEYS = [
-  "rain", "snow", "drizzle", "showers", "thunder", "hail", "freezing", "grains",
+  "rain",
+  "snow",
+  "drizzle",
+  "showers",
+  "thunder",
+  "hail",
+  "freezing",
+  "grains",
 ] satisfies (keyof SceneOverrides)[];
 
 /** The on/off override keys (debug-menu toggles). */
@@ -132,9 +139,7 @@ function cloudsFromOverrides(
   const mid = pick(o.cloudMid, base.clouds.mid);
   const high = pick(o.cloudHigh, base.clouds.high);
   const touched = low !== base.clouds.low || isSet(o.cloudMid) || isSet(o.cloudHigh);
-  const total = touched
-    ? clamp01(1 - (1 - low) * (1 - mid * 0.8) * (1 - high * 0.4))
-    : base.clouds.total;
+  const total = touched ? clamp01(1 - (1 - low) * (1 - mid * 0.8) * (1 - high * 0.4)) : base.clouds.total;
   return { clouds: { total, low, mid, high }, touched };
 }
 
@@ -158,9 +163,7 @@ export function applyOverrides(base: SceneParams, o: SceneOverrides): SceneParam
   const humidity = clamp01(pick(o.humidity, base.humidity));
   // Keep the dew-point spread consistent when temperature/humidity are pinned.
   const dewPointC =
-    isSet(o.temperature) || isSet(o.humidity)
-      ? dewPointFromHumidity(temperatureC, humidity)
-      : base.dewPointC;
+    isSet(o.temperature) || isSet(o.humidity) ? dewPointFromHumidity(temperatureC, humidity) : base.dewPointC;
 
   // The model's radiation and winds aloft describe the REAL sky — drop them
   // when the debug menu reshapes the weather, so the physics stays coherent.
@@ -168,9 +171,7 @@ export function applyOverrides(base: SceneParams, o: SceneOverrides): SceneParam
   const skyTouched = layersTouched || precipPinned || isSet(o.visibility) || isSet(o.rime);
   const windTouched = isSet(o.windSpeed) || isSet(o.windFrom);
   const atmosphere =
-    base.atmosphere && windTouched
-      ? { ...base.atmosphere, windLow: undefined, windHigh: undefined }
-      : base.atmosphere;
+    base.atmosphere && windTouched ? { ...base.atmosphere, windLow: undefined, windHigh: undefined } : base.atmosphere;
   const scene: Omit<SceneParams, "cloudPhysics"> = {
     time: resolveTime(o, base.timezone),
     lat: base.lat,

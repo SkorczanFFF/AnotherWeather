@@ -1,6 +1,6 @@
+import type { Place } from "@yaw/scene/weather/types";
 import React, { useId, useRef } from "react";
 import { useDialogFocus } from "../../hooks/useDialogFocus";
-import type { Place } from "@yaw/scene/weather/types";
 import { PlacePicker } from "../place-picker/PlacePicker";
 import "./LocationPrompt.scss";
 
@@ -24,15 +24,17 @@ export const LocationPrompt = ({ onPick }: LocationPromptProps): React.ReactElem
     <div className="location-prompt">
       <div ref={panel} className="location-prompt-panel" role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <header>
-          <h1 id={titleId} className="location-prompt-title">Where's your weather?</h1>
+          <h1 id={titleId} className="location-prompt-title">
+            Where's your weather?
+          </h1>
           <p className="location-prompt-lead">The scene shows the live sky over the place you choose.</p>
         </header>
 
         <PlacePicker onPick={onPick} locateOnOpen inputRef={input} />
 
         <p className="location-prompt-privacy">
-          Searches go only to Open-Meteo and OpenStreetMap. Your place is saved in your browser and syncs
-          with your profile.
+          Searches go only to Open-Meteo and OpenStreetMap. Your place is saved in your browser and syncs with your
+          profile.
         </p>
       </div>
     </div>

@@ -35,7 +35,14 @@ export interface QualityBudget {
 }
 
 /** Low's clouds, which lite keeps at its smaller canvas (the target is a share of it). */
-const LOW_CLOUDS: VolumetricBudget = { scale: 0.33, steps: 32, lightSteps: 4, noiseSize: 64, maxDistance: 40000, raySamples: 16 };
+const LOW_CLOUDS: VolumetricBudget = {
+  scale: 0.33,
+  steps: 32,
+  lightSteps: 4,
+  noiseSize: 64,
+  maxDistance: 40000,
+  raySamples: 16,
+};
 
 export const QUALITY: Record<QualityTier, QualityBudget> = {
   high: {
@@ -91,9 +98,7 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
 };
 
 /** GLSL loop bound for the light march (loops need a constant bound). */
-export const MAX_LIGHT_STEPS = Math.max(
-  ...Object.values(QUALITY).map((b) => b.volumetric.lightSteps),
-);
+export const MAX_LIGHT_STEPS = Math.max(...Object.values(QUALITY).map((b) => b.volumetric.lightSteps));
 
 export function initialTier(isMobile: boolean): QualityTier {
   return isMobile ? "low" : "high";
@@ -104,6 +109,4 @@ export function lowerTier(tier: QualityTier): QualityTier {
 }
 
 /** GLSL loop bound for the god-ray march. */
-export const MAX_RAY_SAMPLES = Math.max(
-  ...Object.values(QUALITY).map((b) => b.volumetric.raySamples),
-);
+export const MAX_RAY_SAMPLES = Math.max(...Object.values(QUALITY).map((b) => b.volumetric.raySamples));

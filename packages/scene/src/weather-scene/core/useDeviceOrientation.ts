@@ -27,10 +27,7 @@ export function useDeviceOrientation(): React.MutableRefObject<DeviceOrientation
     const handleOrientation = (e: DeviceOrientationEvent) => {
       if (e.beta === null || e.gamma === null) return;
 
-      const angle =
-        (window.screen?.orientation?.angle as number) ??
-        (window.orientation as number) ??
-        0;
+      const angle = (window.screen?.orientation?.angle as number) ?? (window.orientation as number) ?? 0;
 
       let tiltX: number;
       let tiltY: number;
@@ -59,13 +56,11 @@ export function useDeviceOrientation(): React.MutableRefObject<DeviceOrientation
       orientation.current.available = true;
     };
 
-    const needsPermission =
-      typeof (DeviceOrientationEvent as any).requestPermission === "function";
+    const needsPermission = typeof (DeviceOrientationEvent as any).requestPermission === "function";
 
     if (!needsPermission) {
       window.addEventListener("deviceorientation", handleOrientation);
-      return () =>
-        window.removeEventListener("deviceorientation", handleOrientation);
+      return () => window.removeEventListener("deviceorientation", handleOrientation);
     }
 
     // iOS 13+: request permission on first user tap
@@ -75,9 +70,7 @@ export function useDeviceOrientation(): React.MutableRefObject<DeviceOrientation
       if (requested) return;
       requested = true;
       try {
-        const result = await (
-          DeviceOrientationEvent as any
-        ).requestPermission();
+        const result = await (DeviceOrientationEvent as any).requestPermission();
         if (result === "granted" && !disposed) {
           window.addEventListener("deviceorientation", handleOrientation);
         }

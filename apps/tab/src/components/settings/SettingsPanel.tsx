@@ -1,8 +1,8 @@
-import React, { useEffect, useId, useRef, useState } from "react";
-import { saveSettings, type Settings } from "../../hooks/useSettings";
 import { formatCountry } from "@yaw/scene/utils/format";
 import type { Sky } from "@yaw/scene/weather/sky";
 import type { Place } from "@yaw/scene/weather/types";
+import React, { useEffect, useId, useRef, useState } from "react";
+import { type Settings, saveSettings } from "../../hooks/useSettings";
 import { GlassDialog } from "../glass-dialog/GlassDialog";
 import { PlacePicker } from "../place-picker/PlacePicker";
 import "./SettingsPanel.scss";
@@ -21,7 +21,14 @@ const QUALITY_LABELS: Record<Settings["quality"], string> = {
 };
 
 /** One of a few, as native radios: the arrow keys move between them. */
-function Choice<T extends string>({ label, hint, value, labels, onChange, wide = false }: {
+function Choice<T extends string>({
+  label,
+  hint,
+  value,
+  labels,
+  onChange,
+  wide = false,
+}: {
   label: string;
   hint?: string;
   value: T;
@@ -49,7 +56,12 @@ function Choice<T extends string>({ label, hint, value, labels, onChange, wide =
   );
 }
 
-function Toggle({ label, hint, checked, onChange }: {
+function Toggle({
+  label,
+  hint,
+  checked,
+  onChange,
+}: {
   label: string;
   hint?: string;
   checked: boolean;
@@ -110,97 +122,91 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
   const place = settings.location;
   return (
     <GlassDialog label="Settings" heading side="left" onClose={onClose} className="settings-panel">
-
-        <section className="settings-group">
-          <div className="settings-row">
-            <span className="settings-label">
-              Place
-              {place && (
-                <span className="settings-place">
-                  {place.name}
-                  {place.countryCode && <span>, {formatCountry(place.countryCode)}</span>}
-                </span>
-              )}
-            </span>
-            <button
-              ref={changeButton}
-              type="button"
-              className="settings-text-button"
-              aria-expanded={changingPlace}
-              onClick={() => setChangingPlace((open) => !open)}
-            >
-              {changingPlace ? "Cancel" : "Change"}
-            </button>
+      <section className="settings-group">
+        <div className="settings-row">
+          <span className="settings-label">
+            Place
+            {place && (
+              <span className="settings-place">
+                {place.name}
+                {place.countryCode && <span>, {formatCountry(place.countryCode)}</span>}
+              </span>
+            )}
+          </span>
+          <button
+            ref={changeButton}
+            type="button"
+            className="settings-text-button"
+            aria-expanded={changingPlace}
+            onClick={() => setChangingPlace((open) => !open)}
+          >
+            {changingPlace ? "Cancel" : "Change"}
+          </button>
+        </div>
+        {changingPlace && (
+          // Escape here cancels the place change, not the whole panel (stopped before useDialogFocus hears it).
+          <div
+            onKeyDown={(e) => {
+              if (e.key !== "Escape") return;
+              e.stopPropagation();
+              closePicker();
+            }}
+          >
+            <PlacePicker onPick={pickPlace} inputRef={placeInput} />
           </div>
-          {changingPlace && (
-            // Escape here cancels the place change, not the whole panel (stopped before useDialogFocus hears it).
-            <div
-              onKeyDown={(e) => {
-                if (e.key !== "Escape") return;
-                e.stopPropagation();
-                closePicker();
-              }}
-            >
-              <PlacePicker onPick={pickPlace} inputRef={placeInput} />
-            </div>
-          )}
-          <Choice
-            label="Units"
-            value={shown.units}
-            labels={UNITS_LABELS}
-            onChange={(units) => save({ units })}
-          />
-        </section>
-
-        <section className="settings-group">
-          <Choice
-            label="Time"
-            value={shown.timeFormat}
-            labels={TIME_LABELS}
-            onChange={(timeFormat) => save({ timeFormat })}
-          />
-          <Toggle label="Clock" checked={shown.clock} onChange={(clock) => save({ clock })} />
-          <Toggle
-            label="Google links"
-            hint="Gmail, Images, apps and your account, as on Chrome's new tab."
-            checked={shown.googleLinks}
-            onChange={(googleLinks) => save({ googleLinks })}
-          />
-        </section>
-
-        <section className="settings-group">
-          <Choice
-            label="Sky"
-            hint="Live follows the clock. The others hold today's sky at that moment, with the live weather."
-            value={shown.sky}
-            labels={SKY_LABELS}
-            onChange={(sky) => save({ sky })}
-            wide
-          />
-          <Choice
-            label="Scene quality"
-            hint="Auto steps down when frames drop."
-            value={shown.quality}
-            labels={QUALITY_LABELS}
-            onChange={(quality) => save({ quality })}
-            wide
-          />
-          <Toggle
-            label="Parallax"
-            hint="The sky shifts a little with the cursor."
-            checked={shown.parallax}
-            onChange={(parallax) => save({ parallax })}
-          />
-        </section>
-
-        {failed && (
-          <p className="settings-error" role="status">
-            That change couldn't be saved. Try again.
-          </p>
         )}
-        <p className="settings-note">
-          Scene quality and parallax stay on this computer. Everything else follows your Chrome profile.
+        <Choice label="Units" value={shown.units} labels={UNITS_LABELS} onChange={(units) => save({ units })} />
+      </section>
+
+      <section className="settings-group">
+        <Choice
+          label="Time"
+          value={shown.timeFormat}
+          labels={TIME_LABELS}
+          onChange={(timeFormat) => save({ timeFormat })}
+        />
+        <Toggle label="Clock" checked={shown.clock} onChange={(clock) => save({ clock })} />
+        <Toggle
+          label="Google links"
+          hint="Gmail, Images, apps and your account, as on Chrome's new tab."
+          checked={shown.googleLinks}
+          onChange={(googleLinks) => save({ googleLinks })}
+        />
+      </section>
+
+      <section className="settings-group">
+        <Choice
+          label="Sky"
+          hint="Live follows the clock. The others hold today's sky at that moment, with the live weather."
+          value={shown.sky}
+          labels={SKY_LABELS}
+          onChange={(sky) => save({ sky })}
+          wide
+        />
+        <Choice
+          label="Scene quality"
+          hint="Auto steps down when frames drop."
+          value={shown.quality}
+          labels={QUALITY_LABELS}
+          onChange={(quality) => save({ quality })}
+          wide
+        />
+        <Toggle
+          label="Parallax"
+          hint="The sky shifts a little with the cursor."
+          checked={shown.parallax}
+          onChange={(parallax) => save({ parallax })}
+        />
+      </section>
+
+      {failed && (
+        <p className="settings-error" role="status">
+          That change couldn't be saved. Try again.
         </p>
+      )}
+      <p className="settings-note">
+        Scene quality and parallax stay on this computer. Everything else follows your Chrome profile.
+      </p>
     </GlassDialog>
   );
 }

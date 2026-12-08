@@ -1,12 +1,12 @@
-import { useState, useEffect, useRef } from "react";
-import { MapContainer, TileLayer, Marker, Popup, useMapEvents, useMap } from "react-leaflet";
 import L from "leaflet";
+import { useEffect, useRef, useState } from "react";
+import { MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { LoaderPill } from "../loader/Loader";
-import { CloseIcon, LineIcon, PIN_PATH, PinIcon } from "../icons";
 import { formatCoords, formatLatLon } from "@yaw/scene/utils/format";
 import { DEFAULT_LOCATION } from "@yaw/scene/weather/sceneParams";
 import { useDialogFocus } from "../../hooks/useDialogFocus";
+import { CloseIcon, LineIcon, PIN_PATH, PinIcon } from "../icons";
+import { LoaderPill } from "../loader/Loader";
 import { useDrawerResize, useSlowTileLoading } from "./hooks";
 import "./MapPicker.scss";
 
@@ -41,11 +41,7 @@ interface MapPickerProps {
   initialCenter?: [number, number];
 }
 
-function MapClickHandler({
-  onPick,
-}: {
-  onPick: (lat: number, lon: number) => void;
-}) {
+function MapClickHandler({ onPick }: { onPick: (lat: number, lon: number) => void }) {
   useMapEvents({
     click: (e) => onPick(e.latlng.lat, e.latlng.lng),
   });
@@ -61,12 +57,7 @@ function MapInvalidateSize({ drawerWidth }: { drawerWidth: number }) {
   return null;
 }
 
-export function MapPicker({
-  open,
-  onClose,
-  onPickLocation,
-  initialCenter,
-}: MapPickerProps) {
+export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapPickerProps) {
   const [picked, setPicked] = useState<{ lat: number; lon: number } | null>(null);
   const { width: drawerWidth, onResizeMouseDown } = useDrawerResize(DRAWER_WIDTH_MIN, DRAWER_WIDTH_MAX);
   const { loading: tilesLoading, tileEvents } = useSlowTileLoading(open, TILES_LOADER_DELAY_MS);
@@ -92,17 +83,8 @@ export function MapPicker({
   };
 
   return (
-    <div
-      className={`map-picker-backdrop ${open ? "map-picker-backdrop--open" : ""}`}
-      aria-hidden={!open}
-      inert={!open}
-    >
-      <button
-        type="button"
-        className="map-picker-backdrop__overlay"
-        onClick={onClose}
-        aria-label="Close map panel"
-      />
+    <div className={`map-picker-backdrop ${open ? "map-picker-backdrop--open" : ""}`} aria-hidden={!open} inert={!open}>
+      <button type="button" className="map-picker-backdrop__overlay" onClick={onClose} aria-label="Close map panel" />
       <aside
         ref={drawerRef}
         className={`map-picker-drawer ${open ? "map-picker-drawer--open" : ""}`}
@@ -118,7 +100,9 @@ export function MapPicker({
           aria-hidden
         >
           <span className="map-picker-drawer__resize-grip" aria-hidden>
-            <span /><span /><span />
+            <span />
+            <span />
+            <span />
           </span>
         </div>
         <header className="map-picker-header">
@@ -126,13 +110,7 @@ export function MapPicker({
             <PinIcon />
           </span>
           <h2>Pick location</h2>
-          <button
-            ref={closeButtonRef}
-            type="button"
-            className="map-picker-close"
-            onClick={onClose}
-            aria-label="Close"
-          >
+          <button ref={closeButtonRef} type="button" className="map-picker-close" onClick={onClose} aria-label="Close">
             <CloseIcon strokeWidth={1.8} />
           </button>
         </header>
@@ -153,14 +131,8 @@ export function MapPicker({
                 />
                 <MapClickHandler onPick={(lat, lon) => setPicked({ lat, lon })} />
                 {picked && (
-                  <Marker
-                    key={`${picked.lat}-${picked.lon}`}
-                    position={[picked.lat, picked.lon]}
-                    icon={MARKER_ICON}
-                  >
-                    <Popup>
-                      {formatCoords(picked.lat, picked.lon, 4)}
-                    </Popup>
+                  <Marker key={`${picked.lat}-${picked.lon}`} position={[picked.lat, picked.lon]} icon={MARKER_ICON}>
+                    <Popup>{formatCoords(picked.lat, picked.lon, 4)}</Popup>
                   </Marker>
                 )}
               </MapContainer>
@@ -173,19 +145,12 @@ export function MapPicker({
             <div className="map-picker-coords" aria-live="polite">
               <span className="k">Selected</span>
               {picked ? (
-                <span className="v">
-                  {formatLatLon(picked.lat, picked.lon, 3)}
-                </span>
+                <span className="v">{formatLatLon(picked.lat, picked.lon, 3)}</span>
               ) : (
                 <span className="v map-picker-coords--empty">Click on the map to pick</span>
               )}
             </div>
-            <button
-              type="button"
-              className="map-picker-confirm"
-              onClick={handleConfirm}
-              disabled={!picked}
-            >
+            <button type="button" className="map-picker-confirm" onClick={handleConfirm} disabled={!picked}>
               <LineIcon strokeWidth={2}>
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </LineIcon>

@@ -1,7 +1,7 @@
 /** Precipitation in the scene: rates from the gauge (code-typical ones when it reads 0) and the code's flags. */
 
-import type { WeatherData } from "./types";
 import { type CodeInfo, fallsLiquid, type Intensity } from "./codes";
+import type { WeatherData } from "./types";
 
 export interface PrecipState {
   /** Liquid precipitation (rain + showers), mm/h. */
@@ -71,19 +71,10 @@ export function precipFromWeather(weather: WeatherData, info: CodeInfo, temperat
   const frozen = info.kind === "snow";
   const drizzle = info.kind === "drizzle";
   const gaugeTotal = Math.max(0, weather.precipitation ?? 0);
-  const hasSplit =
-    weather.rain != null || weather.showers != null || weather.snowfall != null;
+  const hasSplit = weather.rain != null || weather.showers != null || weather.snowfall != null;
 
-  let rainMmH = hasSplit
-    ? Math.max(0, (weather.rain ?? 0) + (weather.showers ?? 0))
-    : liquid
-      ? gaugeTotal
-      : 0;
-  let snowCmH = hasSplit
-    ? Math.max(0, weather.snowfall ?? 0)
-    : frozen
-      ? gaugeTotal * SNOW_CM_PER_MM
-      : 0;
+  let rainMmH = hasSplit ? Math.max(0, (weather.rain ?? 0) + (weather.showers ?? 0)) : liquid ? gaugeTotal : 0;
+  let snowCmH = hasSplit ? Math.max(0, weather.snowfall ?? 0) : frozen ? gaugeTotal * SNOW_CM_PER_MM : 0;
 
   // Code says it's falling but the gauge rounded to 0 — use typical rates.
   if (liquid && rainMmH === 0 && snowCmH === 0) {

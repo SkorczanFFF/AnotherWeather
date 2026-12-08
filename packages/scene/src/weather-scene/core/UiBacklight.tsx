@@ -1,8 +1,8 @@
-import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import { useEffect, useRef } from "react";
 import { MathUtils } from "three";
-import { useSceneSignals } from "./sceneSignals";
 import { MAX_DT } from "./constants";
+import { useSceneSignals } from "./sceneSignals";
 
 interface UiBacklightProps {
   thunder: boolean;
@@ -38,10 +38,7 @@ export function UiBacklight({ thunder }: UiBacklightProps) {
     let target = s.day * MathUtils.lerp(0.55, 1, whiteout);
     if (thunder) target *= 0.55;
 
-    value.current =
-      value.current < 0
-        ? target
-        : MathUtils.damp(value.current, target, EASE, Math.min(delta, MAX_DT));
+    value.current = value.current < 0 ? target : MathUtils.damp(value.current, target, EASE, Math.min(delta, MAX_DT));
 
     if (Math.abs(value.current - written.current) >= STEP) {
       written.current = value.current;

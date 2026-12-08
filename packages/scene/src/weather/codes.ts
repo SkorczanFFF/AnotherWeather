@@ -52,8 +52,22 @@ const CODES: Record<number, CodeInfo> = {
   85: { label: "Slight snow showers", kind: "snow", intensity: "light", cover: WET, showers: true },
   86: { label: "Heavy snow showers", kind: "snow", intensity: "heavy", cover: WET, showers: true },
   95: { label: "Thunderstorm", kind: "thunder", intensity: "light", cover: WET, showers: true },
-  96: { label: "Thunderstorm with slight hail", kind: "thunder", intensity: "moderate", cover: WET, showers: true, hail: true },
-  99: { label: "Thunderstorm with heavy hail", kind: "thunder", intensity: "heavy", cover: WET, showers: true, hail: true },
+  96: {
+    label: "Thunderstorm with slight hail",
+    kind: "thunder",
+    intensity: "moderate",
+    cover: WET,
+    showers: true,
+    hail: true,
+  },
+  99: {
+    label: "Thunderstorm with heavy hail",
+    kind: "thunder",
+    intensity: "heavy",
+    cover: WET,
+    showers: true,
+    hail: true,
+  },
 };
 
 const UNKNOWN: CodeInfo = { label: "Unknown", kind: "clear", intensity: "light", cover: 0.6 };
@@ -70,6 +84,4 @@ export const fallsLiquid = (info: CodeInfo): boolean =>
  * Open-Meteo's thresholds; fog, precipitation and storm codes stay.
  */
 export const codeForCover = (code: number, coverPct: number | undefined): number =>
-  code > 3 || typeof coverPct !== "number"
-    ? code
-    : coverPct < 20 ? 0 : coverPct < 50 ? 1 : coverPct < 80 ? 2 : 3;
+  code > 3 || typeof coverPct !== "number" ? code : coverPct < 20 ? 0 : coverPct < 50 ? 1 : coverPct < 80 ? 2 : 3;

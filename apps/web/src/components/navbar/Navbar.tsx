@@ -1,10 +1,10 @@
+import type { Units } from "@yaw/scene/weather/types";
+import { UNITS } from "@yaw/scene/weather/units";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
-import type { Units } from "@yaw/scene/weather/types";
 import type { WeatherQuery } from "../../services/place";
-import { UNITS } from "@yaw/scene/weather/units";
-import { Spinner } from "../loader/Loader";
 import { LineIcon, PinIcon } from "../icons";
+import { Spinner } from "../loader/Loader";
 import "./Navbar.scss";
 
 /** What started the current weather fetch — picks the loader, its label and which control spins. */
@@ -25,13 +25,7 @@ const UNIT_OPTIONS: Units[] = ["metric", "imperial"];
 const isValidCityName = (name: string): boolean =>
   name.length >= 2 && name.length <= 100 && /^[\p{L}\s\-'.]+$/u.test(name);
 
-export const Navbar: React.FC<NavbarProps> = ({
-  setQuery,
-  onOpenMapPicker,
-  units,
-  setUnits,
-  pending,
-}) => {
+export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, units, setUnits, pending }) => {
   const [city, setCity] = useState<string>("");
   const [locating, setLocating] = useState(false);
   const locBusy = locating || pending === "location";
@@ -68,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         };
         toast.error(messages[err.code] || "Unable to get location.");
       },
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
     );
   };
 
@@ -96,11 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           aria-busy={locBusy}
           aria-label={locBusy ? "Locating…" : "Use my location"}
         >
-          {locBusy ? (
-            <Spinner />
-          ) : (
-            <PinIcon strokeWidth={1.8} />
-          )}
+          {locBusy ? <Spinner /> : <PinIcon strokeWidth={1.8} />}
         </button>
         <div className="search">
           <input

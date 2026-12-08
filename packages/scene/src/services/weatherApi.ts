@@ -145,9 +145,7 @@ interface OpenMeteoQueryParams {
   forecast_days: number;
 }
 
-export const getForecast = async (
-  searchParams: OpenMeteoQueryParams,
-): Promise<OpenMeteoResponse> => {
+export const getForecast = async (searchParams: OpenMeteoQueryParams): Promise<OpenMeteoResponse> => {
   const url = new URL(FORECAST_URL);
   for (const [key, value] of Object.entries(searchParams)) url.searchParams.append(key, String(value));
 

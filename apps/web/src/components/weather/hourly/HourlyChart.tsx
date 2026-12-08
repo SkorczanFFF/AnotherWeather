@@ -1,6 +1,6 @@
-import React, { useId, useMemo } from "react";
-import { HourlyForecast, Units } from "@yaw/scene/weather/types";
 import { formatDegrees, formatToLocalTime, tempSymbol } from "@yaw/scene/utils/format";
+import { HourlyForecast, Units } from "@yaw/scene/weather/types";
+import React, { useId, useMemo } from "react";
 import "./HourlyChart.scss";
 
 interface HourlyChartProps {
@@ -65,11 +65,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, unit
         <span className="section-hint">Temperature · {tempSymbol(units)}</span>
       </div>
       <div className="chart">
-        <svg
-          className="chart-svg"
-          viewBox={`0 0 ${W} ${H}`}
-          preserveAspectRatio="none"
-        >
+        <svg className="chart-svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" style={{ stopColor: "var(--accent-warm)" }} stopOpacity="0.38" />
@@ -77,14 +73,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, unit
             </linearGradient>
           </defs>
           {chart.grid.map((y, i) => (
-            <line
-              key={i}
-              className="grid-line"
-              x1={PAD_L}
-              x2={W - PAD_R}
-              y1={y}
-              y2={y}
-            />
+            <line key={i} className="grid-line" x1={PAD_L} x2={W - PAD_R} y1={y} y2={y} />
           ))}
           <path className="area" d={chart.areaPath} fill={`url(#${gradientId})`} />
           <path className="line" d={chart.linePath} />
@@ -92,24 +81,14 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, unit
         <div className="chart-overlay">
           {chart.points.map((p) =>
             p.key % 2 === 0 ? (
-              <div
-                key={`pt-${p.key}`}
-                className="chart-pt"
-                style={{ left: `${p.xPct}%`, top: `${p.yPct}%` }}
-              >
-                <span className="chart-pt-label">
-                  {formatDegrees(p.temp)}
-                </span>
+              <div key={`pt-${p.key}`} className="chart-pt" style={{ left: `${p.xPct}%`, top: `${p.yPct}%` }}>
+                <span className="chart-pt-label">{formatDegrees(p.temp)}</span>
                 <span className="chart-dot" />
               </div>
             ) : null,
           )}
           {chart.points.map((p) => (
-            <span
-              key={`hr-${p.key}`}
-              className="chart-hr"
-              style={{ left: `${p.xPct}%` }}
-            >
+            <span key={`hr-${p.key}`} className="chart-hr" style={{ left: `${p.xPct}%` }}>
               {formatToLocalTime(p.time, timezone, "HH")}
             </span>
           ))}

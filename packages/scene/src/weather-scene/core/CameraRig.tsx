@@ -1,5 +1,5 @@
-import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import { useRef } from "react";
 import { MathUtils, Vector3 } from "three";
 import { useDeviceOrientation } from "./useDeviceOrientation";
 import { CAMERA_PITCH, LOOK_DISTANCE, PARALLAX_RANGE } from "./worldFrame";
@@ -7,11 +7,7 @@ import { CAMERA_PITCH, LOOK_DISTANCE, PARALLAX_RANGE } from "./worldFrame";
 const SMOOTH = 0.08;
 
 /** Fixed look target — the base view is static; parallax only nudges the eye. */
-const LOOK_TARGET = new Vector3(
-  0,
-  Math.tan(CAMERA_PITCH) * LOOK_DISTANCE,
-  -LOOK_DISTANCE,
-);
+const LOOK_TARGET = new Vector3(0, Math.tan(CAMERA_PITCH) * LOOK_DISTANCE, -LOOK_DISTANCE);
 
 interface CameraRigProps {
   parallaxAmount: number;

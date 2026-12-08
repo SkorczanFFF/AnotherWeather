@@ -130,7 +130,12 @@ export const SearchBox = (): React.ReactElement => {
           <LensIcon />
         </button>
         {/* Named for the phone layout, where only the spark shows. */}
-        <button type="button" className="search-ai" aria-label="AI Mode" onClick={() => window.location.assign(aiModeUrl(text.trim()))}>
+        <button
+          type="button"
+          className="search-ai"
+          aria-label="AI Mode"
+          onClick={() => window.location.assign(aiModeUrl(text.trim()))}
+        >
           <SparkIcon />
           <span>AI Mode</span>
         </button>

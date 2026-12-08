@@ -1,7 +1,7 @@
 import { type Camera, MathUtils, type Object3D, type Vector3, Vector4 } from "three";
+import { CELESTIAL_DISTANCE } from "./constants";
 import type { ViewFrame } from "./viewVolume";
 import { CAMERA_PITCH, directionFromRelative } from "./worldFrame";
-import { CELESTIAL_DISTANCE } from "./constants";
 
 // Sun and moon on screen: real altitude/azimuth → the display direction
 // squeezed into the frame (see CLAUDE.md › World convention), and the screen
@@ -81,8 +81,7 @@ const PAIR_INSIDE = 15 * MathUtils.DEG2RAD;
 function pairedMoonAzimuth(moonRel: number, sunRel: number, moonAlt: number, sunAlt: number): number {
   if (Math.sign(moonRel) !== Math.sign(sunRel)) return moonRel;
   // The sun's side stays lit through civil twilight: keep the pair apart until its glow fades.
-  const both =
-    smoothstep(sunAlt * MathUtils.RAD2DEG, -10, -4) * smoothstep(moonAlt * MathUtils.RAD2DEG, -2, 2);
+  const both = smoothstep(sunAlt * MathUtils.RAD2DEG, -10, -4) * smoothstep(moonAlt * MathUtils.RAD2DEG, -2, 2);
   const inside = smoothstep(Math.abs(sunRel) - Math.abs(moonRel), 0, PAIR_INSIDE);
   return MathUtils.lerp(moonRel, -moonRel, both * inside);
 }

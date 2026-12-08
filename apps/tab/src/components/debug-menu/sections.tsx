@@ -1,11 +1,11 @@
-import * as SunCalc from "suncalc";
-import { DateTime } from "luxon";
+import { formatToLocalTime, toCardinal } from "@yaw/scene/utils/format";
 import { getFrostAmount } from "@yaw/scene/weather/frost";
-import { WEATHER_PRESETS } from "@yaw/scene/weather/scenePresets";
 import type { Auto } from "@yaw/scene/weather/overrides";
+import { WEATHER_PRESETS } from "@yaw/scene/weather/scenePresets";
 import { QUALITY_TIERS, type QualityTier } from "@yaw/scene/weather-scene/core/quality";
 import { DEFAULT_PARALLAX, facingFor } from "@yaw/scene/weather-scene/core/worldFrame";
-import { formatToLocalTime, toCardinal } from "@yaw/scene/utils/format";
+import { DateTime } from "luxon";
+import * as SunCalc from "suncalc";
 import { FlagChip, NumericField, OptionButton, PerfReadout } from "./fields";
 import { describeScreenDrift, fmt, moonPhaseName, useDebug } from "./helpers";
 
@@ -51,8 +51,8 @@ export function TimeSection() {
         <label>
           Local hour{" "}
           <span className="debug-menu-current">
-            {/* Unpinned, only the sky setting holds the time. */}
-            ({pinned ? "pinned" : e.time !== null ? "held by the sky setting" : "live"}{" "}
+            {/* Unpinned, only the sky setting holds the time. */}(
+            {pinned ? "pinned" : e.time !== null ? "held by the sky setting" : "live"}{" "}
             {formatToLocalTime(time / 1000, e.timezone, "HH:mm")})
           </span>
         </label>
@@ -137,7 +137,14 @@ export function WindSection() {
       <div className="debug-menu-row">
         <NumericField label="Wind m/s" field="windSpeed" step={1} min={0} current={fmt(c.wind.speedMs)} />
         <NumericField label="Gust m/s" field="windGust" step={1} min={0} current={fmt(c.wind.gustMs)} />
-        <NumericField label="From °" field="windFrom" step={15} min={0} max={360} current={`${Math.round(c.wind.fromDeg)} ${toCardinal(c.wind.fromDeg)}`} />
+        <NumericField
+          label="From °"
+          field="windFrom"
+          step={15}
+          min={0}
+          max={360}
+          current={`${Math.round(c.wind.fromDeg)} ${toCardinal(c.wind.fromDeg)}`}
+        />
       </div>
       <div className="debug-menu-group">
         <div className="debug-menu-button-group">
@@ -148,7 +155,9 @@ export function WindSection() {
           ))}
         </div>
         <div className="debug-menu-readout">
-          surface from {toCardinal(e.wind.fromDeg)} · 850 hPa {fmt(windLow.speedMs)} m/s from {toCardinal(windLow.fromDeg)} → clouds drift {describeScreenDrift(windLow.fromDeg, facing)} · 300 hPa (cirrus) {fmt(windHigh.speedMs)} m/s from {toCardinal(windHigh.fromDeg)} (facing {facing})
+          surface from {toCardinal(e.wind.fromDeg)} · 850 hPa {fmt(windLow.speedMs)} m/s from{" "}
+          {toCardinal(windLow.fromDeg)} → clouds drift {describeScreenDrift(windLow.fromDeg, facing)} · 300 hPa (cirrus){" "}
+          {fmt(windHigh.speedMs)} m/s from {toCardinal(windHigh.fromDeg)} (facing {facing})
         </div>
       </div>
     </>
@@ -188,7 +197,14 @@ export function AtmosphereSection() {
         <NumericField label="Humidity" field="humidity" step={0.05} min={0} max={1} current={fmt(c.humidity, 2)} />
       </div>
       <div className="debug-menu-row">
-        <NumericField label="Parallax 0–1" field="parallax" step={0.05} min={0} max={1} current={fmt(DEFAULT_PARALLAX, 2)} />
+        <NumericField
+          label="Parallax 0–1"
+          field="parallax"
+          step={0.05}
+          min={0}
+          max={1}
+          current={fmt(DEFAULT_PARALLAX, 2)}
+        />
         <div className="debug-menu-group debug-menu-group--half">
           <label>Rime</label>
           <div className="debug-menu-button-group">

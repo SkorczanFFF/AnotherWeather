@@ -1,7 +1,7 @@
 import { Color, MathUtils, Vector3 } from "three";
 import { deckClosing, TWO_STREAM_K } from "../../../weather/cloudPhysics";
-import type { SceneSignals } from "../../core/sceneSignals";
 import { CLOUD_MOON, CLOUD_NIGHT_GLOW, CLOUD_SUN_HIGH, CLOUD_SUN_LOW } from "../../core/palette";
+import type { SceneSignals } from "../../core/sceneSignals";
 import type { ShellTargets } from "./shellTargets";
 
 // The clouds' light for this frame: key light (sun ↔ moon crossfade), its

@@ -18,7 +18,9 @@
     text-decoration: none;
     transition: color 0.2s;
 
-    &:hover { color: var(--fg); }
+    &:hover {
+      color: var(--fg);
+    }
   }
 
   .logo-mark {
@@ -74,7 +76,10 @@
     padding: 0 6px 0 16px;
     @include liquid-glass;
     border-radius: 999px;
-    transition: border-color 0.2s, --glass-lift 0.2s, $glass-glow-transition;
+    transition:
+      border-color 0.2s,
+      --glass-lift 0.2s,
+      $glass-glow-transition;
     min-width: 0;
 
     &:focus-within {
@@ -95,7 +100,9 @@
       height: 100%;
       padding: 0;
 
-      &::placeholder { color: var(--fg-mute); }
+      &::placeholder {
+        color: var(--fg-mute);
+      }
     }
 
     .search-submit {
@@ -112,10 +119,18 @@
       color: var(--fg-mute);
       cursor: pointer;
       border-radius: 999px;
-      transition: color 0.2s, background 0.2s, $glass-glow-transition;
+      transition:
+        color 0.2s,
+        background 0.2s,
+        $glass-glow-transition;
 
-      svg { width: 15px; height: 15px; }
-      .loader-spinner { --spinner-size: 15px; }
+      svg {
+        width: 15px;
+        height: 15px;
+      }
+      .loader-spinner {
+        --spinner-size: 15px;
+      }
 
       &:hover {
         color: var(--fg);
@@ -136,7 +151,11 @@
     border-radius: 50%;
     color: var(--fg);
     cursor: pointer;
-    transition: --glass-lift 0.2s, $glass-glow-transition, border-color 0.2s, color 0.2s;
+    transition:
+      --glass-lift 0.2s,
+      $glass-glow-transition,
+      border-color 0.2s,
+      color 0.2s;
 
     svg {
       width: 17px;
@@ -149,11 +168,17 @@
       border-color: var(--stroke-strong);
     }
 
-    .loader-spinner { --spinner-size: 17px; }
+    .loader-spinner {
+      --spinner-size: 17px;
+    }
 
-    &:disabled { cursor: progress; }
+    &:disabled {
+      cursor: progress;
+    }
 
-    svg { color: var(--accent-warm); }
+    svg {
+      color: var(--accent-warm);
+    }
   }
 
   .tools {
@@ -181,10 +206,18 @@
       border-radius: 999px;
       cursor: pointer;
       letter-spacing: 0.04em;
-      transition: color 0.2s, background 0.2s, $glass-glow-transition;
+      transition:
+        color 0.2s,
+        background 0.2s,
+        $glass-glow-transition;
 
-      &:hover { color: var(--fg-dim); }
-      &.on { color: var(--fg); background: var(--fill-strong); }
+      &:hover {
+        color: var(--fg-dim);
+      }
+      &.on {
+        color: var(--fg);
+        background: var(--fill-strong);
+      }
     }
 
     &[aria-busy="true"] button.on {
@@ -194,11 +227,16 @@
 }
 
 @keyframes unit-pending {
-  50% { background: var(--fill-hover); color: var(--fg-dim); }
+  50% {
+    background: var(--fill-hover);
+    color: var(--fg-dim);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .topbar .unit-toggle[aria-busy="true"] button.on { animation: none; }
+  .topbar .unit-toggle[aria-busy="true"] button.on {
+    animation: none;
+  }
 }
 
 @include below($bp-tablet) {
@@ -211,8 +249,16 @@
       "search search";
     gap: 12px;
 
-    .brand { grid-area: brand; }
-    .tools { grid-area: tools; }
-    .search-group { grid-area: search; width: 100%; justify-self: stretch; }
+    .brand {
+      grid-area: brand;
+    }
+    .tools {
+      grid-area: tools;
+    }
+    .search-group {
+      grid-area: search;
+      width: 100%;
+      justify-self: stretch;
+    }
   }
 }

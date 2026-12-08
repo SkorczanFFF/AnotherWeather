@@ -1,15 +1,15 @@
-import React from "react";
-import { useMinute } from "../../hooks/useMinute";
 import {
   formatClockDate,
   formatClockTime,
   formatOutlook,
   formatTempValue,
-  tempSymbol,
   type TimeFormat,
+  tempSymbol,
 } from "@yaw/scene/utils/format";
 import { outlook } from "@yaw/scene/weather/outlook";
 import type { Units, WeatherData } from "@yaw/scene/weather/types";
+import React from "react";
+import { useMinute } from "../../hooks/useMinute";
 import { WeatherIcon } from "../icons";
 import "./WeatherNow.scss";
 

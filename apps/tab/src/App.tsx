@@ -1,19 +1,19 @@
-import React, { useMemo, useState } from "react";
+import { pinned, type SceneOverrides } from "@yaw/scene/weather/overrides";
+import { browserTimezone, DEFAULT_LOCATION, mapToSceneParams } from "@yaw/scene/weather/sceneParams";
+import { DEFAULT_PARALLAX } from "@yaw/scene/weather-scene/core/worldFrame";
 import { WeatherSceneContainer } from "@yaw/scene/weather-scene/WeatherSceneContainer";
+import React, { useMemo, useState } from "react";
+import { Corner } from "./components/corner/Corner";
 import { DebugMenu } from "./components/debug-menu/DebugMenu";
 import { ForecastStrip } from "./components/forecast-strip/ForecastStrip";
 import { LocationPrompt } from "./components/location-prompt/LocationPrompt";
 import { SearchBox } from "./components/search/SearchBox";
-import { Corner } from "./components/corner/Corner";
 import { WeatherNow } from "./components/weather-now/WeatherNow";
 import { useDebugToggle } from "./hooks/useDebugToggle";
 import { useGlassSpotlight } from "./hooks/useGlassSpotlight";
 import { saveSettings, useSettings } from "./hooks/useSettings";
 import { useSkyTime } from "./hooks/useSkyTime";
 import { useWeatherCache } from "./hooks/useWeatherCache";
-import { browserTimezone, DEFAULT_LOCATION, mapToSceneParams } from "@yaw/scene/weather/sceneParams";
-import { pinned, type SceneOverrides } from "@yaw/scene/weather/overrides";
-import { DEFAULT_PARALLAX } from "@yaw/scene/weather-scene/core/worldFrame";
 
 /** The new tab page: the live weather scene, weather and search over it, and the debug menu on F7. */
 const App = (): React.ReactElement => {
@@ -75,11 +75,7 @@ const App = (): React.ReactElement => {
         </main>
       )}
       {/* Until a place is chosen the scene shows DEFAULT_LOCATION's live weather behind the card. */}
-      {settings && !settings.location && (
-        <LocationPrompt
-          onPick={(location) => saveSettings({ location })}
-        />
-      )}
+      {settings && !settings.location && <LocationPrompt onPick={(location) => saveSettings({ location })} />}
       <DebugMenu
         open={debugOpen}
         onClose={() => setDebugOpen(false)}

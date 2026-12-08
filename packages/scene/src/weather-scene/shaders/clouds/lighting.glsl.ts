@@ -2,8 +2,8 @@
 // scattering octaves and the two-stream diffuse floor. Interpolated into
 // CLOUD_MARCH_FRAG after CLOUD_DENSITY.
 
-import { MAX_LIGHT_STEPS } from "../../core/quality";
 import { TWO_STREAM_K } from "../../../weather/cloudPhysics";
+import { MAX_LIGHT_STEPS } from "../../core/quality";
 import { glslFloat } from "../chunks.glsl";
 
 export const CLOUD_LIGHTING = /* glsl */ `

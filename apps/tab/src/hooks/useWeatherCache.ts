@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import { read, subscribe, write } from "../platform/storage";
 import { fetchWeather } from "@yaw/scene/services/weatherService";
 import type { Place, Units, WeatherData } from "@yaw/scene/weather/types";
+import { useEffect, useState } from "react";
+import { read, subscribe, write } from "../platform/storage";
 
 /** Hash of WeatherData's source (vite.config.ts): same sources, same tag, so builds stay reproducible. */
 declare const __WEATHER_SHAPE__: string;
@@ -108,7 +108,10 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
       schedule();
     });
     read("local", [CACHE_KEY])
-      .then((items) => take(items[CACHE_KEY]), (err) => console.warn("Weather cache unreadable:", err))
+      .then(
+        (items) => take(items[CACHE_KEY]),
+        (err) => console.warn("Weather cache unreadable:", err),
+      )
       .finally(() => {
         if (cancelled) return;
         setReady(true);

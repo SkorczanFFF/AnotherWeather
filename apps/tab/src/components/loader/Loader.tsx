@@ -2,9 +2,7 @@ import React from "react";
 import "./Loader.scss";
 
 /** Glass ring with a warm comet; sized by `--spinner-size` (default 1em). */
-export const Spinner = (): React.ReactElement => (
-  <span className="loader-spinner" aria-hidden="true" />
-);
+export const Spinner = (): React.ReactElement => <span className="loader-spinner" aria-hidden="true" />;
 
 interface LoaderPillProps {
   label: string;
@@ -24,7 +22,9 @@ export const LoaderPill = ({ label, visible, large = false }: LoaderPillProps): 
   >
     <Spinner />
     {/* The visible label survives the fade-out; screen readers only get it while shown. */}
-    <span className="loader-pill__label" aria-hidden="true">{label}</span>
+    <span className="loader-pill__label" aria-hidden="true">
+      {label}
+    </span>
     <span className="sr-only">{visible ? label : ""}</span>
   </div>
 );

@@ -1,8 +1,8 @@
-import React from "react";
 import { formatTemperature, tempSymbol } from "@yaw/scene/utils/format";
-import { PinIcon, WeatherIcon } from "../../icons";
-import { WeatherData, Units } from "@yaw/scene/weather/types";
+import { Units, WeatherData } from "@yaw/scene/weather/types";
+import React from "react";
 import { useLiveClock } from "../../../hooks/useLiveClock";
+import { PinIcon, WeatherIcon } from "../../icons";
 import { HeroStats } from "./HeroStats";
 import { SunArc } from "./SunArc";
 import "./CurrentWeather.scss";
@@ -30,9 +30,7 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }
         <div className="hero-temp-wrap">
           <div className="location">
             {weather.name}
-            {weather.country && (
-              <span className="country">, {weather.country}</span>
-            )}
+            {weather.country && <span className="country">, {weather.country}</span>}
           </div>
           <div className="condition">
             <WeatherIcon className="cond-icon" code={weather.weather_code} isDay={weather.is_day !== 0} />
@@ -43,9 +41,18 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }
             <span className="deg">{tempSymbol(units)}</span>
           </div>
           <div className="temp-sub">
-            <span className="kv"><span className="k">Feels</span><span className="v">{formatTemperature(weather.feels_like, units)}</span></span>
-            <span className="kv"><span className="k">High</span><span className="v">{formatTemperature(weather.temp_max, units)}</span></span>
-            <span className="kv"><span className="k">Low</span><span className="v">{formatTemperature(weather.temp_min, units)}</span></span>
+            <span className="kv">
+              <span className="k">Feels</span>
+              <span className="v">{formatTemperature(weather.feels_like, units)}</span>
+            </span>
+            <span className="kv">
+              <span className="k">High</span>
+              <span className="v">{formatTemperature(weather.temp_max, units)}</span>
+            </span>
+            <span className="kv">
+              <span className="k">Low</span>
+              <span className="v">{formatTemperature(weather.temp_min, units)}</span>
+            </span>
           </div>
         </div>
 

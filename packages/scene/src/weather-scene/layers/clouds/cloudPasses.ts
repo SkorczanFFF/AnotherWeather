@@ -9,13 +9,13 @@ import {
   Vector4,
   WebGLRenderTarget,
 } from "three";
-import { fullscreenVert } from "../../shaders/fullscreen.glsl";
-import { CLOUD_MARCH_FRAG } from "../../shaders/clouds/march.glsl";
-import { CLOUD_RESOLVE_FRAG } from "../../shaders/clouds/resolve.glsl";
-import { CLOUD_RAYS_FRAG } from "../../shaders/clouds/rays.glsl";
 import { CLOUD_COMPOSITE_FRAG } from "../../shaders/clouds/composite.glsl";
+import { CLOUD_MARCH_FRAG } from "../../shaders/clouds/march.glsl";
+import { CLOUD_RAYS_FRAG } from "../../shaders/clouds/rays.glsl";
+import { CLOUD_RESOLVE_FRAG } from "../../shaders/clouds/resolve.glsl";
+import { fullscreenVert } from "../../shaders/fullscreen.glsl";
 import type { CloudLight } from "./cloudLighting";
-import { fullscreenPass, type FullscreenPass } from "./fullscreenPass";
+import { type FullscreenPass, fullscreenPass } from "./fullscreenPass";
 import type { ShellTargets } from "./shellTargets";
 
 // Materials and render targets of the cloud passes (shaders/clouds/march.glsl
@@ -37,10 +37,7 @@ export function createCloudTargets(width: number, height: number) {
   return {
     march: new WebGLRenderTarget(Math.ceil(width / 2), Math.ceil(height / 2), options),
     rays: new WebGLRenderTarget(Math.ceil(width / 2), Math.ceil(height / 2), options),
-    history: [
-      new WebGLRenderTarget(width, height, options),
-      new WebGLRenderTarget(width, height, options),
-    ],
+    history: [new WebGLRenderTarget(width, height, options), new WebGLRenderTarget(width, height, options)],
   };
 }
 

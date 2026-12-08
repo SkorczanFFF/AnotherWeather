@@ -14,8 +14,11 @@
     flex-direction: column;
     gap: 10px;
     overflow: hidden;
-    transition: transform 0.25s $ease-out,
-      --glass-lift 0.25s, $glass-glow-transition, border-color 0.25s;
+    transition:
+      transform 0.25s $ease-out,
+      --glass-lift 0.25s,
+      $glass-glow-transition,
+      border-color 0.25s;
 
     &:hover {
       --glass-lift: 0.06;
@@ -104,21 +107,29 @@
       @include mono-label(9.5px, 0.06em);
       color: var(--fg-faint);
     }
-    .v { color: var(--fg-dim); }
+    .v {
+      color: var(--fg-dim);
+    }
   }
 }
 
 @include below($bp-tablet) {
-  .forecast { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .forecast {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @include below($bp-phone) {
-  .forecast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .forecast {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .forecast .day {
     transition: none;
-    &:hover { transform: none; }
+    &:hover {
+      transform: none;
+    }
   }
 }

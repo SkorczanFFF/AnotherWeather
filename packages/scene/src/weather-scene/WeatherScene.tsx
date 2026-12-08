@@ -1,31 +1,31 @@
-import { Suspense, useEffect, useMemo, useState } from "react";
-import { Canvas, useThree } from "@react-three/fiber";
 import { PerformanceMonitor, Stats } from "@react-three/drei";
+import { Canvas, useThree } from "@react-three/fiber";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import type { SceneParams } from "../weather/sceneParams";
 import { CameraRig } from "./core/CameraRig";
+import { TONE_EXPOSURE } from "./core/constants";
 import { FrameRateGate } from "./core/FrameRateGate";
-import { useIsMobile } from "./core/useIsMobile";
 import { initialTier, lowerTier, QUALITY, type QualityBudget, type QualityTier } from "./core/quality";
-import { createSceneSignals, SceneSignalsProvider } from "./core/sceneSignals";
 import { SceneDriver } from "./core/SceneDriver";
+import { createSceneSignals, SceneSignalsProvider } from "./core/sceneSignals";
 import { UiBacklight } from "./core/UiBacklight";
-import { createViewFrame } from "./core/viewVolume";
 import { useCoverColumn } from "./core/useCoverColumn";
+import { useIsMobile } from "./core/useIsMobile";
+import { createViewFrame } from "./core/viewVolume";
 import { CAMERA_FAR, CAMERA_FOV, CAMERA_NEAR } from "./core/worldFrame";
-import { SkyLayer } from "./layers/SkyLayer";
-import { SkyGrade } from "./layers/SkyGrade";
-import { SunGlow } from "./layers/SunGlow";
-import { LensFlare } from "./layers/LensFlare";
-import { StarField } from "./layers/StarField";
-import { Moon } from "./layers/Moon";
-import { VolumetricClouds } from "./layers/clouds/VolumetricClouds";
-import { Precipitation } from "./layers/precip/Precipitation";
-import { Thunder } from "./layers/Thunder";
-import { DiamondDust } from "./layers/DiamondDust";
-import { FrostGlass } from "./layers/FrostGlass";
 import { PerfProbe } from "./debug/PerfProbe";
 import { perfStats } from "./debug/perfStats";
-import { TONE_EXPOSURE } from "./core/constants";
+import { VolumetricClouds } from "./layers/clouds/VolumetricClouds";
+import { DiamondDust } from "./layers/DiamondDust";
+import { FrostGlass } from "./layers/FrostGlass";
+import { LensFlare } from "./layers/LensFlare";
+import { Moon } from "./layers/Moon";
+import { Precipitation } from "./layers/precip/Precipitation";
+import { SkyGrade } from "./layers/SkyGrade";
+import { SkyLayer } from "./layers/SkyLayer";
+import { StarField } from "./layers/StarField";
+import { SunGlow } from "./layers/SunGlow";
+import { Thunder } from "./layers/Thunder";
 
 /** How the scene is viewed (not the weather): tier, parallax, debug tools. */
 export interface WeatherSceneViewProps {
@@ -54,22 +54,12 @@ interface SceneRootProps extends Omit<WeatherSceneViewProps, "quality"> {
  * order, so the camera moves first, then SceneDriver computes this frame's
  * signals, then every layer reads them.
  */
-function SceneRoot({
-  params,
-  budget,
-  isMobile,
-  parallax,
-  showPerf,
-  lightningNonce,
-}: SceneRootProps) {
+function SceneRoot({ params, budget, isMobile, parallax, showPerf, lightningNonce }: SceneRootProps) {
   const signals = useMemo(createSceneSignals, []);
   const size = useThree((s) => s.size);
   const aspect = size.width / Math.max(1, size.height);
   const coverHalf = useCoverColumn(size.width);
-  const frame = useMemo(
-    () => createViewFrame(aspect, parallax, coverHalf),
-    [aspect, parallax, coverHalf],
-  );
+  const frame = useMemo(() => createViewFrame(aspect, parallax, coverHalf), [aspect, parallax, coverHalf]);
 
   return (
     <SceneSignalsProvider value={signals}>
@@ -114,9 +104,7 @@ function SceneRoot({
 
 export function WeatherScene({ params, quality, ...view }: WeatherSceneProps) {
   const isMobile = useIsMobile();
-  const [autoTier, setAutoTier] = useState<QualityTier>(() =>
-    initialTier(isMobile),
-  );
+  const [autoTier, setAutoTier] = useState<QualityTier>(() => initialTier(isMobile));
   const tier = quality ?? autoTier;
   const budget = QUALITY[tier];
   useEffect(() => {
@@ -158,12 +146,7 @@ export function WeatherScene({ params, quality, ...view }: WeatherSceneProps) {
             if (!quality) setAutoTier(lowerTier);
           }}
         />
-        <SceneRoot
-          params={params}
-          budget={budget}
-          isMobile={isMobile}
-          {...view}
-        />
+        <SceneRoot params={params} budget={budget} isMobile={isMobile} {...view} />
       </Canvas>
     </div>
   );

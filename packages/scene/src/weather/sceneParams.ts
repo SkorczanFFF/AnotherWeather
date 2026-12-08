@@ -1,19 +1,13 @@
 /** WeatherData + units → SceneParams (continuous values, SI units, no React); debug overrides in overrides.ts. */
 
-import type { Place, Units, WeatherData } from "./types";
-import { codeInfo, fallsLiquid } from "./codes";
-import { applyOverrides, type SceneOverrides } from "./overrides";
-import { UNITS } from "./units";
 import { clamp01 } from "../utils/math";
+import { type AtmosphereSI, type CloudPhysics, dewPointFromHumidity, physicsFor, toAtmosphereSI } from "./cloudPhysics";
+import { codeInfo, fallsLiquid } from "./codes";
 import { CLEAR_VISIBILITY_M, FOG_MAX_VISIBILITY_M } from "./fog";
-import { DRY, precipFromWeather, type PrecipState } from "./precip";
-import {
-  type AtmosphereSI,
-  type CloudPhysics,
-  dewPointFromHumidity,
-  physicsFor,
-  toAtmosphereSI,
-} from "./cloudPhysics";
+import { applyOverrides, type SceneOverrides } from "./overrides";
+import { DRY, type PrecipState, precipFromWeather } from "./precip";
+import type { Place, Units, WeatherData } from "./types";
+import { UNITS } from "./units";
 
 export interface CloudLayers {
   /** All values 0..1. */
@@ -97,8 +91,7 @@ function fromWeather(weather: WeatherData, units: Units): SceneParams {
     typeof v === "number" ? Math.min(clamp01(v / 100), layerMax) : fallback;
   // Rain or a storm needs a few cells to fall from, even when the model's
   // cloud fraction says scattered (it often does for showers).
-  const rainMinimum =
-    info.kind === "thunder" ? 0.35 : fallsLiquid(info) || info.kind === "snow" ? 0.25 : 0;
+  const rainMinimum = info.kind === "thunder" ? 0.35 : fallsLiquid(info) || info.kind === "snow" ? 0.25 : 0;
   const clouds: CloudLayers = {
     total,
     low: Math.max(layer(weather.cloud_cover_low, total), rainMinimum),
@@ -107,19 +100,14 @@ function fromWeather(weather: WeatherData, units: Units): SceneParams {
   };
 
   const speedMs = toMs(weather.speed ?? 0);
-  const gustMs = Math.max(
-    speedMs,
-    toMs(weather.wind_gusts ?? weather.speed ?? 0),
-  );
+  const gustMs = Math.max(speedMs, toMs(weather.wind_gusts ?? weather.speed ?? 0));
 
   let visibilityM = weather.visibility ?? CLEAR_VISIBILITY_M;
   if (fog) visibilityM = Math.min(visibilityM, FOG_MAX_VISIBILITY_M);
 
   const humidity = clamp01((weather.humidity ?? 60) / 100);
   const dewPointC =
-    weather.dew_point != null
-      ? toCelsius(weather.dew_point)
-      : dewPointFromHumidity(temperatureC, humidity);
+    weather.dew_point != null ? toCelsius(weather.dew_point) : dewPointFromHumidity(temperatureC, humidity);
 
   const scene: Omit<SceneParams, "cloudPhysics"> = {
     time: null,

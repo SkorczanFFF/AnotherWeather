@@ -1,15 +1,9 @@
 /** API response → WeatherData. Display formatting lives in utils/format.ts. */
 
 import { DateTime } from "luxon";
-import type {
-  AtmosphereData,
-  AtmosphereLevel,
-  DailyWeather,
-  HourlyForecast,
-  WeatherData,
-} from "../weather/types";
-import { codeForCover, codeInfo } from "../weather/codes";
 import { formatToLocalTime } from "../utils/format";
+import { codeForCover, codeInfo } from "../weather/codes";
+import type { AtmosphereData, AtmosphereLevel, DailyWeather, HourlyForecast, WeatherData } from "../weather/types";
 import { type OpenMeteoResponse, PRESSURE_LEVELS } from "./weatherApi";
 
 /** `timezone=auto` returns location-local ISO strings without an offset. */
@@ -51,8 +45,7 @@ export const mapCurrent = (
   const next_sunrise = sunrise[1] ? localSeconds(sunrise[1], timezone) : undefined;
   const temp_max = temperature_2m_max[0];
   const temp_min = temperature_2m_min[0];
-  const name =
-    locationName || timezone.split("/").pop()?.replace(/_/g, " ") || "Unknown";
+  const name = locationName || timezone.split("/").pop()?.replace(/_/g, " ") || "Unknown";
   const country = countryCode || timezone.split("/")[0] || "";
 
   return {
@@ -117,9 +110,7 @@ const mapAtmosphere = (data: OpenMeteoResponse): AtmosphereData => {
   };
 };
 
-export const mapForecast = (
-  data: OpenMeteoResponse,
-): Pick<WeatherData, "timezone" | "daily" | "today" | "hourly"> => {
+export const mapForecast = (data: OpenMeteoResponse): Pick<WeatherData, "timezone" | "daily" | "today" | "hourly"> => {
   const { timezone, daily, hourly } = data;
   const day = (i: number): DailyWeather => {
     const date = daily.time[i];
@@ -148,13 +139,15 @@ export const mapForecast = (
     temps && codes && days
       ? hourly.time.flatMap((iso, i) =>
           typeof temps[i] === "number" && typeof codes[i] === "number"
-            ? [{
-                time: localSeconds(iso, timezone),
-                temp: temps[i],
-                code: codes[i],
-                precip_prob: hourly.precipitation_probability?.[i] ?? undefined,
-                is_day: days[i],
-              }]
+            ? [
+                {
+                  time: localSeconds(iso, timezone),
+                  temp: temps[i],
+                  code: codes[i],
+                  precip_prob: hourly.precipitation_probability?.[i] ?? undefined,
+                  is_day: days[i],
+                },
+              ]
             : [],
         )
       : [];

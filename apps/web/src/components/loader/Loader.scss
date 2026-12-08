@@ -96,7 +96,9 @@
     transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.2),
     visibility 0s linear 0s;
 
-  .loader-spinner { --spinner-size: 16px; }
+  .loader-spinner {
+    --spinner-size: 16px;
+  }
 
   &[data-visible="false"] {
     opacity: 0;
@@ -108,7 +110,9 @@
       visibility 0s linear 0.25s;
     animation-play-state: paused;
 
-    .loader-spinner { animation-play-state: paused; }
+    .loader-spinner {
+      animation-play-state: paused;
+    }
   }
 }
 
@@ -128,7 +132,9 @@
   padding: 22px 28px 22px 24px;
   border-radius: var(--radius);
 
-  .loader-spinner { --spinner-size: 34px; }
+  .loader-spinner {
+    --spinner-size: 34px;
+  }
 }
 
 .loader-panel__text {
@@ -161,16 +167,24 @@
 }
 
 @keyframes loader-spin {
-  to { transform: rotate(1turn); }
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 @keyframes loader-sheen {
-  0% { background-position: 120% 0; }
-  100% { background-position: -20% 0; }
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
 }
 
 @keyframes loader-breathe {
-  50% { opacity: 0.45; }
+  50% {
+    opacity: 0.45;
+  }
 }
 
 // Swells the warm ring and halo of loader-glass; the other shadows stay put.
@@ -186,13 +200,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loader-spinner { animation: loader-breathe 1.6s ease-in-out infinite; }
+  .loader-spinner {
+    animation: loader-breathe 1.6s ease-in-out infinite;
+  }
   .loader-pill,
   .loader-panel,
   .loader-pill::before,
-  .loader-panel::before { animation: none; }
+  .loader-panel::before {
+    animation: none;
+  }
   .loader-pill,
-  .loader-pill[data-visible="false"] { transform: none; }
+  .loader-pill[data-visible="false"] {
+    transform: none;
+  }
 }
 
 // A size up, for the refetch pill centred in the viewport (App).
@@ -201,5 +221,7 @@
   padding: 12px 22px 12px 15px;
   font-size: 12px;
 
-  .loader-spinner { --spinner-size: 19px; }
+  .loader-spinner {
+    --spinner-size: 19px;
+  }
 }

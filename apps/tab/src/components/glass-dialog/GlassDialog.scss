@@ -35,7 +35,9 @@
 .glass-dialog--left {
   justify-content: flex-start;
 
-  .glass-dialog-panel { transform-origin: top left; }
+  .glass-dialog-panel {
+    transform-origin: top left;
+  }
 }
 
 // Over its anchor, at the anchor's place and width (inline style).
@@ -70,7 +72,9 @@
   background: transparent;
   color: var(--fg-mute);
   cursor: pointer;
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
 
   svg {
     width: 16px;

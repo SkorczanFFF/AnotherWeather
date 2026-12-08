@@ -1,16 +1,10 @@
-import React, { Component } from "react";
 import type { ReactNode } from "react";
+import React, { Component } from "react";
 import type { SceneParams } from "../weather/sceneParams";
-import {
-  WeatherScene as Scene3D,
-  type WeatherSceneViewProps,
-} from "./WeatherScene";
+import { WeatherScene as Scene3D, type WeatherSceneViewProps } from "./WeatherScene";
 
 /** Renders nothing on a scene error (the UI works without it); the error goes to the console. */
-class SceneErrorBoundary extends Component<
-  { children: ReactNode },
-  { hasError: boolean }
-> {
+class SceneErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
   state = { hasError: false };
   static getDerivedStateFromError() {
     return { hasError: true };
@@ -28,10 +22,7 @@ interface WeatherSceneContainerProps extends WeatherSceneViewProps {
   params: SceneParams;
 }
 
-export const WeatherSceneContainer: React.FC<WeatherSceneContainerProps> = ({
-  params,
-  ...view
-}) => {
+export const WeatherSceneContainer: React.FC<WeatherSceneContainerProps> = ({ params, ...view }) => {
   return (
     <div className="weather-scene-container" aria-hidden="true">
       <SceneErrorBoundary>

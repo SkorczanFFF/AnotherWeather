@@ -1,14 +1,14 @@
-import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { MathUtils } from "three";
+import { useRef } from "react";
 import * as SunCalc from "suncalc";
+import { MathUtils } from "three";
 import type { SceneParams } from "../../weather/sceneParams";
+import { displayDirections } from "./celestial";
+import { MAX_DT } from "./constants";
 import { useSceneSignals } from "./sceneSignals";
+import { updateSkyLight } from "./skyLight";
 import type { ViewFrame } from "./viewVolume";
 import { azimuthFromCompassDeg, facingFor, MIN_DRIFT_MS, relativeAzimuth, windVelocity } from "./worldFrame";
-import { displayDirections } from "./celestial";
-import { updateSkyLight } from "./skyLight";
-import { MAX_DT } from "./constants";
 
 interface SceneDriverProps {
   params: SceneParams;
@@ -20,9 +20,7 @@ const CELESTIAL_INTERVAL = 1000;
 
 /** Smooth pseudo-random gust envelope, 0..1, mostly near 0 with occasional peaks. */
 function gustEnvelope(t: number): number {
-  const n =
-    (Math.sin(t * 0.37) + Math.sin(t * 0.71 + 1.3) + Math.sin(t * 1.13 + 2.1)) /
-    3;
+  const n = (Math.sin(t * 0.37) + Math.sin(t * 0.71 + 1.3) + Math.sin(t * 1.13 + 2.1)) / 3;
   return Math.pow(Math.max(0, n), 1.5) * 2.2;
 }
 
@@ -72,10 +70,7 @@ export function SceneDriver({ params, frame }: SceneDriverProps) {
     // --- wind with gusts ---
     const { speedMs, gustMs, fromDeg } = params.wind;
     const t = state.clock.elapsedTime;
-    const speed = Math.max(
-      MIN_DRIFT_MS,
-      speedMs + (gustMs - speedMs) * Math.min(1, gustEnvelope(t)),
-    );
+    const speed = Math.max(MIN_DRIFT_MS, speedMs + (gustMs - speedMs) * Math.min(1, gustEnvelope(t)));
     windVelocity(fromDeg, speed, facing, s.windVelocity);
     const dt = Math.min(delta, MAX_DT);
 

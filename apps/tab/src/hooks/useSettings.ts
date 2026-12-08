@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
-import { read, subscribe, write, type Area } from "../platform/storage";
 import { localeTimeFormat, type TimeFormat } from "@yaw/scene/utils/format";
-import { QUALITY_TIERS, type QualityTier } from "@yaw/scene/weather-scene/core/quality";
 import { SKIES, type Sky } from "@yaw/scene/weather/sky";
 import type { Place, Units } from "@yaw/scene/weather/types";
+import { QUALITY_TIERS, type QualityTier } from "@yaw/scene/weather-scene/core/quality";
+import { useEffect, useState } from "react";
+import { type Area, read, subscribe, write } from "../platform/storage";
 
 /**
  * A setting joins when code reads it. A missing or invalid stored value falls back to
@@ -68,8 +68,10 @@ const isPlace = (value: unknown): boolean => {
   const { lat, lon, countryCode } = place ?? {};
   return (
     typeof place?.name === "string" &&
-    typeof lat === "number" && Math.abs(lat) <= 90 &&
-    typeof lon === "number" && Math.abs(lon) <= 180 &&
+    typeof lat === "number" &&
+    Math.abs(lat) <= 90 &&
+    typeof lon === "number" &&
+    Math.abs(lon) <= 180 &&
     (countryCode === undefined || typeof countryCode === "string")
   );
 };

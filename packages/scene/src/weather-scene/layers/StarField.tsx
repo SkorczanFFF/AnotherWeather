@@ -1,17 +1,11 @@
-import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import {
-  AdditiveBlending,
-  BufferAttribute,
-  BufferGeometry,
-  type Points,
-  ShaderMaterial,
-} from "three";
+import { useEffect, useMemo, useRef } from "react";
+import { AdditiveBlending, BufferAttribute, BufferGeometry, type Points, ShaderMaterial } from "three";
+import { RENDER_ORDER } from "../core/constants";
 import { useSceneSignals } from "../core/sceneSignals";
 import { skyPatch, type ViewFrame } from "../core/viewVolume";
 import { directionFromRelative } from "../core/worldFrame";
 import { STARS_FRAG, STARS_VERT } from "../shaders/stars.glsl";
-import { RENDER_ORDER } from "../core/constants";
 
 interface StarFieldProps {
   frame: ViewFrame;
@@ -87,8 +81,7 @@ export function StarField({ frame, count }: StarFieldProps) {
   useEffect(() => () => material.dispose(), [material]);
 
   useFrame((state) => {
-    const opacity =
-      s.night * (1 - s.overcast) * (1 - s.haze * 0.9) * (1 - s.flash);
+    const opacity = s.night * (1 - s.overcast) * (1 - s.haze * 0.9) * (1 - s.flash);
     if (ref.current) ref.current.visible = opacity > 0.01;
     material.uniforms.uOpacity.value = opacity;
     material.uniforms.uTime.value = state.clock.elapsedTime;
@@ -96,12 +89,6 @@ export function StarField({ frame, count }: StarFieldProps) {
   });
 
   return (
-    <points
-      ref={ref}
-      geometry={geometry}
-      material={material}
-      renderOrder={RENDER_ORDER.stars}
-      frustumCulled={false}
-    />
+    <points ref={ref} geometry={geometry} material={material} renderOrder={RENDER_ORDER.stars} frustumCulled={false} />
   );
 }

@@ -7,7 +7,9 @@
   z-index: $z-map-drawer;
   pointer-events: none;
 
-  &--open { pointer-events: auto; }
+  &--open {
+    pointer-events: auto;
+  }
 }
 
 .map-picker-backdrop__overlay {
@@ -21,7 +23,9 @@
   opacity: 0;
   transition: opacity 0.25s ease-out;
 
-  .map-picker-backdrop--open & { opacity: 1; }
+  .map-picker-backdrop--open & {
+    opacity: 1;
+  }
 }
 
 .map-picker-drawer {
@@ -41,10 +45,14 @@
   box-shadow: -16px 0 40px oklch(0 0 0 / 0.4);
   display: flex;
   flex-direction: column;
-  transition: transform 0.28s $ease-out, $glass-glow-transition;
+  transition:
+    transform 0.28s $ease-out,
+    $glass-glow-transition;
   transform: translateX(100%);
 
-  &--open { transform: translateX(0); }
+  &--open {
+    transform: translateX(0);
+  }
 }
 
 .map-picker-drawer__resize-handle {
@@ -98,7 +106,9 @@
   border: 1px solid var(--stroke);
   backdrop-filter: blur(var(--blur));
   pointer-events: none;
-  transition: border-color 0.2s, background 0.2s;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
 
   span {
     width: 3px;
@@ -112,7 +122,9 @@
     background: var(--fill-strong);
     border-color: var(--accent-warm);
 
-    span { background: var(--fg); }
+    span {
+      background: var(--fg);
+    }
   }
 }
 
@@ -137,7 +149,10 @@
     color: var(--accent-warm);
     flex: none;
 
-    svg { width: 14px; height: 14px; }
+    svg {
+      width: 14px;
+      height: 14px;
+    }
   }
 
   h2 {
@@ -161,9 +176,16 @@
   border-radius: 50%;
   cursor: pointer;
   color: var(--fg-mute);
-  transition: color 0.2s, background 0.2s, border-color 0.2s, $glass-glow-transition;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s,
+    $glass-glow-transition;
 
-  svg { width: 14px; height: 14px; }
+  svg {
+    width: 14px;
+    height: 14px;
+  }
 
   &:hover {
     color: var(--fg);
@@ -213,9 +235,13 @@
       background: transparent !important;
       color: var(--fg-dim) !important;
       border-bottom: 1px solid var(--stroke) !important;
-      transition: background 0.2s, color 0.2s;
+      transition:
+        background 0.2s,
+        color 0.2s;
 
-      &:last-child { border-bottom: 0 !important; }
+      &:last-child {
+        border-bottom: 0 !important;
+      }
       &:hover {
         background: var(--fill-strong) !important;
         color: var(--fg) !important;
@@ -230,8 +256,12 @@
     padding: 3px 6px;
     border-top-left-radius: 6px;
 
-    a { color: var(--fg-dim) !important; }
-    a:hover { color: var(--accent-warm) !important; }
+    a {
+      color: var(--fg-dim) !important;
+    }
+    a:hover {
+      color: var(--accent-warm) !important;
+    }
   }
 
   .leaflet-popup-content-wrapper,
@@ -249,7 +279,9 @@
   }
   .leaflet-popup-close-button {
     color: var(--fg-mute) !important;
-    &:hover { color: var(--fg) !important; }
+    &:hover {
+      color: var(--fg) !important;
+    }
   }
 }
 
@@ -296,7 +328,12 @@
   border: 1px solid var(--accent-warm);
   border-radius: 999px;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s, $glass-glow-transition;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    opacity 0.2s,
+    $glass-glow-transition;
 
   svg {
     width: 14px;
@@ -325,12 +362,16 @@
     max-width: 100vw;
     border-left: 0;
   }
-  .map-picker-drawer__resize-handle { display: none; }
+  .map-picker-drawer__resize-handle {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .map-picker-backdrop__overlay,
-  .map-picker-drawer { transition: none; }
+  .map-picker-drawer {
+    transition: none;
+  }
 }
 
 // Custom divIcon pin; Leaflet sizes it from `iconSize`.

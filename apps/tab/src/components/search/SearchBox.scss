@@ -11,7 +11,9 @@
   padding: 0 10px 0 24px;
   border-radius: 999px;
   color: var(--fg-mute);
-  transition: color 0.2s, $glass-glow-transition;
+  transition:
+    color 0.2s,
+    $glass-glow-transition;
 
   &:focus-within {
     --glass-glow: 1;
@@ -33,13 +35,17 @@
     outline: 0;
     background: transparent;
     color: var(--fg);
-    font: 400 18px/1 var(--font-sans);
+    font: 400 18px / 1 var(--font-sans);
     letter-spacing: 0.005em;
     // The page's halo would smear typed text inside the glass.
     text-shadow: none;
 
-    &::placeholder { color: var(--fg-mute); }
-    &::-webkit-search-cancel-button { display: none; }
+    &::placeholder {
+      color: var(--fg-mute);
+    }
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
   }
 }
 
@@ -57,7 +63,9 @@
   background: transparent;
   color: var(--fg-mute);
   cursor: pointer;
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
 
   &:hover {
     color: var(--fg);
@@ -102,12 +110,16 @@
   @include below($bp-phone) {
     padding: 0 11px;
 
-    span { display: none; }
+    span {
+      display: none;
+    }
   }
 }
 
 @keyframes search-listening {
-  to { background: var(--fill-hover); }
+  to {
+    background: var(--fill-hover);
+  }
 }
 
 // Lens, over the search box (a GlassDialog anchored to it).
@@ -127,7 +139,9 @@
   border-radius: var(--radius-sm);
   color: var(--fg-dim);
   text-align: center;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 
   svg {
     width: 34px;
@@ -135,7 +149,10 @@
     color: var(--fg-mute);
   }
 
-  p { margin: 0; font-size: 15px; }
+  p {
+    margin: 0;
+    font-size: 15px;
+  }
 }
 
 .lens-drop--over {
@@ -149,7 +166,9 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 
-  &:hover { color: var(--accent-warm-hover); }
+  &:hover {
+    color: var(--accent-warm-hover);
+  }
 
   &:focus-within {
     outline: 2px solid var(--fg-dim);
@@ -174,8 +193,13 @@
     color: var(--fg);
     font: 15px var(--font-sans);
 
-    &::placeholder { color: var(--fg-mute); }
-    &:focus { border-color: var(--stroke-strong); background: var(--fill-strong); }
+    &::placeholder {
+      color: var(--fg-mute);
+    }
+    &:focus {
+      border-color: var(--stroke-strong);
+      background: var(--fill-strong);
+    }
   }
 
   button {
@@ -188,9 +212,14 @@
     color: var(--fg);
     font: 500 14px var(--font-sans);
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
 
-    &:hover { background: var(--fill-hover); border-color: var(--stroke-strong); }
+    &:hover {
+      background: var(--fill-hover);
+      border-color: var(--stroke-strong);
+    }
 
     &:focus-visible {
       outline: 2px solid var(--fg-dim);
@@ -202,7 +231,9 @@
 .lens-notice {
   margin: 0;
 
-  &:empty { display: none; }
+  &:empty {
+    display: none;
+  }
 
   font-size: 13px;
   color: var(--fg-dim);

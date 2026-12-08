@@ -1,10 +1,5 @@
 import { MathUtils } from "three";
-import {
-  CAMERA_FOV,
-  CAMERA_PITCH,
-  LOOK_DISTANCE,
-  PARALLAX_RANGE,
-} from "./worldFrame";
+import { CAMERA_FOV, CAMERA_PITCH, LOOK_DISTANCE, PARALLAX_RANGE } from "./worldFrame";
 
 // "Only where the camera looks": every layer spawns into a volume derived
 // from the BASE camera frustum (static position + pitch), padded by a small
@@ -35,9 +30,7 @@ export interface ViewFrame {
 export function createViewFrame(aspect: number, parallaxAmount: number, coverHalf = 0): ViewFrame {
   const vHalf = MathUtils.degToRad(CAMERA_FOV / 2);
   const hHalfRaw = Math.atan(Math.tan(vHalf) * aspect);
-  const parallaxAngle = Math.atan(
-    (Math.max(0, parallaxAmount) * PARALLAX_RANGE) / LOOK_DISTANCE,
-  );
+  const parallaxAngle = Math.atan((Math.max(0, parallaxAmount) * PARALLAX_RANGE) / LOOK_DISTANCE);
   const margin = MathUtils.degToRad(2) + parallaxAngle;
   const topElev = CAMERA_PITCH + vHalf + margin;
   const bottomElev = CAMERA_PITCH - vHalf - margin;

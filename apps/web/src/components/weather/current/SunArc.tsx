@@ -1,7 +1,7 @@
-import React, { useId } from "react";
 import { formatToLocalTime } from "@yaw/scene/utils/format";
 import { clamp01 } from "@yaw/scene/utils/math";
 import type { WeatherData } from "@yaw/scene/weather/types";
+import React, { useId } from "react";
 
 const DAY_SECONDS = 24 * 60 * 60;
 
@@ -73,27 +73,14 @@ export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds }) => {
         </div>
       </div>
       <div className="sun-track" aria-hidden="true">
-        <svg
-          className="arc-svg"
-          viewBox={`0 0 ${ARC_VB_W} ${ARC_VB_H}`}
-          preserveAspectRatio="none"
-        >
+        <svg className="arc-svg" viewBox={`0 0 ${ARC_VB_W} ${ARC_VB_H}`} preserveAspectRatio="none">
           <defs>
             <clipPath id={clipId}>
-              <rect
-                x="0"
-                y="0"
-                width={arc.progress * ARC_VB_W}
-                height={ARC_VB_H}
-              />
+              <rect x="0" y="0" width={arc.progress * ARC_VB_W} height={ARC_VB_H} />
             </clipPath>
           </defs>
           <path className="arc-bg" d={ARC_PATH} />
-          <path
-            className="arc-done"
-            d={ARC_PATH}
-            clipPath={`url(#${clipId})`}
-          />
+          <path className="arc-done" d={ARC_PATH} clipPath={`url(#${clipId})`} />
         </svg>
         <div
           className="sun-marker"

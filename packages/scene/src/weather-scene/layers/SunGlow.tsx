@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Color, type Mesh, MathUtils, ShaderMaterial } from "three";
-import { useSceneSignals } from "../core/sceneSignals";
-import { CELESTIAL_DISTANCE, DISPLAY_OVERLAY, RENDER_ORDER, SUN_DISC_DEG } from "../core/constants";
-import { SUN_GLOW_FRAG } from "../shaders/sunGlow.glsl";
-import { BILLBOARD_VERT } from "../shaders/chunks.glsl";
+import { useEffect, useMemo, useRef } from "react";
+import { Color, MathUtils, type Mesh, ShaderMaterial } from "three";
 import { placeBillboard } from "../core/celestial";
+import { CELESTIAL_DISTANCE, DISPLAY_OVERLAY, RENDER_ORDER, SUN_DISC_DEG } from "../core/constants";
+import { useSceneSignals } from "../core/sceneSignals";
+import { BILLBOARD_VERT } from "../shaders/chunks.glsl";
+import { SUN_GLOW_FRAG } from "../shaders/sunGlow.glsl";
 
 /** Half-size of the glow quad, degrees. */
 const HALF_DEG = 28;
@@ -40,18 +40,11 @@ export function SunGlow() {
   useFrame((state) => {
     const mesh = ref.current;
     if (!mesh) return;
-    const strength =
-      s.sunDisc *
-      (1 - s.overcast) *
-      (1 - MathUtils.smoothstep(s.haze, 0.55, 1));
+    const strength = s.sunDisc * (1 - s.overcast) * (1 - MathUtils.smoothstep(s.haze, 0.55, 1));
     mesh.visible = strength > 0.01;
     if (!mesh.visible) return;
     placeBillboard(mesh, state.camera, s.sunDir);
-    material.uniforms.uSpread.value = MathUtils.lerp(
-      1,
-      HIGH_SUN_SPREAD,
-      MathUtils.smoothstep(s.sunAltDeg, 8, 35),
-    );
+    material.uniforms.uSpread.value = MathUtils.lerp(1, HIGH_SUN_SPREAD, MathUtils.smoothstep(s.sunAltDeg, 8, 35));
     (material.uniforms.uColor.value as Color).copy(s.sunColorDisplay).multiplyScalar(strength * GAIN);
   });
 

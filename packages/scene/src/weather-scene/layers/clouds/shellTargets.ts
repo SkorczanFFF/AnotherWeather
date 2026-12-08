@@ -48,8 +48,18 @@ const MIN_BASE_M = 30;
 const STORM_GLOOM = 0.5;
 /** Eased fields; one missing here would silently freeze, so the Record makes it a type error. */
 const SHELL_KEY_SET = {
-  coverage: 1, type: 1, thickness: 1, base: 1, opticalDepth: 1, midLayer: 1, midAlt: 1, high: 1, cirrusAlt: 1, freezeAlt: 1,
-  gloom: 1, hazeDist: 1,
+  coverage: 1,
+  type: 1,
+  thickness: 1,
+  base: 1,
+  opticalDepth: 1,
+  midLayer: 1,
+  midAlt: 1,
+  high: 1,
+  cirrusAlt: 1,
+  freezeAlt: 1,
+  gloom: 1,
+  hazeDist: 1,
 } satisfies Record<Exclude<keyof ShellTargets, DerivedKey>, 1>;
 export const SHELL_KEYS = Object.keys(SHELL_KEY_SET) as Exclude<keyof ShellTargets, DerivedKey>[];
 

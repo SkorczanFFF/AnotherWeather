@@ -1,8 +1,6 @@
 import { Color, MathUtils } from "three";
-import type { SceneParams } from "../../weather/sceneParams";
 import { skyClosure } from "../../weather/cloudPhysics";
-import type { SceneSignals } from "./sceneSignals";
-import { effectiveVisibilityM, heatShimmer } from "./worldFrame";
+import type { SceneParams } from "../../weather/sceneParams";
 import {
   DAY_HAZE,
   GROUND_DAY,
@@ -25,6 +23,8 @@ import {
   SUN_LOW,
   TWILIGHT,
 } from "./palette";
+import type { SceneSignals } from "./sceneSignals";
+import { effectiveVisibilityM, heatShimmer } from "./worldFrame";
 
 // Light and colour of the sky from the REAL sun altitude and the weather:
 // day/night factors, how far the deck greys the sky, haze, the horizon colour
@@ -141,11 +141,7 @@ function lightColours(s: SceneSignals, a: number): void {
   s.sunColor.copy(SUN_LOW).lerp(SUN_HIGH, smoothstep(a, 0, 20));
   s.sunColorDisplay.copy(s.sunColor).convertLinearToSRGB();
   s.moonIntensity =
-    s.night *
-    smoothstep(s.moonAltDeg, -1, 5) *
-    (0.25 + 0.75 * s.moonFraction) *
-    0.45 *
-    (1 - 0.7 * s.overcast);
+    s.night * smoothstep(s.moonAltDeg, -1, 5) * (0.25 + 0.75 * s.moonFraction) * 0.45 * (1 - 0.7 * s.overcast);
   // The twilight sky still lights clouds in Earth's shadow, fading out by −8°.
   s.hemiSky.copy(HEMI_NIGHT).lerp(HEMI_DAY, Math.max(s.day, 0.35 * smoothstep(a, -8, -1)));
   s.hemiSky.lerp(scratch.copy(HEMI_OVERCAST).multiplyScalar(0.25 + 0.75 * s.day), s.overcast * 0.7);

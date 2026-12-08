@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
 import { type Material, MeshBasicMaterial, NormalBlending } from "three";
 import {
   BatchedRenderer,
@@ -12,12 +12,12 @@ import {
   Vector4,
 } from "three.quarks";
 import type { SceneParams } from "../../../weather/sceneParams";
+import { RENDER_ORDER } from "../../core/constants";
 import type { QualityBudget } from "../../core/quality";
 import { useSceneSignals } from "../../core/sceneSignals";
 import type { ViewFrame } from "../../core/viewVolume";
-import { buildSpecs, initialMeanLife, type Kind, KINDS } from "./kinds";
+import { buildSpecs, initialMeanLife, KINDS, type Kind } from "./kinds";
 import { ViewVolumeEmitter } from "./ViewVolumeEmitter";
-import { RENDER_ORDER } from "../../core/constants";
 
 interface PrecipitationProps {
   params: SceneParams;
@@ -96,9 +96,7 @@ export function Precipitation({ params, frame, budget }: PrecipitationProps) {
         material,
         renderMode: def.mode,
         rendererEmitterSettings:
-          def.mode === RenderMode.StretchedBillBoard
-            ? { speedFactor: def.stretch ?? 1, lengthFactor: 0 }
-            : {},
+          def.mode === RenderMode.StretchedBillBoard ? { speedFactor: def.stretch ?? 1, lengthFactor: 0 } : {},
         uTileCount: def.tiles ?? 1,
         vTileCount: 1,
         renderOrder: RENDER_ORDER.precipitation,

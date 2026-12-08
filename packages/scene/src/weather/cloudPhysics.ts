@@ -4,11 +4,11 @@
  * estimate has a fallback for missing model fields (see CLAUDE.md › Cloud physics).
  */
 
-import type { AtmosphereData, Units } from "./types";
-import type { SceneParams } from "./sceneParams";
-import { UNITS } from "./units";
-import { FOG_VISIBILITY_M } from "./fog";
 import { clamp, lerp, smoothstep } from "../utils/math";
+import { FOG_VISIBILITY_M } from "./fog";
+import type { SceneParams } from "./sceneParams";
+import type { AtmosphereData, Units } from "./types";
+import { UNITS } from "./units";
 
 interface WindVector {
   speedMs: number;
@@ -105,10 +105,7 @@ export interface AtmosphereSI {
   levels: { heightM: number; cover: number }[];
 }
 
-export function toAtmosphereSI(
-  data: AtmosphereData | undefined,
-  units: Units,
-): AtmosphereSI | null {
+export function toAtmosphereSI(data: AtmosphereData | undefined, units: Units): AtmosphereSI | null {
   if (!data) return null;
   const elevation = data.elevationM ?? 0;
   const levels = data.levels
@@ -121,8 +118,7 @@ export function toAtmosphereSI(
     boundaryLayerM: data.boundaryLayerM,
     cape: data.cape,
     liftedIndex: data.liftedIndex,
-    freezingLevelM:
-      data.freezingLevelM != null ? Math.max(0, data.freezingLevelM - elevation) : undefined,
+    freezingLevelM: data.freezingLevelM != null ? Math.max(0, data.freezingLevelM - elevation) : undefined,
     shortwave: data.shortwave,
     direct: data.direct,
     topOfAtmosphere: data.topOfAtmosphere,
@@ -242,9 +238,7 @@ function estimateConvection(input: CloudPhysicsInput): Convection {
   const { clouds, override } = input;
   const cape = Math.max(
     0,
-    override?.cape ??
-      atm?.cape ??
-      (input.thunder ? 1500 : input.showers ? 600 : clouds.low > 0.8 ? 30 : 150),
+    override?.cape ?? atm?.cape ?? (input.thunder ? 1500 : input.showers ? 600 : clouds.low > 0.8 ? 30 : 150),
   );
   const li = atm?.liftedIndex ?? null;
   const stabilityDamp = li == null ? 1 : li < 0 ? 1 : li < 3 ? 0.75 : 0.45;
@@ -279,9 +273,7 @@ function estimateTop(input: CloudPhysicsInput, levels: Levels, baseM: number, c:
   // The inversion caps a deck inside the boundary layer, at least THIN_DECK_M
   // thick (a lifting fog, thin stratus); a boundary layer below the base says nothing.
   let stableTop =
-    blh != null && blh >= baseM
-      ? Math.max(blh, baseM + THIN_DECK_M)
-      : baseM + (input.clouds.low > 0.8 ? 600 : 900);
+    blh != null && blh >= baseM ? Math.max(blh, baseM + THIN_DECK_M) : baseM + (input.clouds.low > 0.8 ? 600 : 900);
   if (lowBand && lowBand.topM + 150 > stableTop) stableTop = lowBand.topM + 150;
   // With no cloudy level in the column, the first clear level above the
   // base bounds the deck from above.
@@ -303,7 +295,13 @@ function estimateTop(input: CloudPhysicsInput, levels: Levels, baseM: number, c:
 type Layers = Pick<CloudPhysics, "midAltM" | "highAltM" | "midDeck" | "midLayer" | "deckBaseM" | "deckTopM">;
 
 /** Mid and cirrus heights, and where the one drawn deck sits. */
-function layerHeights(input: CloudPhysicsInput, levels: Levels, baseM: number, topM: number, convection: number): Layers {
+function layerHeights(
+  input: CloudPhysicsInput,
+  levels: Levels,
+  baseM: number,
+  topM: number,
+  convection: number,
+): Layers {
   const { clouds } = input;
   const midBand = band(levels, LOW_BAND_M, HIGH_BAND_M);
   const highBand = band(levels, HIGH_BAND_M, 14000);
@@ -317,9 +315,7 @@ function layerHeights(input: CloudPhysicsInput, levels: Levels, baseM: number, t
   const lowLevelsClear =
     input.measuredSky && lowLevels.length > 0 && lowLevels.every((l) => l.cover < CLEAR_LEVEL_COVER);
   const midDeck =
-    (clouds.low < 0.3 || lowLevelsClear) &&
-    clouds.mid > Math.max(0.15, clouds.low * 1.3) &&
-    convection < 0.5;
+    (clouds.low < 0.3 || lowLevelsClear) && clouds.mid > Math.max(0.15, clouds.low * 1.3) && convection < 0.5;
   return {
     midAltM,
     highAltM,

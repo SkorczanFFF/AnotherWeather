@@ -65,7 +65,10 @@
   font-size: 1.1rem;
   line-height: 1;
 
-  svg { width: 1em; height: 1em; }
+  svg {
+    width: 1em;
+    height: 1em;
+  }
 
   &:hover {
     background: var(--fill-hover);
@@ -169,6 +172,12 @@
   right: auto !important;
   z-index: $z-debug-stats;
 }
-.debug-stats--fps { top: 30px !important; }
-.debug-stats--ms { top: 82px !important; }
-.debug-stats--mb { top: 134px !important; }
+.debug-stats--fps {
+  top: 30px !important;
+}
+.debug-stats--ms {
+  top: 82px !important;
+}
+.debug-stats--mb {
+  top: 134px !important;
+}

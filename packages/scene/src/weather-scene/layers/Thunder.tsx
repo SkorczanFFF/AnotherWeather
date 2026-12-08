@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
 import { type Color, type Group, type InterleavedBufferAttribute, MathUtils, Vector3 } from "three";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
+import { RENDER_ORDER } from "../core/constants";
+import { BOLT_CORE, BOLT_GLOW } from "../core/palette";
 import { useSceneSignals } from "../core/sceneSignals";
 import { halfWidthAt, type ViewFrame } from "../core/viewVolume";
 import { METRES_PER_UNIT } from "../core/worldFrame";
-import { RENDER_ORDER } from "../core/constants";
-import { BOLT_CORE, BOLT_GLOW } from "../core/palette";
 
 /** Bolt top in scene units: just inside the cloud base from the cloud physics. */
 const boltTopY = (cloudBaseM: number) => (Math.max(300, cloudBaseM) * 1.05) / METRES_PER_UNIT;
@@ -69,9 +69,7 @@ function makeBolt(frame: ViewFrame, topY: number): Bolt {
   const count = 1 + Math.floor(Math.random() * 3);
   for (let i = 0; i < count; i++) {
     const start = main[Math.floor(MathUtils.lerp(0.15, 0.6, Math.random()) * main.length)];
-    const end = start
-      .clone()
-      .add(new Vector3((Math.random() - 0.5) * 60, -MathUtils.lerp(15, 35, Math.random()), 0));
+    const end = start.clone().add(new Vector3((Math.random() - 0.5) * 60, -MathUtils.lerp(15, 35, Math.random()), 0));
     const pts: Vector3[] = [start.clone()];
     jagged(start, end, 0.3, 4, pts);
     addSegments(pts);
@@ -96,7 +94,14 @@ export function Thunder({ enabled, cloudBaseM, nonce, frame, isMobile }: Thunder
     geometry.setPositions(new Float32Array(MAX_SEGMENTS * 6));
     geometry.instanceCount = 0;
     const make = (color: Color, linewidth: number, opacity: number) => {
-      const material = new LineMaterial({ color, linewidth, transparent: true, opacity, toneMapped: false, fog: false });
+      const material = new LineMaterial({
+        color,
+        linewidth,
+        transparent: true,
+        opacity,
+        toneMapped: false,
+        fog: false,
+      });
       const line = new LineSegments2(geometry, material);
       line.frustumCulled = false;
       return line;
@@ -140,8 +145,7 @@ export function Thunder({ enabled, cloudBaseM, nonce, frame, isMobile }: Thunder
       start.current = t;
       secondAt.current = Math.random() < SECOND_BUMP_CHANCE ? t + 0.09 : -1;
       const d = -b.main[0].z;
-      peak.current =
-        (isMobile ? 0.7 : 1) * MathUtils.lerp(1, 0.55, (d - STRIKE_NEAR) / (STRIKE_FAR - STRIKE_NEAR));
+      peak.current = (isMobile ? 0.7 : 1) * MathUtils.lerp(1, 0.55, (d - STRIKE_NEAR) / (STRIKE_FAR - STRIKE_NEAR));
       s.flashPosition.copy(b.main[Math.floor(b.main.length * 0.3)]);
       next.current = t + MathUtils.lerp(MIN_INTERVAL_S, MAX_INTERVAL_S, Math.random());
     }

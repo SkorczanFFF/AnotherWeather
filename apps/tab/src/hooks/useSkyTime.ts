@@ -1,5 +1,5 @@
+import { type Sky, skyTime } from "@yaw/scene/weather/sky";
 import { useEffect, useState } from "react";
-import { skyTime, type Sky } from "@yaw/scene/weather/sky";
 
 /** How often a held sky checks for a new day (a hidden tab catches up on return). */
 const RECHECK_MS = 60 * 60_000;

@@ -1,9 +1,9 @@
-import { type ComponentRef, useEffect, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
 import { Sky } from "@react-three/drei";
+import { useFrame } from "@react-three/fiber";
+import { type ComponentRef, useEffect, useRef } from "react";
 import { MathUtils, type ShaderMaterial, type Vector3 } from "three";
-import { useSceneSignals } from "../core/sceneSignals";
 import { RENDER_ORDER, SUN_DISC_DEG } from "../core/constants";
+import { useSceneSignals } from "../core/sceneSignals";
 
 const SUN_RADIUS = SUN_DISC_DEG * MathUtils.DEG2RAD;
 const SUN_COS = Math.cos(SUN_RADIUS);

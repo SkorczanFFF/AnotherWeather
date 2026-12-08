@@ -1,28 +1,26 @@
-import React, { useMemo, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
+import { formatCoords, formatGmtOffset, formatLatLon, tempSymbol } from "@yaw/scene/utils/format";
+import { pinned, type SceneOverrides } from "@yaw/scene/weather/overrides";
+import { DEFAULT_LOCATION, mapToSceneParams } from "@yaw/scene/weather/sceneParams";
+import type { Units } from "@yaw/scene/weather/types";
+import { DEFAULT_PARALLAX } from "@yaw/scene/weather-scene/core/worldFrame";
+import { WeatherSceneContainer } from "@yaw/scene/weather-scene/WeatherSceneContainer";
+import React, { useMemo, useState } from "react";
 import { ToastContainer } from "react-toastify";
+import { DebugMenu } from "./components/debug-menu/DebugMenu";
+import { LoaderPanel, LoaderPill } from "./components/loader/Loader";
+import { MapPicker } from "./components/map-picker/MapPicker";
 import { type LoadSource, Navbar } from "./components/navbar/Navbar";
 import { CurrentWeather } from "./components/weather/current/CurrentWeather";
 import { HourlyChart } from "./components/weather/hourly/HourlyChart";
 import { WeeklyForecast } from "./components/weather/weekly/WeeklyForecast";
-import { WeatherSceneContainer } from "@yaw/scene/weather-scene/WeatherSceneContainer";
-import { DebugMenu } from "./components/debug-menu/DebugMenu";
-import { MapPicker } from "./components/map-picker/MapPicker";
-import { LoaderPanel, LoaderPill } from "./components/loader/Loader";
 import { useDebugToggle } from "./hooks/useDebugToggle";
 import { useGlassSpotlight } from "./hooks/useGlassSpotlight";
 import { useWeather } from "./hooks/useWeather";
-import { DEFAULT_LOCATION, mapToSceneParams } from "@yaw/scene/weather/sceneParams";
-import { pinned, type SceneOverrides } from "@yaw/scene/weather/overrides";
-import { DEFAULT_PARALLAX } from "@yaw/scene/weather-scene/core/worldFrame";
-import { formatCoords, formatGmtOffset, formatLatLon, tempSymbol } from "@yaw/scene/utils/format";
-import type { Units } from "@yaw/scene/weather/types";
 import type { WeatherQuery } from "./services/place";
 
 const describeQuery = (query: WeatherQuery): string =>
-  query.q
-    ? query.q.charAt(0).toUpperCase() + query.q.slice(1)
-    : formatCoords(query.lat ?? 0, query.lon ?? 0);
+  query.q ? query.q.charAt(0).toUpperCase() + query.q.slice(1) : formatCoords(query.lat ?? 0, query.lon ?? 0);
 
 const loadingLabel = (source: LoadSource, query: WeatherQuery, units: Units): string => {
   switch (source) {
@@ -46,10 +44,7 @@ const App = (): React.ReactElement => {
   const [showPerf, setShowPerf] = useState(true);
   const [lightningNonce, setLightningNonce] = useState(0);
   const [mapPanelOpen, setMapPanelOpen] = useState(false);
-  const currentParams = useMemo(
-    () => mapToSceneParams(weather, weatherUnits, null),
-    [weather, weatherUnits],
-  );
+  const currentParams = useMemo(() => mapToSceneParams(weather, weatherUnits, null), [weather, weatherUnits]);
   const effectiveParams = useMemo(
     () => mapToSceneParams(weather, weatherUnits, debugOverrides),
     [weather, weatherUnits, debugOverrides],
@@ -94,21 +89,12 @@ const App = (): React.ReactElement => {
             // The scene keeps the sun and moon out from behind this column.
             data-scene-cover
           >
-            {initialLoading && (
-              <LoaderPanel
-                label="Fetching weather"
-                detail={describeQuery(query)}
-              />
-            )}
+            {initialLoading && <LoaderPanel label="Fetching weather" detail={describeQuery(query)} />}
             {error && <p className="error">{error}</p>}
             {weather && (
               <>
                 <CurrentWeather weather={weather} units={weatherUnits} />
-                <HourlyChart
-                  hourly={weather.hourly}
-                  timezone={weather.timezone}
-                  units={weatherUnits}
-                />
+                <HourlyChart hourly={weather.hourly} timezone={weather.timezone} units={weatherUnits} />
                 <WeeklyForecast items={weather.daily} units={weatherUnits} />
                 <div className="footer">
                   <div className="footer-row">
@@ -160,14 +146,7 @@ const App = (): React.ReactElement => {
         onForceLightning={() => setLightningNonce((n) => n + 1)}
       />
       <Analytics />
-      <ToastContainer
-        position="bottom-right"
-        autoClose={4000}
-        hideProgressBar
-        newestOnTop
-        closeOnClick
-        theme="dark"
-      />
+      <ToastContainer position="bottom-right" autoClose={4000} hideProgressBar newestOnTop closeOnClick theme="dark" />
     </div>
   );
 };

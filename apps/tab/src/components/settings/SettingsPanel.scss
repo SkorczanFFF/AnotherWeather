@@ -13,7 +13,9 @@
   gap: 14px;
   padding: 16px 0;
 
-  & + & { border-top: 1px solid var(--stroke); }
+  & + & {
+    border-top: 1px solid var(--stroke);
+  }
 }
 
 .settings-row {
@@ -80,10 +82,15 @@
     font-weight: 500;
     text-align: center;
     white-space: nowrap;
-    transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+    transition:
+      color 0.2s,
+      background 0.2s,
+      box-shadow 0.2s;
   }
 
-  input:hover + span { color: var(--fg); }
+  input:hover + span {
+    color: var(--fg);
+  }
 
   input:checked + span {
     color: var(--fg);
@@ -96,7 +103,9 @@
     outline-offset: 1px;
   }
 
-  .settings-row--wide & span { padding-inline: 4px; }
+  .settings-row--wide & span {
+    padding-inline: 4px;
+  }
 }
 
 .settings-switch {
@@ -110,7 +119,9 @@
   border-radius: 999px;
   background: var(--fill-strong);
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 
   &::before {
     content: "";
@@ -121,7 +132,9 @@
     height: 16px;
     border-radius: 50%;
     background: var(--fg-mute);
-    transition: transform 0.2s $ease-out, background 0.2s;
+    transition:
+      transform 0.2s $ease-out,
+      background 0.2s;
   }
 
   // The warm accent of the place pin: on is the lit state.
@@ -151,7 +164,10 @@
   color: var(--fg);
   font: 500 13px var(--font-sans);
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, $glass-glow-transition;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    $glass-glow-transition;
 
   &:hover {
     background: var(--fill-hover);

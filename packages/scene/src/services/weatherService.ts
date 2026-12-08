@@ -2,8 +2,8 @@
 
 import type { Place, Units, WeatherData } from "../weather/types";
 import { UNITS } from "../weather/units";
-import { CURRENT_FIELDS, DAILY_FIELDS, getForecast, HOURLY_FIELDS } from "./weatherApi";
 import { mapCurrent, mapForecast } from "./openMeteoMapper";
+import { CURRENT_FIELDS, DAILY_FIELDS, getForecast, HOURLY_FIELDS } from "./weatherApi";
 
 /** Forecast tiles after today. */
 const FORECAST_DAYS = 6;
