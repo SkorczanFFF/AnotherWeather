@@ -21,7 +21,7 @@ Don't get wet — check the weather first!
 - **Parallax** — the camera shifts slightly with device tilt on phones (iOS asks for permission on the first tap) and with the mouse elsewhere
 - **Adaptive liquid glass** — cards darken and firm up their text as the sky behind them brightens; edges light up near the cursor
 - **Silent refresh** — data reloads every 15 minutes without a loader; a failed refresh keeps the data on screen
-- **Quality tiers** — phones start on `low`, desktops on `high`; the scene steps down (high → medium → low → a flat cloud deck instead of the volumetric clouds) when the frame rate can't keep up
+- **Quality tiers** — phones start on `low`, desktops on `high`; the scene steps down (high → medium → low → lite → potato) when the frame rate can't keep up. Every tier draws the same sky; the two lowest render it below the screen's pixel size
 - **Debug menu** — F7 (or 5 quick taps on the footer status on phones): weather presets, time and date, every scene input, cloud physics pins and readout, quality tier and parallax pins, perf readout, forced lightning
 
 ## How the Weather Scene Works
@@ -79,30 +79,38 @@ The dev server opens [http://localhost:3000](http://localhost:3000) in the brows
 | Script | Description |
 |---|---|
 | `pnpm start` / `pnpm dev` | Run the development server |
-| `pnpm build` | Type-check and create a production build in `build/` |
+| `pnpm build` | Type-check and build every app (this one into `apps/web/build/`) |
 | `pnpm preview` | Serve the production build |
+| `pnpm dev:tab` / `pnpm build:tab` | The same for the new-tab extension in `apps/tab` |
 
 ## Project Structure
 
+A pnpm workspace: the two apps share one scene package.
+
 ```
-src/
-├── App.tsx                # Top-level state and layout
-├── hooks/                 # useWeather (fetch + refresh), useDebugToggle, useGlassSpotlight, useLiveClock, useDialogFocus
-├── services/              # Open-Meteo forecast, geocoding (Open-Meteo + Nominatim), API → app data mapping
-├── weather/               # Domain: WMO codes, units, scene parameters, precipitation, fog, frost, cloud physics, debug overrides, presets
-├── utils/                 # Display formatting, math helpers
-├── components/            # UI: navbar, current/hourly/weekly cards, map picker, loaders, debug menu, icons
-├── styles/                # Liquid-glass and token SCSS
+apps/
+├── web/src/                   # This app
+│   ├── App.tsx                # Top-level state and layout
+│   ├── hooks/                 # useWeather (fetch + refresh), useDebugToggle, useGlassSpotlight, useLiveClock, useDialogFocus
+│   ├── services/place.ts      # A searched name or a map point → a named place
+│   ├── components/            # UI: navbar, current/hourly/weekly cards, map picker, loaders, debug menu, icons
+│   └── styles/                # Liquid-glass and token SCSS
+└── tab/                       # The same sky on the browser's new tab page, as an extension
+packages/scene/src/            # @yaw/scene, used by both apps
+├── services/                  # Open-Meteo forecast, geocoding (Open-Meteo + Nominatim), API → app data mapping
+├── weather/                   # Domain: WMO codes, units, scene parameters, precipitation, fog, frost, cloud physics, debug overrides, presets
+├── utils/                     # Display formatting, math helpers
 └── weather-scene/
     ├── WeatherSceneContainer.tsx  # Error boundary around the scene
-    ├── WeatherScene.tsx   # R3F canvas, quality tiers, layer mount order
-    ├── core/              # World frame, view volumes, per-frame signals, scene driver, sun/moon placement, sky light, camera, quality, palette
-    ├── layers/            # Sky, sun glow, stars, moon, clouds/, cloud deck, precip/, thunder, lens flare, frost, diamond dust
-    ├── shaders/           # GLSL (clouds/ holds the volumetric passes)
-    └── debug/             # Perf probe
+    ├── WeatherScene.tsx       # R3F canvas, quality tiers, layer mount order
+    ├── core/                  # World frame, view volumes, per-frame signals, scene driver, sun/moon placement, sky light, camera, quality, palette
+    ├── layers/                # Sky, sun glow, stars, moon, clouds/, precip/, thunder, lens flare, frost, diamond dust
+    ├── shaders/               # GLSL (clouds/ holds the volumetric passes)
+    ├── assets/                # Moon and snowflake textures
+    └── debug/                 # Perf probe
 ```
 
-More detail for contributors (and AI agents) is in `CLAUDE.md`; the history is in `CHANGELOG.md`.
+The history is in `CHANGELOG.md`.
 
 ## API
 
