@@ -5,7 +5,8 @@ import { DEFAULT_LOCATION, mapToSceneParams } from "@yaw/scene/weather/scenePara
 import type { Units } from "@yaw/scene/weather/types";
 import { DEFAULT_PARALLAX } from "@yaw/scene/weather-scene/core/worldFrame";
 import { WeatherSceneContainer } from "@yaw/scene/weather-scene/WeatherSceneContainer";
-import React, { useMemo, useState } from "react";
+import type React from "react";
+import { useMemo, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import { DebugMenu } from "./components/debug-menu/DebugMenu";
 import { LoaderPanel, LoaderPill } from "./components/loader/Loader";
@@ -98,6 +99,7 @@ const App = (): React.ReactElement => {
                 <WeeklyForecast items={weather.daily} units={weatherUnits} />
                 <div className="footer">
                   <div className="footer-row">
+                    {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: a hidden gesture for phones; keyboards have F7 */}
                     <div className="status" onClick={handleStatusTap}>
                       <span className="dot" aria-hidden="true" />
                       <span>Open-Meteo · Live data</span>

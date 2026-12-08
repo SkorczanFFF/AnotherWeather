@@ -5,6 +5,7 @@ import { WEATHER_PRESETS } from "@yaw/scene/weather/scenePresets";
 import { QUALITY_TIERS, type QualityTier } from "@yaw/scene/weather-scene/core/quality";
 import { DEFAULT_PARALLAX, facingFor } from "@yaw/scene/weather-scene/core/worldFrame";
 import { DateTime } from "luxon";
+import { useId } from "react";
 import * as SunCalc from "suncalc";
 import { FlagChip, NumericField, OptionButton, PerfReadout } from "./fields";
 import { describeScreenDrift, fmt, moonPhaseName, useDebug } from "./helpers";
@@ -21,7 +22,7 @@ interface PresetSectionProps {
 export function PresetSection({ active, onApply }: PresetSectionProps) {
   return (
     <div className="debug-menu-group">
-      <label>Weather preset</label>
+      <span className="debug-menu-label">Weather preset</span>
       <div className="debug-menu-button-group">
         <OptionButton active={active === null} onClick={() => onApply(null)}>
           auto
@@ -38,6 +39,7 @@ export function PresetSection({ active, onApply }: PresetSectionProps) {
 
 export function TimeSection() {
   const { o, set, effective: e } = useDebug();
+  const hourId = useId();
   const time = e.time ?? Date.now();
   const sunAlt = SunCalc.getPosition(new Date(time), e.lat, e.lon).altitude;
   const moon = SunCalc.getMoonIllumination(new Date(time));
@@ -48,16 +50,16 @@ export function TimeSection() {
   return (
     <>
       <div className="debug-menu-group">
-        <label>
+        <label htmlFor={hourId}>
           Local hour{" "}
           <span className="debug-menu-current">
-            {/* Unpinned, only the sky setting holds the time. */}(
-            {pinned ? "pinned" : e.time !== null ? "held by the sky setting" : "live"}{" "}
+            ({pinned ? "pinned" : e.time !== null ? "held by the sky setting" : "live"}{" "}
             {formatToLocalTime(time / 1000, e.timezone, "HH:mm")})
           </span>
         </label>
         <div className="debug-menu-row">
           <input
+            id={hourId}
             type="range"
             min={0}
             max={24}
@@ -83,7 +85,7 @@ export function TimeSection() {
           </label>
         </div>
         <div className="debug-menu-group debug-menu-group--half">
-          <label>Sky</label>
+          <span className="debug-menu-label">Sky</span>
           <div className="debug-menu-readout">
             sun {fmt(sunAlt)}° · moon {moonPhaseName(moon.phase)} {Math.round(moon.fraction * 100)}%
           </div>
@@ -206,7 +208,7 @@ export function AtmosphereSection() {
           current={fmt(DEFAULT_PARALLAX, 2)}
         />
         <div className="debug-menu-group debug-menu-group--half">
-          <label>Rime</label>
+          <span className="debug-menu-label">Rime</span>
           <div className="debug-menu-button-group">
             <FlagChip label="rime" field="rime" effective={e.fog.rime} />
           </div>
@@ -226,7 +228,7 @@ export function ToolsSection({ showPerf, onShowPerfChange }: ToolsSectionProps) 
   return (
     <>
       <div className="debug-menu-group">
-        <label>Quality tier</label>
+        <span className="debug-menu-label">Quality tier</span>
         <div className="debug-menu-button-group">
           {QUALITY_OPTIONS.map((q) => (
             <OptionButton key={q} active={(o.quality ?? "auto") === q} onClick={() => set("quality", q)}>
@@ -236,7 +238,7 @@ export function ToolsSection({ showPerf, onShowPerfChange }: ToolsSectionProps) 
         </div>
       </div>
       <div className="debug-menu-group">
-        <label>Tools</label>
+        <span className="debug-menu-label">Tools</span>
         <div className="debug-menu-button-group">
           <OptionButton active={showPerf} onClick={() => onShowPerfChange(!showPerf)}>
             perf

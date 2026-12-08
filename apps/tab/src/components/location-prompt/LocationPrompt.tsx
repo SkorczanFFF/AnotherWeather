@@ -1,5 +1,6 @@
 import type { Place } from "@yaw/scene/weather/types";
-import React, { useId, useRef } from "react";
+import type React from "react";
+import { useId, useRef } from "react";
 import { useDialogFocus } from "../../hooks/useDialogFocus";
 import { PlacePicker } from "../place-picker/PlacePicker";
 import "./LocationPrompt.scss";

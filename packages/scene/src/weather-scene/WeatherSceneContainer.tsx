@@ -1,5 +1,6 @@
+import type React from "react";
 import type { ReactNode } from "react";
-import React, { Component } from "react";
+import { Component } from "react";
 import type { SceneParams } from "../weather/sceneParams";
 import { WeatherScene as Scene3D, type WeatherSceneViewProps } from "./WeatherScene";
 

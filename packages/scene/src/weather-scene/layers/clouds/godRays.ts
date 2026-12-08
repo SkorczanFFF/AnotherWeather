@@ -4,7 +4,7 @@ import {
   MathUtils,
   type ShaderMaterial,
   type Texture,
-  Vector2,
+  type Vector2,
   Vector3,
   type WebGLRenderer,
 } from "three";

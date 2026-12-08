@@ -3,6 +3,9 @@ import { MathUtils } from "three";
 
 const TILT_RANGE = 30;
 
+// Safari's alone, so missing from the DOM typings.
+type IOSDeviceOrientationEvent = { requestPermission?: () => Promise<PermissionState> };
+
 interface DeviceOrientationState {
   x: number;
   y: number;
@@ -56,9 +59,8 @@ export function useDeviceOrientation(): React.MutableRefObject<DeviceOrientation
       orientation.current.available = true;
     };
 
-    const needsPermission = typeof (DeviceOrientationEvent as any).requestPermission === "function";
-
-    if (!needsPermission) {
+    const { requestPermission } = DeviceOrientationEvent as unknown as IOSDeviceOrientationEvent;
+    if (!requestPermission) {
       window.addEventListener("deviceorientation", handleOrientation);
       return () => window.removeEventListener("deviceorientation", handleOrientation);
     }
@@ -70,7 +72,7 @@ export function useDeviceOrientation(): React.MutableRefObject<DeviceOrientation
       if (requested) return;
       requested = true;
       try {
-        const result = await (DeviceOrientationEvent as any).requestPermission();
+        const result = await requestPermission.call(DeviceOrientationEvent);
         if (result === "granted" && !disposed) {
           window.addEventListener("deviceorientation", handleOrientation);
         }

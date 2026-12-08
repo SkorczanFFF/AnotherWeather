@@ -1,7 +1,8 @@
 import { formatToLocalTime } from "@yaw/scene/utils/format";
 import { clamp01 } from "@yaw/scene/utils/math";
 import type { WeatherData } from "@yaw/scene/weather/types";
-import React, { useId } from "react";
+import type React from "react";
+import { useId } from "react";
 
 const DAY_SECONDS = 24 * 60 * 60;
 
@@ -73,7 +74,7 @@ export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds }) => {
         </div>
       </div>
       <div className="sun-track" aria-hidden="true">
-        <svg className="arc-svg" viewBox={`0 0 ${ARC_VB_W} ${ARC_VB_H}`} preserveAspectRatio="none">
+        <svg className="arc-svg" aria-hidden="true" viewBox={`0 0 ${ARC_VB_W} ${ARC_VB_H}`} preserveAspectRatio="none">
           <defs>
             <clipPath id={clipId}>
               <rect x="0" y="0" width={arc.progress * ARC_VB_W} height={ARC_VB_H} />
@@ -90,11 +91,11 @@ export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds }) => {
           }}
         >
           {arc.mode === "day" ? (
-            <svg className="sun-glyph" viewBox="0 0 24 24">
+            <svg className="sun-glyph" aria-hidden="true" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="6" fill="currentColor" />
             </svg>
           ) : (
-            <svg className="moon-glyph" viewBox="0 0 24 24">
+            <svg className="moon-glyph" aria-hidden="true" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="7" className="moon-body" />
               <circle cx="15" cy="10.5" r="6" className="moon-shadow" />
             </svg>

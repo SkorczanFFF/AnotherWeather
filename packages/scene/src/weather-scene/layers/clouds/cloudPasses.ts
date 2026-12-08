@@ -46,7 +46,7 @@ export type CloudTargets = ReturnType<typeof createCloudTargets>;
 export function disposeCloudTargets(targets: CloudTargets): void {
   targets.march.dispose();
   targets.rays.dispose();
-  targets.history.forEach((t) => t.dispose());
+  for (const t of targets.history) t.dispose();
 }
 
 /** The march's lighting uniforms are `light`'s own objects: cloudLighting() writes them in place. */

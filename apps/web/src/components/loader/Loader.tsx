@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import "./Loader.scss";
 
 /** Glass ring with a warm comet; sized by `--spinner-size` (default 1em). */

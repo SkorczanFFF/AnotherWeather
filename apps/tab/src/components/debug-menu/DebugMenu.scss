@@ -18,7 +18,6 @@
   border-radius: 8px;
   width: 385px;
   max-width: 100%;
-  max-height: calc(100vh - 2rem);
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   overflow-x: hidden;
@@ -99,7 +98,8 @@
 .debug-menu-group {
   margin-bottom: 0.75rem;
 
-  label {
+  label,
+  .debug-menu-label {
     display: block;
     font-size: 0.8rem;
     color: var(--fg-dim);
@@ -166,7 +166,7 @@
   color: var(--fg-dim);
 }
 
-/* drei <Stats> panels (the perf tool) stacked in a column, top-left. */
+/* biome-ignore-start lint/complexity/noImportantStyles: drei <Stats> positions its panels inline */
 .debug-stats {
   left: 4px !important;
   right: auto !important;
@@ -181,3 +181,4 @@
 .debug-stats--mb {
   top: 134px !important;
 }
+/* biome-ignore-end lint/complexity/noImportantStyles: as above */

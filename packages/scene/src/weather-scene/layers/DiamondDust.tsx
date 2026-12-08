@@ -33,7 +33,7 @@ export function DiamondDust({ params, frame, count }: DiamondDustProps) {
     // Sparkles' shader tone-maps; with the scene's 0.5 exposure that turns
     // white glints into grey specks against a bright winter sky.
     const m = ref.current?.material as Material | undefined;
-    if (m && m.toneMapped) {
+    if (m?.toneMapped) {
       m.toneMapped = false;
       m.needsUpdate = true;
     }

@@ -1,6 +1,7 @@
 import type { BoolOverrideKey, SceneOverrides } from "@yaw/scene/weather/overrides";
 import { perfStats } from "@yaw/scene/weather-scene/debug/perfStats";
-import React, { useEffect, useState } from "react";
+import type React from "react";
+import { useEffect, useState } from "react";
 import { useDebug } from "./helpers";
 
 interface OptionButtonProps {

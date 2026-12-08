@@ -39,7 +39,7 @@ export async function write(area: Area, items: Items): Promise<void> {
     localStorage.setItem(devKey(area, key), JSON.stringify(value));
   }
   // chrome.storage.onChanged reaches the writing page too; the "storage" event only the others.
-  devListeners.forEach((listener) => listener(area, items));
+  for (const listener of devListeners) listener(area, items);
 }
 
 /** Changes made by any page of the extension, this one included. Returns the unsubscribe. */

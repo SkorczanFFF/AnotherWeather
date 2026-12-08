@@ -1,6 +1,7 @@
 import type { Units } from "@yaw/scene/weather/types";
 import { UNITS } from "@yaw/scene/weather/units";
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 import { toast } from "react-toastify";
 import type { WeatherQuery } from "../../services/place";
 import { LineIcon, PinIcon } from "../icons";

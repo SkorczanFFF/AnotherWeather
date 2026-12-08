@@ -102,7 +102,8 @@ export function VolumetricClouds({ params, budget }: VolumetricCloudsProps) {
 
     // Weather/debug changes morph the shell over about a second instead of
     // snapping; the resolve's variance clipping keeps that free of ghosts.
-    const sh = (st.shell ??= { ...targetsWanted });
+    st.shell ??= { ...targetsWanted };
+    const sh = st.shell;
     const dt = Math.min(delta, MAX_DT);
     for (const key of SHELL_KEYS) sh[key] = MathUtils.damp(sh[key], targetsWanted[key], SHELL_EASE, dt);
     withDerived(sh);

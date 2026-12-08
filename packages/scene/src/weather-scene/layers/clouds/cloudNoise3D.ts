@@ -17,7 +17,10 @@ const noiseCache = new WeakMap<WebGLRenderer, Map<number, WebGL3DRenderTarget>>(
 
 export function getCloudNoise3D(gl: WebGLRenderer, size: number): Data3DTexture {
   let bySize = noiseCache.get(gl);
-  if (!bySize) noiseCache.set(gl, (bySize = new Map()));
+  if (!bySize) {
+    bySize = new Map();
+    noiseCache.set(gl, bySize);
+  }
   const cached = bySize.get(size);
   if (cached) return cached.texture;
   const target = new WebGL3DRenderTarget(size, size, size, {

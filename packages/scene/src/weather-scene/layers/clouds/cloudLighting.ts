@@ -87,8 +87,7 @@ export function cloudLighting(
   phaseDir.normalize();
   // Daylight adaptation under a closed deck (see ADAPT_POWER).
   const closed = deckClosing(shell.coverage);
-  const adapt =
-    1 + closed * s.day * (Math.min(ADAPT_MAX, Math.pow(1 + TWO_STREAM_K * shell.opticalDepth, ADAPT_POWER)) - 1);
+  const adapt = 1 + closed * s.day * (Math.min(ADAPT_MAX, (1 + TWO_STREAM_K * shell.opticalDepth) ** ADAPT_POWER) - 1);
   lightColor.multiplyScalar(adapt);
   // Thick storm and rain clouds starve their own bases of light.
   const gloom = shell.gloom;

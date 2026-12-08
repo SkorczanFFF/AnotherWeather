@@ -99,7 +99,7 @@ export function buildSpecs(params: SceneParams, budget: QualityBudget): SystemSp
         : {
             kind: "rain",
             max: budget.rain,
-            intensity: clamp01(Math.pow(r / 10, 0.6) + 0.06) * (sleet ? 0.6 : 1),
+            intensity: clamp01((r / 10) ** 0.6 + 0.06) * (sleet ? 0.6 : 1),
             // Heavier rain, bigger and faster drops.
             fallMin: KINDS.rain.fall[0] + Math.min(r, 20) * 0.2,
             fallMax: KINDS.rain.fall[1] + Math.min(r, 20) * 0.25,
@@ -109,7 +109,7 @@ export function buildSpecs(params: SceneParams, budget: QualityBudget): SystemSp
   }
 
   if (precip.snowCmH > 0) {
-    const intensity = clamp01(Math.pow(precip.snowCmH / 3, 0.6) + 0.06);
+    const intensity = clamp01((precip.snowCmH / 3) ** 0.6 + 0.06);
     if (precip.grains) {
       specs.push({ kind: "grains", max: budget.snow, intensity, ...fall("grains"), color: [0.94, 0.96, 1, 0.85] });
     } else {

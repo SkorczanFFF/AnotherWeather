@@ -51,7 +51,7 @@ export function StarField({ frame, count }: StarFieldProps) {
       pos[i * 3 + 1] = dir.y;
       pos[i * 3 + 2] = dir.z;
       // Many faint, few bright.
-      size[i] = 1 + Math.pow(random(), 6) * 3.2;
+      size[i] = 1 + random() ** 6 * 3.2;
       phase[i] = random();
     }
     const geom = new BufferGeometry();

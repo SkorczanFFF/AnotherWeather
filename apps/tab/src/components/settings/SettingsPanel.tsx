@@ -1,7 +1,8 @@
 import { formatCountry } from "@yaw/scene/utils/format";
 import type { Sky } from "@yaw/scene/weather/sky";
 import type { Place } from "@yaw/scene/weather/types";
-import React, { useEffect, useId, useRef, useState } from "react";
+import type React from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { type Settings, saveSettings } from "../../hooks/useSettings";
 import { GlassDialog } from "../glass-dialog/GlassDialog";
 import { PlacePicker } from "../place-picker/PlacePicker";
@@ -76,6 +77,7 @@ function Toggle({
       <input
         className="settings-switch"
         type="checkbox"
+        // biome-ignore lint/a11y/useAriaPropsForRole: a native checkbox carries its own checked state
         role="switch"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
@@ -144,7 +146,7 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
           </button>
         </div>
         {changingPlace && (
-          // Escape here cancels the place change, not the whole panel (stopped before useDialogFocus hears it).
+          // biome-ignore lint/a11y/noStaticElementInteractions: catches Escape from the picker, so it cancels the place change and useDialogFocus never hears it
           <div
             onKeyDown={(e) => {
               if (e.key !== "Escape") return;

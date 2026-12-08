@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
 import { aiModeUrl } from "../../platform/google";
 import { searchWeb } from "../../platform/search";
 import { canListen, listen } from "../../platform/voice";

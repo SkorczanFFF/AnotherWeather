@@ -1,7 +1,8 @@
 import type { SceneOverrides } from "@yaw/scene/weather/overrides";
 import type { SceneParams } from "@yaw/scene/weather/sceneParams";
 import { WEATHER_PRESETS } from "@yaw/scene/weather/scenePresets";
-import React, { useMemo, useRef } from "react";
+import type React from "react";
+import { useMemo, useRef } from "react";
 import { useDialogFocus } from "../../hooks/useDialogFocus";
 import { CloseIcon, LineIcon } from "../icons";
 import { DebugContext, type DebugState } from "./helpers";
@@ -69,21 +70,15 @@ export const DebugMenu: React.FC<DebugMenuProps> = ({
   const applyPreset = (id: string | null) =>
     onOverridesChange((prev) => {
       const cleared: SceneOverrides = { ...prev };
-      PRESET_KEYS.forEach((k) => delete cleared[k]);
+      for (const k of PRESET_KEYS) delete cleared[k];
       const preset = WEATHER_PRESETS.find((p) => p.id === id);
       return preset ? { ...cleared, ...preset.overrides } : cleared;
     });
 
   return (
-    <div className="debug-menu-backdrop" onClick={onClose}>
-      <div
-        ref={panelRef}
-        className="debug-menu-panel"
-        onClick={(ev) => ev.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Debug menu"
-      >
+    // On press: a drag out of the panel (selecting text, the slider) mustn't close it.
+    <div className="debug-menu-backdrop" onPointerDown={(ev) => ev.target === ev.currentTarget && onClose()}>
+      <div ref={panelRef} className="debug-menu-panel" role="dialog" aria-modal="true" aria-label="Debug menu">
         <div className="debug-menu-header">
           <h2>Debug panel</h2>
           <div className="debug-menu-header-actions">

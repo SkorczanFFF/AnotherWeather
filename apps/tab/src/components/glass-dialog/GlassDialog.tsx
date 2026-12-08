@@ -37,6 +37,7 @@ export const GlassDialog = ({
   useDialogFocus(true, panel, onClose, initialFocus);
 
   return createPortal(
+    // biome-ignore lint/a11y/noStaticElementInteractions: Escape closes it too (useDialogFocus)
     <div
       className={`glass-dialog${!anchor && side === "left" ? " glass-dialog--left" : ""}`}
       // Pressed outside the panel, not on the overlay's scrollbar; a drag that ends outside (selecting text) doesn't count.

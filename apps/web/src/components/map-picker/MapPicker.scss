@@ -1,3 +1,4 @@
+/* biome-ignore-all lint/complexity/noImportantStyles: overrides of Leaflet's own styles */
 @use "../../styles/glass" as *;
 @use "../../styles/tokens" as *;
 
@@ -33,9 +34,6 @@
   position: fixed;
   top: 0;
   right: 0;
-  // `100dvh` after a `100vh` fallback: on mobile 100vh is the height with the
-  // browser bars hidden, which puts the confirm button off-screen.
-  height: 100vh;
   height: 100dvh;
   z-index: 1; // over the overlay, inside the backdrop's stacking context
   background: color-mix(in oklch, var(--panel) 55%, transparent);

@@ -1,6 +1,7 @@
 import { formatDegrees, formatToLocalTime, tempSymbol } from "@yaw/scene/utils/format";
-import { HourlyForecast, Units } from "@yaw/scene/weather/types";
-import React, { useId, useMemo } from "react";
+import type { HourlyForecast, Units } from "@yaw/scene/weather/types";
+import type React from "react";
+import { useId, useMemo } from "react";
 import "./HourlyChart.scss";
 
 interface HourlyChartProps {
@@ -65,7 +66,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, unit
         <span className="section-hint">Temperature · {tempSymbol(units)}</span>
       </div>
       <div className="chart">
-        <svg className="chart-svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+        <svg className="chart-svg" aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" style={{ stopColor: "var(--accent-warm)" }} stopOpacity="0.38" />

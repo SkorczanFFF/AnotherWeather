@@ -21,7 +21,7 @@ const CELESTIAL_INTERVAL = 1000;
 /** Smooth pseudo-random gust envelope, 0..1, mostly near 0 with occasional peaks. */
 function gustEnvelope(t: number): number {
   const n = (Math.sin(t * 0.37) + Math.sin(t * 0.71 + 1.3) + Math.sin(t * 1.13 + 2.1)) / 3;
-  return Math.pow(Math.max(0, n), 1.5) * 2.2;
+  return Math.max(0, n) ** 1.5 * 2.2;
 }
 
 /**

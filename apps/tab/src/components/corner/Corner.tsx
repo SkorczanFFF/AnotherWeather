@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 import type { Settings } from "../../hooks/useSettings";
 import { ACCOUNT_URL, GMAIL_URL, GOOGLE_APPS, IMAGES_URL } from "../../platform/google";
 import { GlassDialog } from "../glass-dialog/GlassDialog";
