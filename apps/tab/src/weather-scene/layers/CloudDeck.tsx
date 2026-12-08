@@ -27,6 +27,11 @@ interface CloudDeckProps {
   frame: ViewFrame;
 }
 
+/** A closed deck's lumps against its lit tops (the shade multiplier it eases to), linear. */
+const OVERCAST_SHADE = new Color(0.8, 0.8, 0.8);
+/** Scratch: the closed deck's colour, then the shade multiplier. */
+const shadeMix = new Color();
+
 /** Plane height, scene units (≈ 1.2 km). */
 const DECK_Y = 60;
 
@@ -134,8 +139,12 @@ export function CloudDeck({ params, frame }: CloudDeckProps) {
     lit.copy(DECK_NIGHT_LIT).lerp(DECK_DAY_LIT, s.day);
     lit.lerp(s.sunColor, s.warmth * 0.55 * (1 - s.overcast));
     lit.lerp(DECK_STORM, storm * 0.75);
-    (u.uShade.value as Color).copy(lit).multiply(DECK_SHADE).lerp(DECK_STORM, storm * 0.5);
     (u.uHighColor.value as Color).copy(lit).lerp(s.sunColor, s.warmth * 0.4);
+    // As the deck hides the sky it becomes the overcast itself: the sky veil's grey (storm-dimmed
+    // as the deck), the lumps only a little darker — not white cloud and dark gaps.
+    lit.lerp(shadeMix.copy(s.overcastColor).lerp(DECK_STORM, storm * 0.75), s.overcast);
+    shadeMix.copy(DECK_SHADE).lerp(OVERCAST_SHADE, s.overcast);
+    (u.uShade.value as Color).copy(lit).multiply(shadeMix).lerp(DECK_STORM, storm * 0.5);
   });
 
   return (

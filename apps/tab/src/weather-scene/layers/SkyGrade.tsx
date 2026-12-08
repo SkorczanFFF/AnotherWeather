@@ -4,16 +4,7 @@ import { BackSide, Color, type Mesh, MathUtils, ShaderMaterial } from "three";
 import { useSceneSignals } from "../core/sceneSignals";
 import { SKY_GRADE_FRAG, SKY_GRADE_VERT } from "../shaders/skyGrade.glsl";
 import { RENDER_ORDER } from "../core/constants";
-import {
-  SKY_NIGHT_HORIZON,
-  SKY_NIGHT_ZENITH,
-  SKY_OVERCAST_DAY,
-  SKY_OVERCAST_DIM,
-  SKY_OVERCAST_DUSK,
-  SKY_OVERCAST_NIGHT,
-} from "../core/palette";
-
-const dusk = new Color();
+import { SKY_NIGHT_HORIZON, SKY_NIGHT_ZENITH } from "../core/palette";
 
 /** One-draw sky overlay over drei <Sky> (see shaders/skyGrade.glsl.ts). */
 export function SkyGrade() {
@@ -55,10 +46,7 @@ export function SkyGrade() {
     u.uOvercast.value = s.overcast * (0.9 + 0.1 * s.lowSun * (1 - s.night) * (1 - s.underLit));
     u.uHaze.value = s.haze;
     u.uFlash.value = s.flash;
-    (u.uOvercastColor.value as Color)
-      .copy(SKY_OVERCAST_DAY)
-      .lerp(dusk.copy(SKY_OVERCAST_DIM).lerp(SKY_OVERCAST_DUSK, s.underLit), s.lowSun)
-      .lerp(SKY_OVERCAST_NIGHT, s.night);
+    (u.uOvercastColor.value as Color).copy(s.overcastColor);
     (u.uHazeColor.value as Color).copy(s.horizonColor);
   });
 

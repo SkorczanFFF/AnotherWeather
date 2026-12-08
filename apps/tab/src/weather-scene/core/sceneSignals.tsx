@@ -52,6 +52,8 @@ export interface SceneSignals {
   /** 0..1 horizon haze / fog strength (sky overlay). */
   haze: number;
   horizonColor: Color;
+  /** The overcast's own grey, by day, dusk and night: the sky's veil and a closed potato deck. */
+  overcastColor: Color;
   sunColor: Color;
   /** sunColor sRGB-encoded, for layers that draw in display space (glow, flare, god rays). */
   sunColorDisplay: Color;
@@ -106,6 +108,7 @@ export function createSceneSignals(): SceneSignals {
     cloudFill: 0,
     haze: 0,
     horizonColor: new Color(),
+    overcastColor: new Color(),
     sunColor: new Color(),
     sunColorDisplay: new Color(),
     moonIntensity: 0,
