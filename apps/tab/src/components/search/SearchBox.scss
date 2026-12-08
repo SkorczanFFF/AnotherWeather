@@ -1,0 +1,209 @@
+@use "../../styles/glass" as *;
+@use "../../styles/tokens" as *;
+
+// The one glass element on the page: the thing you came to use.
+.search {
+  @include liquid-glass;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 60px;
+  padding: 0 10px 0 24px;
+  border-radius: 999px;
+  color: var(--fg-mute);
+  transition: color 0.2s, $glass-glow-transition;
+
+  &:focus-within {
+    --glass-glow: 1;
+    color: var(--fg);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--fg);
+    font: 400 18px/1 var(--font-sans);
+    letter-spacing: 0.005em;
+    // The page's halo would smear typed text inside the glass.
+    text-shadow: none;
+
+    &::placeholder { color: var(--fg-mute); }
+    &::-webkit-search-cancel-button { display: none; }
+  }
+}
+
+// Voice and Lens: plain icons at the box's end, as on Chrome's.
+.search-tool,
+.search-ai {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-mute);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+
+  &:hover {
+    color: var(--fg);
+    background: var(--fill);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fg-dim);
+    outline-offset: 1px;
+  }
+}
+
+.search-tool {
+  width: 40px;
+
+  // Listening: the mic in the place pin's orange, breathing.
+  &[aria-pressed="true"] {
+    color: var(--accent-warm);
+    animation: search-listening 1.2s ease-in-out infinite alternate;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+// AI Mode: Chrome's chip at the end of the box.
+.search-ai {
+  gap: 6px;
+  margin-left: 4px;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--stroke);
+  color: var(--fg-dim);
+  font: 500 14px var(--font-sans);
+  text-shadow: none;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  @include below($bp-phone) {
+    padding: 0 11px;
+
+    span { display: none; }
+  }
+}
+
+@keyframes search-listening {
+  to { background: var(--fill-hover); }
+}
+
+// Lens, over the search box (a GlassDialog anchored to it).
+.lens {
+  min-width: min(360px, calc(100vw - 32px));
+  gap: 14px;
+  padding: 6px 20px 20px;
+}
+
+.lens-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 16px;
+  border: 1.5px dashed var(--stroke-strong);
+  border-radius: var(--radius-sm);
+  color: var(--fg-dim);
+  text-align: center;
+  transition: background 0.2s, border-color 0.2s;
+
+  svg {
+    width: 34px;
+    height: 34px;
+    color: var(--fg-mute);
+  }
+
+  p { margin: 0; font-size: 15px; }
+}
+
+.lens-drop--over {
+  border-color: var(--accent-warm);
+  background: var(--fill);
+}
+
+.lens-upload {
+  color: var(--accent-warm);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover { color: var(--accent-warm-hover); }
+
+  &:focus-within {
+    outline: 2px solid var(--fg-dim);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.lens-link {
+  display: flex;
+  gap: 8px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--stroke);
+    border-radius: 999px;
+    outline: 0;
+    background: var(--fill);
+    color: var(--fg);
+    font: 15px var(--font-sans);
+
+    &::placeholder { color: var(--fg-mute); }
+    &:focus { border-color: var(--stroke-strong); background: var(--fill-strong); }
+  }
+
+  button {
+    flex: none;
+    height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--stroke);
+    border-radius: 999px;
+    background: var(--fill-strong);
+    color: var(--fg);
+    font: 500 14px var(--font-sans);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+
+    &:hover { background: var(--fill-hover); border-color: var(--stroke-strong); }
+
+    &:focus-visible {
+      outline: 2px solid var(--fg-dim);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.lens-notice {
+  margin: 0;
+
+  &:empty { display: none; }
+
+  font-size: 13px;
+  color: var(--fg-dim);
+}

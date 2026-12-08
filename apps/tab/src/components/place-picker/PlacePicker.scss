@@ -1,0 +1,128 @@
+@use "../../styles/glass" as *;
+@use "../../styles/tokens" as *;
+
+// Choosing a place: the device's location, or a city search with up to 5 matches.
+
+.place-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.place-picker-gps {
+  @include glass-reveal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--fill-strong);
+  color: var(--fg);
+  font: 500 15px var(--font-sans);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, $glass-glow-transition;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    color: var(--accent-warm);
+  }
+
+  .loader-spinner { --spinner-size: 17px; }
+
+  &:hover:not(:disabled) {
+    background: var(--fill-hover);
+    border-color: var(--stroke-strong);
+  }
+
+  &:disabled { cursor: progress; }
+}
+
+.place-picker-notice {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--fg-dim);
+}
+
+.place-picker-search {
+  @include glass-reveal;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--fill);
+  transition: border-color 0.2s, background 0.2s, $glass-glow-transition;
+
+  &:focus-within {
+    border-color: var(--stroke-strong);
+    background: var(--fill-strong);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--fg);
+    font: 15px var(--font-sans);
+
+    &::placeholder { color: var(--fg-mute); }
+    &::-webkit-search-cancel-button { display: none; }
+  }
+
+  .loader-spinner { --spinner-size: 15px; }
+}
+
+.place-picker-results {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  button {
+    @include glass-reveal;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--fg);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, $glass-glow-transition;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--fill-hover);
+      border-color: var(--stroke);
+    }
+  }
+}
+
+.place-picker-name {
+  font-size: 15px;
+}
+
+.place-picker-detail {
+  @include mono-label(10.5px, 0.04em, $upper: false);
+  color: var(--fg-mute);
+}

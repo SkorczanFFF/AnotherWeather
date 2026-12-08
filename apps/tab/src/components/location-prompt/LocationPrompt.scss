@@ -1,0 +1,59 @@
+@use "../../styles/glass" as *;
+@use "../../styles/tokens" as *;
+
+// First-run place picker: one glass card over the scene.
+
+.location-prompt {
+  position: fixed;
+  inset: 0;
+  z-index: $z-location-prompt;
+  display: grid;
+  // Pinned near the top, so the card grows downwards and the field stays put while results come in.
+  place-items: start center;
+  padding: clamp(16px, 16vh, 140px) 16px 16px;
+  // The page scrolls, not the card: a scrolling glass element would carry its edge ring away.
+  overflow-y: auto;
+}
+
+.location-prompt-panel {
+  @include liquid-glass;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  color: var(--fg);
+  animation: location-prompt-in 0.6s $ease-out backwards;
+
+  @include below($bp-phone) {
+    --pad: 20px;
+  }
+}
+
+.location-prompt-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.location-prompt-lead {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--fg-dim);
+}
+
+.location-prompt-privacy {
+  @include mono-label(10px, 0.02em, $upper: false);
+  margin: 2px 0 0;
+  color: var(--fg-faint);
+}
+
+@keyframes location-prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}

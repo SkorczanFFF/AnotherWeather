@@ -1,0 +1,133 @@
+@use "../../styles/tokens" as *;
+
+// No card: the forecast sits on the scene's horizon, in the page's text halo.
+.strip {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.strip-views {
+  display: flex;
+  gap: 4px;
+
+  button {
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg-mute);
+    font: 500 13px var(--font-sans);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+
+    &:hover { color: var(--fg); }
+
+    &[aria-pressed="true"] {
+      color: var(--fg);
+      border-color: var(--stroke);
+      background: var(--fill);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fg-dim);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.strip-columns {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(56px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 4px;
+    color: var(--fg-dim);
+  }
+
+  .is-first { color: var(--fg); }
+}
+
+.strip-label {
+  @include mono-label(11px, 0.02em, false);
+  color: var(--fg-mute);
+
+  .is-first & { color: var(--fg); }
+}
+
+.strip-icon {
+  width: 24px;
+  height: 24px;
+}
+
+// The plot: numbers sit on the temperature line (hours) or at the ends of a low–high bar (days).
+.strip-plot {
+  position: relative;
+  align-self: stretch;
+  height: var(--plot-h);
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    path {
+      fill: none;
+      stroke: var(--fg-faint);
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+  }
+}
+
+.strip-temp {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.strip-low {
+  font-weight: 400;
+  color: var(--fg-mute);
+}
+
+.strip-dot {
+  position: absolute;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.strip-bar {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: linear-gradient(var(--fg), var(--fg-faint));
+}
+
+.strip-precip {
+  min-height: 1em;
+  @include mono-label(11px, 0.02em, false);
+  color: var(--rain);
+}

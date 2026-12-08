@@ -1,0 +1,88 @@
+@use "../../styles/tokens" as *;
+
+// Weather left, clock right, on the search box's edges: one instrument line over it.
+.now {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 18px;
+  padding: 0 6px 18px;
+
+  p { margin: 0; }
+
+  @include below($bp-tablet) {
+    grid-template-columns: auto minmax(0, 1fr);
+
+    .now-clock { display: none; }
+  }
+}
+
+.now-temp {
+  font-weight: 300;
+  font-size: clamp(72px, 10vw, 120px);
+  line-height: 0.78;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.now-unit {
+  margin-left: 0.06em;
+  font-size: 0.3em;
+  font-weight: 400;
+  letter-spacing: 0;
+  vertical-align: 1.9em;
+  color: var(--fg-dim);
+}
+
+.now-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 2px;
+}
+
+.now-condition {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.2;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.now-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.now-next {
+  font-size: 15px;
+  color: var(--fg-dim);
+}
+
+.now-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding-bottom: 2px;
+
+  time {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.now-date {
+  font-size: 13px;
+  color: var(--fg-mute);
+}

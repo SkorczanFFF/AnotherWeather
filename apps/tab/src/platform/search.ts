@@ -1,0 +1,16 @@
+/// <reference types="chrome" />
+/**
+ * Web search with the browser's default engine. The Chrome Web Store requires a new-tab
+ * search box to go through chrome.search, so no engine is hard-coded; under `pnpm dev`
+ * (no extension APIs) a plain Google link stands in.
+ */
+
+const extension = typeof chrome !== "undefined" ? chrome.search : undefined;
+
+export function searchWeb(text: string): void {
+  if (extension) {
+    extension.query({ text, disposition: "CURRENT_TAB" }).catch((err) => console.error("Search failed:", err));
+    return;
+  }
+  window.location.assign(`https://www.google.com/search?q=${encodeURIComponent(text)}`);
+}

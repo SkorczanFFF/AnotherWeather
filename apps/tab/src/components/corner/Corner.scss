@@ -1,0 +1,102 @@
+@use "../../styles/glass" as *;
+@use "../../styles/tokens" as *;
+
+// The top corners: plain text and icons, so the search stays the one glass thing on the page.
+// Google's links on the right, as on Chrome's new tab; this page's own settings on the left.
+.corner {
+  position: absolute;
+  top: 14px;
+  right: $page-pad;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.corner-link,
+.corner-button {
+  border-radius: 999px;
+  color: var(--fg-dim);
+  transition: color 0.2s, background 0.2s;
+
+  &:hover {
+    color: var(--fg);
+    background: var(--fill);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fg-dim);
+    outline-offset: 2px;
+  }
+}
+
+.corner-link {
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.corner-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  &[aria-expanded="true"] { color: var(--fg); }
+}
+
+// Chrome's gear, alone in the top-left corner, coloured as the links on the right.
+.corner-settings {
+  position: absolute;
+  top: 14px;
+  left: $page-pad;
+}
+
+// The launcher: Google's product icons, three across, as in Chrome's.
+.apps {
+  width: min(328px, 100%);
+  padding: 12px;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 4px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--fg);
+    font-size: 13px;
+    text-decoration: none;
+    transition: background 0.2s;
+
+    &:hover { background: var(--fill-hover); }
+
+    &:focus-visible {
+      outline: 2px solid var(--fg-dim);
+      outline-offset: -2px;
+    }
+  }
+
+  img {
+    width: 40px;
+    height: 40px;
+  }
+}

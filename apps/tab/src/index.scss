@@ -1,0 +1,194 @@
+@use "./styles/glass" as *;
+@use "./styles/tokens" as *;
+
+:root {
+  --font-sans: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  // 0 at night … 1 for a white overcast/fog at noon. <UiBacklight> overrides
+  // it inline from the scene; this is the fallback without a scene.
+  --scene-light: 0.4;
+
+  // Secondary text and hairlines firm up as the sky behind them brightens.
+  --fg: oklch(0.985 0.005 95);
+  --fg-dim: oklch(0.985 0.005 95 / calc(0.72 + var(--scene-light) * 0.1));
+  --fg-mute: oklch(0.985 0.005 95 / calc(0.52 + var(--scene-light) * 0.16));
+  --fg-faint: oklch(0.985 0.005 95 / calc(0.28 + var(--scene-light) * 0.2));
+  --stroke: oklch(1 0 0 / calc(0.14 + var(--scene-light) * 0.06));
+  --stroke-strong: oklch(1 0 0 / 0.22);
+  --fill: oklch(1 0 0 / 0.06);
+  --fill-strong: oklch(1 0 0 / 0.10);
+  --fill-hover: oklch(1 0 0 / 0.14);
+
+  --accent-warm: oklch(0.82 0.14 62);
+  --accent-warm-hover: oklch(0.86 0.16 62);
+  --danger: oklch(0.78 0.14 30);
+  // Chance of precipitation in the forecast strip.
+  --rain: oklch(0.84 0.08 230);
+  // Opaque base of the dark panels (the debug menu); tint with color-mix.
+  --panel: oklch(0.18 0.02 240);
+
+  --pad: 28px;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --hero-temp-size: clamp(88px, 14vw, 168px);
+  --glass-blur: 16px;
+  // Reach of the cursor reveal: the lit ring's radius, and how far useGlassSpotlight feeds the cursor.
+  --glass-reveal: 160px;
+}
+
+// Registered so the glass lift/glow can transition; non-inherited so a lit card
+// never lights nested glass, and `--glass-spot` marks only the element itself.
+@property --glass-lift {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --glass-glow {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --glass-spot {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@include below($bp-tablet) {
+  // Every glass card re-blurs the live canvas each frame; keep it cheaper on phones.
+  :root { --glass-blur: 12px; }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  // The renderer's clear colour: a new tab never flashes white before the first frame.
+  background: black;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+  overflow-x: hidden;
+  background: transparent;
+}
+
+.App {
+  position: relative;
+  min-height: 100vh;
+
+  .weather-scene-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+  }
+
+}
+
+// Read out, not shown.
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// "or" between two ways of doing one thing (place picker, Lens), on a hairline.
+.or-rule {
+  @include mono-label(10px, 0.14em);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--fg-faint);
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--stroke);
+  }
+}
+
+// The page over the scene: weather and search in the middle, the forecast along the bottom.
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  // minmax(0, …): the strip scrolls sideways instead of widening the page.
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto;
+  padding: 24px $page-pad 16px;
+  // A soft dark halo under all text, only as strong as the sky is bright.
+  text-shadow:
+    0 1px 2px oklch(0 0 0 / calc(var(--scene-light) * 0.35)),
+    0 0 14px oklch(0.2 0.02 250 / calc(var(--scene-light) * 0.4));
+}
+
+.page-center {
+  align-self: center;
+  justify-self: center;
+  width: min(680px, 100%);
+  // Optically centred: a little above the middle, clear of the strip.
+  margin-bottom: 8vh;
+}
+
+.page-bottom {
+  justify-self: center;
+  width: min($strip-width, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// In the bottom-right corner, as Google's links sit in the top-right one; under the strip at
+// the page's right edge once the centred strip leaves no room (~200 px and a gap) beside it.
+.page-credits {
+  position: absolute;
+  right: $page-pad;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 0;
+  @include mono-label(10.5px, 0.02em, false);
+
+  @include below($strip-width + 2 * (48px + 224px)) {
+    position: static;
+    justify-self: end;
+    flex-direction: row;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  a {
+    color: var(--fg-faint);
+    text-decoration: none;
+
+    &:hover { color: var(--fg-mute); }
+    &:focus-visible { outline: 1px solid var(--fg-dim); outline-offset: 2px; }
+  }
+}

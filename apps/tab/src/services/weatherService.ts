@@ -1,0 +1,28 @@
+/** Forecast for a chosen place → WeatherData. */
+
+import type { Place, Units, WeatherData } from "../weather/types";
+import { UNITS } from "../weather/units";
+import { CURRENT_FIELDS, DAILY_FIELDS, getForecast, HOURLY_FIELDS } from "./weatherApi";
+import { mapCurrent, mapForecast } from "./openMeteoMapper";
+
+/** Forecast tiles after today. */
+const FORECAST_DAYS = 6;
+
+export const fetchWeather = async (place: Place, units: Units): Promise<WeatherData> => {
+  const { temperatureApi, windApi } = UNITS[units];
+  const data = await getForecast({
+    latitude: place.lat,
+    longitude: place.lon,
+    timezone: "auto",
+    temperature_unit: temperatureApi,
+    wind_speed_unit: windApi,
+    current: CURRENT_FIELDS.join(","),
+    hourly: HOURLY_FIELDS.join(","),
+    daily: DAILY_FIELDS.join(","),
+    // From the current hour: 12 upcoming points + slack until the next refresh.
+    forecast_hours: 14,
+    forecast_days: FORECAST_DAYS + 1,
+  });
+
+  return { ...mapCurrent(data, place.name, place.countryCode), ...mapForecast(data) };
+};

@@ -9,6 +9,8 @@
     "start": "pnpm --filter @yaw/web start",
     "dev": "pnpm --filter @yaw/web dev",
     "build": "pnpm --recursive build",
-    "preview": "pnpm --filter @yaw/web preview"
+    "preview": "pnpm --filter @yaw/web preview",
+    "dev:tab": "pnpm --filter @yaw/tab dev",
+    "build:tab": "pnpm --filter @yaw/tab build"
   }
 }

@@ -1,0 +1,136 @@
+import { useEffect, useState } from "react";
+import { read, subscribe, write, type Area } from "../platform/storage";
+import { localeTimeFormat, type TimeFormat } from "../utils/format";
+import { QUALITY_TIERS, type QualityTier } from "../weather-scene/core/quality";
+import { SKIES, type Sky } from "../weather/sky";
+import type { Place, Units } from "../weather/types";
+
+/**
+ * A setting joins when code reads it. A missing or invalid stored value falls back to
+ * its default, so adding one needs no migration.
+ */
+export interface Settings {
+  /** null until a place is chosen; the page shows DEFAULT_LOCATION meanwhile. */
+  location: Place | null;
+  /** Unless chosen: from the place's country, or the browser's region before there is a place. */
+  units: Units;
+  /** Every time on the page; unless chosen, the browser locale's. */
+  timeFormat: TimeFormat;
+  /** The clock beside the weather. */
+  clock: boolean;
+  /** Gmail, Images, the app launcher and the account in the top corner, as on Chrome's own new tab. */
+  googleLinks: boolean;
+  /** The moment the scene shows, with the live weather. */
+  sky: Sky;
+  /** "auto": the device and the PerformanceMonitor decide. */
+  quality: QualityTier | "auto";
+  parallax: boolean;
+}
+
+/** sync follows the user to every computer; local stays on this one (a desktop's tier would stall a laptop). */
+const AREA: Record<keyof Settings, Area> = {
+  location: "sync",
+  units: "sync",
+  timeFormat: "sync",
+  clock: "sync",
+  googleLinks: "sync",
+  sky: "sync",
+  quality: "local",
+  parallax: "local",
+};
+const KEYS = Object.keys(AREA) as (keyof Settings)[];
+
+/** Countries whose weather reports use °F (US with its territories, and a few others). */
+const FAHRENHEIT = new Set(["US", "PR", "GU", "VI", "AS", "MP", "UM", "BS", "BZ", "KY", "PW", "FM", "MH", "LR"]);
+
+/** A tag Intl can't parse (Firefox takes any string) has no region. */
+function browserRegion(): string | undefined {
+  try {
+    return new Intl.Locale(navigator.language).region;
+  } catch {
+    return undefined;
+  }
+}
+
+const defaults = (location: Place | null): Settings => ({
+  location,
+  units: FAHRENHEIT.has(location?.countryCode ?? browserRegion() ?? "") ? "imperial" : "metric",
+  timeFormat: localeTimeFormat(),
+  clock: true,
+  googleLinks: true,
+  sky: "live",
+  quality: "auto",
+  parallax: true,
+});
+
+const isPlace = (value: unknown): boolean => {
+  const place = value as Partial<Place> | null;
+  const { lat, lon, countryCode } = place ?? {};
+  return (
+    typeof place?.name === "string" &&
+    typeof lat === "number" && Math.abs(lat) <= 90 &&
+    typeof lon === "number" && Math.abs(lon) <= 180 &&
+    (countryCode === undefined || typeof countryCode === "string")
+  );
+};
+
+/** Synced values may come from another version of the extension. */
+const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
+  location: (v) => v === null || isPlace(v),
+  units: (v) => v === "metric" || v === "imperial",
+  timeFormat: (v) => v === "24h" || v === "12h",
+  clock: (v) => typeof v === "boolean",
+  googleLinks: (v) => typeof v === "boolean",
+  sky: (v) => SKIES.includes(v as Sky),
+  quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),
+  parallax: (v) => typeof v === "boolean",
+};
+
+async function load(): Promise<Settings> {
+  const keysIn = (area: Area) => KEYS.filter((key) => AREA[key] === area);
+  const [sync, local] = await Promise.all([read("sync", keysIn("sync")), read("local", keysIn("local"))]);
+  const stored: Record<string, unknown> = { ...sync, ...local };
+  const valid = Object.fromEntries(
+    KEYS.filter((key) => VALID[key](stored[key])).map((key) => [key, stored[key]]),
+  ) as Partial<Settings>;
+  return { ...defaults(valid.location ?? null), ...valid };
+}
+
+/** Stores each setting in its area; every open tab picks the change up through useSettings. */
+export async function saveSettings(patch: Partial<Settings>): Promise<void> {
+  const byArea: Record<Area, Record<string, unknown>> = { sync: {}, local: {} };
+  for (const [key, value] of Object.entries(patch)) byArea[AREA[key as keyof Settings]][key] = value;
+  await Promise.all(
+    (Object.keys(byArea) as Area[])
+      .filter((area) => Object.keys(byArea[area]).length > 0)
+      .map((area) => write(area, byArea[area])),
+  );
+}
+
+/** The settings, null until read; a change made in any tab applies at once. */
+export function useSettings(): Settings | null {
+  const [settings, setSettings] = useState<Settings | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    // Re-reading instead of applying the change can't miss one that lands during the first read.
+    const reload = () =>
+      load().then(
+        (loaded) => !cancelled && setSettings(loaded),
+        (err) => {
+          console.error("Settings unreadable, using the defaults:", err);
+          if (!cancelled) setSettings((prev) => prev ?? defaults(null));
+        },
+      );
+    reload();
+    const unsubscribe = subscribe((_area, changes) => {
+      if (KEYS.some((key) => key in changes)) reload();
+    });
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
+  }, []);
+
+  return settings;
+}
