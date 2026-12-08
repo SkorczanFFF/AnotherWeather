@@ -1,5 +1,5 @@
 import React from "react";
-import { formatTemperature, tempSymbol } from "@yaw/scene/utils/format";
+import { formatTemperature, formatTempValue, tempSymbol } from "@yaw/scene/utils/format";
 import { PinIcon, WeatherIcon } from "../../icons";
 import { WeatherData, Units } from "@yaw/scene/weather/types";
 import { useLiveClock } from "../../../hooks/useLiveClock";
@@ -39,7 +39,7 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }
             <span>{weather.details}</span>
           </div>
           <div className="temp">
-            <span>{Math.round(weather.temp)}</span>
+            <span>{formatTempValue(weather.temp)}</span>
             <span className="deg">{tempSymbol(units)}</span>
           </div>
           <div className="temp-sub">

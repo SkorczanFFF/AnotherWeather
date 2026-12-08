@@ -8,10 +8,11 @@ export default defineConfig({
   base: "./",
   plugins: [react()],
   // Tags the weather cache with WeatherData's source: a changed shape drops the old cache,
-  // and the same sources build the same bundle (AMO rebuilds it from them).
+  // and the same sources build the same bundle (AMO rebuilds it from them): LF-normalised, so a
+  // checkout with CRLF (Windows autocrlf) hashes like a Linux one; resolved from this file, not the cwd.
   define: {
     __WEATHER_SHAPE__: JSON.stringify(
-      createHash("sha256").update(readFileSync("../../packages/scene/src/weather/types.ts")).digest("hex").slice(0, 12),
+      createHash("sha256").update(readFileSync(new URL("../../packages/scene/src/weather/types.ts", import.meta.url), "utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 12),
     ),
   },
   server: {
