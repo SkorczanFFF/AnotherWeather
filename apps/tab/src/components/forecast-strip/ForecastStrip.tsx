@@ -148,7 +148,9 @@ export const ForecastStrip = ({ weather, units, timeFormat }: ForecastStripProps
           </button>
         ))}
       </div>
+      {/* Another place's forecast draws in anew, in the view chosen. */}
       <ol
+        key={`${weather.lat} ${weather.lon}`}
         className={`strip-columns is-${view}`}
         style={{ "--columns": columns.length, "--plot-h": `${PLOT_H}px` } as React.CSSProperties}
       >

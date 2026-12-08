@@ -96,6 +96,17 @@ body {
     position: fixed;
     inset: 0;
     z-index: 0;
+
+    // The sky comes up out of the dark rather than popping in.
+    @media (prefers-reduced-motion: no-preference) {
+      animation: scene-in 0.9s ease-out backwards;
+    }
+  }
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
   }
 }
 
