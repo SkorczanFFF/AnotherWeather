@@ -18,8 +18,8 @@ export interface Settings {
   timeFormat: TimeFormat;
   /** The clock beside the weather. */
   clock: boolean;
-  /** A Gmail link in the top corner, as on Chrome's own new tab. */
-  gmail: boolean;
+  /** Gmail, Images, the app launcher and the account in the top corner, as on Chrome's own new tab. */
+  googleLinks: boolean;
   /** The moment the scene shows, with the live weather. */
   sky: Sky;
   /** "auto": the device and the PerformanceMonitor decide. */
@@ -33,7 +33,7 @@ const AREA: Record<keyof Settings, Area> = {
   units: "sync",
   timeFormat: "sync",
   clock: "sync",
-  gmail: "sync",
+  googleLinks: "sync",
   sky: "sync",
   quality: "local",
   parallax: "local",
@@ -57,7 +57,7 @@ const defaults = (location: Place | null): Settings => ({
   units: FAHRENHEIT.has(location?.countryCode ?? browserRegion() ?? "") ? "imperial" : "metric",
   timeFormat: localeTimeFormat(),
   clock: true,
-  gmail: true,
+  googleLinks: true,
   sky: "live",
   quality: "auto",
   parallax: true,
@@ -80,7 +80,7 @@ const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
   units: (v) => v === "metric" || v === "imperial",
   timeFormat: (v) => v === "24h" || v === "12h",
   clock: (v) => typeof v === "boolean",
-  gmail: (v) => typeof v === "boolean",
+  googleLinks: (v) => typeof v === "boolean",
   sky: (v) => SKIES.includes(v as Sky),
   quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),
   parallax: (v) => typeof v === "boolean",

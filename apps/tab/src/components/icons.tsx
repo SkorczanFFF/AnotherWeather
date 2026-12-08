@@ -36,6 +36,43 @@ export const SearchIcon = (): React.ReactElement => (
   </LineIcon>
 );
 
+export const MicIcon = (): React.ReactElement => (
+  <LineIcon strokeWidth={1.7}>
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
+  </LineIcon>
+);
+
+/** Lens: a viewfinder round a lens. */
+export const LensIcon = (): React.ReactElement => (
+  <LineIcon strokeWidth={1.7}>
+    <path d="M4 9V7.5A3.5 3.5 0 0 1 7.5 4H9M15 4h1.5A3.5 3.5 0 0 1 20 7.5V9M20 15v1.5a3.5 3.5 0 0 1-3.5 3.5H15M9 20H7.5A3.5 3.5 0 0 1 4 16.5V15" />
+    <circle cx="12" cy="12" r="3.2" />
+  </LineIcon>
+);
+
+/** AI Mode's spark. */
+export const SparkIcon = (): React.ReactElement => (
+  <LineIcon strokeWidth={1.6}>
+    <path d="M12 3.5c.6 4.6 3.3 7.4 8 8-4.7.6-7.4 3.4-8 8-.6-4.6-3.3-7.4-8-8 4.7-.6 7.4-3.4 8-8Z" />
+  </LineIcon>
+);
+
+/** The launcher's nine dots. */
+export const AppsIcon = (): React.ReactElement => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    {[5, 12, 19].flatMap((y) => [5, 12, 19].map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="2" />))}
+  </svg>
+);
+
+export const AccountIcon = (): React.ReactElement => (
+  <LineIcon strokeWidth={1.6}>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="10" r="3.2" />
+    <path d="M6.3 18.2a7.2 7.2 0 0 1 11.4 0" />
+  </LineIcon>
+);
+
 /** Chrome's own settings gear (Material "settings", filled), so the button reads at a glance. */
 export const SettingsIcon = (): React.ReactElement => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

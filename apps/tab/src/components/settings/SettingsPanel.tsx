@@ -1,15 +1,11 @@
 import React, { useEffect, useId, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { useDialogFocus } from "../../hooks/useDialogFocus";
 import { saveSettings, type Settings } from "../../hooks/useSettings";
 import { formatCountry } from "../../utils/format";
 import type { Sky } from "../../weather/sky";
 import type { Place } from "../../weather/types";
-import { CloseIcon, SettingsIcon } from "../icons";
+import { GlassDialog } from "../glass-dialog/GlassDialog";
 import { PlacePicker } from "../place-picker/PlacePicker";
-import "./SettingsMenu.scss";
-
-const GMAIL_URL = "https://mail.google.com/mail/";
+import "./SettingsPanel.scss";
 
 // One label per value, in order; a value added to a setting's type fails the build here until labelled.
 const UNITS_LABELS: Record<Settings["units"], string> = { metric: "°C, km/h", imperial: "°F, mph" };
@@ -75,11 +71,7 @@ function Toggle({ label, hint, checked, onChange }: {
   );
 }
 
-function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () => void }): React.ReactElement {
-  const panel = useRef<HTMLDivElement>(null);
-  const titleId = useId();
-  useDialogFocus(true, panel, onClose);
-
+export function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () => void }): React.ReactElement {
   // Shown at once; storage confirms each value a moment later, in every tab.
   const [pending, setPending] = useState<Partial<Settings>>({});
   const [failed, setFailed] = useState(false);
@@ -116,18 +108,7 @@ function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () 
 
   const place = settings.location;
   return (
-    <div
-      className="settings"
-      // Pressed outside the panel, not on the overlay's scrollbar; a drag that ends outside (selecting text) doesn't count.
-      onPointerDown={(e) => e.target === e.currentTarget && e.clientX < e.currentTarget.clientWidth && onClose()}
-    >
-      <div ref={panel} className="settings-panel" role="dialog" aria-modal="true" aria-labelledby={titleId}>
-        <header className="settings-header">
-          <h2 id={titleId}>Settings</h2>
-          <button type="button" className="settings-close" aria-label="Close settings" onClick={onClose}>
-            <CloseIcon strokeWidth={1.7} />
-          </button>
-        </header>
+    <GlassDialog label="Settings" heading onClose={onClose} className="settings-panel">
 
         <section className="settings-group">
           <div className="settings-row">
@@ -178,7 +159,12 @@ function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () 
             onChange={(timeFormat) => save({ timeFormat })}
           />
           <Toggle label="Clock" checked={shown.clock} onChange={(clock) => save({ clock })} />
-          <Toggle label="Gmail link" checked={shown.gmail} onChange={(gmail) => save({ gmail })} />
+          <Toggle
+            label="Google links"
+            hint="Gmail, Images, apps and your account, as on Chrome's new tab."
+            checked={shown.googleLinks}
+            onChange={(googleLinks) => save({ googleLinks })}
+          />
         </section>
 
         <section className="settings-group">
@@ -214,35 +200,6 @@ function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () 
         <p className="settings-note">
           Scene quality and parallax stay on this computer. Everything else follows your Chrome profile.
         </p>
-      </div>
-    </div>
+    </GlassDialog>
   );
 }
-
-/** The top corner, as on Chrome's own new tab: Gmail, and the settings. */
-export const SettingsMenu = ({ settings }: { settings: Settings }): React.ReactElement => {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <nav className="corner" aria-label="Shortcuts and settings">
-        {settings.gmail && (
-          <a className="corner-link" href={GMAIL_URL}>
-            Gmail
-          </a>
-        )}
-        <button
-          type="button"
-          className="corner-button"
-          aria-label="Settings"
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          onClick={() => setOpen(true)}
-        >
-          <SettingsIcon />
-        </button>
-      </nav>
-      {/* Out of the page's stacking context, so no layer of the page can cover it. */}
-      {open && createPortal(<SettingsPanel settings={settings} onClose={() => setOpen(false)} />, document.body)}
-    </>
-  );
-};

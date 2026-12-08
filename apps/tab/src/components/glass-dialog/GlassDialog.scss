@@ -1,0 +1,89 @@
+@use "../../styles/glass" as *;
+@use "../../styles/tokens" as *;
+
+// A glass panel over the page (GlassDialog).
+
+// Under the top corner, or over an anchor box (the search box). The overlay scrolls, not the
+// glass: a scrolling glass box would carry its edge ring away (see .location-prompt).
+.glass-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: $z-dialog;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 62px clamp(16px, 4vw, 48px) 16px;
+  overflow-y: auto;
+}
+
+.glass-dialog-panel {
+  @include liquid-glass;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  color: var(--fg);
+  transform-origin: top right;
+  animation: glass-dialog-in 0.24s $ease-out backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+// Over its anchor, at the anchor's place and width (inline style).
+.glass-dialog-panel--anchored {
+  position: absolute;
+  transform-origin: top center;
+}
+
+.glass-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 6px;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+
+.glass-dialog-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-right: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fg-mute);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    color: var(--fg);
+    background: var(--fill);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fg-dim);
+    outline-offset: 1px;
+  }
+}
+
+@keyframes glass-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}

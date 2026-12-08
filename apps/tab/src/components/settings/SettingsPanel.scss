@@ -1,133 +1,10 @@
 @use "../../styles/glass" as *;
 @use "../../styles/tokens" as *;
 
-// The top corner: plain text and an icon, so the search stays the one glass thing on the page.
-.corner {
-  position: absolute;
-  top: 14px;
-  right: clamp(16px, 4vw, 48px);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.corner-link,
-.corner-button {
-  border-radius: 999px;
-  color: var(--fg-dim);
-  transition: color 0.2s, background 0.2s;
-
-  &:hover {
-    color: var(--fg);
-    background: var(--fill);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--fg-dim);
-    outline-offset: 2px;
-  }
-}
-
-.corner-link {
-  padding: 8px 10px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.corner-button {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-
-  // Chrome's gear, warmed towards the place pin's orange; full orange when pointed at.
-  color: color-mix(in oklch, var(--accent-warm) 55%, var(--fg-dim));
-
-  svg {
-    width: 22px;
-    height: 22px;
-  }
-
-  &:hover,
-  &[aria-expanded="true"] { color: var(--accent-warm-hover); }
-}
-
-// Pinned under the corner button (in a portal on <body>, z-index at the root); the overlay
-// scrolls, not the glass (see .location-prompt).
-.settings {
-  position: fixed;
-  inset: 0;
-  z-index: $z-settings;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding: 62px clamp(16px, 4vw, 48px) 16px;
-  overflow-y: auto;
-}
-
+// The settings panel (in a GlassDialog under the corner).
 .settings-panel {
-  @include liquid-glass;
   width: min(380px, 100%);
-  display: flex;
-  flex-direction: column;
   padding: 6px 20px 18px;
-  border-radius: var(--radius);
-  color: var(--fg);
-  transform-origin: top right;
-  animation: settings-in 0.24s $ease-out backwards;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-.settings-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 0 6px;
-
-  h2 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-}
-
-.settings-close {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  margin-right: -8px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--fg-mute);
-  cursor: pointer;
-  transition: color 0.2s, background 0.2s;
-
-  svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  &:hover {
-    color: var(--fg);
-    background: var(--fill);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--fg-dim);
-    outline-offset: 1px;
-  }
 }
 
 .settings-group {
@@ -300,11 +177,4 @@
   font-size: 12px;
   line-height: 1.45;
   color: var(--fg-mute);
-}
-
-@keyframes settings-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.97);
-  }
 }

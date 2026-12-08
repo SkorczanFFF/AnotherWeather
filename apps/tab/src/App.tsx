@@ -4,7 +4,7 @@ import { DebugMenu } from "./components/debug-menu/DebugMenu";
 import { ForecastStrip } from "./components/forecast-strip/ForecastStrip";
 import { LocationPrompt } from "./components/location-prompt/LocationPrompt";
 import { SearchBox } from "./components/search/SearchBox";
-import { SettingsMenu } from "./components/settings/SettingsMenu";
+import { Corner } from "./components/corner/Corner";
 import { WeatherNow } from "./components/weather-now/WeatherNow";
 import { useDebugToggle } from "./hooks/useDebugToggle";
 import { useGlassSpotlight } from "./hooks/useGlassSpotlight";
@@ -70,7 +70,7 @@ const App = (): React.ReactElement => {
               <a href="https://www.openstreetmap.org/copyright">Place names © OpenStreetMap</a>
             </p>
           </footer>
-          <SettingsMenu settings={settings} />
+          <Corner settings={settings} />
         </main>
       )}
       {/* Until a place is chosen the scene shows DEFAULT_LOCATION's live weather behind the card. */}

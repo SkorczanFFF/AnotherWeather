@@ -132,7 +132,7 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
         </p>
       )}
 
-      <div className="place-picker-or" aria-hidden="true">
+      <div className="or-rule" aria-hidden="true">
         or
       </div>
 

@@ -1,12 +1,34 @@
 import React, { useEffect, useRef, useState } from "react";
+import { aiModeUrl } from "../../platform/google";
 import { searchWeb } from "../../platform/search";
-import { SearchIcon } from "../icons";
+import { canListen, listen } from "../../platform/voice";
+import { LensIcon, MicIcon, SearchIcon, SparkIcon } from "../icons";
+import { LensDialog } from "./LensDialog";
 import "./SearchBox.scss";
 
-/** The page's search box: the browser's default search engine, in the current tab. */
+const PLACEHOLDER = "Search the web";
+const LISTENING = "Listening…";
+
+/** What a failed voice search says, by SpeechRecognitionErrorEvent code. */
+const voiceProblem = (code: string): string => {
+  if (code === "not-allowed" || code === "service-not-allowed") return "Microphone access is blocked";
+  if (code === "no-speech") return "Didn't catch that. Try again";
+  if (code === "audio-capture") return "No microphone found";
+  return "Voice search is unavailable";
+};
+
+/**
+ * The page's search box, as on Chrome's new tab: the browser's default search engine in the
+ * current tab, voice search, Google Lens and Google's AI Mode.
+ */
 export const SearchBox = (): React.ReactElement => {
+  const form = useRef<HTMLFormElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [text, setText] = useState("");
+  /** Replaces the placeholder while listening, or after a voice search fails. */
+  const [status, setStatus] = useState<string | null>(null);
+  const stopListening = useRef<(() => void) | null>(null);
+  const [lensAnchor, setLensAnchor] = useState<DOMRect | null>(null);
 
   // Chrome keeps a new tab's focus in the address bar; once the page has it, typing
   // anywhere but another field goes into the box (the key lands in the field it focuses).
@@ -27,27 +49,93 @@ export const SearchBox = (): React.ReactElement => {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => () => stopListening.current?.(), []);
+
+  // Lens sits over the box where it was: a resize that moves the box closes it.
+  useEffect(() => {
+    if (!lensAnchor) return;
+    const close = () => setLensAnchor(null);
+    window.addEventListener("resize", close);
+    return () => window.removeEventListener("resize", close);
+  }, [lensAnchor]);
+
   const onSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     const query = text.trim();
     if (query) searchWeb(query);
   };
 
+  const voice = () => {
+    if (stopListening.current) {
+      stopListening.current();
+      return;
+    }
+    setStatus(LISTENING);
+    // A start that fails ends at once, inside listen(): then there is nothing to stop.
+    let ended = false;
+    const stop = listen({
+      onText: (said, final) => {
+        setText(said);
+        if (final && said.trim()) searchWeb(said.trim());
+      },
+      onError: (code) => setStatus(voiceProblem(code)),
+      onEnd: () => {
+        ended = true;
+        stopListening.current = null;
+        setStatus((shown) => (shown === LISTENING ? null : shown));
+      },
+    });
+    if (!ended) stopListening.current = stop;
+  };
+  const listening = status === LISTENING;
+
   return (
-    <form className="search" role="search" onSubmit={onSubmit}>
-      <SearchIcon />
-      <input
-        ref={input}
-        type="search"
-        name="q"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        placeholder="Search the web"
-        aria-label="Search the web"
-        autoComplete="off"
-        spellCheck={false}
-        enterKeyHint="search"
-      />
-    </form>
+    <>
+      <form ref={form} className="search" role="search" onSubmit={onSubmit}>
+        <SearchIcon />
+        <input
+          ref={input}
+          type="search"
+          name="q"
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            if (!listening) setStatus(null);
+          }}
+          placeholder={status ?? PLACEHOLDER}
+          aria-label={PLACEHOLDER}
+          autoComplete="off"
+          spellCheck={false}
+          enterKeyHint="search"
+        />
+        {canListen && (
+          <button
+            type="button"
+            className="search-tool"
+            aria-label="Search by voice"
+            aria-pressed={listening}
+            onClick={voice}
+          >
+            <MicIcon />
+          </button>
+        )}
+        <button
+          type="button"
+          className="search-tool"
+          aria-label="Search by image"
+          aria-haspopup="dialog"
+          aria-expanded={lensAnchor !== null}
+          onClick={() => form.current && setLensAnchor(form.current.getBoundingClientRect())}
+        >
+          <LensIcon />
+        </button>
+        {/* Named for the phone layout, where only the spark shows. */}
+        <button type="button" className="search-ai" aria-label="AI Mode" onClick={() => window.location.assign(aiModeUrl(text.trim()))}>
+          <SparkIcon />
+          <span>AI Mode</span>
+        </button>
+      </form>
+      {lensAnchor && <LensDialog anchor={lensAnchor} onClose={() => setLensAnchor(null)} />}
+    </>
   );
 };

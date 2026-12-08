@@ -49,22 +49,6 @@
   color: var(--fg-dim);
 }
 
-.place-picker-or {
-  @include mono-label(10px, 0.14em);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--fg-faint);
-
-  &::before,
-  &::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--stroke);
-  }
-}
-
 .place-picker-search {
   @include glass-reveal;
   display: flex;
