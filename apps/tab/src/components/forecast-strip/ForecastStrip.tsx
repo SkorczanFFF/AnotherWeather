@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useMinute } from "../../hooks/useMinute";
-import { formatClockTime, formatDegrees, type TimeFormat } from "../../utils/format";
-import { codeInfo } from "../../weather/codes";
-import type { WeatherData } from "../../weather/types";
+import { formatClockTime, formatDegrees, type TimeFormat } from "@yaw/scene/utils/format";
+import { codeInfo } from "@yaw/scene/weather/codes";
+import type { WeatherData } from "@yaw/scene/weather/types";
 import { WeatherIcon } from "../icons";
 import "./ForecastStrip.scss";
 

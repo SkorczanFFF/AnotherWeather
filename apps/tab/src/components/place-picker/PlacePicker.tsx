@@ -1,8 +1,8 @@
 import React, { type RefObject, useEffect, useRef, useState } from "react";
-import { searchCities, type CityMatch } from "../../services/geocoder";
-import { locate } from "../../services/locate";
-import { formatPlaceDetail } from "../../utils/format";
-import type { Place } from "../../weather/types";
+import { searchCities, type CityMatch } from "@yaw/scene/services/geocoder";
+import { locate } from "@yaw/scene/services/locate";
+import { formatPlaceDetail } from "@yaw/scene/utils/format";
+import type { Place } from "@yaw/scene/weather/types";
 import { PinIcon } from "../icons";
 import { Spinner } from "../loader/Loader";
 import "./PlacePicker.scss";

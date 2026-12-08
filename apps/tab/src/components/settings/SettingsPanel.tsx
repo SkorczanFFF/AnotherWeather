@@ -1,8 +1,8 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { saveSettings, type Settings } from "../../hooks/useSettings";
-import { formatCountry } from "../../utils/format";
-import type { Sky } from "../../weather/sky";
-import type { Place } from "../../weather/types";
+import { formatCountry } from "@yaw/scene/utils/format";
+import type { Sky } from "@yaw/scene/weather/sky";
+import type { Place } from "@yaw/scene/weather/types";
 import { GlassDialog } from "../glass-dialog/GlassDialog";
 import { PlacePicker } from "../place-picker/PlacePicker";
 import "./SettingsPanel.scss";

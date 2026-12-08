@@ -1,6 +1,6 @@
 import React from "react";
-import { formatSpeed, formatTemperature, formatUv, toCardinal } from "../../../utils/format";
-import type { Units, WeatherData } from "../../../weather/types";
+import { formatSpeed, formatTemperature, formatUv, toCardinal } from "@yaw/scene/utils/format";
+import type { Units, WeatherData } from "@yaw/scene/weather/types";
 import { CLOUD_PATH, LineIcon } from "../../icons";
 
 const uvLabel = (uv?: number): string => {

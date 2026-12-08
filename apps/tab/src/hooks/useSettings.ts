@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { read, subscribe, write, type Area } from "../platform/storage";
-import { localeTimeFormat, type TimeFormat } from "../utils/format";
-import { QUALITY_TIERS, type QualityTier } from "../weather-scene/core/quality";
-import { SKIES, type Sky } from "../weather/sky";
-import type { Place, Units } from "../weather/types";
+import { localeTimeFormat, type TimeFormat } from "@yaw/scene/utils/format";
+import { QUALITY_TIERS, type QualityTier } from "@yaw/scene/weather-scene/core/quality";
+import { SKIES, type Sky } from "@yaw/scene/weather/sky";
+import type { Place, Units } from "@yaw/scene/weather/types";
 
 /**
  * A setting joins when code reads it. A missing or invalid stored value falls back to

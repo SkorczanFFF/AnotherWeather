@@ -1,0 +1,25 @@
+{
+  "name": "@yaw/scene",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./weather-scene/WeatherSceneContainer": "./src/weather-scene/WeatherSceneContainer.tsx",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@react-three/drei": "catalog:",
+    "@react-three/fiber": "catalog:",
+    "luxon": "catalog:",
+    "react": "catalog:",
+    "suncalc": "catalog:",
+    "three": "catalog:",
+    "three.quarks": "catalog:"
+  },
+  "devDependencies": {
+    "@types/luxon": "catalog:",
+    "@types/react": "catalog:",
+    "@types/three": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

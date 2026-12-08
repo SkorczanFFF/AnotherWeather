@@ -1,6 +1,6 @@
 import React, { useId, useMemo } from "react";
-import { HourlyForecast, Units } from "../../../weather/types";
-import { formatDegrees, formatToLocalTime, tempSymbol } from "../../../utils/format";
+import { HourlyForecast, Units } from "@yaw/scene/weather/types";
+import { formatDegrees, formatToLocalTime, tempSymbol } from "@yaw/scene/utils/format";
 import "./HourlyChart.scss";
 
 interface HourlyChartProps {

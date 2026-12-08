@@ -7,9 +7,9 @@ import {
   formatTempValue,
   tempSymbol,
   type TimeFormat,
-} from "../../utils/format";
-import { outlook } from "../../weather/outlook";
-import type { Units, WeatherData } from "../../weather/types";
+} from "@yaw/scene/utils/format";
+import { outlook } from "@yaw/scene/weather/outlook";
+import type { Units, WeatherData } from "@yaw/scene/weather/types";
 import { WeatherIcon } from "../icons";
 import "./WeatherNow.scss";
 

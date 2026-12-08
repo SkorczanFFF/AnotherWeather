@@ -10,6 +10,7 @@ import {
   Vector2,
   Vector3,
 } from "three";
+import moonMap from "../assets/moon.jpg";
 import { useSceneSignals } from "../core/sceneSignals";
 import { MOON_FRAG } from "../shaders/moon.glsl";
 import { BILLBOARD_VERT } from "../shaders/chunks.glsl";
@@ -25,7 +26,7 @@ const SIZE = 2 * CELESTIAL_DISTANCE * Math.tan(ANGULAR_DIAMETER / 2);
 export function Moon() {
   const s = useSceneSignals();
   const ref = useRef<Mesh>(null);
-  const map = useTexture(`${import.meta.env.BASE_URL}effects/moon.jpg`);
+  const map = useTexture(moonMap);
   const scratch = useMemo(
     () => ({ sun: new Vector3(), moon: new Vector3(), dir2d: new Vector2() }),
     [],

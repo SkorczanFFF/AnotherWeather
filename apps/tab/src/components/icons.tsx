@@ -1,5 +1,5 @@
 import React, { useId } from "react";
-import { codeInfo, type CodeInfo, type Intensity } from "../weather/codes";
+import { codeInfo, type CodeInfo, type Intensity } from "@yaw/scene/weather/codes";
 
 interface LineIconProps {
   strokeWidth?: number;

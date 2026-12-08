@@ -11,7 +11,7 @@ export default defineConfig({
   // and the same sources build the same bundle (AMO rebuilds it from them).
   define: {
     __WEATHER_SHAPE__: JSON.stringify(
-      createHash("sha256").update(readFileSync("src/weather/types.ts")).digest("hex").slice(0, 12),
+      createHash("sha256").update(readFileSync("../../packages/scene/src/weather/types.ts")).digest("hex").slice(0, 12),
     ),
   },
   server: {

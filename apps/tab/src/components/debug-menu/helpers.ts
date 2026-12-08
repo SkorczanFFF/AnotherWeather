@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
-import type { SceneOverrides } from "../../weather/overrides";
-import type { SceneParams } from "../../weather/sceneParams";
-import { type Facing, windVelocity } from "../../weather-scene/core/worldFrame";
+import type { SceneOverrides } from "@yaw/scene/weather/overrides";
+import type { SceneParams } from "@yaw/scene/weather/sceneParams";
+import { type Facing, windVelocity } from "@yaw/scene/weather-scene/core/worldFrame";
 
 /** Which way a wind from `fromDeg` drifts the clouds on screen, e.g. "leftwards + away to the horizon". */
 export function describeScreenDrift(fromDeg: number, facing: Facing): string {

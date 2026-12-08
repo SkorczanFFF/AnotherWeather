@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { read, subscribe, write } from "../platform/storage";
-import { fetchWeather } from "../services/weatherService";
-import type { Place, Units, WeatherData } from "../weather/types";
+import { fetchWeather } from "@yaw/scene/services/weatherService";
+import type { Place, Units, WeatherData } from "@yaw/scene/weather/types";
 
 /** Hash of WeatherData's source (vite.config.ts): same sources, same tag, so builds stay reproducible. */
 declare const __WEATHER_SHAPE__: string;

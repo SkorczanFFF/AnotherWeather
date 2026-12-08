@@ -1,7 +1,7 @@
 import React from "react";
-import { formatTemperature, tempSymbol } from "../../../utils/format";
+import { formatTemperature, tempSymbol } from "@yaw/scene/utils/format";
 import { PinIcon, WeatherIcon } from "../../icons";
-import { WeatherData, Units } from "../../../weather/types";
+import { WeatherData, Units } from "@yaw/scene/weather/types";
 import { useLiveClock } from "../../../hooks/useLiveClock";
 import { HeroStats } from "./HeroStats";
 import { SunArc } from "./SunArc";

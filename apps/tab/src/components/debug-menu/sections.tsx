@@ -1,11 +1,11 @@
 import * as SunCalc from "suncalc";
 import { DateTime } from "luxon";
-import { getFrostAmount } from "../../weather/frost";
-import { WEATHER_PRESETS } from "../../weather/scenePresets";
-import type { Auto } from "../../weather/overrides";
-import { QUALITY_TIERS, type QualityTier } from "../../weather-scene/core/quality";
-import { DEFAULT_PARALLAX, facingFor } from "../../weather-scene/core/worldFrame";
-import { formatToLocalTime, toCardinal } from "../../utils/format";
+import { getFrostAmount } from "@yaw/scene/weather/frost";
+import { WEATHER_PRESETS } from "@yaw/scene/weather/scenePresets";
+import type { Auto } from "@yaw/scene/weather/overrides";
+import { QUALITY_TIERS, type QualityTier } from "@yaw/scene/weather-scene/core/quality";
+import { DEFAULT_PARALLAX, facingFor } from "@yaw/scene/weather-scene/core/worldFrame";
+import { formatToLocalTime, toCardinal } from "@yaw/scene/utils/format";
 import { FlagChip, NumericField, OptionButton, PerfReadout } from "./fields";
 import { describeScreenDrift, fmt, moonPhaseName, useDebug } from "./helpers";
 

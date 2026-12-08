@@ -1,4 +1,7 @@
 import { DataTexture, LinearFilter, RGBAFormat } from "three";
+import snowflake1 from "../../assets/snowflake1.png";
+import snowflake2 from "../../assets/snowflake2.png";
+import snowflake3 from "../../assets/snowflake3.png";
 
 // White-RGB + alpha DataTextures, not canvas textures: some GPU paths upload canvas
 // pixels premultiplied (grey edges). quarks' shader has no colour-space conversion,
@@ -40,11 +43,12 @@ export function getDotTexture(): DataTexture {
 }
 
 let snow: DataTexture | null = null;
-export const SNOW_TILES = 3;
+const SNOWFLAKES = [snowflake1, snowflake2, snowflake3];
+export const SNOW_TILES = SNOWFLAKES.length;
 const TILE = 64;
 
 /**
- * 3×1 atlas of public/effects/snowflake1–3.png (alpha only). Starts as soft
+ * 3×1 atlas of assets/snowflake1–3.png (alpha only). Starts as soft
  * dots and fills in each tile once its PNG has loaded — no Suspense needed.
  */
 export function getSnowAtlas(): DataTexture {
@@ -80,7 +84,7 @@ export function getSnowAtlas(): DataTexture {
       }
       texture.needsUpdate = true;
     };
-    img.src = `${import.meta.env.BASE_URL}effects/snowflake${t + 1}.png`;
+    img.src = SNOWFLAKES[t];
   }
   snow = texture;
   return texture;
