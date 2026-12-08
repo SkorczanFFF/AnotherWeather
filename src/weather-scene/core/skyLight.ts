@@ -8,6 +8,7 @@ import {
   GROUND_DAY,
   GROUND_NIGHT,
   HAZE_OVERCAST_DAY,
+  HAZE_OVERCAST_DIM,
   HAZE_OVERCAST_DUSK,
   HAZE_OVERCAST_NIGHT,
   HEAT_HAZE,
@@ -27,17 +28,20 @@ import {
 
 const smoothstep = MathUtils.smoothstep;
 const scratch = new Color();
+const scratchDusk = new Color();
+/** underLit eases like the cloud shell: a refetch that closes the deck at dusk mustn't snap the light. */
+const UNDER_EASE = 3;
 
 /**
- * Writes day, night, warmth, lowSun, sunDisc, moonDisc, overcast, cloudFill, haze, horizonColor,
+ * Writes day, night, warmth, lowSun, underLit, sunDisc, moonDisc, overcast, cloudFill, haze, horizonColor,
  * sunColor, moonIntensity, hemiSky and hemiGround. Needs this frame's
  * sunAlt, moonAlt and moonFraction.
  */
-export function updateSkyLight(s: SceneSignals, params: SceneParams): void {
+export function updateSkyLight(s: SceneSignals, params: SceneParams, dt: number): void {
   const a = s.sunAltDeg;
   daylight(s, a);
   deckShading(s, params.clouds);
-  hazeAndHorizon(s, params, a);
+  hazeAndHorizon(s, params, a, dt);
   lightColours(s, a);
 }
 
@@ -66,12 +70,17 @@ function deckShading(s: SceneSignals, clouds: SceneParams["clouds"]): void {
   s.cloudFill = deckRamp(clouds, 0.55, 0.7);
 }
 
-function hazeAndHorizon(s: SceneSignals, params: SceneParams, a: number): void {
+function hazeAndHorizon(s: SceneSignals, params: SceneParams, a: number, dt: number): void {
   const { fog, temperatureC } = params;
   // Koschmieder — 95 % extinction at the visibility distance.
   const heat = heatShimmer(temperatureC);
   const visibility = effectiveVisibilityM(fog.visibilityM, temperatureC);
   s.haze = MathUtils.clamp(1 - (Math.log10(visibility) - 2.5) / 1.9, 0, 1);
+  // Under a closed deck the low sun's way in is a gap far off at the horizon: below ~7 km
+  // visibility the air swallows that light, above ~20 km a third of the glow is left.
+  const clearAir = 1 - smoothstep(s.haze, 0.05, 0.3);
+  const underLit = 1 - s.overcast * (1 - 0.3 * clearAir);
+  s.underLit = s.underLit < 0 ? underLit : MathUtils.damp(s.underLit, underLit, UNDER_EASE, dt);
 
   // Warm from a low sun down through twilight, dimming until night takes over —
   // not keyed to `warmth`, which is back to 0 by −8° while the horizon still glows.
@@ -81,13 +90,14 @@ function hazeAndHorizon(s: SceneSignals, params: SceneParams, a: number): void {
     .multiplyScalar(1 - 0.55 * (1 - smoothstep(a, -8, 0)));
   horizon.lerp(NIGHT_HAZE, s.night);
   if (heat > 0) horizon.lerp(HEAT_HAZE, heat * 0.5 * s.day);
-  // Under an overcast at dusk the deck's base glows red (lit from ~6° under the
-  // horizon), so the haze below it goes dark and warm (keyed to lowSun, not warmth).
+  // Under an overcast at dusk the haze goes dark (keyed to lowSun, not warmth): warm where
+  // the low sun lights the deck's base from below, grey where it can't get under (underLit).
   const overcastTint = scratch
     .copy(HAZE_OVERCAST_DAY)
-    .lerp(HAZE_OVERCAST_DUSK, s.lowSun)
+    .lerp(scratchDusk.copy(HAZE_OVERCAST_DIM).lerp(HAZE_OVERCAST_DUSK, s.underLit), s.lowSun)
     .lerp(HAZE_OVERCAST_NIGHT, s.night);
-  horizon.lerp(overcastTint, s.overcast * 0.85);
+  // At dusk the clear-sky glow left in the remaining 15 % needs the sun under the deck too.
+  horizon.lerp(overcastTint, s.overcast * (0.85 + 0.15 * s.lowSun * (1 - s.night) * (1 - s.underLit)));
   if (fog.rime) horizon.lerp(RIME_FOG, 0.6 * (1 - s.night * 0.85));
   // Under a storm the light at the horizon is dim too.
   if (params.thunder) horizon.multiplyScalar(0.72);

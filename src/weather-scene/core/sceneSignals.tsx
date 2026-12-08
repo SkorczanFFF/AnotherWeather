@@ -33,6 +33,12 @@ export interface SceneSignals {
   overcast: number;
   /** 0 with the sun ≥ 10° … 1 at or below the horizon: an overcast's dusk tint (night takes over after). */
   lowSun: number;
+  /**
+   * 0..1 how much of a low sun's light gets in under the deck: the red base at dusk.
+   * A closed deck leaves it only a far gap at the horizon, and hazy air swallows that.
+   * Eased; −1 until the first frame sets it.
+   */
+  underLit: number;
   /** 0..1 the REAL sun's / moon's disc above the horizon — the disc, its glow and its flare fade on it. */
   sunDisc: number;
   moonDisc: number;
@@ -88,6 +94,7 @@ export function createSceneSignals(): SceneSignals {
     warmth: 0,
     overcast: 0,
     lowSun: 0,
+    underLit: -1,
     cloudFill: 0,
     haze: 0,
     horizonColor: new Color(),

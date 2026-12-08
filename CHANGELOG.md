@@ -5,6 +5,7 @@ Notable changes, newest first. Dates are commit dates; history before 2026-10 is
 ## Unreleased
 
 ### Changed (scene)
+- Overcast at dusk in poor visibility (a winter stratus deck in mist or snow) stays grey: no red cloud base, haze or veil. The low sun gets under a closed deck only through a far gap at the horizon, and hazy air swallows that light; with good visibility a third of the glow is left, and a broken deck keeps its red sunset.
 - Twilight: a deep blue sky over a warm horizon glow through the blue hour, instead of a dull grey with a pale band at the bottom.
 - The moon no longer spends the middle of the night behind the cards (it crosses the content column in minutes, not hours), stays on the far side from the sun through the whole twilight, and fades out when low over the horizon by day.
 - Overcast at dusk: the horizon and the sky veil under the red-lit deck turn dark and warm instead of a pale grey band; the sun's disc no longer shows through the ground haze after sunset.

@@ -8,9 +8,12 @@ import {
   SKY_NIGHT_HORIZON,
   SKY_NIGHT_ZENITH,
   SKY_OVERCAST_DAY,
+  SKY_OVERCAST_DIM,
   SKY_OVERCAST_DUSK,
   SKY_OVERCAST_NIGHT,
 } from "../core/palette";
+
+const dusk = new Color();
 
 /** One-draw sky overlay over drei <Sky> (see shaders/skyGrade.glsl.ts). */
 export function SkyGrade() {
@@ -48,12 +51,13 @@ export function SkyGrade() {
     // Preetham alone turns a dull dark grey in late twilight.
     const blueHour = 1 - MathUtils.smoothstep(s.sunAltDeg, -6, -0.5);
     u.uNight.value = Math.max(s.night, 0.75 * blueHour);
-    u.uOvercast.value = s.overcast * 0.9;
+    // At dusk the Preetham glow left under the veil needs the sun under the deck too (as the horizon).
+    u.uOvercast.value = s.overcast * (0.9 + 0.1 * s.lowSun * (1 - s.night) * (1 - s.underLit));
     u.uHaze.value = s.haze;
     u.uFlash.value = s.flash;
     (u.uOvercastColor.value as Color)
       .copy(SKY_OVERCAST_DAY)
-      .lerp(SKY_OVERCAST_DUSK, s.lowSun)
+      .lerp(dusk.copy(SKY_OVERCAST_DIM).lerp(SKY_OVERCAST_DUSK, s.underLit), s.lowSun)
       .lerp(SKY_OVERCAST_NIGHT, s.night);
     (u.uHazeColor.value as Color).copy(s.horizonColor);
   });
