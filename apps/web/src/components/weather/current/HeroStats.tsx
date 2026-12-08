@@ -1,6 +1,6 @@
 import { CLOUD_PATH, LineIcon } from "@yaw/ui/icons";
 import { useLang } from "@yaw/ui/text";
-import { formatDecimal, formatSpeed, formatTemperature, formatUv, toCardinal } from "@yaw/weather/format";
+import { formatDecimal, formatPrecip, formatSpeed, formatTemperature, formatUv, toCardinal } from "@yaw/weather/format";
 import type { Lang } from "@yaw/weather/lang";
 import type { Units, WeatherData } from "@yaw/weather/types";
 import type React from "react";
@@ -98,8 +98,7 @@ function stats(weather: WeatherData, units: Units, lang: Lang, text: WebText): S
           <path d="M16 19l1 2" />
         </>
       ),
-      value: formatDecimal(weather.precipitation ?? 0, 1, lang),
-      unit: ` ${text.units.mm}`,
+      value: formatPrecip(weather.precipitation ?? 0, units, lang),
     },
     {
       label: t.dewPoint,

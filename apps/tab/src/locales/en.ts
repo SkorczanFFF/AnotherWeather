@@ -17,6 +17,8 @@ export const en = {
     days: "Days",
     now: "Now",
     today: "Today",
+    sunrise: "Sunrise",
+    sunset: "Sunset",
   },
   search: {
     placeholder: "Search the web",

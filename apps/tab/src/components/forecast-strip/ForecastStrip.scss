@@ -1,6 +1,9 @@
 @use "@yaw/ui/styles/glass" as *;
 @use "../../styles/tokens" as *;
 
+// The stagger between columns, and each line segment's draw time: the line draws on as one stroke.
+$step: 35ms;
+
 // No card: the forecast sits on the scene's horizon, in the page's text halo.
 .strip {
   display: flex;
@@ -45,6 +48,7 @@
   }
 }
 
+// Every row has a fixed height, so both views are as tall and the page doesn't move on a switch.
 .strip-columns {
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(56px, 1fr));
@@ -68,8 +72,15 @@
   }
 }
 
-.strip-label {
+.strip-label,
+.strip-precip {
+  height: 14px;
   @include mono-label(11px, 0.02em, false);
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.strip-label {
   color: var(--fg-mute);
 
   .is-first & {
@@ -80,6 +91,12 @@
 .strip-icon {
   width: 24px;
   height: 24px;
+  flex: none;
+
+  // The same weather as the column before: the change is what stands out.
+  &.is-same {
+    opacity: 0.4;
+  }
 }
 
 // The plot: numbers sit on the temperature line (hours) or at the ends of a low–high bar (days).
@@ -87,20 +104,27 @@
   position: relative;
   align-self: stretch;
   height: var(--plot-h);
+  flex: none;
+}
 
-  svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+.strip-trace,
+.strip-sky {
+  position: absolute;
+  inset: 0;
+}
 
-    path {
-      fill: none;
-      stroke: var(--fg-faint);
-      stroke-width: 1.5;
-      stroke-linejoin: round;
-    }
+.strip-trace svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: var(--fg-faint);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
   }
 }
 
@@ -120,14 +144,23 @@
   color: var(--fg-mute);
 }
 
-.strip-dot {
+.strip-dot,
+.strip-now {
   position: absolute;
   left: 50%;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.strip-dot {
   width: 5px;
   height: 5px;
-  margin: -2.5px 0 0 -2.5px;
-  border-radius: 50%;
   background: currentColor;
+
+  .is-first & {
+    width: 7px;
+    height: 7px;
+  }
 }
 
 .strip-bar {
@@ -137,10 +170,71 @@
   margin-left: -3px;
   border-radius: 3px;
   background: linear-gradient(var(--fg), var(--fg-faint));
+  transform-origin: top;
+}
+
+.strip-now {
+  width: 7px;
+  height: 7px;
+  background: var(--fg);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--panel) 70%, transparent);
+}
+
+.strip-sun {
+  position: absolute;
+  bottom: 0;
+  translate: -50% 0;
+  @include mono-label(10px, 0.02em, false);
+  line-height: 12px;
+  color: var(--accent-warm);
+  white-space: nowrap;
+
+  &::before {
+    margin-right: 2px;
+  }
+  &.is-sunrise::before {
+    content: "↑" / "";
+  }
+  &.is-sunset::before {
+    content: "↓" / "";
+  }
 }
 
 .strip-precip {
-  min-height: 1em;
-  @include mono-label(11px, 0.02em, false);
   color: var(--rain);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strip-columns li {
+    animation: strip-in 0.3s $ease-out backwards;
+    animation-delay: calc(var(--i) * #{$step});
+  }
+
+  .strip-trace {
+    animation: strip-draw $step linear backwards;
+    animation-delay: calc(var(--i) * #{$step});
+  }
+
+  .strip-bar {
+    animation: strip-grow 0.45s $ease-out backwards;
+    animation-delay: calc(var(--i) * #{$step} + 0.1s);
+  }
+}
+
+@keyframes strip-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes strip-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes strip-grow {
+  from {
+    scale: 1 0;
+  }
 }

@@ -64,6 +64,7 @@ export const en = {
     "NNW",
   ] as readonly string[],
   speed: { metric: "km/h", imperial: "mph" } as Record<Units, string>,
+  precip: { metric: "mm", imperial: "in" } as Record<Units, string>,
 };
 
 export type WeatherText = typeof en;

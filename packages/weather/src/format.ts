@@ -93,6 +93,10 @@ export const formatDecimal = (value: number, digits: number, lang: Lang): string
 export const formatSpeed = (value: number, units: Units, lang: Lang): string =>
   `${value.toFixed()} ${WEATHER_TEXT[lang].speed[units]}`;
 
+/** Precipitation given in mm: mm to one decimal, or inches to two. */
+export const formatPrecip = (mm: number, units: Units, lang: Lang): string =>
+  `${units === "imperial" ? formatDecimal(mm / 25.4, 2, lang) : formatDecimal(mm, 1, lang)} ${WEATHER_TEXT[lang].precip[units]}`;
+
 /** UV index to one decimal; "—" when unknown. */
 export const formatUv = (uv: number | undefined, lang: Lang): string => (uv != null ? formatDecimal(uv, 1, lang) : "—");
 

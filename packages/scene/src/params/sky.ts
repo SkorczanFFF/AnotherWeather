@@ -5,6 +5,10 @@ import * as SunCalc from "suncalc";
 export const SKIES = ["live", "day", "sunset", "night"] as const;
 export type Sky = (typeof SKIES)[number];
 
+/** The sun's altitude at `ms` (unix), degrees (suncalc 2's unit). */
+export const sunAltitudeDeg = (ms: number, lat: number, lon: number): number =>
+  SunCalc.getPosition(new Date(ms), lat, lon).altitude;
+
 /**
  * The held instant (unix ms) on the place's calendar day, from the sun the scene itself
  * follows (suncalc): noon, the disc touching the horizon, the sun at its lowest.

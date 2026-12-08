@@ -1,10 +1,12 @@
+import { sunAltitudeDeg } from "@yaw/scene/params/sky";
 import { useMinute } from "@yaw/ui/hooks/useMinute";
 import { WeatherIcon } from "@yaw/ui/icons";
 import { useLang } from "@yaw/ui/text";
-import { formatClockTime, formatDegrees, formatLocalDate, type TimeFormat } from "@yaw/weather/format";
+import { formatClockTime, formatDegrees, formatLocalDate, formatPrecip, type TimeFormat } from "@yaw/weather/format";
 import type { Lang } from "@yaw/weather/lang";
+import { clamp, smoothstep } from "@yaw/weather/math";
 import { codeLabel } from "@yaw/weather/text";
-import type { WeatherData } from "@yaw/weather/types";
+import type { Units, WeatherData } from "@yaw/weather/types";
 import type React from "react";
 import { useState } from "react";
 import type { TabText } from "../../locales/en";
@@ -19,12 +21,21 @@ interface Column {
   isDay: boolean;
   temp: number;
   low?: number;
-  precip?: number;
+  /** What may fall: a chance (hours) or the day's sum (days); empty when nothing much. */
+  precip: string;
+  /** Hours: the sky's tint across the column, left to right. */
+  sky?: string[];
+  /** Hours: a sunrise or sunset inside the column, `x` 0–1 across it. */
+  sun?: { kind: "sunrise" | "sunset"; x: number; time: string };
+  /** Today: the temperature now, marked on its bar. */
+  now?: number;
 }
 
 const HOURS = 12;
 /** Chances below this stay unshown: the strip only flags what may fall, %. */
 const SHOW_PRECIP = 30;
+/** Smaller daily sums are a trace, mm. */
+const SHOW_SUM = 0.2;
 /** The plot under the icons, px: hours draw a temperature line in it, days a low–high bar. */
 const PLOT_H = 84;
 /** Where the plotted temperatures may sit in it (the numbers need room above and below). */
@@ -34,6 +45,17 @@ const PLOT_BOTTOM = 62;
 const BAR_MIN = 6;
 /** The plot spans at least this many degrees: a 2° evening drift stays a gentle slope. */
 const MIN_SPAN = 8;
+/** The sun's altitude at suncalc's own sunrise and sunset, degrees: its altitude already counts refraction. */
+const HORIZON_DEG = -0.35;
+/** Samples of the sky per hour column: its edges and every quarter hour. */
+const SKY_STEPS = 4;
+
+/** Faint at night, light by day, warm while the sun is near the horizon. */
+const skyTint = (altitude: number): string => {
+  const day = smoothstep(altitude, -6, 6);
+  const glow = clamp(1 - Math.abs(altitude + 1) / 7, 0, 1);
+  return `color-mix(in oklch, var(--accent-warm) ${Math.round(glow * 75)}%, color-mix(in oklch, var(--fg) ${Math.round(5 + day * 20)}%, transparent))`;
+};
 
 const hourColumns = (
   weather: WeatherData,
@@ -45,38 +67,56 @@ const hourColumns = (
   weather.hourly
     .filter((h) => h.time > nowSeconds - 3600)
     .slice(0, HOURS)
-    .map((h, i) => ({
-      label: i === 0 ? t.now : formatClockTime(new Date(h.time * 1000), format, lang),
-      code: h.code,
-      isDay: h.is_day !== 0,
-      temp: h.temp,
-      precip: h.precip_prob,
-    }));
+    .map((h, i) => {
+      // A column is the hour around its point.
+      const start = h.time - 1800;
+      const times = Array.from({ length: SKY_STEPS + 1 }, (_, k) => start + (k * 3600) / SKY_STEPS);
+      const altitudes = times.map((s) => sunAltitudeDeg(s * 1000, weather.lat, weather.lon));
+      const k = altitudes.findIndex((a, j) => j < SKY_STEPS && a < HORIZON_DEG !== altitudes[j + 1] < HORIZON_DEG);
+      let sun: Column["sun"];
+      if (k >= 0) {
+        const at = (HORIZON_DEG - altitudes[k]) / (altitudes[k + 1] - altitudes[k]);
+        const seconds = times[k] + (at * 3600) / SKY_STEPS;
+        sun = {
+          kind: altitudes[k + 1] > altitudes[k] ? "sunrise" : "sunset",
+          x: (k + at) / SKY_STEPS,
+          time: formatClockTime(new Date(seconds * 1000), format, lang),
+        };
+      }
+      return {
+        label: i === 0 ? t.now : formatClockTime(new Date(h.time * 1000), format, lang),
+        code: h.code,
+        isDay: h.is_day !== 0,
+        temp: h.temp,
+        precip: (h.precip_prob ?? 0) >= SHOW_PRECIP ? `${h.precip_prob}%` : "",
+        sky: altitudes.map(skyTint),
+        sun,
+      };
+    });
 
-const dayColumns = (weather: WeatherData, lang: Lang, t: TabText["strip"]): Column[] =>
-  (weather.today ? [weather.today, ...weather.daily] : weather.daily).map((d, i) => ({
-    label: i === 0 && weather.today ? t.today : formatLocalDate(d.time, weather.timezone, lang, { weekday: "short" }),
-    code: d.code,
-    isDay: true,
-    temp: d.temp,
-    low: d.temp_min,
-    precip: d.precip_prob,
-  }));
+const dayColumns = (weather: WeatherData, units: Units, lang: Lang, t: TabText["strip"]): Column[] =>
+  (weather.today ? [weather.today, ...weather.daily] : weather.daily).map((d, i) => {
+    const today = i === 0 && weather.today !== undefined;
+    return {
+      label: today ? t.today : formatLocalDate(d.time, weather.timezone, lang, { weekday: "short" }),
+      code: d.code,
+      isDay: true,
+      temp: d.temp,
+      low: d.temp_min,
+      precip: d.precip_sum >= SHOW_SUM ? formatPrecip(d.precip_sum, units, lang) : "",
+      now: today ? weather.temp : undefined,
+    };
+  });
 
-/** The line through one column: from halfway to its left neighbour, through its point, to halfway to the right one. */
-const lineSegment = (ys: number[], i: number): string => {
-  const left = (ys[Math.max(i - 1, 0)] + ys[i]) / 2;
-  const right = (ys[Math.min(i + 1, ys.length - 1)] + ys[i]) / 2;
-  return `M0 ${left} L50 ${ys[i]} L100 ${right}`;
-};
-
-/** Along the bottom of the page: the coming hours (a temperature line) or days (low–high bars). */
+/** Along the bottom of the page: the coming hours (a temperature line over the sky) or days (low–high bars). */
 interface ForecastStripProps {
   weather: WeatherData;
+  /** The ones the weather was fetched in. */
+  units: Units;
   timeFormat: TimeFormat;
 }
 
-export const ForecastStrip = ({ weather, timeFormat }: ForecastStripProps): React.ReactElement => {
+export const ForecastStrip = ({ weather, units, timeFormat }: ForecastStripProps): React.ReactElement => {
   const lang = useLang();
   const text = useText().strip;
   const [picked, setPicked] = useState<View>("hours");
@@ -84,7 +124,7 @@ export const ForecastStrip = ({ weather, timeFormat }: ForecastStripProps): Reac
   const hours = hourColumns(weather, now.getTime() / 1000, timeFormat, lang, text);
   // A cache older than the fetched hours (a laptop waking offline) has days only.
   const view = hours.length ? picked : "days";
-  const columns = view === "hours" ? hours : dayColumns(weather, lang, text);
+  const columns = view === "hours" ? hours : dayColumns(weather, units, lang, text);
 
   // One scale for the whole strip: the days' lows count too.
   const all = columns.flatMap((c) => (c.low == null ? [c.temp] : [c.temp, c.low]));
@@ -92,7 +132,6 @@ export const ForecastStrip = ({ weather, timeFormat }: ForecastStripProps): Reac
   const min = (Math.max(...all) + Math.min(...all) - span) / 2;
   const y = (t: number) => PLOT_BOTTOM - ((t - min) / span) * (PLOT_BOTTOM - PLOT_TOP);
   const ys = columns.map((c) => y(c.temp));
-  const barBottom = (c: Column) => y(Math.min(c.low ?? c.temp, c.temp));
 
   return (
     <section className="strip" aria-label={text.label}>
@@ -113,41 +152,87 @@ export const ForecastStrip = ({ weather, timeFormat }: ForecastStripProps): Reac
         className={`strip-columns is-${view}`}
         style={{ "--columns": columns.length, "--plot-h": `${PLOT_H}px` } as React.CSSProperties}
       >
-        {columns.map((c, i) => (
-          <li key={`${view}${i}`} className={i === 0 ? "is-first" : undefined}>
-            <span className="strip-label">{c.label}</span>
-            <WeatherIcon className="strip-icon" code={c.code} isDay={c.isDay} />
-            <span className="sr-only">{codeLabel(c.code, lang)}</span>
-            <span className="strip-plot">
-              {view === "hours" ? (
-                <>
-                  <svg viewBox={`0 0 100 ${PLOT_H}`} preserveAspectRatio="none" aria-hidden="true">
-                    <path d={lineSegment(ys, i)} vectorEffect="non-scaling-stroke" />
-                  </svg>
-                  <span className="strip-dot" style={{ top: ys[i] }} />
-                  <span className="strip-temp" style={{ top: ys[i] - 21 }}>
-                    {formatDegrees(c.temp)}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="strip-temp" style={{ top: ys[i] - 21 }}>
-                    {formatDegrees(c.temp)}
-                  </span>
-                  {/* Swapped or equal values still draw a bar down from the high, the low under it. */}
-                  <span className="strip-bar" style={{ top: ys[i], height: Math.max(barBottom(c) - ys[i], BAR_MIN) }} />
-                  {c.low != null && (
-                    <span className="strip-temp strip-low" style={{ top: Math.max(barBottom(c), ys[i] + BAR_MIN) + 3 }}>
-                      {formatDegrees(c.low)}
-                    </span>
-                  )}
-                </>
-              )}
-            </span>
-            <span className="strip-precip">{(c.precip ?? 0) >= SHOW_PRECIP ? `${c.precip}%` : ""}</span>
-          </li>
-        ))}
+        {columns.map((c, i) => {
+          const prev = columns[i - 1];
+          // An hour like the one before is dimmed; each day is a forecast of its own.
+          const same = view === "hours" && prev?.code === c.code && prev.isDay === c.isDay;
+          return (
+            <li
+              key={`${view}${i}`}
+              className={i === 0 ? "is-first" : undefined}
+              style={{ "--i": i } as React.CSSProperties}
+            >
+              <span className="strip-label">{c.label}</span>
+              <WeatherIcon className={`strip-icon${same ? " is-same" : ""}`} code={c.code} isDay={c.isDay} />
+              <span className="sr-only">{codeLabel(c.code, lang)}</span>
+              <span className="strip-plot">
+                {view === "hours" ? (
+                  <HourPlot column={c} ys={ys} i={i} text={text} />
+                ) : (
+                  <DayBar column={c} top={ys[i]} y={y} />
+                )}
+              </span>
+              <span className="strip-precip">{c.precip}</span>
+            </li>
+          );
+        })}
       </ol>
     </section>
+  );
+};
+
+/** The line through one hour, from halfway to its left neighbour to halfway to the right one, over its sky. */
+const HourPlot = ({ column, ys, i, text }: { column: Column; ys: number[]; i: number; text: TabText["strip"] }) => {
+  // One fade for every column, from the highest point down, or their edges would show.
+  const fadeTop = Math.min(...ys);
+  const left = (ys[Math.max(i - 1, 0)] + ys[i]) / 2;
+  const right = (ys[Math.min(i + 1, ys.length - 1)] + ys[i]) / 2;
+  return (
+    <>
+      <span className="strip-trace">
+        <span
+          className="strip-sky"
+          style={{
+            clipPath: `polygon(0 ${left}px, 50% ${ys[i]}px, 100% ${right}px, 100% 100%, 0 100%)`,
+            maskImage: `linear-gradient(#000 ${fadeTop}px, transparent)`,
+            background: `linear-gradient(to right, ${column.sky?.join(", ")})`,
+          }}
+        />
+        <svg viewBox={`0 0 100 ${PLOT_H}`} preserveAspectRatio="none" aria-hidden="true">
+          <path d={`M0 ${left} L50 ${ys[i]} L100 ${right}`} vectorEffect="non-scaling-stroke" />
+        </svg>
+      </span>
+      <span className="strip-dot" style={{ top: ys[i] }} />
+      <span className="strip-temp" style={{ top: ys[i] - 21 }}>
+        {formatDegrees(column.temp)}
+      </span>
+      {column.sun && (
+        <span className={`strip-sun is-${column.sun.kind}`} style={{ left: `${column.sun.x * 100}%` }}>
+          <span className="sr-only">{text[column.sun.kind]} </span>
+          {column.sun.time}
+        </span>
+      )}
+    </>
+  );
+};
+
+/** A day's high over its low, the bar between them; today marks the temperature now on it. */
+const DayBar = ({ column, top, y }: { column: Column; top: number; y: (t: number) => number }) => {
+  const low = column.low ?? column.temp;
+  // Swapped or equal values still draw a bar down from the high, the low under it.
+  const bottom = Math.max(y(Math.min(low, column.temp)), top + BAR_MIN);
+  return (
+    <>
+      <span className="strip-temp" style={{ top: top - 21 }}>
+        {formatDegrees(column.temp)}
+      </span>
+      <span className="strip-bar" style={{ top, height: bottom - top }} />
+      {column.now !== undefined && (
+        <span className="strip-now" style={{ top: clamp(y(column.now), top, bottom) }} aria-hidden="true" />
+      )}
+      <span className="strip-temp strip-low" style={{ top: bottom + 3 }}>
+        {formatDegrees(low)}
+      </span>
+    </>
   );
 };

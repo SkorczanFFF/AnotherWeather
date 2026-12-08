@@ -21,6 +21,8 @@ export interface DailyWeather {
   /** WMO weather code (most severe of the day). */
   code: number;
   precip_prob: number;
+  /** The whole day's, mm (never inches, as `WeatherData.precipitation`). */
+  precip_sum: number;
   wind_max: number;
   wind_dir?: number;
   uv_max: number;

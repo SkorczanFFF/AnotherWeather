@@ -116,6 +116,7 @@ export const mapForecast = (data: OpenMeteoResponse): Pick<WeatherData, "timezon
       temp_min: daily.temperature_2m_min[i],
       code: daily.weather_code[i],
       precip_prob: daily.precipitation_probability_max?.[i] ?? 0,
+      precip_sum: daily.precipitation_sum?.[i] ?? 0,
       wind_max: daily.wind_speed_10m_max?.[i] ?? 0,
       wind_dir: daily.wind_direction_10m_dominant?.[i],
       uv_max: daily.uv_index_max?.[i] ?? 0,

@@ -67,7 +67,7 @@ const App = (): React.ReactElement => {
               <SearchBox />
             </div>
             <footer className="page-bottom">
-              {weather && <ForecastStrip weather={weather} timeFormat={settings.timeFormat} />}
+              {weather && <ForecastStrip weather={weather} units={weatherUnits} timeFormat={settings.timeFormat} />}
             </footer>
             {/* Out to the page's right edge, under the corner's icons. */}
             <p className="page-credits">

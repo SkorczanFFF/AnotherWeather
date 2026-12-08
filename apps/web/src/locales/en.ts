@@ -49,7 +49,7 @@ export const en = {
     dewPoint: "Dew point",
   },
   /** Unit symbols as the language writes them. */
-  units: { hPa: "hPa", km: "km", mm: "mm" },
+  units: { hPa: "hPa", km: "km" },
   sun: { sunrise: "Sunrise", sunset: "Sunset" },
   hourly: {
     title: (hours: number): string => `Next ${hours} hours`,

@@ -100,6 +100,7 @@ interface OpenMeteoDailyData {
   sunrise: string[];
   sunset: string[];
   precipitation_probability_max: number[];
+  precipitation_sum: number[];
   wind_speed_10m_max: number[];
   wind_direction_10m_dominant: number[];
   uv_index_max: number[];
@@ -119,6 +120,7 @@ export const DAILY_FIELDS = [
   "sunrise",
   "sunset",
   "precipitation_probability_max",
+  "precipitation_sum",
   "wind_speed_10m_max",
   "wind_direction_10m_dominant",
   "uv_index_max",

@@ -50,7 +50,7 @@ export const pl: WebText = {
     precip: "Opady",
     dewPoint: "Punkt rosy",
   },
-  units: { hPa: "hPa", km: "km", mm: "mm" },
+  units: { hPa: "hPa", km: "km" },
   sun: { sunrise: "Wschód", sunset: "Zachód" },
   hourly: {
     title: (hours) =>

@@ -12,6 +12,8 @@ export const pl: TabText = {
     days: "Dni",
     now: "Teraz",
     today: "Dziś",
+    sunrise: "Wschód słońca",
+    sunset: "Zachód słońca",
   },
   search: {
     placeholder: "Szukaj w internecie",
