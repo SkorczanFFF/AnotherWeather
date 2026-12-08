@@ -6,7 +6,7 @@ import { formatCoords, formatLatLon } from "@yaw/scene/utils/format";
 import { DEFAULT_LOCATION } from "@yaw/scene/weather/sceneParams";
 import { useDialogFocus } from "@yaw/ui/hooks/useDialogFocus";
 import { CloseIcon, LineIcon, PIN_PATH, PinIcon } from "@yaw/ui/icons";
-import { LoaderPill } from "../loader/Loader";
+import { LoaderPill } from "@yaw/ui/loader";
 import { useDrawerResize, useSlowTileLoading } from "./hooks";
 import "./MapPicker.scss";
 

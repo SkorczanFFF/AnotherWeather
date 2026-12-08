@@ -41,7 +41,7 @@ Don't get wet — check the weather first!
 |---|---|
 | Framework | React 19 + TypeScript 7 |
 | Build | Vite 8 |
-| Styling | Sass (SCSS); Chakra Petch + Geist Mono (Google Fonts) |
+| Styling | Sass (SCSS); Chakra Petch + Geist Mono, bundled from @fontsource |
 | Weather API | [Open-Meteo](https://open-meteo.com/) (free, no API key required) |
 | Geocoding | [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api), Nominatim (reverse) |
 | 3D Scene | Three.js, React Three Fiber, @react-three/drei, three.quarks (particles), suncalc; own GLSL shaders (volumetric clouds, sky, frost) |

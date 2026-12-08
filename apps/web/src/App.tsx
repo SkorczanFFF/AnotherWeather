@@ -1,17 +1,16 @@
 import { Analytics } from "@vercel/analytics/react";
 import { formatCoords, formatGmtOffset, formatLatLon, tempSymbol } from "@yaw/scene/utils/format";
-import { pinned, type SceneOverrides } from "@yaw/scene/weather/overrides";
-import { DEFAULT_LOCATION, mapToSceneParams } from "@yaw/scene/weather/sceneParams";
+import { DEFAULT_LOCATION } from "@yaw/scene/weather/sceneParams";
 import type { Units } from "@yaw/scene/weather/types";
 import { DEFAULT_PARALLAX } from "@yaw/scene/weather-scene/core/worldFrame";
 import { WeatherSceneContainer } from "@yaw/scene/weather-scene/WeatherSceneContainer";
-import { useDebugToggle } from "@yaw/ui/hooks/useDebugToggle";
+import { DebugMenu } from "@yaw/ui/debug-menu";
+import { useSceneDebug } from "@yaw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@yaw/ui/hooks/useGlassSpotlight";
+import { LoaderPanel, LoaderPill } from "@yaw/ui/loader";
 import type React from "react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ToastContainer } from "react-toastify";
-import { DebugMenu } from "./components/debug-menu/DebugMenu";
-import { LoaderPanel, LoaderPill } from "./components/loader/Loader";
 import { MapPicker } from "./components/map-picker/MapPicker";
 import { type LoadSource, Navbar } from "./components/navbar/Navbar";
 import { CurrentWeather } from "./components/weather/current/CurrentWeather";
@@ -40,16 +39,8 @@ const App = (): React.ReactElement => {
   const [units, setUnits] = useState<Units>("metric");
   const { weather, weatherUnits, loading, error } = useWeather(query, units);
   const [loadSource, setLoadSource] = useState<LoadSource>("initial");
-  const { open: debugOpen, setOpen: setDebugOpen, onTap: handleStatusTap } = useDebugToggle();
-  const [debugOverrides, setDebugOverrides] = useState<SceneOverrides | null>(null);
-  const [showPerf, setShowPerf] = useState(true);
-  const [lightningNonce, setLightningNonce] = useState(0);
+  const debug = useSceneDebug(weather, weatherUnits, { quality: null, parallax: DEFAULT_PARALLAX });
   const [mapPanelOpen, setMapPanelOpen] = useState(false);
-  const currentParams = useMemo(() => mapToSceneParams(weather, weatherUnits, null), [weather, weatherUnits]);
-  const effectiveParams = useMemo(
-    () => mapToSceneParams(weather, weatherUnits, debugOverrides),
-    [weather, weatherUnits, debugOverrides],
-  );
 
   const gmtOffset = formatGmtOffset(weather?.timezone);
   const requestQuery = (next: WeatherQuery, source: LoadSource): void => {
@@ -68,13 +59,7 @@ const App = (): React.ReactElement => {
 
   return (
     <div className="App">
-      <WeatherSceneContainer
-        params={effectiveParams}
-        quality={pinned(debugOverrides?.quality)}
-        parallax={pinned(debugOverrides?.parallax) ?? DEFAULT_PARALLAX}
-        showPerf={debugOpen && showPerf}
-        lightningNonce={lightningNonce}
-      />
+      <WeatherSceneContainer {...debug.scene} />
       <div className="shell">
         <Navbar
           setQuery={requestQuery}
@@ -100,7 +85,7 @@ const App = (): React.ReactElement => {
                 <div className="footer">
                   <div className="footer-row">
                     {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: a hidden gesture for phones; keyboards have F7 */}
-                    <div className="status" onClick={handleStatusTap}>
+                    <div className="status" onClick={debug.onTap}>
                       <span className="dot" aria-hidden="true" />
                       <span>Open-Meteo · Live data</span>
                     </div>
@@ -136,17 +121,7 @@ const App = (): React.ReactElement => {
         onPickLocation={(lat, lon) => requestQuery({ lat, lon }, "map")}
         initialCenter={weather ? [weather.lat, weather.lon] : undefined}
       />
-      <DebugMenu
-        open={debugOpen}
-        onClose={() => setDebugOpen(false)}
-        overrides={debugOverrides}
-        onOverridesChange={setDebugOverrides}
-        currentParams={currentParams}
-        effectiveParams={effectiveParams}
-        showPerf={showPerf}
-        onShowPerfChange={setShowPerf}
-        onForceLightning={() => setLightningNonce((n) => n + 1)}
-      />
+      <DebugMenu {...debug.menu} />
       <Analytics />
       <ToastContainer position="bottom-right" autoClose={4000} hideProgressBar newestOnTop closeOnClick theme="dark" />
     </div>

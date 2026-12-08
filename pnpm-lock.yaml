@@ -232,37 +232,22 @@ importers:
 
   apps/tab:
     dependencies:
-      '@fontsource/chakra-petch':
-        specifier: 5.3.1
-        version: 5.3.1
-      '@fontsource/geist-mono':
-        specifier: 5.3.1
-        version: 5.3.1
       '@yaw/scene':
         specifier: workspace:*
         version: link:../../packages/scene
       '@yaw/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      luxon:
-        specifier: 'catalog:'
-        version: 3.7.2
       react:
         specifier: 'catalog:'
         version: 19.3.1
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
-      suncalc:
-        specifier: 'catalog:'
-        version: 2.1.1
     devDependencies:
       '@types/chrome':
         specifier: 0.3.10
         version: 0.3.10
-      '@types/luxon':
-        specifier: 'catalog:'
-        version: 3.7.6
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2
@@ -299,9 +284,6 @@ importers:
       leaflet:
         specifier: 1.9.4
         version: 1.9.4
-      luxon:
-        specifier: 'catalog:'
-        version: 3.7.2
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -314,16 +296,10 @@ importers:
       react-toastify:
         specifier: 11.1.0
         version: 11.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      suncalc:
-        specifier: 'catalog:'
-        version: 2.1.1
     devDependencies:
       '@types/leaflet':
         specifier: 1.9.22
         version: 1.9.22
-      '@types/luxon':
-        specifier: 'catalog:'
-        version: 3.7.6
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2
@@ -388,13 +364,28 @@ importers:
 
   packages/ui:
     dependencies:
+      '@fontsource/chakra-petch':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/geist-mono':
+        specifier: 5.3.1
+        version: 5.3.1
       '@yaw/scene':
         specifier: workspace:*
         version: link:../scene
+      luxon:
+        specifier: 'catalog:'
+        version: 3.7.2
       react:
         specifier: 'catalog:'
         version: 19.3.1
+      suncalc:
+        specifier: 'catalog:'
+        version: 2.1.1
     devDependencies:
+      '@types/luxon':
+        specifier: 'catalog:'
+        version: 3.7.6
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0

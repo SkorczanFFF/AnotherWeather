@@ -1,14 +1,12 @@
-import { pinned, type SceneOverrides } from "@yaw/scene/weather/overrides";
-import { browserTimezone, DEFAULT_LOCATION, mapToSceneParams } from "@yaw/scene/weather/sceneParams";
+import { browserTimezone, DEFAULT_LOCATION } from "@yaw/scene/weather/sceneParams";
 import { DEFAULT_PARALLAX } from "@yaw/scene/weather-scene/core/worldFrame";
 import { WeatherSceneContainer } from "@yaw/scene/weather-scene/WeatherSceneContainer";
-import { useDebugToggle } from "@yaw/ui/hooks/useDebugToggle";
+import { DebugMenu } from "@yaw/ui/debug-menu";
+import { useSceneDebug } from "@yaw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@yaw/ui/hooks/useGlassSpotlight";
 import type React from "react";
-import { useMemo, useState } from "react";
 import { BookmarksBar } from "./components/bookmarks-bar/BookmarksBar";
 import { Corner } from "./components/corner/Corner";
-import { DebugMenu } from "./components/debug-menu/DebugMenu";
 import { ForecastStrip } from "./components/forecast-strip/ForecastStrip";
 import { LocationPrompt } from "./components/location-prompt/LocationPrompt";
 import { SearchBox } from "./components/search/SearchBox";
@@ -25,34 +23,23 @@ const App = (): React.ReactElement => {
     settings && (settings.location ?? DEFAULT_LOCATION),
     settings?.units ?? null,
   );
-  const { open: debugOpen, setOpen: setDebugOpen } = useDebugToggle();
-  const [debugOverrides, setDebugOverrides] = useState<SceneOverrides | null>(null);
-  const [showPerf, setShowPerf] = useState(true);
-  const [lightningNonce, setLightningNonce] = useState(0);
   const place = settings?.location ?? DEFAULT_LOCATION;
   const heldTime = useSkyTime(settings?.sky ?? "live", place.lat, place.lon, weather?.timezone || browserTimezone());
-  const currentParams = useMemo(
-    () => mapToSceneParams(weather, weatherUnits, null, heldTime),
-    [weather, weatherUnits, heldTime],
-  );
-  const effectiveParams = useMemo(
-    () => mapToSceneParams(weather, weatherUnits, debugOverrides, heldTime),
-    [weather, weatherUnits, debugOverrides, heldTime],
+  const debug = useSceneDebug(
+    weather,
+    weatherUnits,
+    {
+      quality: settings && settings.quality !== "auto" ? settings.quality : null,
+      parallax: settings?.parallax ? DEFAULT_PARALLAX : 0,
+    },
+    heldTime,
   );
 
   return (
     <div className="App">
       {/* Mounted once the settings and the cached weather are in: a tier switch or an
           eased-in weather change right after the start would cost more than the wait. */}
-      {settings && ready && (
-        <WeatherSceneContainer
-          params={effectiveParams}
-          quality={pinned(debugOverrides?.quality) ?? (settings.quality === "auto" ? null : settings.quality)}
-          parallax={pinned(debugOverrides?.parallax) ?? (settings.parallax ? DEFAULT_PARALLAX : 0)}
-          showPerf={debugOpen && showPerf}
-          lightningNonce={lightningNonce}
-        />
-      )}
+      {settings && ready && <WeatherSceneContainer {...debug.scene} />}
       {settings?.location && (
         <main className="page">
           {settings.bookmarksBar && <BookmarksBar />}
@@ -79,17 +66,7 @@ const App = (): React.ReactElement => {
       )}
       {/* Until a place is chosen the scene shows DEFAULT_LOCATION's live weather behind the card. */}
       {settings && !settings.location && <LocationPrompt onPick={(location) => saveSettings({ location })} />}
-      <DebugMenu
-        open={debugOpen}
-        onClose={() => setDebugOpen(false)}
-        overrides={debugOverrides}
-        onOverridesChange={setDebugOverrides}
-        currentParams={currentParams}
-        effectiveParams={effectiveParams}
-        showPerf={showPerf}
-        onShowPerfChange={setShowPerf}
-        onForceLightning={() => setLightningNonce((n) => n + 1)}
-      />
+      <DebugMenu {...debug.menu} />
     </div>
   );
 };

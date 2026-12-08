@@ -1,10 +1,10 @@
 import type { SceneOverrides } from "@yaw/scene/weather/overrides";
 import type { SceneParams } from "@yaw/scene/weather/sceneParams";
 import { WEATHER_PRESETS } from "@yaw/scene/weather/scenePresets";
-import { useDialogFocus } from "@yaw/ui/hooks/useDialogFocus";
-import { CloseIcon, LineIcon } from "@yaw/ui/icons";
 import type React from "react";
 import { useMemo, useRef } from "react";
+import { useDialogFocus } from "../hooks/useDialogFocus";
+import { CloseIcon, LineIcon } from "../icons";
 import { DebugContext, type DebugState } from "./helpers";
 import {
   AtmosphereSection,

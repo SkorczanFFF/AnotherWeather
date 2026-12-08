@@ -3,18 +3,13 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@fontsource/chakra-petch": "5.3.1",
-    "@fontsource/geist-mono": "5.3.1",
     "@yaw/scene": "workspace:*",
     "@yaw/ui": "workspace:*",
-    "luxon": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:",
-    "suncalc": "catalog:"
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@types/chrome": "0.3.10",
-    "@types/luxon": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

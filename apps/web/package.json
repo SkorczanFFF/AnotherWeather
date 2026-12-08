@@ -11,16 +11,13 @@
     "@yaw/scene": "workspace:*",
     "@yaw/ui": "workspace:*",
     "leaflet": "1.9.4",
-    "luxon": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-leaflet": "5.0.0",
-    "react-toastify": "11.1.0",
-    "suncalc": "catalog:"
+    "react-toastify": "11.1.0"
   },
   "devDependencies": {
     "@types/leaflet": "1.9.22",
-    "@types/luxon": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

@@ -1,5 +1,5 @@
-@use "@yaw/ui/styles/glass" as *;
-@use "../../styles/tokens" as *;
+@use "../styles/glass" as *;
+@use "../styles/tokens" as *;
 
 // Liquid-glass loaders: one spinner, a floating pill for work that happens
 // while data is on screen, and a panel for the first load.
@@ -152,18 +152,6 @@
   font-size: 20px;
   font-weight: 500;
   color: var(--fg);
-}
-
-.loader-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 @keyframes loader-spin {

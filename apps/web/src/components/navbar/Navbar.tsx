@@ -1,11 +1,11 @@
 import type { Units } from "@yaw/scene/weather/types";
 import { UNITS } from "@yaw/scene/weather/units";
 import { LineIcon, PinIcon } from "@yaw/ui/icons";
+import { Spinner } from "@yaw/ui/loader";
 import type React from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import type { WeatherQuery } from "../../services/place";
-import { Spinner } from "../loader/Loader";
 import "./Navbar.scss";
 
 /** What started the current weather fetch — picks the loader, its label and which control spins. */
