@@ -84,6 +84,25 @@ export const SettingsIcon = (): React.ReactElement => (
   </svg>
 );
 
+export const FolderIcon = (): React.ReactElement => (
+  <LineIcon strokeWidth={1.7}>
+    <path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4.2l2 2.2H19a1.5 1.5 0 0 1 1.5 1.5v7.8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z" />
+  </LineIcon>
+);
+
+export const ChevronIcon = ({ className }: { className?: string }): React.ReactElement => (
+  <LineIcon strokeWidth={1.8} className={className}>
+    <path d="m9.5 6 6 6-6 6" />
+  </LineIcon>
+);
+
+/** The bookmarks bar's overflow, as Chrome's ». */
+export const ChevronsIcon = (): React.ReactElement => (
+  <LineIcon strokeWidth={1.8}>
+    <path d="m6 7 5 5-5 5M13 7l5 5-5 5" />
+  </LineIcon>
+);
+
 /** Map pin outline in a 24×24 viewBox. */
 export const PIN_PATH = "M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13Z";
 

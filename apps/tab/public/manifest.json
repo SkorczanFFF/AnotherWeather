@@ -4,6 +4,6 @@
   "description": "A live 3D weather scene on every new tab.",
   "version": "0.1.0",
   "minimum_chrome_version": "111",
-  "permissions": ["storage", "search"],
+  "permissions": ["storage", "search", "bookmarks", "favicon"],
   "chrome_url_overrides": { "newtab": "index.html" }
 }

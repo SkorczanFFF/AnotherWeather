@@ -174,6 +174,12 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
           checked={shown.googleLinks}
           onChange={(googleLinks) => save({ googleLinks })}
         />
+        <Toggle
+          label="Bookmarks bar"
+          hint="Your bookmarks along the top, as on Chrome's new tab. Off if Chrome always shows its own."
+          checked={shown.bookmarksBar}
+          onChange={(bookmarksBar) => save({ bookmarksBar })}
+        />
       </section>
 
       <section className="settings-group">

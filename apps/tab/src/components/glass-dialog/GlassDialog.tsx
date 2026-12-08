@@ -52,6 +52,7 @@ export const GlassDialog = ({
         style={anchor && { top: anchor.top, left: anchor.left, width: anchor.width }}
         role="dialog"
         aria-modal="true"
+        tabIndex={-1}
         aria-label={heading ? undefined : label}
         aria-labelledby={heading ? titleId : undefined}
       >

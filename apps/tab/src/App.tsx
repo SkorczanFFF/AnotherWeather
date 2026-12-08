@@ -4,6 +4,7 @@ import { DEFAULT_PARALLAX } from "@yaw/scene/weather-scene/core/worldFrame";
 import { WeatherSceneContainer } from "@yaw/scene/weather-scene/WeatherSceneContainer";
 import type React from "react";
 import { useMemo, useState } from "react";
+import { BookmarksBar } from "./components/bookmarks-bar/BookmarksBar";
 import { Corner } from "./components/corner/Corner";
 import { DebugMenu } from "./components/debug-menu/DebugMenu";
 import { ForecastStrip } from "./components/forecast-strip/ForecastStrip";
@@ -54,6 +55,7 @@ const App = (): React.ReactElement => {
       )}
       {settings?.location && (
         <main className="page">
+          {settings.bookmarksBar && <BookmarksBar />}
           {/* The sun and moon keep to the sides of this column (useCoverColumn). */}
           <div className="page-center" data-scene-cover>
             <WeatherNow

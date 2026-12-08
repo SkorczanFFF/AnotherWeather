@@ -6,6 +6,7 @@ $bp-phone: 440px;
 // The page's side padding, which the top corners keep too, and the forecast strip's width.
 $page-pad: clamp(16px, 4vw, 48px);
 $strip-width: 1080px;
+$bookmarks-h: 36px;
 
 // Decelerating ease for entrances and slides.
 $ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -21,6 +22,52 @@ $z-debug-stats: 9998;
 @mixin below($bp) {
   @media (max-width: $bp) {
     @content;
+  }
+}
+
+// Text or an icon over the scene with no box until hovered (the corners, the bookmarks bar).
+@mixin plain-control($focus-offset: 2px) {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-dim);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+
+  &:hover {
+    color: var(--fg);
+    background: var(--fill);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fg-dim);
+    outline-offset: $focus-offset;
+  }
+}
+
+// A row or tile in a glass panel (the apps launcher, the bookmarks menus).
+@mixin panel-item {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: var(--fill-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fg-dim);
+    outline-offset: -2px;
   }
 }
 

@@ -9,7 +9,7 @@ const openDialogs: HTMLElement[] = [];
 
 /**
  * Keyboard behaviour of a modal panel while `open`: focus moves to
- * `initialFocus` (else the first focusable element), Tab cycles inside the
+ * `initialFocus` (else the first focusable element, else the panel), Tab cycles inside the
  * panel, Escape calls `onClose`, and closing gives focus back to whatever had
  * it before.
  */
@@ -30,7 +30,7 @@ export function useDialogFocus(
     trigger.current = document.activeElement as HTMLElement | null;
     openDialogs.push(panel);
     const frame = requestAnimationFrame(() =>
-      (initialFocus?.current ?? panel.querySelector<HTMLElement>(FOCUSABLE))?.focus(),
+      (initialFocus?.current ?? panel.querySelector<HTMLElement>(FOCUSABLE) ?? panel).focus(),
     );
 
     const onKey = (e: KeyboardEvent) => {
@@ -42,7 +42,10 @@ export function useDialogFocus(
       }
       if (e.key !== "Tab") return;
       const focusable = panel.querySelectorAll<HTMLElement>(FOCUSABLE);
-      if (focusable.length === 0) return;
+      if (focusable.length === 0) {
+        e.preventDefault();
+        return;
+      }
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (e.shiftKey && document.activeElement === first) {
