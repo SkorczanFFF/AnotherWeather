@@ -4,9 +4,18 @@ import { WeatherSceneContainer } from "@yaw/scene/WeatherSceneContainer";
 import { DebugMenu } from "@yaw/ui/debug-menu";
 import { useSceneDebug } from "@yaw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@yaw/ui/hooks/useGlassSpotlight";
+import { useMinute } from "@yaw/ui/hooks/useMinute";
+import { RefreshIcon } from "@yaw/ui/icons";
 import { LoaderPanel, LoaderPill } from "@yaw/ui/loader";
 import { LangProvider } from "@yaw/ui/text";
-import { formatCoords, formatDecimal, formatGmtOffset, tempSymbol } from "@yaw/weather/format";
+import {
+  formatCoords,
+  formatDecimal,
+  formatFetchTime,
+  formatGmtOffset,
+  localeTimeFormat,
+  tempSymbol,
+} from "@yaw/weather/format";
 import { browserLang, LANGS, type Lang } from "@yaw/weather/lang";
 import { DEFAULT_LOCATION } from "@yaw/weather/place";
 import type { Units } from "@yaw/weather/types";
@@ -18,7 +27,7 @@ import { type LoadSource, Navbar } from "./components/navbar/Navbar";
 import { CurrentWeather } from "./components/weather/current/CurrentWeather";
 import { HourlyChart } from "./components/weather/hourly/HourlyChart";
 import { WeeklyForecast } from "./components/weather/weekly/WeeklyForecast";
-import { useWeather } from "./hooks/useWeather";
+import { lastView, useWeather } from "./hooks/useWeather";
 import type { WebText } from "./locales/en";
 import type { WeatherQuery } from "./services/place";
 import { WEB_TEXT } from "./text";
@@ -50,16 +59,32 @@ const initialLang = (): Lang => {
   }
 };
 
+/** On its own minute, so a forecast left from yesterday gets its date after midnight without redrawing the page. */
+const FetchTime = ({ at, lang }: { at: number; lang: Lang }): React.ReactElement => {
+  const now = useMinute();
+  return <>{WEB_TEXT[lang].footer.updated(formatFetchTime(new Date(at), now, localeTimeFormat(lang), lang))}</>;
+};
+
 const App = (): React.ReactElement => {
   useGlassSpotlight();
-  const [query, setQuery] = useState<WeatherQuery>({ q: DEFAULT_LOCATION.name });
-  const [units, setUnits] = useState<Units>("metric");
+  // Where the stored forecast is from, else Katowice in metric.
+  const [opened] = useState(lastView);
+  const [query, setQuery] = useState<WeatherQuery>(opened?.query ?? { q: DEFAULT_LOCATION.name });
+  const [units, setUnits] = useState<Units>(opened?.units ?? "metric");
   const [lang, setLang] = useState(initialLang);
   const t = WEB_TEXT[lang];
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
-  const { weather, weatherUnits, loading, error } = useWeather(query, units, lang);
+  const {
+    weather,
+    weatherUnits,
+    fetchedAt,
+    loading,
+    refreshing: updating,
+    error,
+    refresh,
+  } = useWeather(query, units, lang);
   const [loadSource, setLoadSource] = useState<LoadSource>("initial");
   const debug = useSceneDebug(weather, weatherUnits, { quality: null, parallax: DEFAULT_PARALLAX });
   const [mapPanelOpen, setMapPanelOpen] = useState(false);
@@ -116,10 +141,22 @@ const App = (): React.ReactElement => {
                   <WeeklyForecast items={weather.daily} timezone={weather.timezone} units={weatherUnits} />
                   <div className="footer">
                     <div className="footer-row">
-                      {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: a hidden gesture for phones; keyboards have F7 */}
-                      <div className="status" onClick={debug.onTap}>
-                        <span className="dot" aria-hidden="true" />
-                        <span>{t.footer.live}</span>
+                      <div className="footer-status">
+                        {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: a hidden gesture for phones; keyboards have F7 */}
+                        <div className="status" onClick={debug.onTap}>
+                          <span className="dot" aria-hidden="true" />
+                          <span>
+                            <FetchTime at={fetchedAt} lang={lang} />
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="refresh-button"
+                          aria-label={t.footer.refresh}
+                          onClick={refresh}
+                        >
+                          <RefreshIcon className={updating ? "is-spinning" : undefined} />
+                        </button>
                       </div>
                       <div className="attrib">
                         <span>

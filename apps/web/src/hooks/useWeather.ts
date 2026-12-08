@@ -2,12 +2,17 @@ import type { Lang } from "@yaw/weather/lang";
 import { WeatherError } from "@yaw/weather/services/errors";
 import { fetchWeather, REFRESH_MS } from "@yaw/weather/services/weatherService";
 import type { Units, WeatherData } from "@yaw/weather/types";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { WebText } from "../locales/en";
 import { resolvePlace, type WeatherQuery } from "../services/place";
 
+/** Hash of WeatherData's source (packages/weather/shape.ts): a stored forecast of another shape is dropped. */
+declare const __WEATHER_SHAPE__: string;
+
 /** Loaders stay up at least this long, so a fast fetch doesn't flash them. */
 const MIN_LOADING_MS = 500;
+/** The last forecast: a reload within REFRESH_MS shows it at once, and the page opens on its place and units. */
+const CACHE_KEY = "weather";
 
 /** What went wrong, as the page says it (`errors` in its texts). */
 export type WeatherProblem = keyof WebText["errors"];
@@ -19,6 +24,50 @@ const problem = (err: unknown): WeatherProblem => {
   return "network";
 };
 
+/** What a forecast answers. */
+interface WeatherView {
+  query: WeatherQuery;
+  units: Units;
+  lang: Lang;
+}
+
+interface Cached {
+  shape: string;
+  view: WeatherView;
+  fetchedAt: number;
+  data: WeatherData;
+}
+
+// Blocked or full site storage only costs the cache.
+const readEntry = (): Partial<Cached> | null => {
+  try {
+    return JSON.parse(localStorage.getItem(CACHE_KEY) ?? "null");
+  } catch {
+    return null;
+  }
+};
+const readCache = (view: WeatherView): Cached | null => {
+  const entry = readEntry();
+  return entry?.shape === __WEATHER_SHAPE__ && JSON.stringify(entry.view) === JSON.stringify(view)
+    ? (entry as Cached)
+    : null;
+};
+const writeCache = (entry: Cached): void => {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(entry));
+  } catch {}
+};
+
+/** The place and units the stored forecast answers, for the page to open on; null when there is none. */
+export const lastView = (): Pick<WeatherView, "query" | "units"> | null => {
+  const view = readEntry()?.view;
+  const { q, lat, lon } = view?.query ?? {};
+  const place = typeof q === "string" || (Number.isFinite(lat) && Number.isFinite(lon));
+  return view && place && (view.units === "metric" || view.units === "imperial")
+    ? { query: view.query, units: view.units }
+    : null;
+};
+
 interface WeatherState {
   weather: WeatherData | null;
   /**
@@ -26,38 +75,96 @@ interface WeatherState {
    * new data arrives, and Open-Meteo returns °F/mph in imperial mode.
    */
   weatherUnits: Units;
+  /** When the shown data was fetched, ms; 0 before any. */
+  fetchedAt: number;
   loading: boolean;
+  /** A silent refetch of the shown forecast is running (the timed one or `refresh`). */
+  refreshing: boolean;
   error: WeatherProblem | null;
+  /** Fetches the shown forecast again now, silently. */
+  refresh: () => void;
 }
 
-/** Fetches on every query, units or language change (a superseded request's result is dropped) and refreshes silently. */
+/**
+ * Fetches on every query, units or language change (a superseded request's result is dropped), unless the cache
+ * answers it, and refetches the shown forecast silently once it is REFRESH_MS old.
+ */
 export function useWeather(query: WeatherQuery, units: Units, lang: Lang): WeatherState {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [weatherUnits, setWeatherUnits] = useState<Units>(units);
+  const [fetchedAt, setFetchedAt] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<WeatherProblem | null>(null);
+  const refreshNow = useRef(() => {});
+  // What the shown data answers: a refresh fetches that, not a query that has failed since.
+  const shown = useRef<{ view: WeatherView; at: number } | null>(null);
 
   useEffect(() => {
     // A superseded request's late result and loading-finished must not touch the state.
     let cancelled = false;
-    const show = (data: WeatherData) => {
+    let timer: number | undefined;
+    let busy = false;
+    let failed: WeatherProblem | null = null;
+    const asked: WeatherView = { query, units, lang };
+
+    const later = (ms: number) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(refresh, Math.max(ms, 0));
+    };
+    const show = (view: WeatherView, data: WeatherData, at: number) => {
+      shown.current = { view, at };
       setWeather(data);
-      setWeatherUnits(units);
-      setError(null);
+      setWeatherUnits(view.units);
+      setFetchedAt(at);
+      // Another view's data leaves the asked one's error up: the controls still show what failed.
+      if (view === asked) setError(null);
+      later(at + REFRESH_MS - Date.now());
+    };
+    const fetchView = async (view: WeatherView) => {
+      const data = await fetchWeather(await resolvePlace(view.query, view.lang), view.units);
+      const at = Date.now();
+      if (!cancelled) writeCache({ shape: __WEATHER_SHAPE__, view, fetchedAt: at, data });
+      return { data, at };
     };
 
+    // Silent: no loader, and a failure keeps the shown data and tries again later.
+    async function refresh() {
+      if (cancelled || busy) return;
+      // A place that wasn't found isn't asked again; a network or server failure is.
+      const view = (failed !== "notFound" && failed) || !shown.current ? asked : shown.current.view;
+      busy = true;
+      setRefreshing(true);
+      try {
+        const { data, at } = await fetchView(view);
+        if (!cancelled) show(view, data, at);
+      } catch (err) {
+        console.warn(err);
+        if (!cancelled) later(REFRESH_MS);
+      } finally {
+        busy = false;
+        if (!cancelled) setRefreshing(false);
+      }
+    }
+    refreshNow.current = refresh;
+
     const load = async () => {
+      busy = true;
       setLoading(true);
       setError(null);
       const startedAt = Date.now();
       try {
-        const data = await fetchWeather(await resolvePlace(query, lang), units);
-        if (!cancelled) show(data);
+        const { data, at } = await fetchView(asked);
+        if (!cancelled) show(asked, data, at);
       } catch (err) {
         if (cancelled) return;
         console.error(err);
-        setError(problem(err));
+        failed = problem(err);
+        setError(failed);
+        // A place not found leaves the forecast on screen to its own refresh time; anything else is retried.
+        later(failed === "notFound" && shown.current ? shown.current.at + REFRESH_MS - Date.now() : REFRESH_MS);
       } finally {
+        busy = false;
         const remaining = MIN_LOADING_MS - (Date.now() - startedAt);
         if (remaining > 0) {
           setTimeout(() => {
@@ -68,23 +175,24 @@ export function useWeather(query: WeatherQuery, units: Units, lang: Lang): Weath
         }
       }
     };
-    load();
 
-    // Silent refresh: no loader, and a failure keeps the shown data.
-    const refresh = window.setInterval(async () => {
-      try {
-        const data = await fetchWeather(await resolvePlace(query, lang), units);
-        if (!cancelled) show(data);
-      } catch (err) {
-        console.warn(err);
-      }
-    }, REFRESH_MS);
+    const cached = readCache(asked);
+    const age = cached ? Date.now() - cached.fetchedAt : -1;
+    // A clock set back makes an entry look new: it is refetched like an old one.
+    if (cached && age >= 0 && age < REFRESH_MS) {
+      show(asked, cached.data, cached.fetchedAt);
+      setLoading(false);
+    } else {
+      load();
+    }
 
     return () => {
       cancelled = true;
-      window.clearInterval(refresh);
+      // A fetch dropped midway would otherwise leave the next query refreshing.
+      setRefreshing(false);
+      window.clearTimeout(timer);
     };
   }, [query, units, lang]);
 
-  return { weather, weatherUnits, loading, error };
+  return { weather, weatherUnits, fetchedAt, loading, refreshing, error, refresh: () => refreshNow.current() };
 }

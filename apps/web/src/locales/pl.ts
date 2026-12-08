@@ -64,7 +64,8 @@ export const pl: WebText = {
     uvMax: "UV maks.",
   },
   footer: {
-    live: "Open-Meteo · Dane na żywo",
+    updated: (time) => `Open-Meteo · zaktualizowano ${time}`,
+    refresh: "Odśwież pogodę",
     source: "Kod źródłowy na GitHubie",
     coords: (lat, lon) => `Szer. ${lat} · Dł. ${lon}`,
   },

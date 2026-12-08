@@ -62,7 +62,8 @@ export const en = {
     uvMax: "UV max",
   },
   footer: {
-    live: "Open-Meteo · Live data",
+    updated: (time: string): string => `Open-Meteo · Updated ${time}`,
+    refresh: "Refresh the weather",
     source: "View source on GitHub",
     coords: (lat: string, lon: string): string => `Lat ${lat} · Lon ${lon}`,
   },

@@ -1,8 +1,10 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { weatherShape } from "../../packages/weather/shape.ts";
 
 export default defineConfig({
   plugins: [react()],
+  define: { __WEATHER_SHAPE__: weatherShape() },
   server: {
     port: 3000,
     open: true,

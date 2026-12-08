@@ -31,7 +31,7 @@ const App = (): React.ReactElement => {
     document.title = t.title;
   }, [lang, t]);
   const placeName = usePlaceName(settings?.location ?? null, lang);
-  const { weather, weatherUnits, ready } = useWeatherCache(
+  const { weather, weatherUnits, fetchedAt, ready, refreshing, refresh } = useWeatherCache(
     settings && (settings.location ?? DEFAULT_LOCATION),
     settings?.units ?? null,
   );
@@ -71,7 +71,16 @@ const App = (): React.ReactElement => {
               <SearchBox />
             </div>
             <footer className="page-bottom">
-              {weather && <ForecastStrip weather={weather} units={weatherUnits} timeFormat={settings.timeFormat} />}
+              {weather && (
+                <ForecastStrip
+                  weather={weather}
+                  units={weatherUnits}
+                  timeFormat={settings.timeFormat}
+                  fetchedAt={fetchedAt}
+                  refreshing={refreshing}
+                  onRefresh={refresh}
+                />
+              )}
             </footer>
             {/* Out to the page's right edge, under the corner's icons. */}
             <p className="page-credits">

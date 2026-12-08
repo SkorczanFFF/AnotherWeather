@@ -110,6 +110,21 @@ body {
   }
 }
 
+.is-spinning {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: spin 0.9s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 0.5;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
 // "or" between two ways of doing one thing (place picker, Lens), on a hairline.
 .or-rule {
   @include mono-label(10px, 0.14em);

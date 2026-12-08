@@ -19,6 +19,8 @@ export const en = {
     today: "Today",
     sunrise: "Sunrise",
     sunset: "Sunset",
+    updated: (time: string): string => `Updated ${time}`,
+    refresh: "Refresh the forecast",
   },
   search: {
     placeholder: "Search the web",

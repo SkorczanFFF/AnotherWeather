@@ -8,10 +8,12 @@
     "esModuleInterop": true,
     "strict": true,
     "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
     "composite": true,
     "emitDeclarationOnly": true,
+    "rootDir": "../..",
     "outDir": "./node_modules/.tmp/tsconfig.node",
     "types": ["node"]
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts", "../../packages/weather/shape.ts"]
 }

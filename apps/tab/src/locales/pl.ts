@@ -14,6 +14,8 @@ export const pl: TabText = {
     today: "Dziś",
     sunrise: "Wschód słońca",
     sunset: "Zachód słońca",
+    updated: (time) => `Zaktualizowano ${time}`,
+    refresh: "Odśwież prognozę",
   },
   search: {
     placeholder: "Szukaj w internecie",

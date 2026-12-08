@@ -62,6 +62,12 @@ export const formatClockTime = (date: Date, format: TimeFormat, lang: Lang, time
 export const formatClockDate = (date: Date, lang: Lang): string =>
   dateFormat(lang, { weekday: "long", day: "numeric", month: "long" }).format(date);
 
+/** When data was fetched, on the computer's clock; from another day (a laptop waking offline) with the date. */
+export const formatFetchTime = (at: Date, now: Date, format: TimeFormat, lang: Lang): string => {
+  const time = formatClockTime(at, format, lang);
+  return at.toDateString() === now.toDateString() ? time : `${formatClockDate(at, lang)}, ${time}`;
+};
+
 /** A day or date at a place (Unix seconds in its zone), in the language's own order: "Tue", "8 Dec". */
 export const formatLocalDate = (
   secs: number,

@@ -1,9 +1,9 @@
 import { fetchWeather, REFRESH_MS } from "@yaw/weather/services/weatherService";
 import type { Place, Units, WeatherData } from "@yaw/weather/types";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { read, subscribe, write } from "../platform/storage";
 
-/** Hash of WeatherData's source (vite.config.ts): same sources, same tag, so builds stay reproducible. */
+/** Hash of WeatherData's source (packages/weather/shape.ts): same sources, same tag, so builds stay reproducible. */
 declare const __WEATHER_SHAPE__: string;
 
 /** With nothing fetched for this place yet (just picked), the scene shows another place's sky: retry sooner. */
@@ -24,6 +24,12 @@ interface WeatherCacheState {
   weather: WeatherData | null;
   /** Units the shown data was fetched in (Open-Meteo returns °F/mph in imperial mode). */
   weatherUnits: Units;
+  /** When the shown data was fetched, here or in another tab, ms; 0 before any. */
+  fetchedAt: number;
+  /** This tab is fetching (the timed refetch or `refresh`). */
+  refreshing: boolean;
+  /** Fetches the forecast again now, whatever its age. */
+  refresh: () => void;
   /** The cache has been read: the scene can start on the cached weather instead of easing into it. */
   ready: boolean;
 }
@@ -33,8 +39,10 @@ interface WeatherCacheState {
  * is visible; coming back to the tab or online again retries a stale or failed one.
  */
 export function useWeatherCache(place: Place | null, units: Units | null): WeatherCacheState {
-  const [shown, setShown] = useState<{ data: WeatherData; units: Units } | null>(null);
+  const [shown, setShown] = useState<{ data: WeatherData; units: Units; fetchedAt: number } | null>(null);
   const [ready, setReady] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const refreshNow = useRef(() => {});
   // Primitives, so a re-read of the same settings doesn't restart the effect.
   const { lat, lon, name, countryCode } = place ?? {};
 
@@ -55,7 +63,7 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
       if (cancelled || entry?.shape !== __WEATHER_SHAPE__ || entry.target !== target) return;
       if (!own && entry.fetchedAt <= fetchedAt) return;
       fetchedAt = entry.fetchedAt;
-      setShown({ data: entry.data, units });
+      setShown({ data: entry.data, units, fetchedAt: entry.fetchedAt });
     };
 
     const schedule = () => {
@@ -68,6 +76,7 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
     const refresh = async () => {
       if (cancelled || fetching || !visible()) return;
       fetching = true;
+      setRefreshing(true);
       attemptedAt = Date.now();
       try {
         const data = await fetchWeather({ name, lat, lon, countryCode }, units);
@@ -79,9 +88,11 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
         console.warn("Weather refresh failed:", err);
       } finally {
         fetching = false;
+        if (!cancelled) setRefreshing(false);
         schedule();
       }
     };
+    refreshNow.current = refresh;
 
     const refreshIfStale = () => {
       const age = Date.now() - fetchedAt;
@@ -111,6 +122,8 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
 
     return () => {
       cancelled = true;
+      // A fetch dropped midway would otherwise leave the next place refreshing.
+      setRefreshing(false);
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("online", refreshIfStale);
@@ -118,5 +131,12 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
     };
   }, [lat, lon, name, countryCode, units]);
 
-  return { weather: shown?.data ?? null, weatherUnits: shown?.units ?? "metric", ready };
+  return {
+    weather: shown?.data ?? null,
+    weatherUnits: shown?.units ?? "metric",
+    fetchedAt: shown?.fetchedAt ?? 0,
+    ready,
+    refreshing,
+    refresh: () => refreshNow.current(),
+  };
 }

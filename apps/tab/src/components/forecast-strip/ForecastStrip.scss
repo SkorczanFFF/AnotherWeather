@@ -48,6 +48,32 @@ $step: 35ms;
   }
 }
 
+.strip-updated {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 0 auto;
+  @include mono-label(11px, 0.02em, false);
+  color: var(--fg-faint);
+
+  button {
+    @include plain-control;
+    display: grid;
+    place-items: center;
+    padding: 5px;
+    color: var(--fg-mute);
+
+    &:hover {
+      color: var(--fg);
+    }
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 // Every row has a fixed height, so both views are as tall and the page doesn't move on a switch.
 .strip-columns {
   display: grid;

@@ -1,8 +1,15 @@
 import { sunAltitudeDeg } from "@yaw/scene/params/sky";
 import { useMinute } from "@yaw/ui/hooks/useMinute";
-import { WeatherIcon } from "@yaw/ui/icons";
+import { RefreshIcon, WeatherIcon } from "@yaw/ui/icons";
 import { useLang } from "@yaw/ui/text";
-import { formatClockTime, formatDegrees, formatLocalDate, formatPrecip, type TimeFormat } from "@yaw/weather/format";
+import {
+  formatClockTime,
+  formatDegrees,
+  formatFetchTime,
+  formatLocalDate,
+  formatPrecip,
+  type TimeFormat,
+} from "@yaw/weather/format";
 import type { Lang } from "@yaw/weather/lang";
 import { clamp, smoothstep } from "@yaw/weather/math";
 import { codeLabel } from "@yaw/weather/text";
@@ -114,9 +121,20 @@ interface ForecastStripProps {
   /** The ones the weather was fetched in. */
   units: Units;
   timeFormat: TimeFormat;
+  /** When the forecast was fetched, ms. */
+  fetchedAt: number;
+  refreshing: boolean;
+  onRefresh: () => void;
 }
 
-export const ForecastStrip = ({ weather, units, timeFormat }: ForecastStripProps): React.ReactElement => {
+export const ForecastStrip = ({
+  weather,
+  units,
+  timeFormat,
+  fetchedAt,
+  refreshing,
+  onRefresh,
+}: ForecastStripProps): React.ReactElement => {
   const lang = useLang();
   const text = useText().strip;
   const [picked, setPicked] = useState<View>("hours");
@@ -147,6 +165,12 @@ export const ForecastStrip = ({ weather, units, timeFormat }: ForecastStripProps
             {text[v]}
           </button>
         ))}
+        <p className="strip-updated">
+          {fetchedAt > 0 && text.updated(formatFetchTime(new Date(fetchedAt), now, timeFormat, lang))}
+          <button type="button" aria-label={text.refresh} onClick={onRefresh}>
+            <RefreshIcon className={refreshing ? "is-spinning" : undefined} />
+          </button>
+        </p>
       </div>
       {/* Another place's forecast draws in anew, in the view chosen. */}
       <ol

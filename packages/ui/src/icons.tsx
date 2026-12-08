@@ -40,6 +40,13 @@ export const PinIcon = ({ strokeWidth = 1.6 }: { strokeWidth?: number }): React.
   </LineIcon>
 );
 
+export const RefreshIcon = ({ className }: { className?: string }): React.ReactElement => (
+  <LineIcon className={className}>
+    <path d="M19 12a7 7 0 1 1-2.05-4.95L19 9" />
+    <path d="M19 4v5h-5" />
+  </LineIcon>
+);
+
 // ---------------------------------------------------------------------------
 // Weather icons: one line-art set for every WMO code Open-Meteo returns.
 
