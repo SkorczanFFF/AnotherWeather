@@ -2,7 +2,7 @@ import type { QualityTier } from "@yaw/scene/core/quality";
 import { GlassDialog } from "@yaw/ui/glass-dialog";
 import { Presence } from "@yaw/ui/presence";
 import type React from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Settings } from "../../hooks/useSettings";
 import { ACCOUNT_URL, GMAIL_URL, GOOGLE_APPS, IMAGES_URL } from "../../platform/google";
 import { startTone } from "../../platform/lastSky";
@@ -27,9 +27,14 @@ export const Corner = ({
   const t = text.corner;
   const [open, setOpen] = useState<"apps" | "settings" | null>(null);
   const close = () => setOpen(null);
+  // Each dialog grows out of its button, which stays over it and closes it.
+  const toggle = (dialog: "apps" | "settings") => setOpen(open === dialog ? null : dialog);
+  const appsButton = useRef<HTMLButtonElement>(null);
+  const settingsButton = useRef<HTMLButtonElement>(null);
 
   return (
-    <>
+    // Out of `main`, but still in a landmark.
+    <header>
       {settings.googleLinks && (
         <nav className="corner" aria-label="Google" data-backdrop="corner" data-tone={startTone("corner")}>
           <a className="corner-link" href={GMAIL_URL}>
@@ -39,12 +44,13 @@ export const Corner = ({
             {t.images}
           </a>
           <button
+            ref={appsButton}
             type="button"
             className="corner-button"
             aria-label={t.apps}
             aria-haspopup="dialog"
             aria-expanded={open === "apps"}
-            onClick={() => setOpen("apps")}
+            onClick={() => toggle("apps")}
           >
             <AppsIcon />
           </button>
@@ -54,6 +60,7 @@ export const Corner = ({
         </nav>
       )}
       <button
+        ref={settingsButton}
         type="button"
         className="corner-button corner-settings"
         data-backdrop="settings"
@@ -61,14 +68,14 @@ export const Corner = ({
         aria-label={t.settings}
         aria-haspopup="dialog"
         aria-expanded={open === "settings"}
-        onClick={() => setOpen("settings")}
+        onClick={() => toggle("settings")}
       >
         <SettingsIcon />
       </button>
 
       <Presence>
-        {open === "apps" && (
-          <GlassDialog label={t.apps} onClose={close} className="apps">
+        {open === "apps" && settings.googleLinks && (
+          <GlassDialog label={t.apps} opener={appsButton} onClose={close} className="apps">
             <ul className="apps-grid">
               {GOOGLE_APPS.map((app) => (
                 <li key={app.url}>
@@ -83,8 +90,10 @@ export const Corner = ({
         )}
       </Presence>
       <Presence>
-        {open === "settings" && <SettingsPanel settings={settings} autoTier={autoTier} onClose={close} />}
+        {open === "settings" && (
+          <SettingsPanel settings={settings} autoTier={autoTier} opener={settingsButton} onClose={close} />
+        )}
       </Presence>
-    </>
+    </header>
   );
 };

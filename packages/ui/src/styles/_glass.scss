@@ -5,6 +5,16 @@
 // The reveal glow fades in and out; a component with its own `transition` list adds this to it.
 $glass-glow-transition: --glass-glow 0.35s ease;
 
+// The glass's edge; the light the cursor reveal puts on it; its shadow on the scene.
+$glass-edge: oklch(1 0 0 / calc(0.18 + var(--glass-glow) * 0.12 + var(--glass-flat, 0) * 0.08));
+$glass-ring: radial-gradient(
+  var(--glass-reveal) circle at var(--mx, -999px) var(--my, -999px),
+  oklch(1 0 0 / calc(0.55 + var(--glass-glow) * 0.35)),
+  oklch(1 0 0 / calc(0.12 + var(--glass-glow) * 0.1)) 55%,
+  transparent 100%
+);
+$glass-depth: 0 14px 36px -16px oklch(0 0 0 / calc(0.4 + var(--scene-light) * 0.2));
+
 // The scene's two lowest tiers (`data-scene-tier` on <html>): no backdrop filter, which would re-blur the moving scene
 // every frame; `--glass-flat` (_base.scss) deepens the tint instead, `--glass-flat-tint` more for glass over other UI.
 $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
@@ -23,7 +33,8 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
   position: $position;
   transition: $glass-glow-transition;
 
-  // Drawn inside the padding box so `overflow: hidden` boxes don't clip it.
+  // Drawn inside the padding box so `overflow: hidden` boxes don't clip it; one pixel, as the edge it lights: a fraction
+  // of one lands unevenly round a curve (two pixels on one side of a round button, one on the other).
   &::after {
     // `--glass-glow` doesn't inherit (nested glass stays unlit), but the ring is this element's own.
     --glass-glow: inherit;
@@ -31,14 +42,9 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
     position: absolute;
     inset: 0;
     z-index: 2;
-    padding: 1.5px;
+    padding: 1px;
     border-radius: inherit;
-    background: radial-gradient(
-      var(--glass-reveal) circle at var(--mx, -999px) var(--my, -999px),
-      oklch(1 0 0 / calc(0.55 + var(--glass-glow) * 0.35)),
-      oklch(1 0 0 / calc(0.12 + var(--glass-glow) * 0.1)) 55%,
-      transparent 100%
-    );
+    background: $glass-ring;
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
@@ -84,12 +90,12 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
     ),
     var(--glass-grain, none),
     oklch(#{$tint-l} var(--glass-c) var(--glass-h) / #{$tint-a});
-  border: 1px solid oklch(1 0 0 / calc(0.18 + var(--glass-glow) * 0.12 + var(--glass-flat, 0) * 0.08));
+  border: 1px solid $glass-edge;
   box-shadow:
     inset 0 1px 0 oklch(1 0 0 / 0.35),
     inset 0 -1px 1px oklch(1 0 0 / 0.06),
     inset 0 0 16px oklch(1 0 0 / 0.05),
-    0 14px 36px -16px oklch(0 0 0 / calc(0.4 + var(--scene-light) * 0.2));
+    $glass-depth;
 }
 
 @mixin liquid-glass($blur: var(--glass-blur), $position: relative) {
@@ -165,5 +171,11 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
     &::before {
       backdrop-filter: none;
     }
+  }
+
+  // A dialog grown out of it (GlassDialog's `opener`) is its glass while open.
+  &[data-dialog-tab="open"]::before,
+  &[data-dialog-tab="open"]::after {
+    visibility: hidden;
   }
 }

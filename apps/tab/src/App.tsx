@@ -141,8 +141,8 @@ const App = (): React.ReactElement => {
             <a href="https://open-meteo.com/">{t.credits.weather}</a>
             <a href="https://www.openstreetmap.org/copyright">{t.credits.places}</a>
           </p>
-          {settings && <Corner settings={settings} autoTier={autoTier.tier} />}
         </main>
+        {settings && <Corner settings={settings} autoTier={autoTier.tier} />}
         {debug.menu.open && (
           <Isolated>
             <Suspense>

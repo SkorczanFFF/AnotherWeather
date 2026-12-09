@@ -3,6 +3,22 @@
 
 // The top corners: plain text and icons, glass only while hovered, focused or open, so the search stays the one glass box on the page.
 // Google's links on the right, as on Chrome's new tab; this page's own settings on the left.
+// Out of the page (`main`) and over it, so a button a dialog grew out of can rise over that dialog, whose glass would blur it.
+.corner,
+.corner-settings {
+  z-index: 1;
+}
+
+.corner:has([data-dialog-tab]),
+.corner-settings[data-dialog-tab] {
+  z-index: $z-dialog + 1;
+}
+
+// The rest of the row stays under the dialog's overlay: a press there closes it, as anywhere outside.
+.corner:has([data-dialog-tab]) > :not([data-dialog-tab]) {
+  pointer-events: none;
+}
+
 .corner {
   position: absolute;
   top: 14px;

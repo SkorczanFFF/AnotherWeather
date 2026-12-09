@@ -9,7 +9,7 @@ import { WEATHER_TEXT } from "@yaw/weather/text";
 import type { Place } from "@yaw/weather/types";
 import { UNITS } from "@yaw/weather/units";
 import type React from "react";
-import { useEffect, useId, useRef, useState } from "react";
+import { type RefObject, useEffect, useId, useRef, useState } from "react";
 import { ACCENT_HUES, type Accent, placeName, type Settings, savePlace, saveSettings } from "../../hooks/useSettings";
 import { extensionVersion } from "../../platform/version";
 import { useText } from "../../text";
@@ -52,11 +52,14 @@ const SOURCES = [
 export function SettingsPanel({
   settings,
   autoTier,
+  opener,
   onClose,
 }: {
   settings: Settings;
   /** The scene's auto tier now, shown under the quality while it is auto. */
   autoTier: QualityTier | null;
+  /** The gear it grows out of. */
+  opener: RefObject<HTMLElement | null>;
   onClose: () => void;
 }): React.ReactElement {
   const lang = useLang();
@@ -123,7 +126,7 @@ export function SettingsPanel({
 
   const place = settings.location;
   return (
-    <GlassDialog label={t.title} heading side="left" onClose={onClose} className="settings-panel">
+    <GlassDialog label={t.title} heading side="left" opener={opener} onClose={onClose} className="settings-panel">
       <div
         className="settings-tabs"
         role="tablist"

@@ -29,9 +29,11 @@
 
 // The ink, again on each region of the page over the scene (`[data-backdrop]`): light over a dark scene, dark over a
 // light one (`--ink` 1, the region's `data-tone="light"`, measured by the scene). Secondary text and hairlines firm up
-// as the sky behind them brightens, and with the halo where neither ink reads well (`--halo`).
+// as the sky behind them brightens, and with the halo where neither ink reads well (`--halo`). Again on a button a
+// dialog grew out of (GlassDialog's `opener`), in the dialog's ink while it is open.
 :root,
-[data-backdrop] {
+[data-backdrop],
+[data-dialog-tab="open"] {
   --ink-l: calc(0.985 - var(--ink) * 0.735);
   // The other ink's lightness: what reads on the ink (the black-and-white accent's switch knob).
   --ink-other-l: calc(0.25 + var(--ink) * 0.735);
@@ -82,6 +84,11 @@
 
 [data-tone="light"] {
   --ink: 1;
+}
+
+:root [data-dialog-tab="open"] {
+  --ink: 0;
+  --halo: 0;
 }
 
 [data-backdrop] {
