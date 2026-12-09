@@ -5,6 +5,9 @@ export const fi: TabText = {
   now: {
     label: "Sää nyt",
     condition: (condition, place) => `${place}: ${condition.toLocaleLowerCase("fi")}`,
+    loading: "Haetaan säätä…",
+    offline: "Sää näkyy, kun olet verkossa.",
+    failed: "Säätä ei voitu hakea. Yritetään pian uudelleen.",
   },
   strip: {
     label: "Ennuste",

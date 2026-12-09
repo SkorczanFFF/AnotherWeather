@@ -10,6 +10,8 @@ type Tone = "light" | "dark";
 
 /** `pinnedTier`: the scene's quality when the settings pin it, so the next tab's glass starts as the scene will have it. */
 export const rememberSky = (colors: string[], pinnedTier?: QualityTier): void => {
+  // Also behind this page's scene, for when it starts again (parked while the tab was hidden).
+  document.documentElement.style.setProperty("--last-sky", `linear-gradient(${colors.join(", ")})`);
   // As the scene's UiBacklight wrote it on <html>.
   const light = Number.parseFloat(document.documentElement.style.getPropertyValue("--scene-light"));
   // As it measured each region of the page, by its name.

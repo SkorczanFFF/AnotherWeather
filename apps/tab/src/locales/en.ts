@@ -11,6 +11,12 @@ export const en = {
     label: "Weather now",
     /** Where "in {place}" would need the place's name inflected, the two are joined without it. */
     condition: (condition: string, place: string): string => `${condition} in ${place}`,
+    /** Until the first forecast is in. */
+    loading: "Loading the weather…",
+    /** No forecast yet, and the browser is offline. */
+    offline: "The weather will show once you're online.",
+    /** No forecast yet: the fetch failed while online. */
+    failed: "The weather couldn't be loaded. Trying again soon.",
   },
   strip: {
     label: "Forecast",

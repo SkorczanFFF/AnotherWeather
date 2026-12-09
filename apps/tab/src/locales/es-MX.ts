@@ -5,6 +5,9 @@ export const esMX: TabText = {
   now: {
     label: "El clima ahora",
     condition: (condition, place) => `${condition} en ${place}`,
+    loading: "Cargando el clima…",
+    offline: "El clima aparecerá cuando tengas conexión.",
+    failed: "No se pudo cargar el clima. Se volverá a intentar en breve.",
   },
   strip: {
     label: "Pronóstico",

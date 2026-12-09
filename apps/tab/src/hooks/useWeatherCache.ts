@@ -32,6 +32,8 @@ interface WeatherCacheState {
   refresh: () => void;
   /** The cache has been read: the scene can start on the cached weather instead of easing into it. */
   ready: boolean;
+  /** The last fetch failed. */
+  failed: boolean;
 }
 
 /**
@@ -42,6 +44,7 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
   const [shown, setShown] = useState<{ data: WeatherData; units: Units; fetchedAt: number } | null>(null);
   const [ready, setReady] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [failed, setFailed] = useState(false);
   const refreshNow = useRef(() => {});
   // Primitives, so a re-read of the same settings doesn't restart the effect.
   const { lat, lon, name, countryCode } = place ?? {};
@@ -83,9 +86,11 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
         if (cancelled) return;
         const entry: CachedWeather = { shape: __WEATHER_SHAPE__, target, fetchedAt: Date.now(), data };
         take(entry, true);
+        setFailed(false);
         write("local", { [CACHE_KEY]: entry }).catch((err) => console.warn("Weather cache not saved:", err));
       } catch (err) {
         console.warn("Weather refresh failed:", err);
+        if (!cancelled) setFailed(true);
       } finally {
         fetching = false;
         if (!cancelled) setRefreshing(false);
@@ -124,6 +129,7 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
       cancelled = true;
       // A fetch dropped midway would otherwise leave the next place refreshing.
       setRefreshing(false);
+      setFailed(false);
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("online", refreshIfStale);
@@ -136,6 +142,7 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
     weatherUnits: shown?.units ?? "metric",
     fetchedAt: shown?.fetchedAt ?? 0,
     ready,
+    failed,
     refreshing,
     refresh: () => refreshNow.current(),
   };

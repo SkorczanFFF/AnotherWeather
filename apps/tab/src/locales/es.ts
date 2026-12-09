@@ -5,6 +5,9 @@ export const es: TabText = {
   now: {
     label: "El tiempo ahora",
     condition: (condition, place) => `${condition} en ${place}`,
+    loading: "Cargando el tiempo…",
+    offline: "El tiempo aparecerá cuando tengas conexión.",
+    failed: "No se pudo cargar el tiempo. Se volverá a intentar en breve.",
   },
   strip: {
     label: "Previsión",

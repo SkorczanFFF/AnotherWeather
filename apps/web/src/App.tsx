@@ -1,5 +1,5 @@
 import { Analytics } from "@vercel/analytics/react";
-import { DEFAULT_PARALLAX } from "@yaw/scene/core/worldFrame";
+import { DEFAULT_PARALLAX } from "@yaw/scene/core/quality";
 import { WeatherSceneContainer } from "@yaw/scene/WeatherSceneContainer";
 import { DebugMenu } from "@yaw/ui/debug-menu";
 import { useSceneDebug } from "@yaw/ui/debug-menu/useSceneDebug";

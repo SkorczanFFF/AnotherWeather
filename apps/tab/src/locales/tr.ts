@@ -5,6 +5,9 @@ export const tr: TabText = {
   now: {
     label: "Şu anki hava",
     condition: (condition, place) => `${place}: ${condition.toLocaleLowerCase("tr")}`,
+    loading: "Hava durumu yükleniyor…",
+    offline: "Hava durumu internete bağlandığınızda görünecek.",
+    failed: "Hava durumu yüklenemedi. Birazdan yeniden denenecek.",
   },
   strip: {
     label: "Tahmin",

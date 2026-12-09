@@ -5,6 +5,9 @@ export const it: TabText = {
   now: {
     label: "Meteo attuale",
     condition: (condition, place) => `${place}: ${condition.toLocaleLowerCase("it")}`,
+    loading: "Caricamento del meteo…",
+    offline: "Il meteo apparirà quando sarai online.",
+    failed: "Impossibile caricare il meteo. Nuovo tentativo a breve.",
   },
   strip: {
     label: "Previsioni",

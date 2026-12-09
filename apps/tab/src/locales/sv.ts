@@ -5,6 +5,9 @@ export const sv: TabText = {
   now: {
     label: "Vädret nu",
     condition: (condition, place) => `${condition} i ${place}`,
+    loading: "Hämtar vädret…",
+    offline: "Vädret visas när du är online.",
+    failed: "Vädret kunde inte hämtas. Försöker igen snart.",
   },
   strip: {
     label: "Prognos",

@@ -5,6 +5,9 @@ export const ptBR: TabText = {
   now: {
     label: "Tempo agora",
     condition: (condition, place) => `${place}: ${condition.toLocaleLowerCase("pt-BR")}`,
+    loading: "Carregando a previsão…",
+    offline: "A previsão aparecerá quando você estiver on-line.",
+    failed: "Não foi possível carregar a previsão. Nova tentativa em instantes.",
   },
   strip: {
     label: "Previsão",

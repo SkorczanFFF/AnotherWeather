@@ -5,6 +5,9 @@ export const de: TabText = {
   now: {
     label: "Aktuelles Wetter",
     condition: (condition, place) => `${condition} in ${place}`,
+    loading: "Wetter wird geladen…",
+    offline: "Das Wetter erscheint, sobald du online bist.",
+    failed: "Das Wetter konnte nicht geladen werden. Gleich ein neuer Versuch.",
   },
   strip: {
     label: "Vorhersage",

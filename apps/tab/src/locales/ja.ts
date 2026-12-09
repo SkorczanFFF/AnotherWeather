@@ -5,6 +5,9 @@ export const ja: TabText = {
   now: {
     label: "現在の天気",
     condition: (condition, place) => `${place}：${condition}`,
+    loading: "天気を読み込んでいます…",
+    offline: "インターネットに接続すると天気が表示されます。",
+    failed: "天気を読み込めませんでした。まもなく再試行します。",
   },
   strip: {
     label: "天気予報",

@@ -14,12 +14,26 @@ import { outlook } from "@yaw/weather/outlook";
 import { codeLabel } from "@yaw/weather/text";
 import type { Units, WeatherData } from "@yaw/weather/types";
 import type React from "react";
+import { useSyncExternalStore } from "react";
 import { useText } from "../../text";
 import "./WeatherNow.scss";
 
+const subscribeOnline = (change: () => void): (() => void) => {
+  window.addEventListener("online", change);
+  window.addEventListener("offline", change);
+  return () => {
+    window.removeEventListener("online", change);
+    window.removeEventListener("offline", change);
+  };
+};
+
 interface WeatherNowProps {
-  /** null until the first forecast is in: the clock alone. */
+  /** null until the first forecast is in: a line saying why, and the clock. */
   weather: WeatherData | null;
+  /** The cache has been read: until then no line says the weather is missing. */
+  ready: boolean;
+  /** The last fetch failed. */
+  failed: boolean;
   /** The saved place's name in the page's language. */
   place: string;
   units: Units;
@@ -28,15 +42,24 @@ interface WeatherNowProps {
 }
 
 /** Above the search box: the temperature, what it's doing and what comes next, and the clock. */
-export const WeatherNow = ({ weather, place, units, timeFormat, showClock }: WeatherNowProps): React.ReactElement => {
+export const WeatherNow = ({
+  weather,
+  ready,
+  failed,
+  place,
+  units,
+  timeFormat,
+  showClock,
+}: WeatherNowProps): React.ReactElement => {
   const lang = useLang();
   const t = useText().now;
   const now = useMinute();
+  const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine);
   const next = weather && outlook(weather.weather_code, weather.hourly, weather.quarters, now.getTime() / 1000);
 
   return (
     <section className="now" aria-label={t.label}>
-      {weather && (
+      {weather ? (
         <>
           <p className="now-temp">
             <Ticker text={formatTempValue(weather.temp)} />
@@ -50,6 +73,12 @@ export const WeatherNow = ({ weather, place, units, timeFormat, showClock }: Wea
             {next && <p className="now-next">{formatOutlook(next, timeFormat, lang)}</p>}
           </div>
         </>
+      ) : (
+        ready && (
+          <p className="now-waiting" role="status">
+            {failed ? (online ? t.failed : t.offline) : t.loading}
+          </p>
+        )
       )}
       {showClock && (
         <p className="now-clock">

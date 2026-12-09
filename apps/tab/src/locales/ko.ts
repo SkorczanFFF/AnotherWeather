@@ -5,6 +5,9 @@ export const ko: TabText = {
   now: {
     label: "현재 날씨",
     condition: (condition, place) => `${place}: ${condition}`,
+    loading: "날씨를 불러오는 중…",
+    offline: "인터넷에 연결되면 날씨가 표시됩니다.",
+    failed: "날씨를 불러오지 못했습니다. 잠시 후 다시 시도합니다.",
   },
   strip: {
     label: "일기예보",

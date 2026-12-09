@@ -21,8 +21,6 @@ export const CAMERA_PITCH = MathUtils.degToRad(22);
 export const LOOK_DISTANCE = 30;
 /** Camera translation (scene units) at parallaxAmount = 1. */
 export const PARALLAX_RANGE = 1.5;
-/** Parallax amount unless the debug menu pins one (0..1). */
-export const DEFAULT_PARALLAX = 0.15;
 
 /** One scene unit ≈ 20 m; decides how visibility in metres maps onto fog density. */
 export const METRES_PER_UNIT = 20;

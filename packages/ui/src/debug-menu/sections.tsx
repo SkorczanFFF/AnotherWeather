@@ -1,5 +1,5 @@
-import { QUALITY_TIERS, type QualityTier } from "@yaw/scene/core/quality";
-import { DEFAULT_PARALLAX, facingFor } from "@yaw/scene/core/worldFrame";
+import { DEFAULT_PARALLAX, QUALITY_TIERS, type QualityTier } from "@yaw/scene/core/quality";
+import { facingFor } from "@yaw/scene/core/worldFrame";
 import { getFrostAmount } from "@yaw/scene/params/frost";
 import type { Auto } from "@yaw/scene/params/overrides";
 import { WEATHER_PRESETS } from "@yaw/scene/params/scenePresets";

@@ -5,6 +5,9 @@ export const zhCN: TabText = {
   now: {
     label: "当前天气",
     condition: (condition, place) => `${place}：${condition}`,
+    loading: "正在加载天气…",
+    offline: "联网后将显示天气。",
+    failed: "无法加载天气，稍后将重试。",
   },
   strip: {
     label: "天气预报",

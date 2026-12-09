@@ -5,6 +5,9 @@ export const hu: TabText = {
   now: {
     label: "Jelenlegi időjárás",
     condition: (condition, place) => `${place}: ${condition.toLocaleLowerCase("hu")}`,
+    loading: "Időjárás betöltése…",
+    offline: "Az időjárás az internetkapcsolat után jelenik meg.",
+    failed: "Nem sikerült betölteni az időjárást. Hamarosan újra próbálkozom.",
   },
   strip: {
     label: "Előrejelzés",

@@ -5,6 +5,9 @@ export const cs: TabText = {
   now: {
     label: "Aktuální počasí",
     condition: (condition, place) => `${place}: ${condition.toLocaleLowerCase("cs")}`,
+    loading: "Načítám počasí…",
+    offline: "Počasí se zobrazí po připojení k internetu.",
+    failed: "Počasí se nepodařilo načíst. Brzy to zkusím znovu.",
   },
   strip: {
     label: "Předpověď",

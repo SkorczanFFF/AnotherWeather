@@ -5,6 +5,9 @@ export const uk: TabText = {
   now: {
     label: "Погода зараз",
     condition: (condition, place) => `${place}: ${condition.toLocaleLowerCase("uk")}`,
+    loading: "Завантажую погоду…",
+    offline: "Погода з’явиться після підключення до інтернету.",
+    failed: "Не вдалося завантажити погоду. Незабаром спробую знову.",
   },
   strip: {
     label: "Прогноз",
