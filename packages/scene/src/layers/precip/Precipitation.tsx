@@ -36,8 +36,8 @@ interface LiveSystem {
 
 /**
  * All precipitation kinds on one quarks BatchedRenderer, a ViewVolumeEmitter system each.
- * Systems rebuild only when the set of kinds or the frame changes; rate, fall speed,
- * colour and sway update live so a changing rate never pops.
+ * Systems rebuild only when the set of kinds changes (a rebuild simulates 10 s ahead); the frame,
+ * rate, fall speed, colour and sway update live so a resize or a changing rate never pops.
  */
 export function Precipitation({ params, frame, budget }: PrecipitationProps) {
   const s = useSceneSignals();
@@ -45,13 +45,16 @@ export function Precipitation({ params, frame, budget }: PrecipitationProps) {
   const live = useRef(new Map<Kind, LiveSystem>());
   const specsRef = useRef(specs);
   specsRef.current = specs;
+  const frameRef = useRef(frame);
+  frameRef.current = frame;
 
   const kinds = specs.map((sp) => sp.kind).join("|");
   // A fresh renderer per rebuild: quarks never drops a batch whose systems are
   // gone, so reusing one would pile up a geometry + material per rebuild.
-  const renderer = useMemo(() => new BatchedRenderer(), [kinds, frame]);
+  const renderer = useMemo(() => new BatchedRenderer(), [kinds]);
 
   useEffect(() => {
+    const frame = frameRef.current;
     const created: LiveSystem[] = [];
     for (const spec of specsRef.current) {
       const def = KINDS[spec.kind];
@@ -120,7 +123,17 @@ export function Precipitation({ params, frame, budget }: PrecipitationProps) {
       live.current.clear();
     };
     // `kinds` is the only spec-related input that needs a rebuild.
-  }, [kinds, frame, renderer, s]);
+  }, [kinds, renderer, s]);
+
+  useEffect(() => {
+    for (const spec of specsRef.current) {
+      const entry = live.current.get(spec.kind);
+      if (!entry) continue;
+      entry.emitter.options.frame = frame;
+      // The running mean would take ~100 spawns to follow, the rate meanwhile off.
+      entry.emitter.meanLife = initialMeanLife(frame, spec);
+    }
+  }, [frame]);
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;

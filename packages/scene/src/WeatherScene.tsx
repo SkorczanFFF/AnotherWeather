@@ -93,7 +93,9 @@ function SceneRoot({
   const size = useThree((s) => s.size);
   const aspect = size.width / Math.max(1, size.height);
   const coverHalf = useCoverColumn(size.width);
-  const frame = useMemo(() => createViewFrame(aspect, parallax, coverHalf), [aspect, parallax, coverHalf]);
+  const frame = useMemo(() => createViewFrame(aspect, parallax), [aspect, parallax]);
+  // Only the sun and moon keep to the gutters beside the column: its measure rebuilds no particles or stars.
+  const celestialFrame = useMemo(() => ({ ...frame, coverHalf }), [frame, coverHalf]);
 
   // The canvas draws nothing until the programs of the layers shown have linked in the background and the clouds
   // have theirs and their noise: a frame would wait for them on the main thread. A layer hidden or mounting later
@@ -119,7 +121,7 @@ function SceneRoot({
     <SceneSignalsProvider value={signals}>
       <FrameRateGate fps={budget.fps} />
       <CameraRig parallaxAmount={parallax} />
-      <SceneDriver params={params} frame={frame} />
+      <SceneDriver params={params} frame={celestialFrame} />
       <UiBacklight thunder={params.thunder} />
 
       <SkyLayer />
