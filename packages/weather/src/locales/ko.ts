@@ -36,6 +36,7 @@ export const ko: WeatherText = {
   },
   unknown: "알 수 없음",
   outlook: (o, at) => {
+    if (o.change === "soon") return `${at} ${WET[o.kind]}`;
     if (o.change === "start") return `${at}부터 ${WET[o.kind]}`;
     if (o.change === "stop") return `${at}까지 ${WET[o.kind]}`;
     return `앞으로 ${o.hours}시간 동안 ${o.kind ? WET[o.kind] : "강수 없음"}`;

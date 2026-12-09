@@ -92,6 +92,11 @@ interface OpenMeteoHourlyData {
   is_day?: number[];
 }
 
+interface OpenMeteoQuarterData {
+  time: string[];
+  weather_code?: (number | null)[];
+}
+
 interface OpenMeteoDailyData {
   time: string[];
   temperature_2m_max: number[];
@@ -113,6 +118,8 @@ export const HOURLY_FIELDS = [
   "is_day",
 ] satisfies (keyof OpenMeteoHourlyData)[];
 
+export const QUARTER_FIELDS = ["weather_code"] satisfies (keyof OpenMeteoQuarterData)[];
+
 export const DAILY_FIELDS = [
   "temperature_2m_max",
   "temperature_2m_min",
@@ -133,6 +140,7 @@ export interface OpenMeteoResponse {
   elevation: number;
   current: OpenMeteoCurrentData;
   hourly: OpenMeteoHourlyData;
+  minutely_15?: OpenMeteoQuarterData;
   daily: OpenMeteoDailyData;
 }
 
@@ -144,8 +152,10 @@ interface OpenMeteoQueryParams {
   wind_speed_unit: string;
   current: string;
   hourly: string;
+  minutely_15: string;
   daily: string;
   forecast_hours: number;
+  forecast_minutely_15: number;
   forecast_days: number;
 }
 

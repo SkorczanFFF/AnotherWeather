@@ -45,6 +45,7 @@ export const fi: WeatherText = {
   unknown: "Tuntematon sää",
   // "klo … alkaen / asti" keeps a case suffix off the formatted time.
   outlook: (o, at) => {
+    if (o.change === "soon") return `${WET[o.kind]} ${at}`;
     if (o.change === "start") return `${WET[o.kind]} klo ${at} alkaen`;
     if (o.change === "stop") return `${WET[o.kind]} klo ${at} asti`;
     return `${o.kind ? WET[o.kind] : "Poutaa"} ${nextHours(o.hours)}`;

@@ -2,7 +2,14 @@
 
 import { DateTime } from "luxon";
 import { codeForCover } from "../codes";
-import type { AtmosphereData, AtmosphereLevel, DailyWeather, HourlyForecast, WeatherData } from "../types";
+import type {
+  AtmosphereData,
+  AtmosphereLevel,
+  DailyWeather,
+  HourlyForecast,
+  QuarterForecast,
+  WeatherData,
+} from "../types";
 import { type OpenMeteoResponse, PRESSURE_LEVELS } from "./weatherApi";
 
 /** `timezone=auto` returns location-local ISO strings without an offset. */
@@ -12,7 +19,7 @@ export const mapCurrent = (
   data: OpenMeteoResponse,
   locationName?: string,
   countryCode?: string,
-): Omit<WeatherData, "daily" | "hourly" | "timezone"> => {
+): Omit<WeatherData, "daily" | "hourly" | "quarters" | "timezone"> => {
   const { latitude: lat, longitude: lon, timezone, current, daily } = data;
   const {
     temperature_2m: temp,
@@ -107,7 +114,9 @@ const mapAtmosphere = (data: OpenMeteoResponse): AtmosphereData => {
   };
 };
 
-export const mapForecast = (data: OpenMeteoResponse): Pick<WeatherData, "timezone" | "daily" | "today" | "hourly"> => {
+export const mapForecast = (
+  data: OpenMeteoResponse,
+): Pick<WeatherData, "timezone" | "daily" | "today" | "hourly" | "quarters"> => {
   const { timezone, daily, hourly } = data;
   const day = (i: number): DailyWeather => {
     return {
@@ -145,5 +154,17 @@ export const mapForecast = (data: OpenMeteoResponse): Pick<WeatherData, "timezon
         )
       : [];
 
-  return { timezone, daily: weeklyData, today: daily.time.length ? day(0) : undefined, hourly: hourlyData };
+  const { time: quarterTimes = [], weather_code: quarterCodes } = data.minutely_15 ?? {};
+  const quarters: QuarterForecast[] = quarterTimes.flatMap((iso, i) => {
+    const code = quarterCodes?.[i];
+    return typeof code === "number" ? [{ time: localSeconds(iso, timezone), code }] : [];
+  });
+
+  return {
+    timezone,
+    daily: weeklyData,
+    today: daily.time.length ? day(0) : undefined,
+    hourly: hourlyData,
+    quarters,
+  };
 };

@@ -39,6 +39,7 @@ export const hu: WeatherText = {
   unknown: "Ismeretlen időjárás",
   // The case ending goes on "óra", not on the formatted time, whose ending would depend on how it is read.
   outlook: (o, at) => {
+    if (o.change === "soon") return `${WET[o.kind]} ${at}`;
     if (o.change === "start") return `${WET[o.kind]} ${at} órától`;
     if (o.change === "stop") return `${WET[o.kind]} ${at} óráig`;
     return `${o.kind ? WET[o.kind] : "Száraz idő"} ${nextHours(o.hours)}`;

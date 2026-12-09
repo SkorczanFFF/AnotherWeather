@@ -76,11 +76,15 @@ export const formatLocalDate = (
   options: Intl.DateTimeFormatOptions,
 ): string => dateFormat(lang, { ...options, timeZone }).format(secs * 1000);
 
-/** "Snow from 18:00", "Rain until 17:00", "Dry for the next 12 hours". */
+/** "Snow from 18:00", "Rain in 25 minutes", "Rain until 17:00", "Dry for the next 12 hours". */
 export const formatOutlook = (outlook: Outlook, format: TimeFormat, lang: Lang): string =>
   WEATHER_TEXT[lang].outlook(
     outlook,
-    outlook.change === "none" ? "" : formatClockTime(new Date(outlook.at * 1000), format, lang),
+    outlook.change === "none"
+      ? ""
+      : outlook.change === "soon"
+        ? new Intl.RelativeTimeFormat(intlLocale(lang), { numeric: "always" }).format(outlook.minutes, "minute")
+        : formatClockTime(new Date(outlook.at * 1000), format, lang),
   );
 
 /** A country code's name; a code Intl doesn't know stays a code. */

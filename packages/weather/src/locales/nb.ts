@@ -39,6 +39,7 @@ export const nb: WeatherText = {
   },
   unknown: "Ukjent vær",
   outlook: (o, at) => {
+    if (o.change === "soon") return `${WET[o.kind]} ${at}`;
     if (o.change === "start") return `${WET[o.kind]} fra ${at}`;
     if (o.change === "stop") return `${WET[o.kind]} til ${at}`;
     return `${o.kind ? WET[o.kind] : "Opphold"} ${nextHours(o.hours)}`;

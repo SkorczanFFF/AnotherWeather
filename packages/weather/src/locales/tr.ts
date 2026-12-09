@@ -54,6 +54,7 @@ export const tr: WeatherText = {
   },
   unknown: "Bilinmiyor",
   outlook: (o, at) => {
+    if (o.change === "soon") return `${WET[o.kind]} ${at}`;
     if (o.change === "start") return `${WET[o.kind]} ${suffixed(at, FROM, FROM_TENS)} itibaren`;
     if (o.change === "stop") return `${WET[o.kind]} ${suffixed(at, TO, TO_TENS)} kadar`;
     const rest = o.kind ? `boyunca ${WET[o.kind].toLocaleLowerCase("tr")}` : "yağış yok";

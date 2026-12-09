@@ -40,6 +40,7 @@ export const de: WeatherText = {
   },
   unknown: "Unbekannt",
   outlook: (o, at) => {
+    if (o.change === "soon") return `${WET[o.kind]} ${at}`;
     if (o.change === "start") return `${WET[o.kind]} ab ${at}`;
     if (o.change === "stop") return `${WET[o.kind]} bis ${at}`;
     return `${o.kind ? WET[o.kind] : "Trocken"} ${nextHours(o.hours)}`;

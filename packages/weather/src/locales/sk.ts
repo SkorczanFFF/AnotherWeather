@@ -38,6 +38,7 @@ export const sk: WeatherText = {
   },
   unknown: "Neznáme počasie",
   outlook: (o, at) => {
+    if (o.change === "soon") return `${WET[o.kind]} ${at}`;
     if (o.change === "start") return `${WET[o.kind]} od ${at}`;
     if (o.change === "stop") return `${WET[o.kind]} do ${at}`;
     return `${o.kind ? WET[o.kind] : "Bez zrážok"} ${nextHours(o.hours)}`;

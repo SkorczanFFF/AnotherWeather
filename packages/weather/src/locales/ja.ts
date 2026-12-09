@@ -36,6 +36,7 @@ export const ja: WeatherText = {
   },
   unknown: "不明",
   outlook: (o, at) => {
+    if (o.change === "soon") return `${at}に${WET[o.kind]}`;
     if (o.change === "start") return `${at} から${WET[o.kind]}`;
     if (o.change === "stop") return `${at} まで${WET[o.kind]}`;
     return `今後 ${o.hours} 時間は${o.kind ? WET[o.kind] : "降水なし"}`;

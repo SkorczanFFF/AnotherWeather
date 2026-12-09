@@ -37,6 +37,7 @@ export const fr: WeatherText = {
   },
   unknown: "Temps inconnu",
   outlook: (o, at) => {
+    if (o.change === "soon") return `${WET[o.kind]} ${at}`;
     if (o.change === "start") return `${WET[o.kind]} à partir de ${at}`;
     if (o.change === "stop") return `${WET[o.kind]} jusqu’à ${at}`;
     const hours = plural("fr", o.hours, {

@@ -42,6 +42,7 @@ export const ru: WeatherText = {
   },
   unknown: "Неизвестно",
   outlook: (o, at) => {
+    if (o.change === "soon") return `${WET[o.kind]} ${at}`;
     if (o.change === "start") return `${WET[o.kind]} с ${at}`;
     if (o.change === "stop") return `${WET[o.kind]} до ${at}`;
     return `${o.kind ? WET[o.kind] : "Без осадков"} ${nextHours(o.hours)}`;

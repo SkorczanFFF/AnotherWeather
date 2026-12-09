@@ -39,6 +39,15 @@ export interface HourlyForecast {
   is_day: number;
 }
 
+/** A quarter hour ahead: a 15-minute model over central Europe and North America, the hourly one interpolated
+ * elsewhere (Open-Meteo). */
+export interface QuarterForecast {
+  /** Unix seconds: the quarter hour's end. */
+  time: number;
+  /** WMO weather code. */
+  code: number;
+}
+
 export interface WeatherData {
   timezone: string;
   name: string;
@@ -61,6 +70,8 @@ export interface WeatherData {
   /** Today as a whole (code: the day's worst). */
   today?: DailyWeather;
   hourly: HourlyForecast[];
+  /** The coming two hours or so; empty where the response has none. */
+  quarters: QuarterForecast[];
   weather_code: number;
   is_day: number;
   wind_direction?: number;

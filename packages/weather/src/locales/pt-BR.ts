@@ -40,6 +40,7 @@ export const ptBR: WeatherText = {
   },
   unknown: "Tempo desconhecido",
   outlook: (o, at) => {
+    if (o.change === "soon") return `${WET[o.kind]} ${at}`;
     if (o.change === "start") return `${WET[o.kind]} a partir d${article(at)} ${at}`;
     if (o.change === "stop") return `${WET[o.kind]} até ${article(at)} ${at}`;
     const hours = plural("pt-BR", o.hours, { one: "na próxima hora", other: `nas próximas ${o.hours} horas` });

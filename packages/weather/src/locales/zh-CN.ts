@@ -36,6 +36,7 @@ export const zhCN: WeatherText = {
   },
   unknown: "未知",
   outlook: (o, at) => {
+    if (o.change === "soon") return `${at}有${WET[o.kind]}`;
     if (o.change === "start") return `${at} 起有${WET[o.kind]}`;
     if (o.change === "stop") return `${WET[o.kind]}将于 ${at} 停止`;
     return `未来 ${o.hours} 小时${o.kind ? `持续有${WET[o.kind]}` : "无降水"}`;

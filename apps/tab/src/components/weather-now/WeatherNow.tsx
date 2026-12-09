@@ -32,7 +32,7 @@ export const WeatherNow = ({ weather, place, units, timeFormat, showClock }: Wea
   const lang = useLang();
   const t = useText().now;
   const now = useMinute();
-  const next = weather && outlook(weather.weather_code, weather.hourly, now.getTime() / 1000);
+  const next = weather && outlook(weather.weather_code, weather.hourly, weather.quarters, now.getTime() / 1000);
 
   return (
     <section className="now" aria-label={t.label}>
