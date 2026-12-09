@@ -10,13 +10,17 @@
 }
 
 :root {
-  // Chance of precipitation in the forecast strip.
-  --rain: oklch(0.84 0.08 230);
   // Dialogs open under the corner row, in line with the page's sides.
   --dialog-top: 62px;
   --dialog-side: #{$page-pad};
   // Light, yet dark enough for the page's white text, which comes in before the scene.
   --start-light: oklch(0.66 0.02 250);
+}
+
+// Chance of precipitation in the forecast strip, darker under dark ink (`--ink`, @yaw/ui's _base).
+:root,
+[data-backdrop] {
+  --rain: oklch(calc(0.84 - var(--ink) * 0.56) calc(0.08 + var(--ink) * 0.04) 230);
 }
 
 // The sky the last tab drew (public/sky.js) comes up out of the browser's own background, under everything.
@@ -41,10 +45,6 @@ html::before {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto auto;
   padding: 24px $page-pad 16px;
-  // A soft dark halo under all text, only as strong as the sky is bright.
-  text-shadow:
-    0 1px 2px oklch(0 0 0 / calc(var(--scene-light) * 0.35)),
-    0 0 14px oklch(0.2 0.02 250 / calc(var(--scene-light) * 0.4));
 }
 
 // A new tab comes in with its sky: the search first, the weather and the corners a beat later (the strip draws itself
@@ -116,11 +116,11 @@ html::before {
   }
 
   a {
-    color: var(--fg-faint);
+    color: var(--fg-dim);
     text-decoration: none;
 
     &:hover {
-      color: var(--fg-mute);
+      color: var(--fg);
     }
     &:focus-visible {
       outline: 1px solid var(--fg-dim);

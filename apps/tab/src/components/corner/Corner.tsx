@@ -4,6 +4,7 @@ import type React from "react";
 import { useState } from "react";
 import type { Settings } from "../../hooks/useSettings";
 import { ACCOUNT_URL, GMAIL_URL, GOOGLE_APPS, IMAGES_URL } from "../../platform/google";
+import { startTone } from "../../platform/lastSky";
 import { useText } from "../../text";
 import { AccountIcon, AppsIcon, SettingsIcon } from "../icons";
 import { SettingsPanel } from "../settings/SettingsPanel";
@@ -22,7 +23,7 @@ export const Corner = ({ settings }: { settings: Settings }): React.ReactElement
   return (
     <>
       {settings.googleLinks && (
-        <nav className="corner" aria-label="Google">
+        <nav className="corner" aria-label="Google" data-backdrop="corner" data-tone={startTone("corner")}>
           <a className="corner-link" href={GMAIL_URL}>
             {text.apps.gmail}
           </a>
@@ -47,6 +48,8 @@ export const Corner = ({ settings }: { settings: Settings }): React.ReactElement
       <button
         type="button"
         className="corner-button corner-settings"
+        data-backdrop="settings"
+        data-tone={startTone("settings")}
         aria-label={t.settings}
         aria-haspopup="dialog"
         aria-expanded={open === "settings"}

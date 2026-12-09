@@ -55,7 +55,7 @@ $step: 35ms;
   gap: 4px;
   margin: 0 0 0 auto;
   @include mono-label(11px, 0.02em, false);
-  color: var(--fg-faint);
+  color: var(--fg-mute);
 
   button {
     @include plain-control;

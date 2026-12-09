@@ -5,24 +5,10 @@
   --font-sans: "Chakra Petch", "Exo 2", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  // 0 at night … 1 for a white overcast/fog at noon. <UiBacklight> overrides
-  // it inline from the scene; this is the fallback without a scene.
+  // 0 at night … 1 in full daylight, as <UiBacklight> measures it behind the page's column (inline);
+  // this is the fallback without a scene.
   --scene-light: 0.4;
 
-  // Secondary text and hairlines firm up as the sky behind them brightens.
-  --fg: oklch(0.985 0.005 95);
-  --fg-dim: oklch(0.985 0.005 95 / calc(0.72 + var(--scene-light) * 0.1));
-  --fg-mute: oklch(0.985 0.005 95 / calc(0.52 + var(--scene-light) * 0.16));
-  --fg-faint: oklch(0.985 0.005 95 / calc(0.28 + var(--scene-light) * 0.2));
-  --stroke: oklch(1 0 0 / calc(0.14 + var(--scene-light) * 0.06));
-  --stroke-strong: oklch(1 0 0 / 0.22);
-  --fill: oklch(1 0 0 / 0.06);
-  --fill-strong: oklch(1 0 0 / 0.10);
-  --fill-hover: oklch(1 0 0 / 0.14);
-
-  --accent-warm: oklch(0.82 0.14 62);
-  --accent-warm-hover: oklch(0.86 0.16 62);
-  --danger: oklch(0.78 0.14 30);
   // Opaque base of the dark panels (the debug menu, the web app's map drawer); tint with color-mix.
   --panel: oklch(0.18 0.02 240);
 
@@ -32,6 +18,69 @@
   --glass-blur: 16px;
   // Reach of the cursor reveal: the lit ring's radius, and how far useGlassSpotlight feeds the cursor.
   --glass-reveal: 160px;
+}
+
+// The ink, again on each region of the page over the scene (`[data-backdrop]`): light over a dark scene, dark over a
+// light one (`--ink` 1, the region's `data-tone="light"`, measured by the scene). Secondary text and hairlines firm up
+// as the sky behind them brightens, and with the halo where neither ink reads well (`--halo`).
+:root,
+[data-backdrop] {
+  --ink-l: calc(0.985 - var(--ink) * 0.735);
+  --ink-c: calc(0.005 + var(--ink) * 0.015);
+  --ink-h: calc(95 + var(--ink) * 155);
+  --fg: oklch(var(--ink-l) var(--ink-c) var(--ink-h));
+  --fg-dim: oklch(
+    var(--ink-l) var(--ink-c) var(--ink-h) /
+      calc(0.72 + var(--scene-light) * 0.1 + var(--ink) * 0.13 + var(--halo) * 0.15)
+  );
+  --fg-mute: oklch(
+    var(--ink-l) var(--ink-c) var(--ink-h) /
+      calc(0.52 + var(--scene-light) * 0.16 + var(--ink) * 0.2 + var(--halo) * 0.3)
+  );
+  --fg-faint: oklch(
+    var(--ink-l) var(--ink-c) var(--ink-h) /
+      calc(0.28 + var(--scene-light) * 0.2 + var(--ink) * 0.25 + var(--halo) * 0.3)
+  );
+  --stroke: oklch(var(--ink-l) 0 0 / calc(0.14 + var(--scene-light) * 0.06));
+  --stroke-strong: oklch(var(--ink-l) 0 0 / 0.22);
+  --fill: oklch(var(--ink-l) 0 0 / 0.06);
+  --fill-strong: oklch(var(--ink-l) 0 0 / 0.1);
+  --fill-hover: oklch(var(--ink-l) 0 0 / 0.14);
+
+  --accent-warm: oklch(calc(0.82 - var(--ink) * 0.5) 0.14 62);
+  --accent-warm-hover: oklch(calc(0.86 - var(--ink) * 0.48) 0.16 62);
+  --danger: oklch(calc(0.78 - var(--ink) * 0.46) 0.14 30);
+}
+
+@property --ink {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+// How much the region's halo must add (from the scene): dark under light ink, light under dark; its glass thickens too.
+@property --halo {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+[data-tone="light"] {
+  --ink: 1;
+}
+
+[data-backdrop] {
+  color: var(--fg);
+  text-shadow:
+    0 0 1px oklch(calc(var(--ink) * 0.98) 0 0 / calc(var(--halo) * 0.7)),
+    0 0 3px oklch(calc(0.2 + var(--ink) * 0.78) 0.02 250 / calc(var(--halo) * 0.6)),
+    0 0 12px oklch(calc(0.2 + var(--ink) * 0.78) 0.02 250 / calc(var(--halo) * 0.4));
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      --ink 0.6s ease,
+      --halo 0.4s ease;
+  }
 }
 
 // Registered so the glass lift/glow can transition; non-inherited so a lit card

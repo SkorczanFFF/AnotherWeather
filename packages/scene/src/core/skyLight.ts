@@ -42,7 +42,7 @@ const SHADOW_SLACK_DEG = 1;
 
 /**
  * Writes day, night, warmth, lowSun, underLit, underDeck, air, hiddenDusk, cloudShadowDeg, sunDisc, moonDisc, overcast,
- * cloudFill, haze, horizonColor, overcastColor, sunColorDisplay, moonIntensity, hemiSky and hemiGround. Needs this
+ * haze, horizonColor, overcastColor, sunColorDisplay, moonIntensity, hemiSky and hemiGround. Needs this
  * frame's sunAltDeg, moonAltDeg and moonFraction.
  */
 export function updateSkyLight(s: SceneSignals, params: SceneParams, dt: number): void {
@@ -74,9 +74,6 @@ function deckShading(s: SceneSignals, clouds: SceneParams["clouds"]): void {
   // Only a closing low/mid deck greys the sky — the gaps of a broken one
   // show clear blue; cirrus (in the total) only veils it.
   s.overcast = deckRamp(clouds, 0.8, 0.85);
-  // The frame never shows the zenith, so a broken deck already fills most
-  // of it with bright cloud (what the UI glass sits over).
-  s.cloudFill = deckRamp(clouds, 0.55, 0.7);
 }
 
 /** Earth's shadow climbs as the sun sinks: a deck h metres up leaves it at √(2h/R) of solar depression. */

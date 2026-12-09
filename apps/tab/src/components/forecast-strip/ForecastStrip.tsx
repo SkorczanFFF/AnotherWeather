@@ -59,11 +59,15 @@ const HORIZON_DEG = -0.35;
 /** Samples of the sky per hour column: its edges and every quarter hour. */
 const SKY_STEPS = 4;
 
-/** Faint at night, light by day, warm while the sun is near the horizon. */
+/** Lighter by day than at night (in light ink the day is tinted, in dark ink the night: `--ink`), warm while the sun is
+ * near the horizon, less so in dark ink, whose warm accent is dark: the sun times are written over it. Mixed in oklab:
+ * in oklch the warm hue would swing through red to dark ink's blue. */
 const skyTint = (altitude: number): string => {
   const day = smoothstep(altitude, -6, 6);
   const glow = clamp(1 - Math.abs(altitude + 1) / 7, 0, 1);
-  return `color-mix(in oklch, var(--accent-warm) ${Math.round(glow * 75)}%, color-mix(in oklch, var(--fg) ${Math.round(5 + day * 20)}%, transparent))`;
+  const tint = `calc(5% + (${day.toFixed(2)} + var(--ink) * ${(1 - 2 * day).toFixed(2)}) * 20%)`;
+  const warm = `calc(${Math.round(glow * 75)}% * (1 - var(--ink) * 0.6))`;
+  return `color-mix(in oklab, var(--accent-warm) ${warm}, color-mix(in oklab, var(--fg) ${tint}, transparent))`;
 };
 
 const hourColumns = (

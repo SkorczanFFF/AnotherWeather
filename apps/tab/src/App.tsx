@@ -18,7 +18,7 @@ import { usePlaceName } from "./hooks/usePlaceName";
 import { pageLang, savePlace, useSettings } from "./hooks/useSettings";
 import { useSkyTime } from "./hooks/useSkyTime";
 import { useWeatherCache } from "./hooks/useWeatherCache";
-import { rememberSky } from "./platform/lastSky";
+import { rememberSky, startTone } from "./platform/lastSky";
 import { TAB_TEXT } from "./text";
 
 /** The new tab page: the live weather scene, weather and search over it, and the debug menu on F7. */
@@ -62,7 +62,7 @@ const App = (): React.ReactElement => {
         )}
         <main className="page">
           {/* The sun and moon keep to the sides of this column (useCoverColumn). */}
-          <div className="page-center" data-scene-cover>
+          <div className="page-center" data-scene-cover data-backdrop="center" data-tone={startTone("center")}>
             {settings &&
               (settings.location ? (
                 <Isolated key={forecastFor}>
@@ -81,7 +81,7 @@ const App = (): React.ReactElement => {
             {/* Waits for nothing: the page is for searching first. */}
             <SearchBox />
           </div>
-          <footer className="page-bottom">
+          <footer className="page-bottom" data-backdrop="bottom" data-tone={startTone("bottom")}>
             {settings?.location && weather && (
               <Isolated>
                 <ForecastStrip
@@ -96,7 +96,7 @@ const App = (): React.ReactElement => {
             )}
           </footer>
           {/* Out to the page's right edge, under the corner's icons. */}
-          <p className="page-credits">
+          <p className="page-credits" data-backdrop="credits" data-tone={startTone("credits")}>
             <a href="https://open-meteo.com/">{t.credits.weather}</a>
             <a href="https://www.openstreetmap.org/copyright">{t.credits.places}</a>
           </p>

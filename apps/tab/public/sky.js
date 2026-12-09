@@ -11,6 +11,9 @@ try {
     const root = document.documentElement.style;
     root.setProperty("--last-sky", `linear-gradient(${sky.colors.join(", ")})`);
     if (typeof sky.light === "number") root.setProperty("--scene-light", String(sky.light));
+    // Each region's ink (light text or dark), for the page to start with (src/platform/lastSky.ts, startTone).
+    for (const [region, tone] of Object.entries(sky.tones ?? {}))
+      if (tone === "light" || tone === "dark") document.documentElement.setAttribute(`data-tone-${region}`, tone);
   }
 } catch {
   // The background from index.scss.

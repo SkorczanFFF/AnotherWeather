@@ -6,16 +6,32 @@ import type { QualityTier } from "@yaw/scene/core/quality";
  */
 const KEY = "lastSky";
 
+type Tone = "light" | "dark";
+
 /** `pinnedTier`: the scene's quality when the settings pin it, so the next tab's glass starts as the scene will have it. */
 export const rememberSky = (colors: string[], pinnedTier?: QualityTier): void => {
   // As the scene's UiBacklight wrote it on <html>.
   const light = Number.parseFloat(document.documentElement.style.getPropertyValue("--scene-light"));
+  // As it measured each region of the page, by its name.
+  const tones: Record<string, Tone> = {};
+  for (const el of document.querySelectorAll<HTMLElement>("[data-backdrop][data-tone]"))
+    tones[el.dataset.backdrop as string] = el.dataset.tone as Tone;
   try {
     localStorage.setItem(
       KEY,
-      JSON.stringify({ at: Date.now(), colors, light: Number.isFinite(light) ? light : undefined, tier: pinnedTier }),
+      JSON.stringify({
+        at: Date.now(),
+        colors,
+        light: Number.isFinite(light) ? light : undefined,
+        tones,
+        tier: pinnedTier,
+      }),
     );
   } catch {
     // Storage full or blocked: the next tab starts from the plain background.
   }
 };
+
+/** A region's latest tone, on <html>: the remembered sky's (public/sky.js), then the scene's as it measures. */
+export const startTone = (region: string): Tone | undefined =>
+  (document.documentElement.getAttribute(`data-tone-${region}`) as Tone | null) ?? undefined;

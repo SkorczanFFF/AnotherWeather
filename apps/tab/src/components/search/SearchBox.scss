@@ -41,7 +41,7 @@
     text-shadow: none;
 
     &::placeholder {
-      color: var(--fg-mute);
+      color: var(--fg-dim);
     }
     &::-webkit-search-cancel-button {
       display: none;

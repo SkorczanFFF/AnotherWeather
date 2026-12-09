@@ -46,8 +46,6 @@ export interface SceneSignals {
   /** 0..1 the REAL sun's / moon's disc above the horizon — the disc, its glow and its flare fade on it. */
   sunDisc: number;
   moonDisc: number;
-  /** 0..1 how much of the frame low/mid cloud fills (UI backlight). */
-  cloudFill: number;
   /** 0..1 horizon haze / fog strength (sky overlay). */
   haze: number;
   horizonColor: Color;
@@ -101,7 +99,6 @@ export function createSceneSignals(): SceneSignals {
     air: -1,
     hiddenDusk: 0,
     cloudShadowDeg: -1,
-    cloudFill: 0,
     haze: 0,
     horizonColor: new Color(),
     overcastColor: new Color(),

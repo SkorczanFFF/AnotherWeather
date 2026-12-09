@@ -7,7 +7,6 @@ import { TONE_EXPOSURE } from "./core/constants";
 import { FrameRateGate } from "./core/FrameRateGate";
 import { initialTier, lowerTier, QUALITY, type QualityBudget, type QualityTier } from "./core/quality";
 import { SceneDriver } from "./core/SceneDriver";
-import { SkySample } from "./core/SkySample";
 import { createSceneSignals, SceneSignalsProvider } from "./core/sceneSignals";
 import { UiBacklight } from "./core/UiBacklight";
 import { useCoverColumn } from "./core/useCoverColumn";
@@ -48,7 +47,7 @@ export interface WeatherSceneViewProps {
   showPerf: boolean;
   /** Increment to force a lightning strike. */
   lightningNonce: number;
-  /** Given the drawn sky every few seconds (core/SkySample), for the page to start the next visit in it. */
+  /** Given the drawn sky every few seconds (core/UiBacklight), for the page to start the next visit in it. */
   onSkySample?: (colors: string[]) => void;
 }
 
@@ -130,7 +129,7 @@ function SceneRoot({
         frame={frame}
         isMobile={isMobile}
       />
-      <UiBacklight thunder={params.thunder} />
+      <UiBacklight onSkySample={onSkySample} />
 
       <SkyLayer />
       <SkyGrade />
@@ -146,7 +145,6 @@ function SceneRoot({
       <LensFlare source="sun" />
       <LensFlare source="moon" />
       <FrostGlass params={params} />
-      {onSkySample && <SkySample onSample={onSkySample} />}
       <Drawn onDrawn={onDrawn} />
 
       {showPerf && (
