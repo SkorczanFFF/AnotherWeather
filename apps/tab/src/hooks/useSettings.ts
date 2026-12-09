@@ -19,7 +19,8 @@ export const ACCENT_HUES = {
   violet: "295",
   pink: "350",
 } as const;
-export type Accent = keyof typeof ACCENT_HUES;
+/** none: black and white. */
+export type Accent = "none" | keyof typeof ACCENT_HUES;
 
 /** The place's name in `lang`, until it is looked up the one it was chosen with. */
 export const placeName = (place: SavedPlace, lang: Lang): string => place.names?.[lang] ?? place.name;
@@ -116,7 +117,7 @@ const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
   timeFormat: (v) => v === "24h" || v === "12h",
   clock: (v) => typeof v === "boolean",
   googleLinks: (v) => typeof v === "boolean",
-  accent: (v) => typeof v === "string" && Object.hasOwn(ACCENT_HUES, v),
+  accent: (v) => v === "none" || (typeof v === "string" && Object.hasOwn(ACCENT_HUES, v)),
   sky: (v) => SKIES.includes(v as Sky),
   quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),
   parallax: (v) => typeof v === "boolean",

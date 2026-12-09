@@ -2,6 +2,10 @@
 // it is about to show (index.scss fades them in) and its glass in that light. The sky moves with the hours, so an old one
 // is left out. A file, not inline: the CSP.
 try {
+  // The accent, its hue or none (src/platform/lastSky.ts), so the glass is tinted with it from the first paint.
+  const accent = localStorage.getItem("accent");
+  if (accent === "none") document.documentElement.dataset.accent = "none";
+  else if (accent) document.documentElement.style.setProperty("--accent-h", accent);
   const sky = JSON.parse(localStorage.getItem("lastSky") ?? "null");
   // A pinned scene tier, for the glass (flat on the lowest ones): a setting, as good after hours as now.
   if (typeof sky?.tier === "string") document.documentElement.dataset.sceneTier = sky.tier;

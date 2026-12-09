@@ -73,6 +73,7 @@ export const fi: TabText = {
     googleLinksHint: "Gmail, Kuvahaku, sovellukset ja tilisi, kuten Chromen uudella välilehdellä.",
     accent: "Korostusväri",
     accents: {
+      none: "Mustavalkoinen",
       amber: "Meripihka",
       green: "Vihreä",
       teal: "Sinivihreä",

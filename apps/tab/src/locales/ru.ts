@@ -73,6 +73,7 @@ export const ru: TabText = {
     googleLinksHint: "Gmail, Картинки, приложения и аккаунт, как на новой вкладке Chrome.",
     accent: "Цвет акцента",
     accents: {
+      none: "Чёрно-белый",
       amber: "Янтарный",
       green: "Зелёный",
       teal: "Бирюзовый",

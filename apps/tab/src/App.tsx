@@ -18,7 +18,7 @@ import { usePlaceName } from "./hooks/usePlaceName";
 import { ACCENT_HUES, pageLang, savePlace, useSettings } from "./hooks/useSettings";
 import { useSkyTime } from "./hooks/useSkyTime";
 import { useWeatherCache } from "./hooks/useWeatherCache";
-import { rememberSky, startTone } from "./platform/lastSky";
+import { rememberAccent, rememberSky, startTone } from "./platform/lastSky";
 import { TAB_TEXT } from "./text";
 
 /** The new tab page: the live weather scene, weather and search over it, and the debug menu on F7. */
@@ -33,7 +33,16 @@ const App = (): React.ReactElement => {
   }, [lang, t]);
   const accent = settings?.accent;
   useEffect(() => {
-    if (accent) document.documentElement.style.setProperty("--accent-h", ACCENT_HUES[accent]);
+    if (!accent) return;
+    const root = document.documentElement;
+    if (accent === "none") {
+      root.dataset.accent = "none";
+      root.style.removeProperty("--accent-h");
+    } else {
+      delete root.dataset.accent;
+      root.style.setProperty("--accent-h", ACCENT_HUES[accent]);
+    }
+    rememberAccent(accent === "none" ? "none" : ACCENT_HUES[accent]);
   }, [accent]);
   const placeName = usePlaceName(settings?.location ?? null, lang);
   const { weather, weatherUnits, fetchedAt, ready, refreshing, refresh } = useWeatherCache(

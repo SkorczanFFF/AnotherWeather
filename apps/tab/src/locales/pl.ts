@@ -73,6 +73,7 @@ export const pl: TabText = {
     googleLinksHint: "Gmail, Grafika, aplikacje i konto, jak na nowej karcie Chrome.",
     accent: "Kolor akcentu",
     accents: {
+      none: "Czarno-biały",
       amber: "Bursztynowy",
       green: "Zielony",
       teal: "Morski",

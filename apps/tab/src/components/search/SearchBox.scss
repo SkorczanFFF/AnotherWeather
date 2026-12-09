@@ -81,9 +81,10 @@
 .search-tool {
   width: 40px;
 
-  // Listening: the mic in the accent, breathing.
+  // Listening: the mic in the accent, breathing, on a fill (the black-and-white accent is the ink, motion may be off).
   &[aria-pressed="true"] {
     color: var(--accent);
+    background: var(--fill-strong);
     animation: search-listening 1.2s ease-in-out infinite alternate;
 
     @media (prefers-reduced-motion: reduce) {

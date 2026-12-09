@@ -73,6 +73,7 @@ export const ja: TabText = {
     googleLinksHint: "Chrome の新しいタブと同じように、Gmail、画像、アプリ、アカウントを表示します。",
     accent: "アクセントカラー",
     accents: {
+      none: "モノクロ",
       amber: "アンバー",
       green: "グリーン",
       teal: "ティール",

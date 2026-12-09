@@ -13,10 +13,13 @@ import { ACCENT_HUES, type Accent, placeName, type Settings, savePlace, saveSett
 import { useText } from "../../text";
 import "./SettingsPanel.scss";
 
-/** Each accent as the panel shows it: the accent's own lightness and chroma, with the choice's hue. */
-const ACCENT_COLORS = Object.fromEntries(
-  Object.entries(ACCENT_HUES).map(([accent, hue]) => [accent, `oklch(from var(--accent) l c ${hue})`]),
-) as Record<Accent, string>;
+/** Each accent as the panel shows it: every accent's lightness and chroma, with the choice's hue. */
+const ACCENT_COLORS = {
+  none: "linear-gradient(135deg, white 50%, black 50%)",
+  ...Object.fromEntries(
+    Object.entries(ACCENT_HUES).map(([accent, hue]) => [accent, `oklch(var(--warm-l) var(--accent-c) ${hue})`]),
+  ),
+} as Record<Accent, string>;
 
 /** Thematic, in this order; every panel stays laid out, so the dialog keeps the tallest one's height. */
 const TABS = ["general", "page", "scene"] as const;

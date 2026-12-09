@@ -73,6 +73,7 @@ export const uk: TabText = {
     googleLinksHint: "Gmail, Зображення, додатки й обліковий запис, як на новій вкладці Chrome.",
     accent: "Колір акценту",
     accents: {
+      none: "Чорно-білий",
       amber: "Бурштиновий",
       green: "Зелений",
       teal: "Бірюзовий",

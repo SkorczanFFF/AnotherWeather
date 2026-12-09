@@ -72,7 +72,7 @@ export const zhCN: TabText = {
     googleLinks: "Google 链接",
     googleLinksHint: "与 Chrome 新标签页一样，显示 Gmail、图片、应用和您的账号。",
     accent: "强调色",
-    accents: { amber: "琥珀色", green: "绿色", teal: "青色", blue: "蓝色", violet: "紫色", pink: "粉色" },
+    accents: { none: "黑白", amber: "琥珀色", green: "绿色", teal: "青色", blue: "蓝色", violet: "紫色", pink: "粉色" },
     sky: "天空",
     skyHint: "“实时”跟随时钟变化。其他选项固定显示今天该时刻的天空，天气仍为实时。",
     skies: { live: "实时", day: "白天", sunset: "日落", night: "夜晚" },

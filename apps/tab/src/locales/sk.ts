@@ -73,6 +73,7 @@ export const sk: TabText = {
     googleLinksHint: "Gmail, Obrázky, aplikácie a účet, ako na novej karte Chromu.",
     accent: "Farba zvýraznenia",
     accents: {
+      none: "Čiernobiela",
       amber: "Jantárová",
       green: "Zelená",
       teal: "Modrozelená",
