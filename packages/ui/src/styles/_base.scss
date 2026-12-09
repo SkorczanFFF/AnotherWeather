@@ -1,7 +1,7 @@
 @use "tokens" as *;
 
 :root {
-  --font-sans: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Chakra Petch", "Exo 2", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   // 0 at night … 1 for a white overcast/fog at noon. <UiBacklight> overrides

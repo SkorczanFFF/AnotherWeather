@@ -376,6 +376,9 @@ importers:
       '@fontsource/chakra-petch':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource/exo-2':
+        specifier: 5.3.1
+        version: 5.3.1
       '@fontsource/geist-mono':
         specifier: 5.3.1
         version: 5.3.1
@@ -513,6 +516,9 @@ packages:
 
   '@fontsource/chakra-petch@5.3.1':
     resolution: {integrity: sha512-iaiiswPq+z+jp4eNJBheTqhEnU3ykOHTqHBVYqk/g1qOJBfWAFdzTR7d1iFGmL38ZEFdNIPw7PbYkADYdwb7UA==}
+
+  '@fontsource/exo-2@5.3.1':
+    resolution: {integrity: sha512-PII1owCHusdROlZFIG+wIXlgIzWDXr3vGsYFrCNFpADvBwxwXiEdpZ75Ia12xE+YKCQ4btuOLiNPH+mbIF9rPA==}
 
   '@fontsource/geist-mono@5.3.1':
     resolution: {integrity: sha512-Zln23k+Zpo++dJfjTYZ0rJ9fBmWoNBP2b2F60kkeViwTzx1J0EmpEvSMpP4IBrpxJvNTnp3AVCCjgZA4hffS5g==}
@@ -1755,6 +1761,8 @@ snapshots:
   '@dimforge/rapier3d-compat@0.12.0': {}
 
   '@fontsource/chakra-petch@5.3.1': {}
+
+  '@fontsource/exo-2@5.3.1': {}
 
   '@fontsource/geist-mono@5.3.1': {}
 
