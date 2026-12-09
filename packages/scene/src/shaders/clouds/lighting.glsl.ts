@@ -7,10 +7,13 @@ import { TWO_STREAM_K } from "../../params/cloudPhysics";
 import { glslFloat } from "../chunks.glsl";
 
 export const CLOUD_LIGHTING = /* glsl */ `
-// Aerial perspective: how far something t metres away has sunk into the
-// horizon haze; k stretches the distance (thin high layers sink slower).
-float aerial(float t, float k) {
-  return 1.0 - exp(-t / (uHazeDist * k));
+// sin 3.4°: under this height above the horizon a cloud is behind as much air as the haze band there.
+const float HORIZON_MELT = 0.06;
+
+// Aerial perspective: how far something t metres away along rd has sunk into the horizon haze; k stretches the
+// distance (thin high layers sink slower). Wholly by the horizon, so no cloud ends at the haze band behind it.
+float aerial(float t, float k, vec3 rd) {
+  return max(1.0 - exp(-t / (uHazeDist * k)), 1.0 - smoothstep(0.0, HORIZON_MELT, rd.y));
 }
 
 float hg(float c, float g) {

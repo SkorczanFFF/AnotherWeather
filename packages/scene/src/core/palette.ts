@@ -10,7 +10,8 @@ export const TWILIGHT = new Color("#eda476");
 export const NIGHT_HAZE = new Color("#141c30");
 /** Darker than the sky's overcast veil: the horizon sits under far more cloud. */
 export const HAZE_OVERCAST_DAY = new Color("#a3abb5");
-export const HAZE_OVERCAST_NIGHT = new Color("#1b1f28");
+/** At night: warm, a touch over the deck its town glow lights (CLOUD_NIGHT_GLOW), a tuned match. */
+export const HAZE_OVERCAST_NIGHT = new Color("#2b2729");
 /** Under a deck whose base glows at sunset: a dimmed, desaturated cousin of the cloud light. */
 export const HAZE_OVERCAST_DUSK = new Color("#6e4038");
 /** The same, when the low sun can't get under the deck (signals.underLit): grey, not red. */
@@ -33,7 +34,8 @@ export const GROUND_NIGHT = new Color("#0d1018");
 export const SKY_NIGHT_ZENITH = new Color("#05081a");
 export const SKY_NIGHT_HORIZON = new Color("#172443");
 export const SKY_OVERCAST_DAY = new Color("#b2bac4");
-export const SKY_OVERCAST_NIGHT = new Color("#1a1e27");
+/** The overcast veil at night: the deck as the clouds draw it, warm from the town glow. */
+export const SKY_OVERCAST_NIGHT = new Color("#1f1d21");
 export const SKY_OVERCAST_DUSK = new Color("#6a3a33");
 export const SKY_OVERCAST_DIM = new Color("#474b54");
 

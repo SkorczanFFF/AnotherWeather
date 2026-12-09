@@ -164,10 +164,11 @@ vec4 march(vec3 ro, vec3 rd, float jitter) {
   }
 
   if (tFirst > 0.0) {
-    // Aerial perspective: distant clouds sink into the horizon haze.
-    float fog = aerial(tFirst, 1.0);
-    scat = mix(scat, uHazeColor * (1.0 - T), fog);
+    // Aerial perspective: distant clouds sink into the horizon haze, wholly before they fade out at the march's
+    // reach, so a deck's far base melts into the haze band instead of ending at it.
     float edge = smoothstep(uMaxDist * 0.45, uMaxDist, tFirst);
+    float fog = max(aerial(tFirst, 1.0, rd), smoothstep(0.0, 0.6, edge));
+    scat = mix(scat, uHazeColor * (1.0 - T), fog);
     scat *= 1.0 - edge;
     T = mix(T, 1.0, edge);
   }

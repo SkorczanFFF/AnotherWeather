@@ -1,4 +1,5 @@
-import { Color, MathUtils, Vector3 } from "three";
+import { Color, MathUtils, Matrix3, Vector3 } from "three";
+import { TONE_EXPOSURE } from "../../core/constants";
 import { CLOUD_MOON, CLOUD_NIGHT_GLOW, CLOUD_SUN_HIGH, CLOUD_SUN_LOW } from "../../core/palette";
 import type { SceneSignals } from "../../core/sceneSignals";
 import { deckClosing, TWO_STREAM_K } from "../../params/cloudPhysics";
@@ -41,6 +42,49 @@ const ADAPT_POWER = 0.35;
 const ADAPT_MAX = 2.2;
 const moonColor = new Color();
 const UP = new Vector3(0, 1, 0);
+
+// three's ACES filmic tone mapping (the renderer's; tonemapping_pars_fragment), as row-major matrices.
+const ACES_IN = new Matrix3().set(0.59719, 0.35458, 0.04823, 0.076, 0.90834, 0.01566, 0.0284, 0.13383, 0.83777);
+const ACES_OUT = new Matrix3().set(
+  1.60475,
+  -0.53108,
+  -0.07367,
+  -0.10208,
+  1.10813,
+  -0.00605,
+  -0.00327,
+  -0.07276,
+  1.07602,
+);
+const ACES_IN_INV = ACES_IN.clone().invert();
+const ACES_OUT_INV = ACES_OUT.clone().invert();
+const toned = new Vector3();
+
+/** The RRT + ODT fit solved for its input (a quadratic); kept under 0.95, where the input is ~5 and climbs steeply. */
+function untoneFit(y: number): number {
+  if (y <= 0) return 0;
+  const out = Math.min(y, 0.95);
+  const a = 1 - 0.983729 * out;
+  const b = 0.0245786 - 0.432951 * out;
+  const c = -(0.000090537 + 0.238081 * out);
+  return (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
+}
+
+const luminance = (r: number, g: number, b: number) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
+/**
+ * The haze in the cloud composite's units: the horizon's colour (`<SkyGrade>` draws it untone-mapped) scaled to the
+ * luminance three's ACES at TONE_EXPOSURE (WeatherScene) maps back to it. A plain scale: the exact inverse per
+ * channel would match a fully hazed cloud's hue too, but tint partly hazed ones past the horizon's (bluer by day).
+ */
+function hazeRadiance(out: Color, horizon: Color): Color {
+  const y = luminance(horizon.r, horizon.g, horizon.b);
+  if (y <= 0) return out.setRGB(0, 0, 0);
+  const v = toned.set(horizon.r, horizon.g, horizon.b).applyMatrix3(ACES_OUT_INV);
+  v.set(untoneFit(v.x), untoneFit(v.y), untoneFit(v.z)).applyMatrix3(ACES_IN_INV);
+  const exact = luminance(Math.max(0, v.x), Math.max(0, v.y), Math.max(0, v.z));
+  return out.copy(horizon).multiplyScalar(((exact / y) * 0.6) / TONE_EXPOSURE);
+}
 
 export function cloudLighting(
   s: SceneSignals,
@@ -98,7 +142,8 @@ export function cloudLighting(
   ambientBottom.r += CLOUD_NIGHT_GLOW.r * s.night;
   ambientBottom.g += CLOUD_NIGHT_GLOW.g * s.night;
   ambientBottom.b += CLOUD_NIGHT_GLOW.b * s.night;
-  // Sky radiance is tone-mapped at exposure 0.5 — the haze target is in the same units.
-  out.hazeColor.copy(s.horizonColor).multiplyScalar(1.4);
+  // Fully hazed, a cloud shows as the haze band behind it at any light: far clouds and a low deck's far base meet
+  // the horizon without an edge.
+  hazeRadiance(out.hazeColor, s.horizonColor);
   return out;
 }
