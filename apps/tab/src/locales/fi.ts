@@ -57,13 +57,6 @@ export const fi: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Kirjanmerkit",
-    more: "Näytä lisää kirjanmerkkejä",
-    untitled: "Nimetön kansio",
-    back: (folder, parent) => `${folder}, takaisin: ${parent}`,
-    empty: "(tyhjä)",
-  },
   settings: {
     title: "Asetukset",
     tabs: { general: "Yleiset", page: "Sivu", scene: "Näkymä" },
@@ -78,9 +71,6 @@ export const fi: TabText = {
     clock: "Kello",
     googleLinks: "Google-linkit",
     googleLinksHint: "Gmail, Kuvahaku, sovellukset ja tilisi, kuten Chromen uudella välilehdellä.",
-    bookmarksBar: "Kirjanmerkkipalkki",
-    bookmarksBarHint:
-      "Kirjanmerkkisi yläreunassa, kuten Chromen uudella välilehdellä. Poista käytöstä, jos Chrome näyttää aina omansa.",
     sky: "Taivas",
     skyHint: "Live seuraa kelloa. Muut näyttävät tämän päivän taivaan kyseisellä hetkellä, ja sää pysyy ajantasaisena.",
     skies: { live: "Live", day: "Päivä", sunset: "Auringonlasku", night: "Yö" },

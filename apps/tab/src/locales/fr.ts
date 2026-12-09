@@ -57,13 +57,6 @@ export const fr: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Favoris",
-    more: "Plus de favoris",
-    untitled: "Dossier sans titre",
-    back: (folder, parent) => `${folder}, retour à ${parent}`,
-    empty: "(vide)",
-  },
   settings: {
     title: "Paramètres",
     tabs: { general: "Général", page: "Page", scene: "Scène" },
@@ -78,9 +71,6 @@ export const fr: TabText = {
     clock: "Horloge",
     googleLinks: "Liens Google",
     googleLinksHint: "Gmail, Images, applications et compte, comme dans le nouvel onglet de Chrome.",
-    bookmarksBar: "Barre de favoris",
-    bookmarksBarHint:
-      "Vos favoris en haut de la page, comme dans le nouvel onglet de Chrome. À désactiver si Chrome affiche toujours la sienne.",
     sky: "Ciel",
     skyHint: "En direct suit l’heure. Les autres figent le ciel du jour à ce moment-là, avec la météo en direct.",
     skies: { live: "En direct", day: "Jour", sunset: "Coucher", night: "Nuit" },

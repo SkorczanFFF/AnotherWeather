@@ -57,13 +57,6 @@ export const sv: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Bokmärken",
-    more: "Fler bokmärken",
-    untitled: "Namnlös mapp",
-    back: (folder, parent) => `${folder}, tillbaka till ${parent}`,
-    empty: "(tom)",
-  },
   settings: {
     title: "Inställningar",
     tabs: { general: "Allmänt", page: "Sida", scene: "Scen" },
@@ -78,8 +71,6 @@ export const sv: TabText = {
     clock: "Klocka",
     googleLinks: "Google-länkar",
     googleLinksHint: "Gmail, Bilder, appar och ditt konto, som på Chromes nya flik.",
-    bookmarksBar: "Bokmärkesfält",
-    bookmarksBarHint: "Dina bokmärken högst upp, som på Chromes nya flik. Stäng av om Chrome alltid visar sitt eget.",
     sky: "Himmel",
     skyHint: "Live följer klockan. De andra visar dagens himmel vid den tidpunkten, med aktuellt väder.",
     skies: { live: "Live", day: "Dag", sunset: "Solnedgång", night: "Natt" },

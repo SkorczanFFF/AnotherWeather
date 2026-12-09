@@ -65,13 +65,6 @@ export const en = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Bookmarks",
-    more: "More bookmarks",
-    untitled: "Untitled folder",
-    back: (folder: string, parent: string): string => `${folder}, back to ${parent}`,
-    empty: "(empty)",
-  },
   settings: {
     title: "Settings",
     tabs: { general: "General", page: "Page", scene: "Scene" },
@@ -86,8 +79,6 @@ export const en = {
     clock: "Clock",
     googleLinks: "Google links",
     googleLinksHint: "Gmail, Images, apps and your account, as on Chrome's new tab.",
-    bookmarksBar: "Bookmarks bar",
-    bookmarksBarHint: "Your bookmarks along the top, as on Chrome's new tab. Off if Chrome always shows its own.",
     sky: "Sky",
     skyHint: "Live follows the clock. The others hold today's sky at that moment, with the live weather.",
     skies: { live: "Live", day: "Day", sunset: "Sunset", night: "Night" } as Record<Sky, string>,

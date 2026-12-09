@@ -7,7 +7,6 @@ import { LangProvider } from "@yaw/ui/text";
 import { browserTimezone, DEFAULT_LOCATION } from "@yaw/weather/place";
 import type React from "react";
 import { useEffect } from "react";
-import { BookmarksBar } from "./components/bookmarks-bar/BookmarksBar";
 import { Corner } from "./components/corner/Corner";
 import { ForecastStrip } from "./components/forecast-strip/ForecastStrip";
 import { LocationPrompt } from "./components/location-prompt/LocationPrompt";
@@ -57,7 +56,6 @@ const App = (): React.ReactElement => {
         {settings && ready && <WeatherSceneContainer {...debug.scene} onSkySample={rememberSky} />}
         {settings?.location && (
           <main className="page">
-            {settings.bookmarksBar && <BookmarksBar />}
             {/* The sun and moon keep to the sides of this column (useCoverColumn). */}
             <div className="page-center" data-scene-cover>
               <WeatherNow

@@ -5,6 +5,6 @@
   "default_locale": "en",
   "version": "0.1.0",
   "minimum_chrome_version": "111",
-  "permissions": ["storage", "search", "bookmarks", "favicon"],
+  "permissions": ["storage", "search"],
   "chrome_url_overrides": { "newtab": "index.html" }
 }

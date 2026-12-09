@@ -57,13 +57,6 @@ export const uk: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Закладки",
-    more: "Більше закладок",
-    untitled: "Папка без назви",
-    back: (folder, parent) => `${folder}, назад до папки «${parent}»`,
-    empty: "(порожньо)",
-  },
   settings: {
     title: "Налаштування",
     tabs: { general: "Загальні", page: "Сторінка", scene: "Сцена" },
@@ -78,9 +71,6 @@ export const uk: TabText = {
     clock: "Годинник",
     googleLinks: "Посилання Google",
     googleLinksHint: "Gmail, Зображення, додатки й обліковий запис, як на новій вкладці Chrome.",
-    bookmarksBar: "Панель закладок",
-    bookmarksBarHint:
-      "Закладки вгорі сторінки, як на новій вкладці Chrome. Вимкніть, якщо Chrome завжди показує власну панель.",
     sky: "Небо",
     skyHint: "«Зараз» іде за годинником. Інші показують сьогоднішнє небо в цю пору доби, з актуальною погодою.",
     skies: { live: "Зараз", day: "День", sunset: "Захід", night: "Ніч" },

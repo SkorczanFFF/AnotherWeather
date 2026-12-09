@@ -57,13 +57,6 @@ export const tr: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Yer işaretleri",
-    more: "Daha fazla yer işareti",
-    untitled: "Adsız klasör",
-    back: (folder, parent) => `${folder}, ${parent} klasörüne dön`,
-    empty: "(boş)",
-  },
   settings: {
     title: "Ayarlar",
     tabs: { general: "Genel", page: "Sayfa", scene: "Sahne" },
@@ -78,9 +71,6 @@ export const tr: TabText = {
     clock: "Saat",
     googleLinks: "Google bağlantıları",
     googleLinksHint: "Chrome'un yeni sekmesindeki gibi Gmail, Görseller, uygulamalar ve hesabınız.",
-    bookmarksBar: "Yer işaretleri çubuğu",
-    bookmarksBarHint:
-      "Chrome'un yeni sekmesindeki gibi yer işaretleriniz üstte. Chrome kendi çubuğunu her zaman gösteriyorsa kapatın.",
     sky: "Gökyüzü",
     skyHint: "Canlı, saati izler. Diğerleri bugünün gökyüzünü o anda sabit tutar; hava durumu canlı kalır.",
     skies: { live: "Canlı", day: "Gündüz", sunset: "Gün batımı", night: "Gece" },

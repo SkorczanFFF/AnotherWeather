@@ -57,13 +57,6 @@ export const pl: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Zakładki",
-    more: "Więcej zakładek",
-    untitled: "Folder bez nazwy",
-    back: (folder, parent) => `${folder}, wróć do: ${parent}`,
-    empty: "(pusty)",
-  },
   settings: {
     title: "Ustawienia",
     tabs: { general: "Ogólne", page: "Strona", scene: "Scena" },
@@ -78,8 +71,6 @@ export const pl: TabText = {
     clock: "Zegar",
     googleLinks: "Linki Google",
     googleLinksHint: "Gmail, Grafika, aplikacje i konto, jak na nowej karcie Chrome.",
-    bookmarksBar: "Pasek zakładek",
-    bookmarksBarHint: "Zakładki u góry, jak na nowej karcie Chrome. Wyłącz, jeśli Chrome zawsze pokazuje własny pasek.",
     sky: "Niebo",
     skyHint: "Na żywo idzie za zegarem. Pozostałe trzymają dzisiejsze niebo w tej chwili, z bieżącą pogodą.",
     skies: { live: "Na żywo", day: "Dzień", sunset: "Zachód", night: "Noc" },

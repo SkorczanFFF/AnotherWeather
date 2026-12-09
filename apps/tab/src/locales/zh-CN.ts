@@ -57,13 +57,6 @@ export const zhCN: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "书签",
-    more: "更多书签",
-    untitled: "未命名文件夹",
-    back: (folder, parent) => `${folder}，返回“${parent}”`,
-    empty: "（空）",
-  },
   settings: {
     title: "设置",
     tabs: { general: "常规", page: "页面", scene: "场景" },
@@ -78,8 +71,6 @@ export const zhCN: TabText = {
     clock: "时钟",
     googleLinks: "Google 链接",
     googleLinksHint: "与 Chrome 新标签页一样，显示 Gmail、图片、应用和您的账号。",
-    bookmarksBar: "书签栏",
-    bookmarksBarHint: "与 Chrome 新标签页一样，在顶部显示您的书签。如果 Chrome 始终显示自己的书签栏，请关闭此项。",
     sky: "天空",
     skyHint: "“实时”跟随时钟变化。其他选项固定显示今天该时刻的天空，天气仍为实时。",
     skies: { live: "实时", day: "白天", sunset: "日落", night: "夜晚" },

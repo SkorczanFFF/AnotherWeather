@@ -57,13 +57,6 @@ export const hu: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Könyvjelzők",
-    more: "További könyvjelzők",
-    untitled: "Névtelen mappa",
-    back: (folder, parent) => `${folder}, vissza ide: ${parent}`,
-    empty: "(üres)",
-  },
   settings: {
     title: "Beállítások",
     tabs: { general: "Általános", page: "Oldal", scene: "Jelenet" },
@@ -78,9 +71,6 @@ export const hu: TabText = {
     clock: "Óra",
     googleLinks: "Google-linkek",
     googleLinksHint: "Gmail, Képek, alkalmazások és fiók, mint a Chrome új lapján.",
-    bookmarksBar: "Könyvjelzősáv",
-    bookmarksBarHint:
-      "A könyvjelzők felül, mint a Chrome új lapján. Kapcsolja ki, ha a Chrome mindig a sajátját mutatja.",
     sky: "Égbolt",
     skyHint: "Az Élő az órát követi. A többi a mai eget mutatja abban a pillanatban, az aktuális időjárással.",
     skies: { live: "Élő", day: "Nappal", sunset: "Napnyugta", night: "Éjszaka" },

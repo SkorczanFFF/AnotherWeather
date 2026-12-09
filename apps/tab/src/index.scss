@@ -12,8 +12,8 @@
 :root {
   // Chance of precipitation in the forecast strip.
   --rain: oklch(0.84 0.08 230);
-  // Dialogs open under the corner row (and the bookmarks bar), in line with the page's sides.
-  --dialog-top: calc(62px + var(--bookmarks-h, 0px));
+  // Dialogs open under the corner row, in line with the page's sides.
+  --dialog-top: 62px;
   --dialog-side: #{$page-pad};
   // Light, yet dark enough for the page's white text, which comes in before the scene.
   --start-light: oklch(0.66 0.02 250);
@@ -41,7 +41,6 @@
   .page-center > *,
   .corner,
   .corner-settings,
-  .bookmarks,
   .page-credits {
     animation: page-in 0.5s $ease-out backwards;
   }

@@ -29,8 +29,6 @@ export interface Settings {
   clock: boolean;
   /** Gmail, Images, the app launcher and the account in the top corner, as on Chrome's own new tab. */
   googleLinks: boolean;
-  /** The bookmarks bar along the top, which Chrome shows only on its own new tab. */
-  bookmarksBar: boolean;
   /** The moment the scene shows, with the live weather. */
   sky: Sky;
   /** "auto": the device and the PerformanceMonitor decide. */
@@ -46,7 +44,6 @@ const AREA: Record<keyof Settings, Area> = {
   timeFormat: "sync",
   clock: "sync",
   googleLinks: "sync",
-  bookmarksBar: "sync",
   sky: "sync",
   quality: "local",
   parallax: "local",
@@ -74,7 +71,6 @@ const defaults = (location: SavedPlace | null, lang: Settings["lang"]): Settings
   timeFormat: localeTimeFormat(pageLang(lang)),
   clock: true,
   googleLinks: true,
-  bookmarksBar: true,
   sky: "live",
   quality: "auto",
   parallax: true,
@@ -104,7 +100,6 @@ const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
   timeFormat: (v) => v === "24h" || v === "12h",
   clock: (v) => typeof v === "boolean",
   googleLinks: (v) => typeof v === "boolean",
-  bookmarksBar: (v) => typeof v === "boolean",
   sky: (v) => SKIES.includes(v as Sky),
   quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),
   parallax: (v) => typeof v === "boolean",

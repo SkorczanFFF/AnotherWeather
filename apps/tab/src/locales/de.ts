@@ -57,13 +57,6 @@ export const de: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Lesezeichen",
-    more: "Weitere Lesezeichen",
-    untitled: "Unbenannter Ordner",
-    back: (folder, parent) => `${folder}, zurück zu ${parent}`,
-    empty: "(leer)",
-  },
   settings: {
     title: "Einstellungen",
     tabs: { general: "Allgemein", page: "Seite", scene: "Szene" },
@@ -78,9 +71,6 @@ export const de: TabText = {
     clock: "Uhr",
     googleLinks: "Google-Links",
     googleLinksHint: "Gmail, Bilder, Apps und Ihr Konto, wie im neuen Tab von Chrome.",
-    bookmarksBar: "Lesezeichenleiste",
-    bookmarksBarHint:
-      "Ihre Lesezeichen am oberen Rand, wie im neuen Tab von Chrome. Deaktivieren, wenn Chrome immer seine eigene zeigt.",
     sky: "Himmel",
     skyHint:
       "Live folgt der Uhr. Die anderen zeigen den heutigen Himmel zu diesem Zeitpunkt, mit dem aktuellen Wetter.",

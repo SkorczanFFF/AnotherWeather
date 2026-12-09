@@ -5,7 +5,7 @@
 // Google's links on the right, as on Chrome's new tab; this page's own settings on the left.
 .corner {
   position: absolute;
-  top: calc(14px + var(--bookmarks-h, 0px));
+  top: 14px;
   right: $page-pad;
   display: flex;
   align-items: center;
@@ -43,7 +43,7 @@
 // Chrome's gear, alone in the top-left corner, coloured as the links on the right.
 .corner-settings {
   position: absolute;
-  top: calc(14px + var(--bookmarks-h, 0px));
+  top: 14px;
   left: $page-pad;
 }
 

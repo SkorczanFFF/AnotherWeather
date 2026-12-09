@@ -57,13 +57,6 @@ export const ru: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Закладки",
-    more: "Ещё закладки",
-    untitled: "Папка без названия",
-    back: (folder, parent) => `${folder}, назад в папку «${parent}»`,
-    empty: "(пусто)",
-  },
   settings: {
     title: "Настройки",
     tabs: { general: "Общие", page: "Страница", scene: "Сцена" },
@@ -78,9 +71,6 @@ export const ru: TabText = {
     clock: "Часы",
     googleLinks: "Ссылки Google",
     googleLinksHint: "Gmail, Картинки, приложения и аккаунт, как на новой вкладке Chrome.",
-    bookmarksBar: "Панель закладок",
-    bookmarksBarHint:
-      "Закладки вверху страницы, как на новой вкладке Chrome. Отключите, если Chrome всегда показывает свою панель.",
     sky: "Небо",
     skyHint: "«Сейчас» идёт по часам. Остальные показывают сегодняшнее небо в это время суток, с текущей погодой.",
     skies: { live: "Сейчас", day: "День", sunset: "Закат", night: "Ночь" },

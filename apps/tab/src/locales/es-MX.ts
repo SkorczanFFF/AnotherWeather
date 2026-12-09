@@ -57,13 +57,6 @@ export const esMX: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Favoritos",
-    more: "Más favoritos",
-    untitled: "Carpeta sin título",
-    back: (folder, parent) => `${folder}, volver a ${parent}`,
-    empty: "(vacío)",
-  },
   settings: {
     title: "Configuración",
     tabs: { general: "General", page: "Página", scene: "Escena" },
@@ -78,9 +71,6 @@ export const esMX: TabText = {
     clock: "Reloj",
     googleLinks: "Vínculos de Google",
     googleLinksHint: "Gmail, Imágenes, aplicaciones y tu cuenta, como en la pestaña nueva de Chrome.",
-    bookmarksBar: "Barra de favoritos",
-    bookmarksBarHint:
-      "Tus favoritos en la parte superior, como en la pestaña nueva de Chrome. Desactívala si Chrome siempre muestra la suya.",
     sky: "Cielo",
     skyHint: "En vivo sigue el reloj. Las demás opciones fijan el cielo de hoy en ese momento, con el clima actual.",
     skies: { live: "En vivo", day: "Día", sunset: "Atardecer", night: "Noche" },

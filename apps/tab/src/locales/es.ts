@@ -57,13 +57,6 @@ export const es: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Marcadores",
-    more: "Más marcadores",
-    untitled: "Carpeta sin título",
-    back: (folder, parent) => `${folder}, volver a ${parent}`,
-    empty: "(vacío)",
-  },
   settings: {
     title: "Configuración",
     tabs: { general: "General", page: "Página", scene: "Escena" },
@@ -78,9 +71,6 @@ export const es: TabText = {
     clock: "Reloj",
     googleLinks: "Enlaces de Google",
     googleLinksHint: "Gmail, Imágenes, aplicaciones y tu cuenta, como en la nueva pestaña de Chrome.",
-    bookmarksBar: "Barra de marcadores",
-    bookmarksBarHint:
-      "Tus marcadores en la parte superior, como en la nueva pestaña de Chrome. Desactívala si Chrome siempre muestra la suya.",
     sky: "Cielo",
     skyHint:
       "En directo sigue el reloj. Las demás opciones fijan el cielo de hoy en ese momento, con el tiempo actual.",

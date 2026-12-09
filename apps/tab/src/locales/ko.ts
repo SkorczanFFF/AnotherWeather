@@ -57,13 +57,6 @@ export const ko: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "북마크",
-    more: "북마크 더보기",
-    untitled: "제목 없는 폴더",
-    back: (folder, parent) => `${folder}, 돌아가기: ${parent}`,
-    empty: "(비어 있음)",
-  },
   settings: {
     title: "설정",
     tabs: { general: "일반", page: "페이지", scene: "장면" },
@@ -78,8 +71,6 @@ export const ko: TabText = {
     clock: "시계",
     googleLinks: "Google 링크",
     googleLinksHint: "Chrome 새 탭처럼 Gmail, 이미지, 앱, 계정을 표시합니다.",
-    bookmarksBar: "북마크바",
-    bookmarksBarHint: "Chrome 새 탭처럼 상단에 북마크를 표시합니다. Chrome에서 항상 자체 북마크바를 표시한다면 끄세요.",
     sky: "하늘",
     skyHint: "‘실시간’은 시계를 따라갑니다. 나머지는 실시간 날씨와 함께 오늘 그 시각의 하늘을 유지합니다.",
     skies: { live: "실시간", day: "낮", sunset: "일몰", night: "밤" },

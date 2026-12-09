@@ -57,13 +57,6 @@ export const ptBR: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Favoritos",
-    more: "Mais favoritos",
-    untitled: "Pasta sem nome",
-    back: (folder, parent) => `${folder}, voltar para ${parent}`,
-    empty: "(vazio)",
-  },
   settings: {
     title: "Configurações",
     tabs: { general: "Geral", page: "Página", scene: "Cena" },
@@ -78,9 +71,6 @@ export const ptBR: TabText = {
     clock: "Relógio",
     googleLinks: "Links do Google",
     googleLinksHint: "Gmail, Imagens, apps e sua conta, como na nova guia do Chrome.",
-    bookmarksBar: "Barra de favoritos",
-    bookmarksBarHint:
-      "Seus favoritos no topo, como na nova guia do Chrome. Desative se o Chrome sempre mostrar a própria barra.",
     sky: "Céu",
     skyHint: "Ao vivo segue o relógio. As outras opções mantêm o céu de hoje naquele momento, com o tempo ao vivo.",
     skies: { live: "Ao vivo", day: "Dia", sunset: "Pôr do sol", night: "Noite" },

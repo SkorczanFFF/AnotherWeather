@@ -57,13 +57,6 @@ export const ja: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "ブックマーク",
-    more: "ブックマークをさらに表示",
-    untitled: "名前のないフォルダ",
-    back: (folder, parent) => `${folder}、「${parent}」に戻る`,
-    empty: "（空）",
-  },
   settings: {
     title: "設定",
     tabs: { general: "全般", page: "ページ", scene: "シーン" },
@@ -78,9 +71,6 @@ export const ja: TabText = {
     clock: "時計",
     googleLinks: "Google のリンク",
     googleLinksHint: "Chrome の新しいタブと同じように、Gmail、画像、アプリ、アカウントを表示します。",
-    bookmarksBar: "ブックマーク バー",
-    bookmarksBarHint:
-      "Chrome の新しいタブと同じように、上部にブックマークを表示します。Chrome で常にブックマーク バーが表示される場合はオフにしてください。",
     sky: "空",
     skyHint: "「ライブ」は時刻に合わせて変わります。それ以外は今日のその時刻の空のまま、天気はライブで表示します。",
     skies: { live: "ライブ", day: "昼", sunset: "夕暮れ", night: "夜" },

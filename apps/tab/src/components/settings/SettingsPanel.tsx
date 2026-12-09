@@ -165,12 +165,6 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
             checked={shown.googleLinks}
             onChange={(googleLinks) => save({ googleLinks })}
           />
-          <Toggle
-            label={t.bookmarksBar}
-            hint={t.bookmarksBarHint}
-            checked={shown.bookmarksBar}
-            onChange={(bookmarksBar) => save({ bookmarksBar })}
-          />
         </section>
 
         <section {...panel("scene")}>

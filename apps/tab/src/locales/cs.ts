@@ -57,13 +57,6 @@ export const cs: TabText = {
     keep: "Keep",
     gemini: "Gemini",
   },
-  bookmarks: {
-    label: "Záložky",
-    more: "Další záložky",
-    untitled: "Složka bez názvu",
-    back: (folder, parent) => `${folder}, zpět do: ${parent}`,
-    empty: "(prázdné)",
-  },
   settings: {
     title: "Nastavení",
     tabs: { general: "Obecné", page: "Stránka", scene: "Scéna" },
@@ -78,8 +71,6 @@ export const cs: TabText = {
     clock: "Hodiny",
     googleLinks: "Odkazy Google",
     googleLinksHint: "Gmail, Obrázky, aplikace a účet, jako na nové kartě Chromu.",
-    bookmarksBar: "Lišta záložek",
-    bookmarksBarHint: "Záložky nahoře, jako na nové kartě Chromu. Vypněte, pokud Chrome vždy zobrazuje vlastní lištu.",
     sky: "Obloha",
     skyHint: "Živě sleduje hodiny. Ostatní drží dnešní oblohu v dané chvíli, s aktuálním počasím.",
     skies: { live: "Živě", day: "Den", sunset: "Západ", night: "Noc" },
