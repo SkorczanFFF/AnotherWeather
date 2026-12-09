@@ -1,6 +1,7 @@
 import { PerformanceMonitor, Stats } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useState } from "react";
+import { setConsoleFunction } from "three";
 import { CameraRig } from "./core/CameraRig";
 import { TONE_EXPOSURE } from "./core/constants";
 import { FrameRateGate } from "./core/FrameRateGate";
@@ -27,6 +28,12 @@ import { StarField } from "./layers/StarField";
 import { SunGlow } from "./layers/SunGlow";
 import { Thunder } from "./layers/Thunder";
 import type { SceneParams } from "./params/sceneParams";
+
+// R3F 9 makes a THREE.Clock for each canvas, which three (r183+) reports as deprecated in every page's console and
+// an extension's list of errors; everything else three says still gets through.
+setConsoleFunction((type, message, ...params) => {
+  if (!message.startsWith("THREE.Clock:")) console[type](message, ...params);
+});
 
 /** How the scene is viewed (not the weather): tier, parallax, debug tools. */
 export interface WeatherSceneViewProps {

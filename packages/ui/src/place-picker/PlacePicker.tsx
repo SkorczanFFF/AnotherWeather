@@ -71,7 +71,8 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
     try {
       await choose(await locate(lang));
     } catch (err) {
-      console.warn("Location unavailable:", err);
+      // A refusal, no fix or a timeout is the user's or the device's answer, and the notice says it.
+      if (!(err instanceof GeolocationPositionError)) console.warn("Location unavailable:", err);
       if (!closed.current) setNotice(locateError(err, t));
     } finally {
       busy.current = false;
