@@ -16,8 +16,6 @@ export const fi: WebText = {
     network: "Verkkovirhe. Tarkista yhteys.",
   },
   navbar: {
-    useLocation: "Käytä sijaintiani",
-    locating: "Paikannetaan…",
     search: "Hae kaupunkia…",
     searchLabel: "Hae kaupunkia",
     searching: "Haetaan…",

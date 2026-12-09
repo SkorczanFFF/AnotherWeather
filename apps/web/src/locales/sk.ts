@@ -16,8 +16,6 @@ export const sk: WebText = {
     network: "Chyba siete. Skontrolujte pripojenie.",
   },
   navbar: {
-    useLocation: "Použiť moju polohu",
-    locating: "Zisťuje sa poloha…",
     search: "Hľadať mesto…",
     searchLabel: "Hľadať mesto",
     searching: "Hľadá sa…",

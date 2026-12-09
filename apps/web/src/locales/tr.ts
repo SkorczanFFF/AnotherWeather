@@ -15,8 +15,6 @@ export const tr: WebText = {
     network: "Ağ hatası. Bağlantınızı kontrol edin.",
   },
   navbar: {
-    useLocation: "Konumumu kullan",
-    locating: "Konum bulunuyor…",
     search: "Şehir arayın…",
     searchLabel: "Şehir arayın",
     searching: "Aranıyor…",

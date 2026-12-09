@@ -15,8 +15,6 @@ export const ko: WebText = {
     network: "네트워크 오류입니다. 연결을 확인하세요.",
   },
   navbar: {
-    useLocation: "내 위치 사용",
-    locating: "위치 확인 중…",
     search: "도시 검색…",
     searchLabel: "도시 검색",
     searching: "검색 중…",

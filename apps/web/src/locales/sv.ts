@@ -16,8 +16,6 @@ export const sv: WebText = {
     network: "Nätverksfel. Kontrollera anslutningen.",
   },
   navbar: {
-    useLocation: "Använd min plats",
-    locating: "Hämtar plats…",
     search: "Sök stad…",
     searchLabel: "Sök stad",
     searching: "Söker…",

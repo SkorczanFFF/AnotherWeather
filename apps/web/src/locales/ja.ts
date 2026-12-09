@@ -15,8 +15,6 @@ export const ja: WebText = {
     network: "ネットワーク エラーです。接続を確認してください。",
   },
   navbar: {
-    useLocation: "現在地を使用",
-    locating: "現在地を取得中…",
     search: "都市を検索…",
     searchLabel: "都市を検索",
     searching: "検索中…",

@@ -1,6 +1,7 @@
 import { useThumb } from "@yaw/ui/hooks/useThumb";
 import { LineIcon, PinIcon } from "@yaw/ui/icons";
 import { Spinner } from "@yaw/ui/loader";
+import { useUiText } from "@yaw/ui/text";
 import { tempSymbol } from "@yaw/weather/format";
 import { LANG_NAMES, LANGS, type Lang } from "@yaw/weather/lang";
 import type { Units } from "@yaw/weather/types";
@@ -42,6 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const text = useText();
   const t = text.navbar;
+  const ui = useUiText();
   const [city, setCity] = useState<string>("");
   const [locating, setLocating] = useState(false);
   const unitToggle = useRef<HTMLDivElement>(null);
@@ -106,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={handleLocation}
           disabled={locBusy}
           aria-busy={locBusy}
-          aria-label={locBusy ? t.locating : t.useLocation}
+          aria-label={locBusy ? ui.place.locating : ui.place.useLocation}
         >
           {locBusy ? <Spinner /> : <PinIcon strokeWidth={1.8} />}
         </button>
@@ -157,13 +159,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </label>
         <div ref={unitToggle} className="unit-toggle" role="group" aria-label={t.units} aria-busy={pending === "units"}>
           {UNIT_OPTIONS.map((u) => (
-            <button
-              key={u}
-              type="button"
-              className={units === u ? "on" : ""}
-              aria-pressed={units === u}
-              onClick={() => setUnits(u)}
-            >
+            <button key={u} type="button" aria-pressed={units === u} onClick={() => setUnits(u)}>
               {tempSymbol(u)}
             </button>
           ))}

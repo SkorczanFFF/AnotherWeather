@@ -16,8 +16,6 @@ export const uk: WebText = {
     network: "Помилка мережі. Перевірте з’єднання з інтернетом.",
   },
   navbar: {
-    useLocation: "Використати моє місцезнаходження",
-    locating: "Визначення місцезнаходження…",
     search: "Знайти місто…",
     searchLabel: "Знайти місто",
     searching: "Пошук…",

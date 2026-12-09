@@ -14,8 +14,6 @@ export const en = {
     network: "Network error. Please check your connection.",
   },
   navbar: {
-    useLocation: "Use my location",
-    locating: "Locating…",
     search: "Search city…",
     searchLabel: "Search city",
     searching: "Searching…",

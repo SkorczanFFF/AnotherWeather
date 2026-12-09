@@ -15,7 +15,7 @@ const MIN_LOADING_MS = 500;
 const CACHE_KEY = "weather";
 
 /** What went wrong, as the page says it (`errors` in its texts). */
-export type WeatherProblem = keyof WebText["errors"];
+type WeatherProblem = keyof WebText["errors"];
 
 const problem = (err: unknown): WeatherProblem => {
   const code = err instanceof WeatherError ? err.code : null;

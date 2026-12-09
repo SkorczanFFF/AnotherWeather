@@ -94,7 +94,7 @@
   }
 
   .temp {
-    font-size: var(--hero-temp-size);
+    font-size: clamp(88px, 14vw, 168px);
     font-weight: 300;
     line-height: 0.88;
     letter-spacing: -0.05em;

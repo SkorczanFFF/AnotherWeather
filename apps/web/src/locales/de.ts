@@ -16,8 +16,6 @@ export const de: WebText = {
     network: "Netzwerkfehler. Prüfen Sie Ihre Verbindung.",
   },
   navbar: {
-    useLocation: "Meinen Standort verwenden",
-    locating: "Standort wird ermittelt…",
     search: "Stadt suchen…",
     searchLabel: "Stadt suchen",
     searching: "Suche läuft…",

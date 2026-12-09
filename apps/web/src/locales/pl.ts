@@ -16,8 +16,6 @@ export const pl: WebText = {
     network: "Błąd sieci. Sprawdź połączenie.",
   },
   navbar: {
-    useLocation: "Użyj mojej lokalizacji",
-    locating: "Ustalanie lokalizacji…",
     search: "Szukaj miasta…",
     searchLabel: "Szukaj miasta",
     searching: "Wyszukiwanie…",

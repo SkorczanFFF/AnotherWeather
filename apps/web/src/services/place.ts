@@ -19,8 +19,14 @@ export interface WeatherQuery {
 const places = new Map<string, Place>();
 const names = new Map<string, string>();
 
-const placeKey = ({ q, lat, lon }: WeatherQuery): string =>
-  q && (lat == null || lon == null) ? `q:${q.trim().toLowerCase()}` : `${lat},${lon}`;
+/** The name searched for, unless the query has a point too. */
+const searchedName = ({ q, lat, lon }: WeatherQuery): string | undefined =>
+  lat == null || lon == null ? q : undefined;
+
+const placeKey = (query: WeatherQuery): string => {
+  const name = searchedName(query);
+  return name ? `q:${name.trim().toLowerCase()}` : `${query.lat},${query.lon}`;
+};
 
 export async function resolvePlace(query: WeatherQuery, lang: Lang): Promise<Place> {
   const key = placeKey(query);
@@ -37,10 +43,11 @@ export async function resolvePlace(query: WeatherQuery, lang: Lang): Promise<Pla
   }
 
   let place: Place;
-  if (query.q && (query.lat == null || query.lon == null)) {
-    const [found] = await searchCities(query.q, lang);
+  const searched = searchedName(query);
+  if (searched) {
+    const [found] = await searchCities(searched, lang);
     if (!found) {
-      throw new WeatherError(`Could not find coordinates for city: ${query.q}`, "GEOCODE_FAILED");
+      throw new WeatherError(`Could not find coordinates for city: ${searched}`, "GEOCODE_FAILED");
     }
     place = { name: found.name, lat: found.lat, lon: found.lon, countryCode: found.countryCode, id: found.id };
   } else if (query.lat != null && query.lon != null) {
@@ -49,9 +56,7 @@ export async function resolvePlace(query: WeatherQuery, lang: Lang): Promise<Pla
     try {
       const reverse = await reverseGeocode(query.lat, query.lon, lang);
       if (reverse) place = { ...place, name: reverse.name, countryCode: reverse.countryCode };
-    } catch {
-      // Optional: the timezone's city stands in.
-    }
+    } catch {}
   } else {
     throw new WeatherError("Latitude and longitude are required", "GEOCODE_FAILED");
   }

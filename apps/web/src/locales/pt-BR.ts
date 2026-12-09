@@ -16,8 +16,6 @@ export const ptBR: WebText = {
     network: "Erro de rede. Verifique sua conexão.",
   },
   navbar: {
-    useLocation: "Usar minha localização",
-    locating: "Localizando…",
     search: "Pesquisar cidade…",
     searchLabel: "Pesquisar cidade",
     searching: "Pesquisando…",

@@ -16,8 +16,6 @@ export const fr: WebText = {
     network: "Erreur réseau. Vérifiez votre connexion.",
   },
   navbar: {
-    useLocation: "Utiliser ma position",
-    locating: "Localisation…",
     search: "Rechercher une ville…",
     searchLabel: "Rechercher une ville",
     searching: "Recherche…",

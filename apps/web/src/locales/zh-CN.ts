@@ -15,8 +15,6 @@ export const zhCN: WebText = {
     network: "网络错误。请检查您的网络连接。",
   },
   navbar: {
-    useLocation: "使用我的位置",
-    locating: "正在定位…",
     search: "搜索城市…",
     searchLabel: "搜索城市",
     searching: "正在搜索…",

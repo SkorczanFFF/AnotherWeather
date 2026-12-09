@@ -16,8 +16,6 @@ export const esMX: WebText = {
     network: "Error de red. Verifica tu conexión.",
   },
   navbar: {
-    useLocation: "Usar mi ubicación",
-    locating: "Localizando…",
     search: "Buscar ciudad…",
     searchLabel: "Buscar ciudad",
     searching: "Buscando…",

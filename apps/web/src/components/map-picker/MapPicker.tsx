@@ -13,11 +13,7 @@ import { useText } from "../../text";
 import { useDrawerResize, useSlowTileLoading } from "./hooks";
 import "./MapPicker.scss";
 
-const DRAWER_WIDTH_MIN = 385;
-const DRAWER_WIDTH_MAX = 800;
-
 const PIN_SIZE = 36;
-const TILES_LOADER_DELAY_MS = 250;
 /** Outline and dot of the map pin (its fill is the accent). */
 const PIN_INK = "oklch(0.34 0.06 240)";
 
@@ -66,8 +62,8 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
   const text = useText();
   const t = text.map;
   const [picked, setPicked] = useState<{ lat: number; lon: number } | null>(null);
-  const { width: drawerWidth, onResizeMouseDown } = useDrawerResize(DRAWER_WIDTH_MIN, DRAWER_WIDTH_MAX);
-  const { loading: tilesLoading, tileEvents } = useSlowTileLoading(open, TILES_LOADER_DELAY_MS);
+  const { width: drawerWidth, onResizeMouseDown } = useDrawerResize();
+  const { loading: tilesLoading, tileEvents } = useSlowTileLoading(open);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
   useDialogFocus(open, drawerRef, onClose, closeButtonRef);

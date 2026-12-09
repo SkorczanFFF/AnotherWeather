@@ -8,7 +8,7 @@ import { useMinute } from "@yaw/ui/hooks/useMinute";
 import { useReducedMotion } from "@yaw/ui/hooks/useReducedMotion";
 import { RefreshIcon } from "@yaw/ui/icons";
 import { LoaderPanel, LoaderPill } from "@yaw/ui/loader";
-import { LangProvider } from "@yaw/ui/text";
+import { LangProvider, useLang } from "@yaw/ui/text";
 import { Ticker } from "@yaw/ui/ticker";
 import {
   formatCoords,
@@ -62,8 +62,9 @@ const initialLang = (): Lang => {
 };
 
 /** On its own minute, so a forecast left from yesterday gets its date after midnight without redrawing the page. */
-const FetchTime = ({ at, lang }: { at: number; lang: Lang }): React.ReactElement => {
+const FetchTime = ({ at }: { at: number }): React.ReactElement => {
   const now = useMinute();
+  const lang = useLang();
   return (
     <Ticker text={WEB_TEXT[lang].footer.updated(formatFetchTime(new Date(at), now, localeTimeFormat(lang), lang))} />
   );
@@ -71,7 +72,6 @@ const FetchTime = ({ at, lang }: { at: number; lang: Lang }): React.ReactElement
 
 const App = (): React.ReactElement => {
   useGlassSpotlight();
-  // Where the stored forecast is from, else Katowice in metric.
   const [opened] = useState(lastView);
   const [query, setQuery] = useState<WeatherQuery>(opened?.query ?? { q: DEFAULT_LOCATION.name });
   const [units, setUnits] = useState<Units>(opened?.units ?? "metric");
@@ -112,7 +112,6 @@ const App = (): React.ReactElement => {
     setLoadSource("language");
     setLang(next);
   };
-  // First load has nothing to show yet; later loads keep the data on screen.
   const initialLoading = loading && !weather;
   const refreshing = loading && !!weather;
   const label = loadingLabel(loadSource, query, units, t.loading);
@@ -152,7 +151,7 @@ const App = (): React.ReactElement => {
                         <div className="status" onClick={debug.onTap}>
                           <span className="dot" aria-hidden="true" />
                           <span>
-                            <FetchTime at={fetchedAt} lang={lang} />
+                            <FetchTime at={fetchedAt} />
                           </span>
                         </div>
                         <button

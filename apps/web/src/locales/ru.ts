@@ -16,8 +16,6 @@ export const ru: WebText = {
     network: "Ошибка сети. Проверьте подключение к интернету.",
   },
   navbar: {
-    useLocation: "Использовать моё местоположение",
-    locating: "Определение местоположения…",
     search: "Найти город…",
     searchLabel: "Найти город",
     searching: "Поиск…",

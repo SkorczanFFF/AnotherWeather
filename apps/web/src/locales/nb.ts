@@ -16,8 +16,6 @@ export const nb: WebText = {
     network: "Nettverksfeil. Sjekk tilkoblingen.",
   },
   navbar: {
-    useLocation: "Bruk posisjonen min",
-    locating: "Henter posisjon…",
     search: "Søk etter by…",
     searchLabel: "Søk etter by",
     searching: "Søker…",

@@ -15,8 +15,6 @@ export const hu: WebText = {
     network: "Hálózati hiba. Ellenőrizze az internetkapcsolatot.",
   },
   navbar: {
-    useLocation: "Saját hely használata",
-    locating: "Hely meghatározása…",
     search: "Város keresése…",
     searchLabel: "Város keresése",
     searching: "Keresés…",
