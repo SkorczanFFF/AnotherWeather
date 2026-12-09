@@ -40,12 +40,19 @@ float heightFraction(vec3 p) {
   return (length(p + vec3(0.0, EARTH_R, 0.0)) - EARTH_R - uBase) / uThickness;
 }
 
-// Vertical density profile per cloud type: flat stratus, bottom-heavy
-// cumulus (rounded tops once coverage erodes it), tall cumulonimbus.
+// How far the deck's cells tower (0 fair-weather cumulus and flatter … 1 cumulonimbus).
+float towering() {
+  return smoothstep(0.35, 0.9, uType);
+}
+
+// Vertical density profile per cloud type; towers keep their density up to the dome (density()). A convective
+// base is flat however deep the cloud: its ramp is metres, not a share of the shell.
+const float CONVECTIVE_BASE_M = 100.0;
 float heightGradient(float hf) {
+  float ramp = CONVECTIVE_BASE_M / uThickness;
   float stratus = smoothstep(0.0, 0.2, hf) * (1.0 - smoothstep(0.5, 0.9, hf));
-  float cumulus = smoothstep(0.0, 0.08, hf) * (1.0 - smoothstep(0.25, 0.95, hf));
-  float cb = smoothstep(0.0, 0.05, hf) * (1.0 - smoothstep(0.8, 1.0, hf));
+  float cumulus = smoothstep(0.0, min(0.08, ramp), hf) * (1.0 - smoothstep(mix(0.25, 0.75, towering()), 0.95, hf));
+  float cb = smoothstep(0.0, min(0.05, ramp), hf) * (1.0 - smoothstep(0.8, 1.0, hf));
   return uType < 0.5
     ? mix(stratus, cumulus, uType * 2.0)
     : mix(cumulus, cb, uType * 2.0 - 1.0);
@@ -61,6 +68,8 @@ const float COVER_EDGE = 0.18;   // half-width of a cell edge, in rank
 // for the fine component to still raise cloud: it shapes the rims of cells
 // but spawns no isolated islands (they read as smooth floating balls).
 const float ISLAND_REACH = 0.12;
+// The share of a convective deck's cover left at the top of its shell is 1 − this.
+const float TOWER_NARROW = 0.85;
 // The shell's cover fades in over 0..COVER_FADE_IN.
 const float COVER_FADE_IN = ${glslFloat(COVER_FADE_IN)};
 
@@ -79,14 +88,16 @@ float closeGaps(float cov, float c) {
 
 // Rank (0..1) of the slowly scrolling weather noise — the top uCoverage share
 // is cloud — and (y) the rank of its large-scale part alone.
-vec2 coverRank(vec2 xz, float hf) {
+vec2 coverRank(vec2 xz, float hf, float km) {
   vec2 q = xz * WEATHER_SCALE;
   // Perlin-Worley + Worley at two scales — irregular cells, not round blobs.
   // Drifting through the third axis with height makes rims lean and bulge
   // instead of extruding into vertical curtains; every slice has the same stats.
+  // The cells drift by the shell's share, so a tower stays on its base; the rims
+  // by the kilometre (km above the base), so a tall one bulges all the way up.
   float large = noise3(vec3(q * ${glslFloat(COVER_OCTAVES[0])}, 0.31 + uEvolve * 0.05 + hf * 0.06)).r * 0.55
               + noise3(vec3(q * ${glslFloat(COVER_OCTAVES[1])} + 0.29, 0.52 + hf * 0.12)).g * 0.25;
-  float n = large + noise3(vec3(q * ${glslFloat(COVER_OCTAVES[2])} + 0.17, 0.73 + hf * 0.3)).g * 0.2;
+  float n = large + noise3(vec3(q * ${glslFloat(COVER_OCTAVES[2])} + 0.17, 0.73 + km * 0.3)).g * 0.2;
   return vec2(noiseRank(n, COVER_NOISE), noiseRank(large / 0.8, COVER_NOISE_LOW));
 }
 
@@ -101,12 +112,12 @@ float density(vec3 p, float hf, bool detail, out float column) {
   vec2 xz = pn - uWind;
   float y = p.y / uFeatureScale;
   float c = uCoverage;
-  vec2 ranks = coverRank(xz, hf);
+  vec2 ranks = coverRank(xz, hf, hf * uThickness * 0.001);
   float rank = ranks.x;
-  float cov = coverMask(ranks, c) * smoothstep(0.0, COVER_FADE_IN, c);
-  // Convective towers narrow with height (stacked, rounded tops), so even a
-  // tall cumulonimbus isn't its cell's footprint extruded into a column.
-  cov *= 1.0 - 0.45 * smoothstep(0.35, 0.9, uType) * smoothstep(0.15, 1.0, hf);
+  // Convective cells narrow with height round their strongest part: the cover threshold rises, so a tower is a
+  // dome of shrinking contours and only the strongest cells reach the top, not a footprint extruded into a wall.
+  float towerCover = c * (1.0 - TOWER_NARROW * towering() * pow(hf, 1.5));
+  float cov = coverMask(ranks, towerCover) * smoothstep(0.0, COVER_FADE_IN, c);
   // Cumulonimbus anvil: near the top each cell spreads into a wider halo of
   // its own — not into the clear air between cells.
   if (uType > 0.9) {
@@ -133,10 +144,10 @@ float density(vec3 p, float hf, bool detail, out float column) {
     vec3 duvw = vec3(dxz.x, y, dxz.y) * DETAIL_SCALE + vec3(uEvolve * 2.0);
     vec4 d = noise3(duvw);
     float hfFbm = dot(d.gba, FBM_WEIGHTS);
-    // Wispy bottoms, billowy tops; above the freezing level the cloud is
-    // glaciated — softer, fibrous edges (anvils, ice tops).
+    // Wispy bottoms, billowy tops; the cloud glaciates only well above the freezing level
+    // (water stays supercooled to about −10 … −20 °C): softer, fibrous edges (anvils, ice tops).
     float altitude = hf * uThickness + uBase;
-    float ice = smoothstep(uFreezeAlt, uFreezeAlt + 1500.0, altitude);
+    float ice = smoothstep(uFreezeAlt + 1500.0, uFreezeAlt + 3000.0, altitude);
     float modifier = mix(hfFbm, 1.0 - hfFbm, clamp(hf * 6.0, 0.0, 1.0) * (1.0 - ice * 0.7));
     base = remap(base, modifier * (0.5 + 0.2 * ice), 1.0, 0.0, 1.0);
   }

@@ -192,7 +192,7 @@ const MID_DECK_ABOVE_M = 450;
 /** Pressure levels below this count as the low band, m above ground. */
 const LOW_BAND_M = 2500;
 /** Standard-atmosphere temperature lapse rate. */
-const LAPSE_K_PER_M = 0.0065;
+export const LAPSE_K_PER_M = 0.0065;
 /** Pressure levels from here up count as the cirrus band, m above ground. */
 const HIGH_BAND_M = 6500;
 /** Convection without showers or a storm: cumulus, never a cumulonimbus. */

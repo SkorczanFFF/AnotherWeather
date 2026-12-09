@@ -170,8 +170,12 @@ export function applyOverrides(base: SceneParams, o: SceneOverrides): SceneParam
   // Every precipitation pin counts: each can change the rate, and with it τ.
   const skyTouched = layersTouched || precipPinned || isSet(o.visibility) || isSet(o.rime);
   const windTouched = isSet(o.windSpeed) || isSet(o.windFrom);
-  const atmosphere =
-    base.atmosphere && windTouched ? { ...base.atmosphere, windLow: undefined, windHigh: undefined } : base.atmosphere;
+  const atmosphere = base.atmosphere && {
+    ...base.atmosphere,
+    ...(windTouched && { windLow: undefined, windHigh: undefined }),
+    // A pinned temperature sets the freezing level (cloudPhysics' lapse rate), not the real sky's.
+    ...(isSet(o.temperature) && { freezingLevelM: undefined }),
+  };
   const scene: Omit<SceneParams, "cloudPhysics"> = {
     time: resolveTime(o, base.timezone),
     lat: base.lat,
