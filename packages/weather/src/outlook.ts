@@ -14,7 +14,7 @@ export type Outlook =
   | { change: "none"; kind: WetKind | null; hours: number };
 
 /** Hours ahead the outlook looks at. */
-export const OUTLOOK_HOURS = 12;
+const OUTLOOK_HOURS = 12;
 /** A coming hour counts as wet from this chance of precipitation, %; hours without a chance count as wet. */
 const LIKELY = 50;
 

@@ -43,7 +43,7 @@ export function SkyGrade() {
     const blueHour = 1 - MathUtils.smoothstep(s.sunAltDeg, -6, -0.5);
     u.uNight.value = Math.max(s.night, 0.75 * blueHour);
     // At dusk the Preetham glow left under the veil needs the sun under the deck too (as the horizon).
-    u.uOvercast.value = s.overcast * (0.9 + 0.1 * s.lowSun * (1 - s.night) * (1 - s.underLit));
+    u.uOvercast.value = s.overcast * (0.9 + 0.1 * s.hiddenDusk);
     u.uHaze.value = s.haze;
     u.uFlash.value = s.flash;
     (u.uOvercastColor.value as Color).copy(s.overcastColor);

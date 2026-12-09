@@ -18,7 +18,7 @@ export const HAZE_OVERCAST_DIM = new Color("#4b4f58");
 export const RIME_FOG = new Color("#e2e8ef");
 export const HEAT_HAZE = new Color("#dccdb0");
 
-// Sun disc and glow → signals.sunColor, over the real altitude 0…20°.
+// Sun disc and glow → signals.sunColorDisplay, over the real altitude 0…20°.
 export const SUN_LOW = new Color("#ff8f4d");
 export const SUN_HIGH = new Color("#fff3df");
 

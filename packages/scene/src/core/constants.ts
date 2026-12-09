@@ -23,6 +23,9 @@ export const TONE_EXPOSURE = 0.5;
 /** Frame delta cap, s — a tab switch or hitch must not jump the simulation. */
 export const MAX_DT = 0.1;
 
+/** How weather changes ease, 1/s (MathUtils.damp): ~95 % of the way in a second — the cloud shell and the dusk light alike, so a refetch snaps neither. */
+export const WEATHER_EASE = 3;
+
 /** The sun glow and moon billboards sit this far out along their display direction (inside the sky box). */
 export const CELESTIAL_DISTANCE = 1400;
 

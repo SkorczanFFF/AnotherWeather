@@ -13,7 +13,7 @@ import { CLOUD_COMPOSITE_FRAG } from "../../shaders/clouds/composite.glsl";
 import { CLOUD_MARCH_FRAG } from "../../shaders/clouds/march.glsl";
 import { CLOUD_RAYS_FRAG } from "../../shaders/clouds/rays.glsl";
 import { CLOUD_RESOLVE_FRAG } from "../../shaders/clouds/resolve.glsl";
-import { fullscreenVert } from "../../shaders/fullscreen.glsl";
+import { FULLSCREEN_VERT } from "../../shaders/fullscreen.glsl";
 import type { CloudLight } from "./cloudLighting";
 import { type FullscreenPass, fullscreenPass } from "./fullscreenPass";
 import type { ShellTargets } from "./shellTargets";
@@ -84,14 +84,14 @@ export function createMarchPass(light: CloudLight): FullscreenPass {
         uAmbientTop: { value: light.ambientTop },
         uAmbientBottom: { value: light.ambientBottom },
         uHazeColor: { value: light.hazeColor },
-        uHazeDist: { value: light.hazeDist },
+        uHazeDist: { value: 1 },
         uMaxDist: { value: 0 },
         uSteps: { value: 0 },
         uLightSteps: { value: 0 },
         uFlash: { value: 0 },
         uFlashPos: { value: new Vector3() },
       },
-      vertexShader: fullscreenVert(),
+      vertexShader: FULLSCREEN_VERT,
       fragmentShader: CLOUD_MARCH_FRAG,
       depthTest: false,
       depthWrite: false,
@@ -129,7 +129,7 @@ export function createResolvePass(): FullscreenPass {
         uCamWorld: { value: new Matrix4() },
         uPrevViewProj: { value: new Matrix4() },
       },
-      vertexShader: fullscreenVert(),
+      vertexShader: FULLSCREEN_VERT,
       fragmentShader: CLOUD_RESOLVE_FRAG,
       depthTest: false,
       depthWrite: false,
@@ -148,7 +148,7 @@ export function createRaysPass(): FullscreenPass {
         uSamples: { value: 0 },
         uCloudy: { value: true },
       },
-      vertexShader: fullscreenVert(),
+      vertexShader: FULLSCREEN_VERT,
       fragmentShader: CLOUD_RAYS_FRAG,
       depthTest: false,
       depthWrite: false,
@@ -166,7 +166,7 @@ export function createCompositeMaterial(): ShaderMaterial {
       uRayShadow: { value: 0 },
       uRayTexel: { value: new Vector2() },
     },
-    vertexShader: fullscreenVert(1),
+    vertexShader: FULLSCREEN_VERT,
     fragmentShader: CLOUD_COMPOSITE_FRAG,
     transparent: true,
     // The shader writes premultiplied colour: cloud × alpha + additive rays.

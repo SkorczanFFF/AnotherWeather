@@ -2,6 +2,8 @@
 // at a point. Interpolated into CLOUD_MARCH_FRAG after its uniforms and the
 // shared chunks (remap, noiseRank, FBM_WEIGHTS).
 
+import { glslFloat } from "../chunks.glsl";
+
 /** Noise tiles, m of noise space (the 3D noise repeats every tile) — cloudDrift.ts wraps the drift by them. */
 export const SHAPE_TILE_M = 3200;
 export const DETAIL_TILE_M = 520;
@@ -12,9 +14,9 @@ export const COVER_OCTAVES = [1, 0.43, 2.3] as const;
 export const COVER_FADE_IN = 0.05;
 
 export const CLOUD_DENSITY = /* glsl */ `
-const float SHAPE_SCALE = 1.0 / ${SHAPE_TILE_M}.0;
-const float DETAIL_SCALE = 1.0 / ${DETAIL_TILE_M}.0;
-const float WEATHER_SCALE = 1.0 / ${COVER_TILE_M}.0;
+const float SHAPE_SCALE = 1.0 / ${glslFloat(SHAPE_TILE_M)};
+const float DETAIL_SCALE = 1.0 / ${glslFloat(DETAIL_TILE_M)};
+const float WEATHER_SCALE = 1.0 / ${glslFloat(COVER_TILE_M)};
 
 // Every noise lookup is explicit-LOD (no mips, same values): implicit
 // derivatives are undefined in the march's data-dependent loops and break
@@ -60,7 +62,7 @@ const float COVER_EDGE = 0.18;   // half-width of a cell edge, in rank
 // but spawns no isolated islands (they read as smooth floating balls).
 const float ISLAND_REACH = 0.12;
 // The shell's cover fades in over 0..COVER_FADE_IN.
-const float COVER_FADE_IN = ${COVER_FADE_IN};
+const float COVER_FADE_IN = ${glslFloat(COVER_FADE_IN)};
 
 // A cell's share of cover c from its ranks. Deliberately wide edge: the cover
 // falling off at a cell's rim rounds its top; a sharp mask extrudes into
@@ -82,9 +84,9 @@ vec2 coverRank(vec2 xz, float hf) {
   // Perlin-Worley + Worley at two scales — irregular cells, not round blobs.
   // Drifting through the third axis with height makes rims lean and bulge
   // instead of extruding into vertical curtains; every slice has the same stats.
-  float large = noise3(vec3(q * ${COVER_OCTAVES[0]}.0, 0.31 + uEvolve * 0.05 + hf * 0.06)).r * 0.55
-              + noise3(vec3(q * ${COVER_OCTAVES[1]} + 0.29, 0.52 + hf * 0.12)).g * 0.25;
-  float n = large + noise3(vec3(q * ${COVER_OCTAVES[2]} + 0.17, 0.73 + hf * 0.3)).g * 0.2;
+  float large = noise3(vec3(q * ${glslFloat(COVER_OCTAVES[0])}, 0.31 + uEvolve * 0.05 + hf * 0.06)).r * 0.55
+              + noise3(vec3(q * ${glslFloat(COVER_OCTAVES[1])} + 0.29, 0.52 + hf * 0.12)).g * 0.25;
+  float n = large + noise3(vec3(q * ${glslFloat(COVER_OCTAVES[2])} + 0.17, 0.73 + hf * 0.3)).g * 0.2;
   return vec2(noiseRank(n, COVER_NOISE), noiseRank(large / 0.8, COVER_NOISE_LOW));
 }
 

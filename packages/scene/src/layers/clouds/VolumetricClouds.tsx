@@ -1,7 +1,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type Data3DTexture, MathUtils, Matrix4, type Mesh, Vector2, Vector3, type Vector4 } from "three";
-import { MAX_DT, RENDER_ORDER } from "../../core/constants";
+import { MAX_DT, RENDER_ORDER, WEATHER_EASE } from "../../core/constants";
 import type { VolumetricBudget } from "../../core/quality";
 import { NO_CLOUD_COVER, useSceneSignals } from "../../core/sceneSignals";
 import { CAMERA_ALTITUDE_M, CLOUD_TIMELAPSE, METRES_PER_UNIT } from "../../core/worldFrame";
@@ -23,8 +23,6 @@ import {
 import { drawRays } from "./godRays";
 import { SHELL_KEYS, type ShellTargets, shellTargets, withDerived } from "./shellTargets";
 
-/** Shell fields eased between weathers (1/s): ~95 % of the way in a second. */
-const SHELL_EASE = 3;
 /** Shell cover under which the march is skipped: well inside its fade-in (COVER_FADE_IN), a cell draws next to nothing. */
 const COVER_SKIP = 0.3 * COVER_FADE_IN;
 
@@ -138,7 +136,7 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
     st.shell ??= { ...targetsWanted };
     const sh = st.shell;
     const dt = Math.min(delta, MAX_DT);
-    for (const key of SHELL_KEYS) sh[key] = MathUtils.damp(sh[key], targetsWanted[key], SHELL_EASE, dt);
+    for (const key of SHELL_KEYS) sh[key] = MathUtils.damp(sh[key], targetsWanted[key], WEATHER_EASE, dt);
     withDerived(sh);
     const drift = (CLOUD_TIMELAPSE * dt) / sh.featureScale;
     st.windNoise.x += s.windVelocityLow.x * drift;
@@ -189,7 +187,7 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
 
     // Writes the lighting uniforms in place (they are `light`'s objects).
     cloudLighting(s, sh, light);
-    u.uHazeDist.value = light.hazeDist;
+    u.uHazeDist.value = sh.hazeDist;
 
     u.uFlash.value = s.flash;
     (u.uFlashPos.value as Vector3).copy(s.flashPosition).multiplyScalar(METRES_PER_UNIT).add(EYE_OFFSET);

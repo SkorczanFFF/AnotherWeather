@@ -18,8 +18,6 @@ export interface CloudLight {
   ambientTop: Color;
   ambientBottom: Color;
   hazeColor: Color;
-  /** e-folding distance of aerial perspective, m. */
-  hazeDist: number;
 }
 
 export function createCloudLight(): CloudLight {
@@ -30,7 +28,6 @@ export function createCloudLight(): CloudLight {
     ambientTop: new Color(),
     ambientBottom: new Color(),
     hazeColor: new Color(),
-    hazeDist: 30000,
   };
 }
 
@@ -47,7 +44,7 @@ const UP = new Vector3(0, 1, 0);
 
 export function cloudLighting(
   s: SceneSignals,
-  shell: Pick<ShellTargets, "coverage" | "opticalDepth" | "gloom" | "hazeDist">,
+  shell: Pick<ShellTargets, "coverage" | "opticalDepth" | "gloom">,
   out: CloudLight,
 ): CloudLight {
   // Key light: the sun keeps lighting cloud bases after it sets until Earth's
@@ -103,6 +100,5 @@ export function cloudLighting(
   ambientBottom.b += CLOUD_NIGHT_GLOW.b * s.night;
   // Sky radiance is tone-mapped at exposure 0.5 — the haze target is in the same units.
   out.hazeColor.copy(s.horizonColor).multiplyScalar(1.4);
-  out.hazeDist = shell.hazeDist;
   return out;
 }

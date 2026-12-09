@@ -14,10 +14,7 @@ export interface SceneSignals {
   /** Light directions for the cloud march: display azimuth, REAL altitude, unit vectors. */
   sunLightDir: Vector3;
   moonLightDir: Vector3;
-  /** Real altitudes, radians… */
-  sunAlt: number;
-  moonAlt: number;
-  /** …and degrees. */
+  /** Real altitudes, degrees. */
   sunAltDeg: number;
   moonAltDeg: number;
   /** suncalc: 0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter. */
@@ -42,6 +39,8 @@ export interface SceneSignals {
   underDeck: number;
   /** 0..1 the air's share: mist swallows the low sun's long path to the clouds. Eased (−1 before the first frame). */
   air: number;
+  /** 0..1 a low sun, before night, that can't get under the deck: the dusk glow beside an overcast is hidden too. */
+  hiddenDusk: number;
   /** Solar depression, degrees, from which Earth's shadow covers the main cloud deck (low decks go dark first). Eased (−1 before the first frame). */
   cloudShadowDeg: number;
   /** 0..1 the REAL sun's / moon's disc above the horizon — the disc, its glow and its flare fade on it. */
@@ -54,8 +53,7 @@ export interface SceneSignals {
   horizonColor: Color;
   /** The overcast's own grey, by day, dusk and night: the sky's veil. */
   overcastColor: Color;
-  sunColor: Color;
-  /** sunColor sRGB-encoded, for layers that draw in display space (glow, flare, god rays). */
+  /** The sun's colour sRGB-encoded, for layers that draw in display space (glow, flare, god rays). */
   sunColorDisplay: Color;
   moonIntensity: number;
   /** Sky / ground ambient colours (cloud ambient). */
@@ -87,8 +85,6 @@ export function createSceneSignals(): SceneSignals {
     moonDir: new Vector3(0, 0, -1),
     sunLightDir: new Vector3(0, 1, 0),
     moonLightDir: new Vector3(0, 1, 0),
-    sunAlt: 0,
-    moonAlt: 0,
     sunAltDeg: 0,
     moonAltDeg: 0,
     moonPhase: 0,
@@ -103,12 +99,12 @@ export function createSceneSignals(): SceneSignals {
     underLit: 1,
     underDeck: -1,
     air: -1,
+    hiddenDusk: 0,
     cloudShadowDeg: -1,
     cloudFill: 0,
     haze: 0,
     horizonColor: new Color(),
     overcastColor: new Color(),
-    sunColor: new Color(),
     sunColorDisplay: new Color(),
     moonIntensity: 0,
     hemiSky: new Color(),

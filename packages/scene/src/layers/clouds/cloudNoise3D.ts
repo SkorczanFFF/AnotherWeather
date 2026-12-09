@@ -7,7 +7,7 @@ import {
   type WebGLRenderer,
 } from "three";
 import { CLOUD_NOISE_FRAG } from "../../shaders/cloudNoise.glsl";
-import { fullscreenVert } from "../../shaders/fullscreen.glsl";
+import { FULLSCREEN_VERT } from "../../shaders/fullscreen.glsl";
 import { fullscreenPass } from "./fullscreenPass";
 
 // 3D noise: generated once per size on the GPU, slice by slice, then cached
@@ -45,7 +45,7 @@ async function generate(gl: WebGLRenderer, size: number): Promise<Data3DTexture>
   const pass = fullscreenPass(
     new ShaderMaterial({
       uniforms: { uSlice: { value: 0 } },
-      vertexShader: fullscreenVert(),
+      vertexShader: FULLSCREEN_VERT,
       fragmentShader: CLOUD_NOISE_FRAG,
       depthTest: false,
       depthWrite: false,

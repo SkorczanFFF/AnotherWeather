@@ -17,7 +17,7 @@
 
 import { CLOUD_LIGHTNING } from "../../core/palette";
 import { EARTH_RADIUS_M } from "../../core/worldFrame";
-import { CIRRUS_ALPHA, FBM_WEIGHTS, glslColor, IGN, NOISE_RANK, REMAP } from "../chunks.glsl";
+import { CIRRUS_ALPHA, FBM_WEIGHTS, glslColor, glslFloat, IGN, NOISE_RANK, REMAP } from "../chunks.glsl";
 import { BLOCK_OFFSET, VIEW_RAY } from "./common.glsl";
 import { CLOUD_DENSITY } from "./density.glsl";
 import { CLOUD_LAYERS, LAYER_MIN } from "./layers.glsl";
@@ -35,7 +35,7 @@ uniform mat4 uInvProj;
 uniform mat4 uCamWorld;
 uniform vec3 uCamPos;        // metres
 
-const float EARTH_R = ${EARTH_RADIUS_M}.0;   // m
+const float EARTH_R = ${glslFloat(EARTH_RADIUS_M)};   // m
 uniform float uBase;         // cloud base altitude, m
 uniform float uThickness;    // shell thickness, m
 uniform float uCoverage;     // 0..1
@@ -173,8 +173,8 @@ vec4 march(vec3 ro, vec3 rd, float jitter) {
   }
 
   // The 2D sheets lie behind the volume, nearest first.
-  if (uMid > ${LAYER_MIN} && T > 0.02) midLayer(ro, rd, cosTheta, scat, T);
-  if (uHigh > ${LAYER_MIN} && T > 0.02) cirrusLayer(ro, rd, cosTheta, scat, T);
+  if (uMid > ${glslFloat(LAYER_MIN)} && T > 0.02) midLayer(ro, rd, cosTheta, scat, T);
+  if (uHigh > ${glslFloat(LAYER_MIN)} && T > 0.02) cirrusLayer(ro, rd, cosTheta, scat, T);
 
   return vec4(scat, 1.0 - T);
 }

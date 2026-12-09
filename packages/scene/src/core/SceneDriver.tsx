@@ -48,10 +48,8 @@ export function SceneDriver({ params, frame }: SceneDriverProps) {
       const sun = SunCalc.getPosition(date, params.lat, params.lon);
       const moon = SunCalc.getMoonPosition(date, params.lat, params.lon);
       const illum = SunCalc.getMoonIllumination(date);
-      s.sunAlt = sun.altitude * MathUtils.DEG2RAD;
-      s.moonAlt = moon.altitude * MathUtils.DEG2RAD;
-      s.sunAltDeg = s.sunAlt * MathUtils.RAD2DEG;
-      s.moonAltDeg = s.moonAlt * MathUtils.RAD2DEG;
+      s.sunAltDeg = sun.altitude;
+      s.moonAltDeg = moon.altitude;
       sunAz.current = azimuthFromCompassDeg(sun.azimuth);
       moonAz.current = azimuthFromCompassDeg(moon.azimuth);
       s.moonPhase = illum.phase;
@@ -59,9 +57,9 @@ export function SceneDriver({ params, frame }: SceneDriverProps) {
     }
     displayDirections(
       frame,
-      s.sunAlt,
+      s.sunAltDeg * MathUtils.DEG2RAD,
       relativeAzimuth(sunAz.current, facing),
-      s.moonAlt,
+      s.moonAltDeg * MathUtils.DEG2RAD,
       relativeAzimuth(moonAz.current, facing),
       s,
     );

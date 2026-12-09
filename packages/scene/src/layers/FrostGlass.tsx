@@ -8,7 +8,7 @@ import { useSceneSignals } from "../core/sceneSignals";
 import { getFrostAmount } from "../params/frost";
 import type { SceneParams } from "../params/sceneParams";
 import { FROST_FRAG } from "../shaders/frost.glsl";
-import { fullscreenVert } from "../shaders/fullscreen.glsl";
+import { FULLSCREEN_VERT } from "../shaders/fullscreen.glsl";
 
 interface FrostGlassProps {
   params: SceneParams;
@@ -37,7 +37,7 @@ export function FrostGlass({ params }: FrostGlassProps) {
           uAspect: { value: 1 },
           uTint: { value: new Color() },
         },
-        vertexShader: fullscreenVert(),
+        vertexShader: FULLSCREEN_VERT,
         fragmentShader: FROST_FRAG,
         transparent: true,
         depthTest: false,

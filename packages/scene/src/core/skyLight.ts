@@ -1,6 +1,7 @@
 import { Color, MathUtils } from "three";
 import { skyClosure } from "../params/cloudPhysics";
 import type { SceneParams } from "../params/sceneParams";
+import { WEATHER_EASE } from "./constants";
 import {
   DAY_HAZE,
   GROUND_DAY,
@@ -24,7 +25,7 @@ import {
   TWILIGHT,
 } from "./palette";
 import type { SceneSignals } from "./sceneSignals";
-import { effectiveVisibilityM, heatShimmer } from "./worldFrame";
+import { EARTH_RADIUS_M, effectiveVisibilityM, heatShimmer } from "./worldFrame";
 
 // Light and colour of the sky from the REAL sun altitude and the weather:
 // day/night factors, how far the deck greys the sky, haze, the horizon colour
@@ -33,19 +34,16 @@ import { effectiveVisibilityM, heatShimmer } from "./worldFrame";
 const smoothstep = MathUtils.smoothstep;
 const scratch = new Color();
 const scratchDusk = new Color();
-/** The dusk factors ease like the cloud shell: a refetch at dusk mustn't snap the light. */
-const DUSK_EASE = 3;
 /** Eases from the first frame's value (signals start at −1). */
 const ease = (current: number, target: number, dt: number): number =>
-  current < 0 ? target : MathUtils.damp(current, target, DUSK_EASE, dt);
-const EARTH_RADIUS_M = 6_371_000;
+  current < 0 ? target : MathUtils.damp(current, target, WEATHER_EASE, dt);
 /** Refraction at the horizon (~0.6°) plus the deck's reach towards the sun in the frame, degrees. */
 const SHADOW_SLACK_DEG = 1;
 
 /**
- * Writes day, night, warmth, lowSun, underLit, underDeck, air, cloudShadowDeg, sunDisc, moonDisc, overcast, cloudFill, haze, horizonColor,
- * overcastColor, sunColor, moonIntensity, hemiSky and hemiGround. Needs this frame's
- * sunAlt, moonAlt and moonFraction.
+ * Writes day, night, warmth, lowSun, underLit, underDeck, air, hiddenDusk, cloudShadowDeg, sunDisc, moonDisc, overcast,
+ * cloudFill, haze, horizonColor, overcastColor, sunColorDisplay, moonIntensity, hemiSky and hemiGround. Needs this
+ * frame's sunAltDeg, moonAltDeg and moonFraction.
  */
 export function updateSkyLight(s: SceneSignals, params: SceneParams, dt: number): void {
   const a = s.sunAltDeg;
@@ -108,6 +106,7 @@ function hazeAndHorizon(s: SceneSignals, params: SceneParams, a: number, dt: num
   const clearAir = 1 - smoothstep(s.haze, 0.05, 0.3);
   s.underDeck = ease(s.underDeck, 1 - s.overcast * (1 - 0.3 * clearAir), dt);
   s.underLit = s.underDeck * s.air;
+  s.hiddenDusk = s.lowSun * (1 - s.night) * (1 - s.underLit);
 
   // Warm from a low sun down through twilight, dimming until night takes over —
   // not keyed to `warmth`, which is back to 0 by −8° while the horizon still glows.
@@ -120,26 +119,26 @@ function hazeAndHorizon(s: SceneSignals, params: SceneParams, a: number, dt: num
   if (heat > 0) horizon.lerp(HEAT_HAZE, heat * 0.5 * s.day);
   // Under an overcast at dusk the haze goes dark (keyed to lowSun, not warmth): warm where
   // the low sun lights the deck's base from below, grey where it can't get under (underLit).
-  const overcastTint = scratch
-    .copy(HAZE_OVERCAST_DAY)
-    .lerp(scratchDusk.copy(HAZE_OVERCAST_DIM).lerp(HAZE_OVERCAST_DUSK, s.underLit), s.lowSun)
-    .lerp(HAZE_OVERCAST_NIGHT, s.night);
+  const tint = overcastTint(scratch, s, HAZE_OVERCAST_DAY, HAZE_OVERCAST_DIM, HAZE_OVERCAST_DUSK, HAZE_OVERCAST_NIGHT);
   // At dusk the clear-sky glow left in the remaining 15 % needs the sun under the deck too.
-  horizon.lerp(overcastTint, s.overcast * (0.85 + 0.15 * s.lowSun * (1 - s.night) * (1 - s.underLit)));
+  horizon.lerp(tint, s.overcast * (0.85 + 0.15 * s.hiddenDusk));
   if (fog.rime) horizon.lerp(RIME_FOG, 0.6 * (1 - s.night * 0.85));
   // Under a storm the light at the horizon is dim too.
   if (params.thunder) horizon.multiplyScalar(0.72);
 }
 
+/** An overcast's tint by day, at dusk (warm where the low sun gets under the deck, `dim` where it can't) and at night. */
+function overcastTint(out: Color, s: SceneSignals, day: Color, dim: Color, dusk: Color, night: Color): Color {
+  return out.copy(day).lerp(scratchDusk.copy(dim).lerp(dusk, s.underLit), s.lowSun).lerp(night, s.night);
+}
+
 /** Light colours for the clouds, and the overcast's grey. */
 function lightColours(s: SceneSignals, a: number): void {
-  // Red at dusk only where the low sun gets under the deck (underLit), as the horizon.
-  s.overcastColor
-    .copy(SKY_OVERCAST_DAY)
-    .lerp(scratchDusk.copy(SKY_OVERCAST_DIM).lerp(SKY_OVERCAST_DUSK, s.underLit), s.lowSun)
-    .lerp(SKY_OVERCAST_NIGHT, s.night);
-  s.sunColor.copy(SUN_LOW).lerp(SUN_HIGH, smoothstep(a, 0, 20));
-  s.sunColorDisplay.copy(s.sunColor).convertLinearToSRGB();
+  overcastTint(s.overcastColor, s, SKY_OVERCAST_DAY, SKY_OVERCAST_DIM, SKY_OVERCAST_DUSK, SKY_OVERCAST_NIGHT);
+  s.sunColorDisplay
+    .copy(SUN_LOW)
+    .lerp(SUN_HIGH, smoothstep(a, 0, 20))
+    .convertLinearToSRGB();
   s.moonIntensity =
     s.night * smoothstep(s.moonAltDeg, -1, 5) * (0.25 + 0.75 * s.moonFraction) * 0.45 * (1 - 0.7 * s.overcast);
   // The twilight sky still lights clouds in Earth's shadow, fading out by −8°.
