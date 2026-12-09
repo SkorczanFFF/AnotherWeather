@@ -10,7 +10,8 @@ import type { Place } from "@yaw/weather/types";
 import type React from "react";
 import { type RefObject, useEffect, useId, useRef, useState } from "react";
 import { ACCENT_HUES, type Accent, placeName, type Settings, savePlace, saveSettings } from "../../hooks/useSettings";
-import { extensionVersion } from "../../platform/version";
+import { extension } from "../../platform/manifest";
+import { SOURCES } from "../../sources";
 import { useText } from "../../text";
 import "./SettingsPanel.scss";
 
@@ -28,25 +29,6 @@ const TABS = ["general", "page", "scene", "about"] as const;
 type Tab = (typeof TABS)[number];
 
 const SOURCE_CODE = "https://github.com/SkorczanFFF/YetAnotherWeatherApp";
-const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
-/** Where the page's data comes from, with each licence in full: the page's own credits are the short form. */
-const SOURCES = [
-  { label: "forecast", name: "Open-Meteo", href: "https://open-meteo.com/", licence: "CC BY 4.0", licenceHref: CC_BY },
-  {
-    label: "placeNames",
-    name: "© OpenStreetMap contributors",
-    href: "https://www.openstreetmap.org/copyright",
-    licence: "ODbL",
-    licenceHref: "https://opendatacommons.org/licenses/odbl/",
-  },
-  {
-    label: "citySearch",
-    name: "GeoNames",
-    href: "https://www.geonames.org/",
-    licence: "CC BY 4.0",
-    licenceHref: CC_BY,
-  },
-] as const;
 
 export function SettingsPanel({
   settings,
@@ -274,7 +256,11 @@ export function SettingsPanel({
               </span>
             </div>
           ))}
-          {extensionVersion && <p className="settings-version">Yet Another Weather Tab {extensionVersion}</p>}
+          {extension && (
+            <p className="settings-version">
+              {extension.name} {extension.version}
+            </p>
+          )}
         </section>
       </div>
 

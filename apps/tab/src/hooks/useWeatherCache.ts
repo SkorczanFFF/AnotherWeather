@@ -37,7 +37,7 @@ interface WeatherCacheState {
 }
 
 /**
- * The cached weather first, refetched once it is 15 minutes old, and only while the tab
+ * The cached weather first, refetched once it is `REFRESH_MS` old, and only while the tab
  * is visible; coming back to the tab or online again retries a stale or failed one.
  */
 export function useWeatherCache(place: Place | null, units: Units | null): WeatherCacheState {

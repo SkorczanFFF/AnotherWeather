@@ -1,8 +1,6 @@
 @use "@yaw/ui/styles/glass" as *;
 @use "../../styles/tokens" as *;
 
-// The top corners: plain text and icons, glass only while hovered, focused or open, so the search stays the one glass box on the page.
-// Google's links on the right, as on Chrome's new tab; this page's own settings on the left.
 // Out of the page (`main`) and over it, so a button a dialog grew out of can rise over that dialog, whose glass would blur it.
 .corner,
 .corner-settings {
@@ -21,7 +19,7 @@
 
 .corner {
   position: absolute;
-  top: 14px;
+  top: $corner-top;
   right: $page-pad;
   display: flex;
   align-items: center;
@@ -42,8 +40,8 @@
 .corner-button {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: $corner-size;
+  height: $corner-size;
   padding: 0;
 
   svg {
@@ -77,7 +75,7 @@
 // Chrome's gear, alone in the top-left corner, coloured as the links on the right.
 .corner-settings {
   position: absolute;
-  top: 14px;
+  top: $corner-top;
   left: $page-pad;
 }
 
@@ -103,13 +101,37 @@
     }
   }
 
+  // A tile: an inset edge on hover, not a border, so it keeps its size.
   a {
-    @include panel-item;
+    @include glass-reveal-lit;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
     padding: 14px 4px 12px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      box-shadow 0.2s,
+      $glass-glow-transition,
+      $press-transition;
+    @include press(0.97);
+
+    &:hover {
+      background: var(--fill-hover);
+      box-shadow: inset 0 0 0 1px var(--stroke);
+    }
+
+    &:focus-visible {
+      @include focus-ring(-2px);
+    }
   }
 
   img {

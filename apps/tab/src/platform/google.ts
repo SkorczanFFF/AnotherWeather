@@ -15,6 +15,8 @@ export const LENS_IMAGE_FIELD = "encoded_image";
 export const lensByUrl = (imageUrl: string): string =>
   `https://lens.google.com/uploadbyurl?url=${encodeURIComponent(imageUrl)}`;
 
+export const searchUrl = (text: string): string => `https://www.google.com/search?q=${encodeURIComponent(text)}`;
+
 /** Google Search's AI Mode; empty text opens it without a question. */
 export const aiModeUrl = (text: string): string =>
   `https://www.google.com/search?udm=50${text ? `&q=${encodeURIComponent(text)}` : ""}`;
@@ -22,7 +24,7 @@ export const aiModeUrl = (text: string): string =>
 /** Google's product icon (96 px), fetched only while the launcher is open. */
 const icon = (product: string) => `https://www.gstatic.com/images/branding/product/2x/${product}_48dp.png`;
 
-export interface GoogleApp {
+interface GoogleApp {
   /** Its name in the page's texts (`apps`). */
   id: keyof TabText["apps"];
   url: string;

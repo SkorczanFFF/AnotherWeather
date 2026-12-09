@@ -1,8 +1,6 @@
-// Before anything else loads: the sky the last tab drew (src/platform/lastSky.ts), so a new tab comes up in the colours
-// it is about to show (index.scss fades them in) and its glass in that light. The sky moves with the hours, so an old one
-// is left out. A file, not inline: the CSP.
+// Before anything else loads, what src/platform/lastSky.ts keeps: the accent, and the last tab's sky (left out once
+// hours old), its light and each region's ink, so a new tab comes up as it is about to look. A file, not inline: the CSP.
 try {
-  // The accent, its hue or none (src/platform/lastSky.ts), so the glass is tinted with it from the first paint.
   const accent = localStorage.getItem("accent");
   if (accent === "none") document.documentElement.dataset.accent = "none";
   else if (accent) document.documentElement.style.setProperty("--accent-h", accent);
@@ -15,7 +13,6 @@ try {
     const root = document.documentElement.style;
     root.setProperty("--last-sky", `linear-gradient(${sky.colors.join(", ")})`);
     if (typeof sky.light === "number") root.setProperty("--scene-light", String(sky.light));
-    // Each region's ink (light text or dark), for the page to start with (src/platform/lastSky.ts, startTone).
     for (const [region, tone] of Object.entries(sky.tones ?? {}))
       if (tone === "light" || tone === "dark") document.documentElement.setAttribute(`data-tone-${region}`, tone);
   }

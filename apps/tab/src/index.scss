@@ -11,7 +11,7 @@
 
 :root {
   // Dialogs open under the corner row, in line with the page's sides.
-  --dialog-top: 62px;
+  --dialog-top: #{$corner-top + $corner-size + 8px};
   --dialog-side: #{$page-pad};
   // Light, yet dark enough for the page's white text, which comes in before the scene.
   --start-light: oklch(0.66 0.02 250);
@@ -126,7 +126,7 @@ html::before {
   margin: 0;
   @include mono-label(10.5px, 0.02em, false);
 
-  @include below($strip-width + 2 * (48px + 224px)) {
+  @include below($strip-width + 2 * ($page-pad-max + 224px)) {
     position: static;
     justify-self: end;
     flex-direction: row;

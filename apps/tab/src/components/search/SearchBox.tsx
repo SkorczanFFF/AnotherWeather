@@ -42,7 +42,7 @@ export const SearchBox = (): React.ReactElement => {
       // "Process": the first key of an IME composition.
       if (event.key.length !== 1 && event.key !== "Process") return;
       const active = document.activeElement as HTMLElement | null;
-      // Fields keep their keys, and nothing reaches the page under an open dialog (settings).
+      // Fields keep their keys.
       if (active?.isContentEditable || active?.matches("input, textarea, select")) return;
       // Space presses a focused button or link (on keyup, so focus must stay on it).
       if (event.key === " " && active?.matches("button, a[href], [role=button], summary")) return;

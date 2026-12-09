@@ -44,13 +44,8 @@ const load = (): Promise<TierRecord | null> =>
     },
   );
 
-/**
- * The scene's auto tier, remembered per computer: every tab starts at the one measured last, the scene steps it down
- * when frames drop (`onDecline`), and once a day a tab tries the tier above (not while `fixed`): it holds after
- * TRY_S seconds shown at it, or is paused for a week. A try that ends unfinished (the tab closed) leaves the day's try
- * to the next tab. `fixed`: no try (a pinned quality, or a frame rate chosen: a try passed at 30 fps says nothing of auto's 60); null until the
- * settings are read. `tier` is null until the record is. `remembered` is the tier the next tab starts at.
- */
+/** The scene's auto tier, remembered per computer: down when frames drop (`onDecline`), a tier up tried once a day but
+ * not while `fixed` (a try at a chosen frame rate says nothing of auto's); null while unread. */
 export function useAdaptiveTier(fixed: boolean | null): {
   tier: QualityTier | null;
   onDecline: (tier: QualityTier) => void;

@@ -22,7 +22,7 @@ const Speech = scope.SpeechRecognition ?? scope.webkitSpeechRecognition;
 
 export const canListen = Speech !== undefined;
 
-export interface ListenHandlers {
+interface ListenHandlers {
   /** The words so far; `final` once the sentence is done. */
   onText: (text: string, final: boolean) => void;
   /** A SpeechRecognitionErrorEvent code ("not-allowed", "no-speech", …), never "aborted". */
@@ -30,14 +30,9 @@ export interface ListenHandlers {
   onEnd: () => void;
 }
 
-/** Listens for one sentence in the page's language; returns a function that stops it. */
+/** Listens for one sentence in the page's language (only where `canListen`); returns a function that stops it. */
 export function listen(lang: Lang, { onText, onError, onEnd }: ListenHandlers): () => void {
-  if (!Speech) {
-    onError("unsupported");
-    onEnd();
-    return () => {};
-  }
-  const recognizer = new Speech();
+  const recognizer = new (Speech as RecognizerClass)();
   recognizer.lang = intlLocale(lang);
   recognizer.interimResults = true;
   recognizer.onresult = (event) => {

@@ -20,6 +20,7 @@ import { ACCENT_HUES, FRAME_RATES, pageLang, savePlace, useSettings } from "./ho
 import { useSkyTime } from "./hooks/useSkyTime";
 import { useWeatherCache } from "./hooks/useWeatherCache";
 import { rememberAccent, rememberSky, startTone } from "./platform/lastSky";
+import { FORECAST_SOURCE, PLACE_NAMES_SOURCE } from "./sources";
 import { TAB_TEXT } from "./text";
 
 // The debug menu (F7) in its own chunk: it draws the wind with three.js, which the page loads only with the scene.
@@ -61,13 +62,13 @@ const App = (): React.ReactElement => {
     rememberAccent(accent === "none" ? "none" : ACCENT_HUES[accent]);
   }, [accent]);
   const placeName = usePlaceName(settings?.location ?? null, lang);
+  const place = settings?.location ?? DEFAULT_LOCATION;
   const { weather, weatherUnits, fetchedAt, ready, failed, refreshing, refresh } = useWeatherCache(
-    settings && (settings.location ?? DEFAULT_LOCATION),
+    settings && place,
     settings?.units ?? null,
   );
   // Another place's weather comes in as the page does on opening; a refresh or a new language doesn't.
   const forecastFor = weather ? `${weather.lat} ${weather.lon}` : undefined;
-  const place = settings?.location ?? DEFAULT_LOCATION;
   const pinnedQuality = settings && settings.quality !== "auto" ? settings.quality : undefined;
   const autoTier = useAdaptiveTier(settings && (pinnedQuality !== undefined || settings.frameRate !== "auto"));
   const heldTime = useSkyTime(settings?.sky ?? "live", place.lat, place.lon, weather?.timezone || browserTimezone());
@@ -138,8 +139,8 @@ const App = (): React.ReactElement => {
           </footer>
           {/* Out to the page's right edge, under the corner's icons. */}
           <p className="page-credits" data-backdrop="credits" data-tone={startTone("credits")}>
-            <a href="https://open-meteo.com/">{t.credits.weather}</a>
-            <a href="https://www.openstreetmap.org/copyright">{t.credits.places}</a>
+            <a href={FORECAST_SOURCE.href}>{t.credits.weather}</a>
+            <a href={PLACE_NAMES_SOURCE.href}>{t.credits.places}</a>
           </p>
         </main>
         {settings && <Corner settings={settings} autoTier={autoTier.tier} />}

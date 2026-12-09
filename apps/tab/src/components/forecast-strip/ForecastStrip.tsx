@@ -50,6 +50,8 @@ const PLOT_H = 84;
 /** Where the plotted temperatures may sit in it (the numbers need room above and below). */
 const PLOT_TOP = 22;
 const PLOT_BOTTOM = 62;
+/** A temperature's number sits this far above its point, px. */
+const TEMP_ABOVE = 21;
 /** A day's bar is at least this tall, px. */
 const BAR_MIN = 6;
 /** The plot spans at least this many degrees: a 2° evening drift stays a gentle slope. */
@@ -121,7 +123,6 @@ const dayColumns = (weather: WeatherData, units: Units, lang: Lang, t: TabText["
     };
   });
 
-/** Along the bottom of the page: the coming hours (a temperature line over the sky) or days (low–high bars). */
 interface ForecastStripProps {
   weather: WeatherData;
   /** The ones the weather was fetched in. */
@@ -133,6 +134,7 @@ interface ForecastStripProps {
   onRefresh: () => void;
 }
 
+/** Along the bottom of the page: the coming hours (a temperature line over the sky) or days (low–high bars). */
 export const ForecastStrip = ({
   weather,
   units,
@@ -183,7 +185,7 @@ export const ForecastStrip = ({
       {/* Another place's forecast draws in anew, in the view chosen. */}
       <ol
         key={`${weather.lat} ${weather.lon}`}
-        className={`strip-columns is-${view}`}
+        className="strip-columns"
         style={{ "--columns": columns.length, "--plot-h": `${PLOT_H}px` } as React.CSSProperties}
       >
         {columns.map((c, i) => {
@@ -237,7 +239,7 @@ const HourPlot = ({ column, ys, i, text }: { column: Column; ys: number[]; i: nu
         </svg>
       </span>
       <span className="strip-dot" style={{ top: ys[i] }} />
-      <span className="strip-temp" style={{ top: ys[i] - 21 }}>
+      <span className="strip-temp" style={{ top: ys[i] - TEMP_ABOVE }}>
         {formatDegrees(column.temp)}
       </span>
       {column.sun && (
@@ -257,7 +259,7 @@ const DayBar = ({ column, top, y }: { column: Column; top: number; y: (t: number
   const bottom = Math.max(y(Math.min(low, column.temp)), top + BAR_MIN);
   return (
     <>
-      <span className="strip-temp" style={{ top: top - 21 }}>
+      <span className="strip-temp" style={{ top: top - TEMP_ABOVE }}>
         {formatDegrees(column.temp)}
       </span>
       <span className="strip-bar" style={{ top, height: bottom - top }} />

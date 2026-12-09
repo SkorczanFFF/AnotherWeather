@@ -12,9 +12,7 @@ type Tone = "light" | "dark";
 export const rememberSky = (colors: string[], tier?: QualityTier): void => {
   // Also behind this page's scene, for when it starts again (parked while the tab was hidden).
   document.documentElement.style.setProperty("--last-sky", `linear-gradient(${colors.join(", ")})`);
-  // As the scene's UiBacklight wrote it on <html>.
   const light = Number.parseFloat(document.documentElement.style.getPropertyValue("--scene-light"));
-  // As it measured each region of the page, by its name.
   const tones: Record<string, Tone> = {};
   for (const el of document.querySelectorAll<HTMLElement>("[data-backdrop][data-tone]"))
     tones[el.dataset.backdrop as string] = el.dataset.tone as Tone;
