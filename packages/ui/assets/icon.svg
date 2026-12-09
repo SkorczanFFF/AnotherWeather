@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="tile"><rect x="16" y="24" width="88" height="88" rx="20"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="24" x2="0" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a63c4"/>
+      <stop offset="0.6" stop-color="#4f8edc"/>
+      <stop offset="1" stop-color="#a8cdf0"/>
+    </linearGradient>
+    <radialGradient id="disc" cx="0.42" cy="0.58" r="0.6">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset="1" stop-color="#ffc247"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="24" x2="0" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.4"/>
+    </linearGradient>
+    <filter id="blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+    <!-- The cloud: its puffs are spheres drawn as greys (height) whose maximum (lighten) the filter lights from the
+         sun, up and to the right, and fills with the sky's blue light where the sun doesn't reach. -->
+    <filter id="volume" x="-20%" y="-30%" width="140%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="3" seed="2" result="noise"/>
+      <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="dome"/>
+      <feGaussianBlur in="dome" stdDeviation="2" result="smooth"/>
+      <feComposite in="smooth" in2="noise" operator="arithmetic" k2="1" k3="0.03" result="height"/>
+      <feDiffuseLighting in="height" surfaceScale="9" diffuseConstant="1" lighting-color="#fffaf0" result="light">
+        <feDistantLight azimuth="-45" elevation="55"/>
+      </feDiffuseLighting>
+      <feFlood flood-color="#a3b5d6" result="sky-light"/>
+      <feComposite in="light" in2="sky-light" operator="arithmetic" k2="0.55" k3="0.68" result="colour"/>
+      <feComponentTransfer in="dome" result="shape">
+        <feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"/>
+      </feComponentTransfer>
+      <feDisplacementMap in="shape" in2="noise" scale="1" xChannelSelector="R" yChannelSelector="G" result="ragged"/>
+      <feGaussianBlur in="ragged" stdDeviation="0.45" result="edge"/>
+      <feComposite in="colour" in2="edge" operator="in"/>
+    </filter>
+    <linearGradient id="shade" x1="0" y1="70" x2="0" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6d7fa3" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6d7fa3" stop-opacity="0.75"/>
+    </linearGradient>
+    <radialGradient id="h0"><stop offset="0" stop-color="#666666"/><stop offset="0.5" stop-color="#595959"/><stop offset="0.8" stop-color="#3d3d3d"/><stop offset="0.95" stop-color="#202020"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h1"><stop offset="0" stop-color="#999999"/><stop offset="0.5" stop-color="#858585"/><stop offset="0.8" stop-color="#5c5c5c"/><stop offset="0.95" stop-color="#2f2f2f"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h2"><stop offset="0" stop-color="#bbbbbb"/><stop offset="0.5" stop-color="#a3a3a3"/><stop offset="0.8" stop-color="#707070"/><stop offset="0.95" stop-color="#3a3a3a"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h3"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#dedede"/><stop offset="0.8" stop-color="#999999"/><stop offset="0.95" stop-color="#4f4f4f"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h4"><stop offset="0" stop-color="#dddddd"/><stop offset="0.5" stop-color="#c0c0c0"/><stop offset="0.8" stop-color="#858585"/><stop offset="0.95" stop-color="#454545"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h5"><stop offset="0" stop-color="#999999"/><stop offset="0.5" stop-color="#858585"/><stop offset="0.8" stop-color="#5c5c5c"/><stop offset="0.95" stop-color="#2f2f2f"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h6"><stop offset="0" stop-color="#666666"/><stop offset="0.5" stop-color="#595959"/><stop offset="0.8" stop-color="#3d3d3d"/><stop offset="0.95" stop-color="#202020"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h7"><stop offset="0" stop-color="#dddddd"/><stop offset="0.5" stop-color="#c0c0c0"/><stop offset="0.8" stop-color="#858585"/><stop offset="0.95" stop-color="#454545"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h8"><stop offset="0" stop-color="#aaaaaa"/><stop offset="0.5" stop-color="#949494"/><stop offset="0.8" stop-color="#666666"/><stop offset="0.95" stop-color="#353535"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h9"><stop offset="0" stop-color="#999999"/><stop offset="0.5" stop-color="#858585"/><stop offset="0.8" stop-color="#5c5c5c"/><stop offset="0.95" stop-color="#2f2f2f"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h10"><stop offset="0" stop-color="#cccccc"/><stop offset="0.5" stop-color="#b1b1b1"/><stop offset="0.8" stop-color="#7a7a7a"/><stop offset="0.95" stop-color="#3f3f3f"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h11"><stop offset="0" stop-color="#aaaaaa"/><stop offset="0.5" stop-color="#949494"/><stop offset="0.8" stop-color="#666666"/><stop offset="0.95" stop-color="#353535"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h12"><stop offset="0" stop-color="#777777"/><stop offset="0.5" stop-color="#686868"/><stop offset="0.8" stop-color="#474747"/><stop offset="0.95" stop-color="#252525"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h13"><stop offset="0" stop-color="#888888"/><stop offset="0.5" stop-color="#767676"/><stop offset="0.8" stop-color="#525252"/><stop offset="0.95" stop-color="#2a2a2a"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="h14"><stop offset="0" stop-color="#777777"/><stop offset="0.5" stop-color="#686868"/><stop offset="0.8" stop-color="#474747"/><stop offset="0.95" stop-color="#252525"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <g id="puffs"><circle cx="34" cy="89" r="6"/><circle cx="41" cy="84" r="9"/><circle cx="50" cy="80" r="11"/><circle cx="60" cy="74" r="15"/><circle cx="74" cy="73" r="13"/><circle cx="86" cy="81" r="9"/><circle cx="91" cy="88" r="6"/><circle cx="70" cy="85" r="13"/><circle cx="52" cy="86" r="10"/><circle cx="55" cy="62" r="9"/><circle cx="66" cy="59" r="12"/><circle cx="78" cy="61" r="10"/><circle cx="62" cy="50" r="7"/><circle cx="71" cy="48" r="8"/><circle cx="80" cy="53" r="7"/></g>
+    <clipPath id="flat-base"><rect x="16" y="24" width="88" height="69"/></clipPath>
+    <clipPath id="cloud"><use href="#puffs"/></clipPath>
+  </defs>
+  <circle cx="92" cy="36" r="20" fill="url(#disc)"/>
+  <g clip-path="url(#tile)">
+    <rect x="16" y="24" width="88" height="88" fill="url(#sky)"/>
+    <circle cx="92" cy="36" r="28" fill="#fff3cf" fill-opacity="0.75" filter="url(#blur)"/>
+    <circle cx="92" cy="36" r="20" fill="#fff4d0" fill-opacity="0.6"/>
+    <g clip-path="url(#flat-base)">
+    <g transform="translate(6.2 9.3) scale(0.9)">
+      <g filter="url(#volume)" style="isolation: isolate">
+        <rect x="16" y="24" width="88" height="88" fill="#000"/>
+        <circle cx="34" cy="89" r="6" fill="url(#h0)" style="mix-blend-mode: lighten"/>
+        <circle cx="41" cy="84" r="9" fill="url(#h1)" style="mix-blend-mode: lighten"/>
+        <circle cx="50" cy="80" r="11" fill="url(#h2)" style="mix-blend-mode: lighten"/>
+        <circle cx="60" cy="74" r="15" fill="url(#h3)" style="mix-blend-mode: lighten"/>
+        <circle cx="74" cy="73" r="13" fill="url(#h4)" style="mix-blend-mode: lighten"/>
+        <circle cx="86" cy="81" r="9" fill="url(#h5)" style="mix-blend-mode: lighten"/>
+        <circle cx="91" cy="88" r="6" fill="url(#h6)" style="mix-blend-mode: lighten"/>
+        <circle cx="70" cy="85" r="13" fill="url(#h7)" style="mix-blend-mode: lighten"/>
+        <circle cx="52" cy="86" r="10" fill="url(#h8)" style="mix-blend-mode: lighten"/>
+        <circle cx="55" cy="62" r="9" fill="url(#h9)" style="mix-blend-mode: lighten"/>
+        <circle cx="66" cy="59" r="12" fill="url(#h10)" style="mix-blend-mode: lighten"/>
+        <circle cx="78" cy="61" r="10" fill="url(#h11)" style="mix-blend-mode: lighten"/>
+        <circle cx="62" cy="50" r="7" fill="url(#h12)" style="mix-blend-mode: lighten"/>
+        <circle cx="71" cy="48" r="8" fill="url(#h13)" style="mix-blend-mode: lighten"/>
+        <circle cx="80" cy="53" r="7" fill="url(#h14)" style="mix-blend-mode: lighten"/>
+      </g>
+      <rect x="16" y="60" width="88" height="40" fill="url(#shade)" clip-path="url(#cloud)"/>
+    </g>
+    </g>
+    <rect x="16" y="24" width="88" height="88" fill="#ffffff" fill-opacity="0.05"/>
+    <path d="M16 24 H104 V52 C80 46 40 48 16 58 Z" fill="#ffffff" fill-opacity="0.07"/>
+  </g>
+  <rect x="16.75" y="24.75" width="86.5" height="86.5" rx="19.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+</svg>

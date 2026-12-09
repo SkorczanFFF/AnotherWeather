@@ -21,6 +21,7 @@
     "preview": "pnpm --filter @yaw/web preview",
     "dev:tab": "pnpm --filter @yaw/tab dev",
     "build:tab": "pnpm --filter @yaw/tab build",
+    "zip:tab": "pnpm --filter @yaw/tab zip",
     "check": "biome check",
     "fix": "biome check --write"
   },

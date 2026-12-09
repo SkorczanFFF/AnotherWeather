@@ -23,6 +23,7 @@
     "start": "vite",
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "zip": "pnpm build && node scripts/zip.mjs",
     "preview": "vite preview"
   }
 }
