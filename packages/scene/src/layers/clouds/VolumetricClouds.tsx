@@ -10,7 +10,7 @@ import { COVER_FADE_IN } from "../../shaders/clouds/density.glsl";
 import { LAYER_MIN } from "../../shaders/clouds/layers.glsl";
 import { highDrift, lowDrift } from "./cloudDrift";
 import { cloudLighting, createCloudLight } from "./cloudLighting";
-import { getCloudNoise3D } from "./cloudNoise3D";
+import { loadCloudNoise3D } from "./cloudNoise3D";
 import {
   createCloudTargets,
   createCompositeMaterial,
@@ -31,6 +31,8 @@ const COVER_SKIP = 0.3 * COVER_FADE_IN;
 interface VolumetricCloudsProps {
   params: SceneParams;
   budget: VolumetricBudget;
+  /** Once the first noise is made and the passes have linked. */
+  onReady: () => void;
 }
 
 const EYE_OFFSET = new Vector3(0, CAMERA_ALTITUDE_M, 0);
@@ -39,7 +41,7 @@ const EYE_OFFSET = new Vector3(0, CAMERA_ALTITUDE_M, 0);
  * Low-res raymarch + temporal resolve into ping-pong targets, then one full-screen
  * composite in the main scene (see CLAUDE.md › Scene rendering pipeline).
  */
-export function VolumetricClouds({ params, budget }: VolumetricCloudsProps) {
+export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsProps) {
   const s = useSceneSignals();
   const gl = useThree((state) => state.gl);
   const size = useThree((state) => state.size);
@@ -47,9 +49,23 @@ export function VolumetricClouds({ params, budget }: VolumetricCloudsProps) {
   const width = Math.max(16, Math.round(size.width * dpr * budget.scale));
   const height = Math.max(16, Math.round(size.height * dpr * budget.scale));
 
+  // Another tier's noise replaces this one once it is made.
   const [noise, setNoise] = useState<Data3DTexture | null>(null);
   useEffect(() => {
-    setNoise(getCloudNoise3D(gl, budget.noiseSize));
+    let live = true;
+    loadCloudNoise3D(gl, budget.noiseSize).then(
+      (texture) => live && setNoise(texture),
+      // Without any noise yet, to the scene's error boundary: the page goes on without the scene.
+      (error) =>
+        live &&
+        setNoise((shown) => {
+          if (shown) return shown;
+          throw error;
+        }),
+    );
+    return () => {
+      live = false;
+    };
   }, [gl, budget.noiseSize]);
 
   const targets = useMemo(() => createCloudTargets(width, height), [width, height]);
@@ -65,6 +81,23 @@ export function VolumetricClouds({ params, budget }: VolumetricCloudsProps) {
   const composite = useMemo(createCompositeMaterial, []);
   useEffect(() => () => composite.dispose(), [composite]);
   const rayPasses = useMemo(() => ({ rays, composite, targets }), [rays, composite, targets]);
+  // Linked in the background: on a cold start the march alone held the main thread for ~0.8 s. Once: a program
+  // depends on drawing offscreen, not on which target, so new targets (a resize) need none.
+  const [linked, setLinked] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void Promise.all([
+      march.compile(gl, targets.march),
+      resolve.compile(gl, targets.history[0]),
+      rays.compile(gl, targets.rays),
+    ]).then(() => live && setLinked(true));
+    return () => {
+      live = false;
+    };
+  }, [gl, march, resolve, rays]);
+  useEffect(() => {
+    if (noise && linked) onReady();
+  }, [noise, linked, onReady]);
 
   // Unmounted there's no cloud target: readers see no occlusion.
   useEffect(

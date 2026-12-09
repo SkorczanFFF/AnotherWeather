@@ -1,6 +1,6 @@
 import { PerformanceMonitor, Stats } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { setConsoleFunction } from "three";
 import { CameraRig } from "./core/CameraRig";
 import { TONE_EXPOSURE } from "./core/constants";
@@ -35,7 +35,7 @@ setConsoleFunction((type, message, ...params) => {
   if (!message.startsWith("THREE.Clock:")) console[type](message, ...params);
 });
 
-/** Frames drawn before the scene is shown: a cold start can still stall on the first ones. */
+/** Frames drawn before the scene is shown: the clouds' history builds over the first ones. */
 const DRAWN_FRAMES = 3;
 
 /** How the scene is viewed (not the weather): tier, parallax, debug tools. */
@@ -61,6 +61,8 @@ interface WeatherSceneProps extends WeatherSceneViewProps {
 interface SceneRootProps extends Omit<WeatherSceneProps, "quality"> {
   budget: QualityBudget;
   isMobile: boolean;
+  /** Once every program has linked and the clouds have their noise: no frame is drawn before. */
+  onReady: () => void;
 }
 
 function Drawn({ onDrawn }: { onDrawn: () => void }) {
@@ -85,12 +87,33 @@ function SceneRoot({
   lightningNonce,
   onSkySample,
   onDrawn,
+  onReady,
 }: SceneRootProps) {
   const signals = useMemo(createSceneSignals, []);
   const size = useThree((s) => s.size);
   const aspect = size.width / Math.max(1, size.height);
   const coverHalf = useCoverColumn(size.width);
   const frame = useMemo(() => createViewFrame(aspect, parallax, coverHalf), [aspect, parallax, coverHalf]);
+
+  // The canvas draws nothing until the programs of the layers shown have linked in the background and the clouds
+  // have theirs and their noise: a frame would wait for them on the main thread. A layer hidden or mounting later
+  // (the first bolt, the moon once its texture is in) still links on its first draw.
+  const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  const camera = useThree((s) => s.camera);
+  const [linked, setLinked] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void gl.compileAsync(scene, camera).then(() => live && setLinked(true));
+    return () => {
+      live = false;
+    };
+  }, [gl, scene, camera]);
+  const [cloudsReady, setCloudsReady] = useState(false);
+  const cloudsAreReady = useCallback(() => setCloudsReady(true), []);
+  useEffect(() => {
+    if (linked && cloudsReady) onReady();
+  }, [linked, cloudsReady, onReady]);
 
   return (
     <SceneSignalsProvider value={signals}>
@@ -106,7 +129,7 @@ function SceneRoot({
       <Suspense fallback={null}>
         <Moon />
       </Suspense>
-      <VolumetricClouds params={params} budget={budget.volumetric} />
+      <VolumetricClouds params={params} budget={budget.volumetric} onReady={cloudsAreReady} />
 
       <Precipitation params={params} frame={frame} budget={budget} />
       <Thunder
@@ -140,6 +163,8 @@ export function WeatherScene({ params, quality, ...view }: WeatherSceneProps) {
   const [autoTier, setAutoTier] = useState<QualityTier>(() => initialTier(isMobile));
   const tier = quality ?? autoTier;
   const budget = QUALITY[tier];
+  const [ready, setReady] = useState(false);
+  const isReady = useCallback(() => setReady(true), []);
   useEffect(() => {
     perfStats.tier = tier;
   }, [tier]);
@@ -155,7 +180,7 @@ export function WeatherScene({ params, quality, ...view }: WeatherSceneProps) {
       }}
     >
       <Canvas
-        frameloop="demand"
+        frameloop={ready ? "demand" : "never"}
         camera={{
           position: [0, 0, 0],
           fov: CAMERA_FOV,
@@ -179,7 +204,7 @@ export function WeatherScene({ params, quality, ...view }: WeatherSceneProps) {
             if (!quality) setAutoTier(lowerTier);
           }}
         />
-        <SceneRoot params={params} budget={budget} isMobile={isMobile} {...view} />
+        <SceneRoot params={params} budget={budget} isMobile={isMobile} onReady={isReady} {...view} />
       </Canvas>
     </div>
   );

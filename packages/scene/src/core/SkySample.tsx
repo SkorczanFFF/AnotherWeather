@@ -1,7 +1,7 @@
 import { addAfterEffect, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 
-/** The first sample waits for the clouds to settle (their history builds over a few frames), ms. */
+/** The first sample waits for the clouds to settle (their history builds over a few frames), ms from the first frame. */
 const FIRST_MS = 2_000;
 /** Then a new page finds a sky at most this old, ms. */
 const EVERY_MS = 10_000;
@@ -22,9 +22,10 @@ export function SkySample({ onSample }: { onSample: (colors: string[]) => void }
   latest.current = onSample;
 
   useEffect(() => {
-    let next = performance.now() + FIRST_MS;
+    let next = -1;
     let pixels = new Uint8Array(0);
     return addAfterEffect((now) => {
+      if (next < 0) next = now + FIRST_MS;
       if (now < next) return;
       next = now + EVERY_MS;
       const ctx = gl.getContext();
