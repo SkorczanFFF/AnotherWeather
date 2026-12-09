@@ -20,6 +20,10 @@
   padding: 0;
   background: oklch(0 0 0 / 0.32);
   backdrop-filter: blur(1px);
+
+  @include flat-glass {
+    backdrop-filter: none;
+  }
   cursor: pointer;
   opacity: 0;
   transition: opacity 0.25s ease-out;
@@ -39,6 +43,11 @@
   background: color-mix(in oklch, var(--panel) 55%, transparent);
   border-left: 1px solid var(--stroke);
   backdrop-filter: blur(var(--panel-blur));
+
+  @include flat-glass {
+    background: color-mix(in oklch, var(--panel) 92%, transparent);
+    backdrop-filter: none;
+  }
   color: var(--fg);
   box-shadow: -16px 0 40px oklch(0 0 0 / 0.4);
   display: flex;
@@ -104,6 +113,10 @@
   border: 1px solid var(--stroke);
   backdrop-filter: blur(var(--blur));
   pointer-events: none;
+
+  @include flat-glass {
+    backdrop-filter: none;
+  }
   transition:
     border-color 0.2s,
     background 0.2s;
@@ -229,6 +242,10 @@
     backdrop-filter: blur(var(--blur));
     box-shadow: 0 6px 20px oklch(0 0 0 / 0.3);
 
+    @include flat-glass {
+      backdrop-filter: none;
+    }
+
     a {
       background: transparent !important;
       color: var(--fg-dim) !important;
@@ -269,6 +286,10 @@
     border: 1px solid var(--stroke);
     backdrop-filter: blur(var(--blur));
     box-shadow: 0 6px 24px oklch(0 0 0 / 0.4);
+
+    @include flat-glass {
+      backdrop-filter: none;
+    }
   }
   .leaflet-popup-content {
     @include mono-label(11px, 0.04em, false);

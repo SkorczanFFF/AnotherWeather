@@ -18,6 +18,7 @@
 
 .glass-dialog-panel {
   @include liquid-glass;
+  --glass-flat-tint: 0.85;
   max-width: 100%;
   display: flex;
   flex-direction: column;

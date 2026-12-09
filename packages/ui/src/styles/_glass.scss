@@ -4,6 +4,16 @@
 // The reveal glow fades in and out; a component with its own `transition` list adds this to it.
 $glass-glow-transition: --glass-glow 0.35s ease;
 
+// The scene's two lowest tiers (`data-scene-tier` on <html>): no backdrop filter, which would re-blur the moving scene
+// every frame; `--glass-flat` (_base.scss) deepens the tint instead, `--glass-flat-tint` more for glass over other UI.
+$flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
+
+@mixin flat-glass {
+  #{$flat-glass} & {
+    @content;
+  }
+}
+
 // Owns `::after` (can't decorate input/select/img). `$position: null` for an
 // element that is already absolute/fixed. Components that declare their own
 // `transition` list must add `$glass-glow-transition` to it.
@@ -65,8 +75,9 @@ $glass-glow-transition: --glass-glow 0.35s ease;
       oklch(1 0 0 / calc(0.03 + var(--glass-lift, 0) * 0.5)) 50%,
       oklch(1 0 0 / calc(0.07 + var(--glass-lift, 0)))
     ),
-    oklch(0.24 0.025 250 / calc(0.08 + var(--scene-light) * 0.26));
-  border: 1px solid oklch(1 0 0 / calc(0.18 + var(--glass-glow) * 0.12));
+    var(--glass-grain, none),
+    oklch(0.24 0.025 250 / calc(0.08 + var(--scene-light) * 0.26 + var(--glass-flat, 0) * var(--glass-flat-tint)));
+  border: 1px solid oklch(1 0 0 / calc(0.18 + var(--glass-glow) * 0.12 + var(--glass-flat, 0) * 0.08));
   box-shadow:
     inset 0 1px 0 oklch(1 0 0 / 0.35),
     inset 0 -1px 1px oklch(1 0 0 / 0.06),
@@ -78,6 +89,10 @@ $glass-glow-transition: --glass-glow 0.35s ease;
   @include glass-reveal($position);
   @include glass-surface;
   backdrop-filter: glass-backdrop($blur);
+
+  @include flat-glass {
+    backdrop-filter: none;
+  }
 }
 
 // Hovered (by a mouse; a tap leaves :hover behind), focused or open: when a control with no box at rest shows one.
@@ -135,6 +150,13 @@ $glass-glow-transition: --glass-glow 0.35s ease;
     &::before {
       opacity: 1;
       backdrop-filter: glass-backdrop(var(--glass-blur));
+    }
+  }
+
+  // After when-lit: `.x:hover:not(:disabled)::before` is as specific.
+  @include flat-glass {
+    &::before {
+      backdrop-filter: none;
     }
   }
 }

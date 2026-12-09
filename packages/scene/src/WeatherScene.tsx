@@ -170,7 +170,15 @@ export function WeatherScene({ params, quality, ...view }: WeatherSceneProps) {
   const isReady = useCallback(() => setReady(true), []);
   useEffect(() => {
     perfStats.tier = tier;
+    // For the page's CSS: the lowest tiers' glass goes without its backdrop filter.
+    document.documentElement.dataset.sceneTier = tier;
   }, [tier]);
+  useEffect(
+    () => () => {
+      delete document.documentElement.dataset.sceneTier;
+    },
+    [],
+  );
 
   return (
     <div

@@ -39,12 +39,13 @@ const App = (): React.ReactElement => {
   // Another place's weather comes in as the page does on opening; a refresh or a new language doesn't.
   const forecastFor = weather ? `${weather.lat} ${weather.lon}` : undefined;
   const place = settings?.location ?? DEFAULT_LOCATION;
+  const pinnedQuality = settings && settings.quality !== "auto" ? settings.quality : undefined;
   const heldTime = useSkyTime(settings?.sky ?? "live", place.lat, place.lon, weather?.timezone || browserTimezone());
   const debug = useSceneDebug(
     weather,
     weatherUnits,
     {
-      quality: settings && settings.quality !== "auto" ? settings.quality : null,
+      quality: pinnedQuality ?? null,
       parallax: settings?.parallax ? DEFAULT_PARALLAX : 0,
     },
     heldTime,
@@ -56,7 +57,9 @@ const App = (): React.ReactElement => {
   return (
     <LangProvider value={lang}>
       <div className="App">
-        {sceneMayStart && <WeatherSceneContainer {...debug.scene} onSkySample={rememberSky} />}
+        {sceneMayStart && (
+          <WeatherSceneContainer {...debug.scene} onSkySample={(colors) => rememberSky(colors, pinnedQuality)} />
+        )}
         <main className="page">
           {/* The sun and moon keep to the sides of this column (useCoverColumn). */}
           <div className="page-center" data-scene-cover>

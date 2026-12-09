@@ -1,3 +1,4 @@
+@use "glass" as *;
 @use "tokens" as *;
 
 :root {
@@ -51,6 +52,21 @@
   syntax: "<number>";
   inherits: false;
   initial-value: 0;
+}
+
+// Set on glass over other UI, for its own surface only (_glass.scss).
+@property --glass-flat-tint {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.3;
+}
+
+// Glass without its backdrop filter (_glass.scss, flat-glass): a still grain stands in for the blur's texture.
+#{$flat-glass} {
+  --glass-flat: 1;
+  --glass-grain: url(
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.16 0 0 0 -0.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"
+  );
 }
 
 @include below($bp-tablet) {

@@ -3,6 +3,8 @@
 // is left out. A file, not inline: the CSP.
 try {
   const sky = JSON.parse(localStorage.getItem("lastSky") ?? "null");
+  // A pinned scene tier, for the glass (flat on the lowest ones): a setting, as good after hours as now.
+  if (typeof sky?.tier === "string") document.documentElement.dataset.sceneTier = sky.tier;
   const age = sky ? Date.now() - sky.at : -1;
   // A sample "from the future" was written before the clock went back: as old as any.
   if (age >= 0 && age < 2 * 60 * 60 * 1000 && Array.isArray(sky.colors)) {
