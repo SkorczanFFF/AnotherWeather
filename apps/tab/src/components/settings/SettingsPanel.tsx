@@ -39,6 +39,7 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
     "aria-labelledby": `${id}-${name}`,
     className: "settings-group",
     inert: tab !== name,
+    style: { "--i": TABS.indexOf(name) } as React.CSSProperties,
   });
   // A unit symbol, then the speed unit as the language writes it.
   const unitsLabels: Record<Settings["units"], string> = {
@@ -108,7 +109,7 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
         ))}
       </div>
 
-      <div className="settings-panels">
+      <div className="settings-panels" style={{ "--tab": TABS.indexOf(tab) } as React.CSSProperties}>
         <section {...panel("general")}>
           <div className="control-row">
             <span className="control-label">

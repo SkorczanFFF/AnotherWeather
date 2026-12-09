@@ -116,7 +116,10 @@
     background: transparent;
     color: var(--fg-mute);
     cursor: pointer;
-    transition: color 0.2s;
+    transition:
+      color 0.2s,
+      $press-transition;
+    @include press(0.85);
 
     svg {
       width: 15px;

@@ -5,6 +5,7 @@ import "leaflet/dist/leaflet.css";
 import { useDialogFocus } from "@yaw/ui/hooks/useDialogFocus";
 import { CloseIcon, LineIcon, PIN_PATH, PinIcon } from "@yaw/ui/icons";
 import { LoaderPill } from "@yaw/ui/loader";
+import { LeavingWith, Presence } from "@yaw/ui/presence";
 import { useLang, useUiText } from "@yaw/ui/text";
 import { formatCoords, formatDecimal } from "@yaw/weather/format";
 import { DEFAULT_LOCATION } from "@yaw/weather/place";
@@ -76,9 +77,12 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
   centerRef.current = initialCenter;
 
   // Opening pre-picks the current location; closing forgets the pick.
+  // Each opening gets a new map at `center`, even one reopened while the last slides away.
+  const [opening, setOpening] = useState(0);
   useEffect(() => {
     const c = centerRef.current;
     setPicked(open && c ? { lat: c[0], lon: c[1] } : null);
+    if (open) setOpening((n) => n + 1);
   }, [open]);
 
   const handleConfirm = () => {
@@ -127,32 +131,40 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
           </button>
         </header>
         <div className="map-picker-body">
-          {open && (
-            <div className="map-picker-map-container">
-              <MapContainer
-                center={center}
-                zoom={DEFAULT_ZOOM}
-                style={{ height: "100%", width: "100%" }}
-                scrollWheelZoom={true}
-              >
-                <MapInvalidateSize drawerWidth={drawerWidth} />
-                <TileLayer
-                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                  eventHandlers={tileEvents}
-                />
-                <MapClickHandler onPick={(lat, lon) => setPicked({ lat, lon })} />
-                {picked && (
-                  <Marker key={`${picked.lat}-${picked.lon}`} position={[picked.lat, picked.lon]} icon={MARKER_ICON}>
-                    <Popup>{formatCoords(picked.lat, picked.lon, 4)}</Popup>
-                  </Marker>
-                )}
-              </MapContainer>
-              <div className="map-picker-loading">
-                <LoaderPill label={text.loading.map} visible={tilesLoading} />
-              </div>
-            </div>
-          )}
+          <Presence>
+            {open && (
+              <LeavingWith target={drawerRef}>
+                <div key={opening} className="map-picker-map-container">
+                  <MapContainer
+                    center={center}
+                    zoom={DEFAULT_ZOOM}
+                    style={{ height: "100%", width: "100%" }}
+                    scrollWheelZoom={true}
+                  >
+                    <MapInvalidateSize drawerWidth={drawerWidth} />
+                    <TileLayer
+                      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                      url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                      eventHandlers={tileEvents}
+                    />
+                    <MapClickHandler onPick={(lat, lon) => setPicked({ lat, lon })} />
+                    {picked && (
+                      <Marker
+                        key={`${picked.lat}-${picked.lon}`}
+                        position={[picked.lat, picked.lon]}
+                        icon={MARKER_ICON}
+                      >
+                        <Popup>{formatCoords(picked.lat, picked.lon, 4)}</Popup>
+                      </Marker>
+                    )}
+                  </MapContainer>
+                  <div className="map-picker-loading">
+                    <LoaderPill label={text.loading.map} visible={tilesLoading} />
+                  </div>
+                </div>
+              </LeavingWith>
+            )}
+          </Presence>
           <div className="map-picker-actions">
             <div className="map-picker-coords" aria-live="polite">
               <span className="k">{t.selected}</span>

@@ -2,6 +2,7 @@ import React, { type ReactNode, type RefObject, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useDialogFocus } from "../hooks/useDialogFocus";
 import { CloseIcon } from "../icons";
+import { useLeaving } from "../presence";
 import { useUiText } from "../text";
 import "./GlassDialog.scss";
 
@@ -22,6 +23,7 @@ interface GlassDialogProps {
 /**
  * A glass panel over the page: Escape, a press outside or ✕ closes it, Tab stays inside, and
  * focus goes back to what opened it. In a portal on <body>, out of the page's stacking context.
+ * Rendered inside `Presence`, it leaves with motion.
  */
 export const GlassDialog = ({
   label,
@@ -36,12 +38,15 @@ export const GlassDialog = ({
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const ui = useUiText();
-  useDialogFocus(true, panel, onClose, initialFocus);
+  const leaving = useLeaving(panel);
+  useDialogFocus(!leaving, panel, onClose, initialFocus);
 
   return createPortal(
     // biome-ignore lint/a11y/noStaticElementInteractions: Escape closes it too (useDialogFocus)
     <div
       className={`glass-dialog${!anchor && side === "left" ? " glass-dialog--left" : ""}`}
+      data-leaving={leaving || undefined}
+      inert={leaving}
       // Pressed outside the panel, not on the overlay's scrollbar; a drag that ends outside (selecting text) doesn't count.
       onPointerDown={(e) => e.target === e.currentTarget && e.clientX < e.currentTarget.clientWidth && onClose()}
       // A file dropped anywhere under a dialog mustn't replace the page with itself.

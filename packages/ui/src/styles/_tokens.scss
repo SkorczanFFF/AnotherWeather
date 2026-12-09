@@ -5,6 +5,84 @@ $bp-phone: 440px;
 
 // Decelerating ease for entrances and slides.
 $ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+// What arrives or moves settles like a soft spring (damping 0.75: 3 % past, then back); what leaves speeds away.
+$ease-spring: linear(
+  0,
+  0.06,
+  0.198,
+  0.364,
+  0.528,
+  0.672,
+  0.789,
+  0.879,
+  0.942,
+  0.984,
+  1.01,
+  1.023,
+  1.028,
+  1.028,
+  1.024,
+  1.02,
+  1.015,
+  1.011,
+  1.007,
+  1.004,
+  1.002,
+  1.001,
+  1,
+  0.999,
+  1
+);
+$ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+// A press gives under the pointer and springs back; a component's own `transition` list adds $press-transition.
+$press-transition: scale 0.4s $ease-spring;
+@mixin press($scale: 0.94) {
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      scale: $scale;
+    }
+  }
+}
+
+// Children that come in one after another (with a keyframe animation set on them).
+@mixin stagger($step, $count: 12) {
+  @for $i from 2 through $count {
+    &:nth-child(#{$i}) {
+      animation-delay: ($i - 1) * $step;
+    }
+  }
+  &:nth-child(n + #{$count + 1}) {
+    animation-delay: $count * $step;
+  }
+}
+
+// A mark under the chosen one of a row of options that slides over to the next: useThumb measures it into
+// --thumb-x/y/w/h. The chosen element's offset parent is this box. The look is the caller's, on `&::before`.
+@mixin thumb {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--thumb-w, 0);
+    height: var(--thumb-h, 0);
+    translate: var(--thumb-x, 0) var(--thumb-y, 0);
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-thumb]::before {
+      transition:
+        translate 0.45s $ease-spring,
+        width 0.45s $ease-spring,
+        background 0.2s;
+    }
+  }
+}
 
 // Stacking order of the fixed layers over the page: each app slots its own under the debug menu.
 $z-dialog: 100;

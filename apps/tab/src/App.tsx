@@ -3,6 +3,7 @@ import { WeatherSceneContainer } from "@yaw/scene/WeatherSceneContainer";
 import { DebugMenu } from "@yaw/ui/debug-menu";
 import { useSceneDebug } from "@yaw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@yaw/ui/hooks/useGlassSpotlight";
+import { Presence } from "@yaw/ui/presence";
 import { LangProvider } from "@yaw/ui/text";
 import { browserTimezone, DEFAULT_LOCATION } from "@yaw/weather/place";
 import type React from "react";
@@ -89,7 +90,9 @@ const App = (): React.ReactElement => {
           </main>
         )}
         {/* Until a place is chosen the scene shows DEFAULT_LOCATION's live weather behind the card. */}
-        {settings && !settings.location && <LocationPrompt onPick={(place) => savePlace(place, lang)} />}
+        <Presence>
+          {settings && !settings.location && <LocationPrompt onPick={(place) => savePlace(place, lang)} />}
+        </Presence>
         <DebugMenu {...debug.menu} />
       </div>
     </LangProvider>

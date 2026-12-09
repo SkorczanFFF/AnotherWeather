@@ -1,3 +1,4 @@
+import { Presence } from "@yaw/ui/presence";
 import { useLang } from "@yaw/ui/text";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
@@ -45,7 +46,8 @@ export const SearchBox = (): React.ReactElement => {
       if (active?.isContentEditable || active?.matches("input, textarea, select")) return;
       // Space presses a focused button or link (on keyup, so focus must stay on it).
       if (event.key === " " && active?.matches("button, a[href], [role=button], summary")) return;
-      if (document.querySelector('[aria-modal="true"]')) return;
+      // A dialog on its way out (inert) no longer holds the keys.
+      if (document.querySelector('[aria-modal="true"]:not([inert] *)')) return;
       input.current?.focus();
     };
     document.addEventListener("keydown", onKey);
@@ -137,7 +139,7 @@ export const SearchBox = (): React.ReactElement => {
           <span>{t.aiMode}</span>
         </button>
       </form>
-      {lensAnchor && <LensDialog anchor={lensAnchor} onClose={() => setLensAnchor(null)} />}
+      <Presence>{lensAnchor && <LensDialog anchor={lensAnchor} onClose={() => setLensAnchor(null)} />}</Presence>
     </>
   );
 };

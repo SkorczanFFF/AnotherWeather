@@ -25,11 +25,30 @@
   color: var(--fg);
   outline: none;
   transform-origin: top right;
-  animation: glass-dialog-in 0.24s $ease-out backwards;
 
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
+  // It unfolds from its corner or anchor and settles; transitions, so a dialog closed while it opens turns back.
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.25s $ease-out,
+      scale 0.5s $ease-spring,
+      translate 0.5s $ease-spring,
+      $glass-glow-transition;
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.92;
+      translate: 0 -10px;
+    }
   }
+}
+
+// Leaving (Presence): quicker than it came.
+.glass-dialog[data-leaving] .glass-dialog-panel {
+  opacity: 0;
+  scale: 0.96;
+  translate: 0 -6px;
+  transition-duration: 0.18s;
+  transition-timing-function: $ease-in;
 }
 
 // Under the top-left corner (the settings).
@@ -75,7 +94,9 @@
   cursor: pointer;
   transition:
     color 0.2s,
-    background 0.2s;
+    background 0.2s,
+    $press-transition;
+  @include press(0.88);
 
   svg {
     width: 16px;
@@ -90,12 +111,5 @@
   &:focus-visible {
     outline: 2px solid var(--fg-dim);
     outline-offset: 1px;
-  }
-}
-
-@keyframes glass-dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.97);
   }
 }

@@ -1,4 +1,5 @@
 import { GlassDialog } from "@yaw/ui/glass-dialog";
+import { Presence } from "@yaw/ui/presence";
 import type React from "react";
 import { useState } from "react";
 import type { Settings } from "../../hooks/useSettings";
@@ -54,21 +55,23 @@ export const Corner = ({ settings }: { settings: Settings }): React.ReactElement
         <SettingsIcon />
       </button>
 
-      {open === "apps" && (
-        <GlassDialog label={t.apps} onClose={close} className="apps">
-          <ul className="apps-grid">
-            {GOOGLE_APPS.map((app) => (
-              <li key={app.url}>
-                <a href={app.url}>
-                  <img src={app.icon} alt="" width={40} height={40} />
-                  {text.apps[app.id]}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </GlassDialog>
-      )}
-      {open === "settings" && <SettingsPanel settings={settings} onClose={close} />}
+      <Presence>
+        {open === "apps" && (
+          <GlassDialog label={t.apps} onClose={close} className="apps">
+            <ul className="apps-grid">
+              {GOOGLE_APPS.map((app) => (
+                <li key={app.url}>
+                  <a href={app.url}>
+                    <img src={app.icon} alt="" width={40} height={40} />
+                    {text.apps[app.id]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </GlassDialog>
+        )}
+      </Presence>
+      <Presence>{open === "settings" && <SettingsPanel settings={settings} onClose={close} />}</Presence>
     </>
   );
 };

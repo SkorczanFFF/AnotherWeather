@@ -1,5 +1,6 @@
 import { useDialogFocus } from "@yaw/ui/hooks/useDialogFocus";
 import { PlacePicker } from "@yaw/ui/place-picker";
+import { useLeaving } from "@yaw/ui/presence";
 import type { Place } from "@yaw/weather/types";
 import type React from "react";
 import { useId, useRef } from "react";
@@ -21,10 +22,11 @@ export const LocationPrompt = ({ onPick }: LocationPromptProps): React.ReactElem
   const input = useRef<HTMLInputElement>(null);
   const titleId = useId();
 
-  useDialogFocus(true, panel, () => {}, input);
+  const leaving = useLeaving(panel);
+  useDialogFocus(!leaving, panel, () => {}, input);
 
   return (
-    <div className="location-prompt">
+    <div className="location-prompt" data-leaving={leaving || undefined} inert={leaving}>
       <div ref={panel} className="location-prompt-panel" role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <header>
           <h1 id={titleId} className="location-prompt-title">

@@ -8,6 +8,7 @@ import { useMinute } from "@yaw/ui/hooks/useMinute";
 import { RefreshIcon } from "@yaw/ui/icons";
 import { LoaderPanel, LoaderPill } from "@yaw/ui/loader";
 import { LangProvider } from "@yaw/ui/text";
+import { Ticker } from "@yaw/ui/ticker";
 import {
   formatCoords,
   formatDecimal,
@@ -62,7 +63,9 @@ const initialLang = (): Lang => {
 /** On its own minute, so a forecast left from yesterday gets its date after midnight without redrawing the page. */
 const FetchTime = ({ at, lang }: { at: number; lang: Lang }): React.ReactElement => {
   const now = useMinute();
-  return <>{WEB_TEXT[lang].footer.updated(formatFetchTime(new Date(at), now, localeTimeFormat(lang), lang))}</>;
+  return (
+    <Ticker text={WEB_TEXT[lang].footer.updated(formatFetchTime(new Date(at), now, localeTimeFormat(lang), lang))} />
+  );
 };
 
 const App = (): React.ReactElement => {

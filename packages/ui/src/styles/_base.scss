@@ -104,6 +104,14 @@ body {
   }
 }
 
+// Rows of a panel as it opens (`stagger`).
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
 @keyframes scene-in {
   from {
     opacity: 0;

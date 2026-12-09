@@ -30,11 +30,17 @@
 
 .control-segments {
   @include glass-reveal;
+  @include thumb;
   display: flex;
   padding: 3px;
   border: 1px solid var(--stroke);
   border-radius: 999px;
   background: var(--fill);
+
+  &::before {
+    background: var(--fill-hover);
+    box-shadow: inset 0 0 0 1px var(--stroke-strong);
+  }
 
   label {
     position: relative;
@@ -58,20 +64,12 @@
     font-weight: 500;
     text-align: center;
     white-space: nowrap;
-    transition:
-      color 0.2s,
-      background 0.2s,
-      box-shadow 0.2s;
+    transition: color 0.2s;
   }
 
-  input:hover + span {
-    color: var(--fg);
-  }
-
+  input:hover + span,
   input:checked + span {
     color: var(--fg);
-    background: var(--fill-hover);
-    box-shadow: inset 0 0 0 1px var(--stroke-strong);
   }
 
   input:focus-visible + span {
@@ -138,7 +136,8 @@
     border-radius: 50%;
     background: var(--fg-mute);
     transition:
-      transform 0.2s $ease-out,
+      transform 0.45s $ease-spring,
+      width 0.3s $ease-spring,
       background 0.2s;
   }
 
@@ -150,6 +149,17 @@
     &::before {
       transform: translateX(18px);
       background: var(--fg);
+    }
+  }
+
+  // Held down, the knob stretches towards where it will go.
+  @media (prefers-reduced-motion: no-preference) {
+    &:active::before {
+      width: 21px;
+    }
+
+    &:checked:active::before {
+      transform: translateX(13px);
     }
   }
 

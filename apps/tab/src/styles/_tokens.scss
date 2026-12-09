@@ -1,5 +1,6 @@
 @forward "@yaw/ui/styles/tokens";
 @use "@yaw/ui/styles/glass" as *;
+@use "@yaw/ui/styles/tokens" as *;
 
 // The page's side padding, which the top corners keep too, and the forecast strip's width.
 $page-pad: clamp(16px, 4vw, 48px);
@@ -20,7 +21,9 @@ $z-location-prompt: 100;
   cursor: pointer;
   transition:
     color 0.2s,
-    $glass-glow-transition;
+    $glass-glow-transition,
+    $press-transition;
+  @include press;
 
   &:hover {
     color: var(--fg);
@@ -46,7 +49,9 @@ $z-location-prompt: 100;
   transition:
     background 0.2s,
     box-shadow 0.2s,
-    $glass-glow-transition;
+    $glass-glow-transition,
+    $press-transition;
+  @include press(0.97);
 
   // An inset edge, not a border: rows and tiles keep their size.
   &:hover {

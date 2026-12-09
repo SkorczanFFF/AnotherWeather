@@ -13,6 +13,8 @@
     "./controls": "./src/controls/Controls.tsx",
     "./glass-dialog": "./src/glass-dialog/GlassDialog.tsx",
     "./place-picker": "./src/place-picker/PlacePicker.tsx",
+    "./presence": "./src/presence.tsx",
+    "./ticker": "./src/ticker/Ticker.tsx",
     "./text": "./src/text.tsx"
   },
   "dependencies": {

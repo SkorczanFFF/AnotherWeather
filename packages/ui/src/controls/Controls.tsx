@@ -1,5 +1,6 @@
 import type React from "react";
-import { useId } from "react";
+import { useId, useRef } from "react";
+import { useThumb } from "../hooks/useThumb";
 import "./Controls.scss";
 
 /** One of a few, as native radios: the arrow keys move between them. */
@@ -20,13 +21,15 @@ export function Choice<T extends string>({
   wide?: boolean;
 }): React.ReactElement {
   const name = useId();
+  const segments = useRef<HTMLDivElement>(null);
+  useThumb(segments, "label:has(:checked)", value);
   return (
     <div className={`control-row${wide ? " control-row--wide" : ""}`}>
       <span className="control-label" id={`${name}-label`}>
         {label}
         {hint && <span className="control-hint">{hint}</span>}
       </span>
-      <div className="control-segments" role="radiogroup" aria-labelledby={`${name}-label`}>
+      <div ref={segments} className="control-segments" role="radiogroup" aria-labelledby={`${name}-label`}>
         {(Object.keys(labels) as T[]).map((option) => (
           <label key={option}>
             <input type="radio" name={name} checked={value === option} onChange={() => onChange(option)} />

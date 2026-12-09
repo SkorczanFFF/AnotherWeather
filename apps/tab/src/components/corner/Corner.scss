@@ -40,6 +40,24 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .corner-settings {
+    svg {
+      transition: rotate 0.6s $ease-spring;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover svg {
+        rotate: 30deg;
+      }
+    }
+
+    &[aria-expanded="true"] svg {
+      rotate: 90deg;
+    }
+  }
+}
+
 // Chrome's gear, alone in the top-left corner, coloured as the links on the right.
 .corner-settings {
   position: absolute;
@@ -61,6 +79,14 @@
   padding: 0;
   list-style: none;
 
+  li {
+    @include stagger(20ms);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: apps-pop 0.5s $ease-spring backwards;
+    }
+  }
+
   a {
     @include panel-item;
     display: flex;
@@ -73,5 +99,12 @@
   img {
     width: 40px;
     height: 40px;
+  }
+}
+
+@keyframes apps-pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
   }
 }

@@ -1,0 +1,48 @@
+@use "../styles/tokens" as *;
+
+// Text whose changed characters rise into place (Ticker).
+
+// Every character is an inline block, and a line may break between any two.
+.ticker {
+  white-space: nowrap;
+}
+
+.ticker-char {
+  display: inline-block;
+  // A lone space in an inline block would collapse.
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticker[data-live] .ticker-char {
+    transition:
+      opacity 0.35s $ease-out,
+      translate 0.5s $ease-spring,
+      filter 0.35s $ease-out;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 0.4em;
+      filter: blur(2px);
+    }
+  }
+
+  .ticker-pulse {
+    animation: ticker-pulse 1s ease-in-out infinite;
+  }
+}
+
+// Lit at the turn of each second, dimmed through its second half.
+@keyframes ticker-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  12%,
+  50% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.3;
+  }
+}

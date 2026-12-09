@@ -161,7 +161,8 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
         {!!matches?.length && (
           <ul>
             {matches.map((match, i) => (
-              <li key={i}>
+              // A match that stays as the search goes on stays put; a new one comes in.
+              <li key={match.id ?? i}>
                 <button type="button" onClick={() => choose(match)}>
                   <span className="place-picker-name">{match.name}</span>
                   <span className="place-picker-detail">{formatPlaceDetail(match)}</span>

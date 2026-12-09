@@ -50,12 +50,14 @@
 }
 
 // Every panel in one cell: the dialog is as tall as the tallest, so a switch never moves it.
+// A hidden panel waits on its tab's side, so the chosen one slides in from there and the last one out the other way.
 .settings-panels {
   display: grid;
 
   > [inert] {
     visibility: hidden;
     opacity: 0;
+    translate: clamp(-18px, (var(--i) - var(--tab)) * 100px, 18px) 0;
   }
 }
 
@@ -69,13 +71,20 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .settings-tabs::after {
-    transition: translate 0.3s $ease-out;
+    transition: translate 0.45s $ease-spring;
   }
 
   .settings-group {
     transition:
-      opacity 0.2s,
-      visibility 0.2s;
+      opacity 0.25s $ease-out,
+      translate 0.5s $ease-spring,
+      visibility 0.25s;
+
+    // The panel opens with its rows coming down one after another.
+    > * {
+      animation: rise-in 0.45s $ease-spring backwards;
+      @include stagger(30ms, 8);
+    }
   }
 }
 
@@ -100,7 +109,9 @@
   transition:
     background 0.2s,
     border-color 0.2s,
-    $glass-glow-transition;
+    $glass-glow-transition,
+    $press-transition;
+  @include press;
 
   &:hover {
     background: var(--fill-hover);

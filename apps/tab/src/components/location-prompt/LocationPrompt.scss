@@ -24,11 +24,33 @@
   padding: var(--pad);
   border-radius: var(--radius);
   color: var(--fg);
-  animation: location-prompt-in 0.6s $ease-out backwards;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.5s $ease-out,
+      scale 0.7s $ease-spring,
+      translate 0.7s $ease-spring,
+      $glass-glow-transition;
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.97;
+      translate: 0 16px;
+    }
+  }
 
   @include below($bp-phone) {
     --pad: 20px;
   }
+}
+
+// A place is chosen: the card lifts away as the page comes in under it.
+.location-prompt[data-leaving] .location-prompt-panel {
+  opacity: 0;
+  scale: 1.03;
+  translate: 0 -10px;
+  transition-duration: 0.35s;
+  transition-timing-function: $ease-in;
 }
 
 .location-prompt-title {
@@ -49,11 +71,4 @@
   @include mono-label(10px, 0.02em, $upper: false);
   margin: 2px 0 0;
   color: var(--fg-faint);
-}
-
-@keyframes location-prompt-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
 }

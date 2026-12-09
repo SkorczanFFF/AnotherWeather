@@ -1,6 +1,7 @@
 import { useMinute } from "@yaw/ui/hooks/useMinute";
 import { PinIcon, WeatherIcon } from "@yaw/ui/icons";
 import { useLang } from "@yaw/ui/text";
+import { Ticker } from "@yaw/ui/ticker";
 import {
   formatLocalDate,
   formatTemperature,
@@ -41,7 +42,7 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }
           })}
         </span>
         <span className="sep" aria-hidden="true" />
-        <span>{formatToLocalTime(nowSeconds, weather.timezone, "HH:mm")}</span>
+        <Ticker text={formatToLocalTime(nowSeconds, weather.timezone, "HH:mm")} clock />
       </div>
 
       <div className="hero-core">
@@ -55,7 +56,7 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }
             <span>{codeLabel(weather.weather_code, lang)}</span>
           </div>
           <div className="temp">
-            <span>{formatTempValue(weather.temp)}</span>
+            <Ticker text={formatTempValue(weather.temp)} />
             <span className="deg">{tempSymbol(units)}</span>
           </div>
           <div className="temp-sub">

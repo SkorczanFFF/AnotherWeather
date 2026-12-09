@@ -1,6 +1,7 @@
 import { useMinute } from "@yaw/ui/hooks/useMinute";
 import { WeatherIcon } from "@yaw/ui/icons";
 import { useLang } from "@yaw/ui/text";
+import { Ticker } from "@yaw/ui/ticker";
 import {
   formatClockDate,
   formatClockTime,
@@ -38,7 +39,7 @@ export const WeatherNow = ({ weather, place, units, timeFormat, showClock }: Wea
       {weather && (
         <>
           <p className="now-temp">
-            {formatTempValue(weather.temp)}
+            <Ticker text={formatTempValue(weather.temp)} />
             <span className="now-unit">{tempSymbol(units)}</span>
           </p>
           <div className="now-text">
@@ -52,7 +53,9 @@ export const WeatherNow = ({ weather, place, units, timeFormat, showClock }: Wea
       )}
       {showClock && (
         <p className="now-clock">
-          <time dateTime={now.toISOString()}>{formatClockTime(now, timeFormat, lang)}</time>
+          <time dateTime={now.toISOString()}>
+            <Ticker text={formatClockTime(now, timeFormat, lang)} clock />
+          </time>
           <span className="now-date">{formatClockDate(now, lang)}</span>
         </p>
       )}

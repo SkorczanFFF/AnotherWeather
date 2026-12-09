@@ -155,7 +155,9 @@
       --glass-lift 0.2s,
       $glass-glow-transition,
       border-color 0.2s,
-      color 0.2s;
+      color 0.2s,
+      $press-transition;
+    @include press(0.9);
 
     svg {
       width: 17px;
@@ -193,7 +195,12 @@
     padding: 3px;
     gap: 2px;
     @include liquid-glass;
+    @include thumb;
     border-radius: 999px;
+
+    &::before {
+      background: var(--fill-strong);
+    }
 
     button {
       @include glass-reveal;
@@ -208,19 +215,19 @@
       letter-spacing: 0.04em;
       transition:
         color 0.2s,
-        background 0.2s,
-        $glass-glow-transition;
+        $glass-glow-transition,
+        $press-transition;
+      @include press(0.9);
 
       &:hover {
         color: var(--fg-dim);
       }
       &.on {
         color: var(--fg);
-        background: var(--fill-strong);
       }
     }
 
-    &[aria-busy="true"] button.on {
+    &[aria-busy="true"]::before {
       animation: unit-pending 1.1s ease-in-out infinite;
     }
   }
@@ -265,7 +272,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .topbar .unit-toggle[aria-busy="true"] button.on,
+  .topbar .unit-toggle[aria-busy="true"]::before,
   .topbar .lang-select[aria-busy="true"] span {
     animation: none;
   }

@@ -1,7 +1,9 @@
 import { sunAltitudeDeg } from "@yaw/scene/params/sky";
 import { useMinute } from "@yaw/ui/hooks/useMinute";
+import { useThumb } from "@yaw/ui/hooks/useThumb";
 import { RefreshIcon, WeatherIcon } from "@yaw/ui/icons";
 import { useLang } from "@yaw/ui/text";
+import { Ticker } from "@yaw/ui/ticker";
 import {
   formatClockTime,
   formatDegrees,
@@ -15,7 +17,7 @@ import { clamp, smoothstep } from "@yaw/weather/math";
 import { codeLabel } from "@yaw/weather/text";
 import type { Units, WeatherData } from "@yaw/weather/types";
 import type React from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { TabText } from "../../locales/en";
 import { useText } from "../../text";
 import "./ForecastStrip.scss";
@@ -143,6 +145,8 @@ export const ForecastStrip = ({
   // A cache older than the fetched hours (a laptop waking offline) has days only.
   const view = hours.length ? picked : "days";
   const columns = view === "hours" ? hours : dayColumns(weather, units, lang, text);
+  const views = useRef<HTMLDivElement>(null);
+  useThumb(views, '[aria-pressed="true"]', view);
 
   // One scale for the whole strip: the days' lows count too.
   const all = columns.flatMap((c) => (c.low == null ? [c.temp] : [c.temp, c.low]));
@@ -153,7 +157,7 @@ export const ForecastStrip = ({
 
   return (
     <section className="strip" aria-label={text.label}>
-      <div className="strip-views">
+      <div ref={views} className="strip-views">
         {(["hours", "days"] as const).map((v) => (
           <button
             key={v}
@@ -166,7 +170,7 @@ export const ForecastStrip = ({
           </button>
         ))}
         <p className="strip-updated">
-          {fetchedAt > 0 && text.updated(formatFetchTime(new Date(fetchedAt), now, timeFormat, lang))}
+          {fetchedAt > 0 && <Ticker text={text.updated(formatFetchTime(new Date(fetchedAt), now, timeFormat, lang))} />}
           <button type="button" aria-label={text.refresh} onClick={onRefresh}>
             <RefreshIcon className={refreshing ? "is-spinning" : undefined} />
           </button>

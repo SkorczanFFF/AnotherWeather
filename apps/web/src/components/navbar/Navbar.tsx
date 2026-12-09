@@ -1,10 +1,11 @@
+import { useThumb } from "@yaw/ui/hooks/useThumb";
 import { LineIcon, PinIcon } from "@yaw/ui/icons";
 import { Spinner } from "@yaw/ui/loader";
 import { LANG_NAMES, LANGS, type Lang } from "@yaw/weather/lang";
 import type { Units } from "@yaw/weather/types";
 import { UNITS } from "@yaw/weather/units";
 import type React from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "react-toastify";
 import type { WeatherQuery } from "../../services/place";
 import { useText } from "../../text";
@@ -43,6 +44,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const t = text.navbar;
   const [city, setCity] = useState<string>("");
   const [locating, setLocating] = useState(false);
+  const unitToggle = useRef<HTMLDivElement>(null);
+  useThumb(unitToggle, '[aria-pressed="true"]', units);
   const locBusy = locating || pending === "location";
   const searchBusy = pending === "search";
 
@@ -152,7 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             ))}
           </select>
         </label>
-        <div className="unit-toggle" role="group" aria-label={t.units} aria-busy={pending === "units"}>
+        <div ref={unitToggle} className="unit-toggle" role="group" aria-label={t.units} aria-busy={pending === "units"}>
           {UNIT_OPTIONS.map((u) => (
             <button
               key={u}
