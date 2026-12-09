@@ -1,4 +1,4 @@
-import { Choice, Select, Toggle } from "@yaw/ui/controls";
+import { Choice, Select, Swatches, Toggle } from "@yaw/ui/controls";
 import { GlassDialog } from "@yaw/ui/glass-dialog";
 import { PlacePicker } from "@yaw/ui/place-picker";
 import { useLang } from "@yaw/ui/text";
@@ -9,9 +9,14 @@ import type { Place } from "@yaw/weather/types";
 import { UNITS } from "@yaw/weather/units";
 import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
-import { placeName, type Settings, savePlace, saveSettings } from "../../hooks/useSettings";
+import { ACCENT_HUES, type Accent, placeName, type Settings, savePlace, saveSettings } from "../../hooks/useSettings";
 import { useText } from "../../text";
 import "./SettingsPanel.scss";
+
+/** Each accent as the panel shows it: the accent's own lightness and chroma, with the choice's hue. */
+const ACCENT_COLORS = Object.fromEntries(
+  Object.entries(ACCENT_HUES).map(([accent, hue]) => [accent, `oklch(from var(--accent) l c ${hue})`]),
+) as Record<Accent, string>;
 
 /** Thematic, in this order; every panel stays laid out, so the dialog keeps the tallest one's height. */
 const TABS = ["general", "page", "scene"] as const;
@@ -165,6 +170,13 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
             hint={t.googleLinksHint}
             checked={shown.googleLinks}
             onChange={(googleLinks) => save({ googleLinks })}
+          />
+          <Swatches
+            label={t.accent}
+            value={shown.accent}
+            colors={ACCENT_COLORS}
+            labels={t.accents}
+            onChange={(accent) => save({ accent })}
           />
         </section>
 

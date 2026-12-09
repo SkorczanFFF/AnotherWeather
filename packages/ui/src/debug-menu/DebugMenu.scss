@@ -146,8 +146,8 @@
     }
 
     &.debug-menu-option-btn--active {
-      background: color-mix(in oklch, var(--accent-warm) 22%, transparent);
-      border-color: color-mix(in oklch, var(--accent-warm) 60%, transparent);
+      background: color-mix(in oklch, var(--accent) 22%, transparent);
+      border-color: color-mix(in oklch, var(--accent) 60%, transparent);
       color: var(--fg);
     }
   }
@@ -156,7 +156,7 @@
 .debug-menu-group input[type="range"] {
   flex: 1;
   min-width: 0;
-  accent-color: var(--accent-warm);
+  accent-color: var(--accent);
 }
 
 .debug-menu-readout {

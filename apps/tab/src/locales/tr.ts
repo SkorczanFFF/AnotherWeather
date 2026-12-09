@@ -71,6 +71,8 @@ export const tr: TabText = {
     clock: "Saat",
     googleLinks: "Google bağlantıları",
     googleLinksHint: "Chrome'un yeni sekmesindeki gibi Gmail, Görseller, uygulamalar ve hesabınız.",
+    accent: "Vurgu rengi",
+    accents: { amber: "Kehribar", green: "Yeşil", teal: "Turkuaz", blue: "Mavi", violet: "Mor", pink: "Pembe" },
     sky: "Gökyüzü",
     skyHint: "Canlı, saati izler. Diğerleri bugünün gökyüzünü o anda sabit tutar; hava durumu canlı kalır.",
     skies: { live: "Canlı", day: "Gündüz", sunset: "Gün batımı", night: "Gece" },

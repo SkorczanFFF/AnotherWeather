@@ -71,6 +71,8 @@ export const esMX: TabText = {
     clock: "Reloj",
     googleLinks: "Vínculos de Google",
     googleLinksHint: "Gmail, Imágenes, aplicaciones y tu cuenta, como en la pestaña nueva de Chrome.",
+    accent: "Color de acento",
+    accents: { amber: "Ámbar", green: "Verde", teal: "Verde azulado", blue: "Azul", violet: "Violeta", pink: "Rosa" },
     sky: "Cielo",
     skyHint: "En vivo sigue el reloj. Las demás opciones fijan el cielo de hoy en ese momento, con el clima actual.",
     skies: { live: "En vivo", day: "Día", sunset: "Atardecer", night: "Noche" },

@@ -71,6 +71,8 @@ export const ptBR: TabText = {
     clock: "Relógio",
     googleLinks: "Links do Google",
     googleLinksHint: "Gmail, Imagens, apps e sua conta, como na nova guia do Chrome.",
+    accent: "Cor de destaque",
+    accents: { amber: "Âmbar", green: "Verde", teal: "Verde-azulado", blue: "Azul", violet: "Violeta", pink: "Rosa" },
     sky: "Céu",
     skyHint: "Ao vivo segue o relógio. As outras opções mantêm o céu de hoje naquele momento, com o tempo ao vivo.",
     skies: { live: "Ao vivo", day: "Dia", sunset: "Pôr do sol", night: "Noite" },

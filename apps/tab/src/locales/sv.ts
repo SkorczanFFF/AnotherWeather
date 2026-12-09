@@ -71,6 +71,8 @@ export const sv: TabText = {
     clock: "Klocka",
     googleLinks: "Google-länkar",
     googleLinksHint: "Gmail, Bilder, appar och ditt konto, som på Chromes nya flik.",
+    accent: "Accentfärg",
+    accents: { amber: "Bärnsten", green: "Grön", teal: "Blågrön", blue: "Blå", violet: "Violett", pink: "Rosa" },
     sky: "Himmel",
     skyHint: "Live följer klockan. De andra visar dagens himmel vid den tidpunkten, med aktuellt väder.",
     skies: { live: "Live", day: "Dag", sunset: "Solnedgång", night: "Natt" },

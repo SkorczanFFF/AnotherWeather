@@ -89,7 +89,7 @@
     .cond-icon {
       width: 24px;
       height: 24px;
-      color: var(--accent-warm);
+      color: var(--accent);
     }
   }
 
@@ -258,8 +258,8 @@
     .sun-glyph {
       width: 100%;
       height: 100%;
-      color: var(--accent-warm);
-      filter: drop-shadow(0 0 8px var(--accent-warm));
+      color: var(--sun);
+      filter: drop-shadow(0 0 8px var(--sun));
     }
 
     .moon-glyph {
@@ -277,7 +277,7 @@
   }
 
   .sun-bar.is-day .arc-done {
-    stroke: var(--accent-warm);
+    stroke: var(--sun);
   }
   .sun-bar.is-night .arc-done {
     stroke: oklch(0.78 0.06 230);

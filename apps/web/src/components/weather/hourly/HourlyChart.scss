@@ -47,7 +47,7 @@
     }
     .line {
       fill: none;
-      stroke: var(--accent-warm);
+      stroke: var(--accent);
       stroke-width: 1.75;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -86,7 +86,7 @@
       height: 6px;
       border-radius: 50%;
       background: var(--fg);
-      border: 1.5px solid var(--accent-warm);
+      border: 1.5px solid var(--accent);
     }
 
     .chart-hr {

@@ -71,6 +71,8 @@ export const de: TabText = {
     clock: "Uhr",
     googleLinks: "Google-Links",
     googleLinksHint: "Gmail, Bilder, Apps und Ihr Konto, wie im neuen Tab von Chrome.",
+    accent: "Akzentfarbe",
+    accents: { amber: "Bernstein", green: "Grün", teal: "Petrol", blue: "Blau", violet: "Violett", pink: "Rosa" },
     sky: "Himmel",
     skyHint:
       "Live folgt der Uhr. Die anderen zeigen den heutigen Himmel zu diesem Zeitpunkt, mit dem aktuellen Wetter.",

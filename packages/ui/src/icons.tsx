@@ -164,7 +164,7 @@ export const WeatherIcon = ({
 }: WeatherIconProps): React.ReactElement => {
   const strokeWidth = 1.5;
   const maskId = `wi${useId()}`;
-  const warm = tinted ? { stroke: "var(--accent-warm)" } : undefined;
+  const warm = tinted ? { stroke: "var(--sun)" } : undefined;
   const c = Math.floor(code);
   const info = codeInfo(c);
 

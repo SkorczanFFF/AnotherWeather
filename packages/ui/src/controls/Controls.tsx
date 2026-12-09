@@ -41,6 +41,47 @@ export function Choice<T extends string>({
   );
 }
 
+/** One colour of a few, as native radios shown as swatches, each named for screen readers and on hover. */
+export function Swatches<T extends string>({
+  label,
+  value,
+  colors,
+  labels,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  /** CSS colours. */
+  colors: Record<T, string>;
+  labels: Record<T, string>;
+  onChange: (value: T) => void;
+}): React.ReactElement {
+  const name = useId();
+  const swatches = useRef<HTMLDivElement>(null);
+  useThumb(swatches, "label:has(:checked)", value);
+  return (
+    <div className="control-row">
+      <span className="control-label" id={`${name}-label`}>
+        {label}
+      </span>
+      <div ref={swatches} className="control-swatches" role="radiogroup" aria-labelledby={`${name}-label`}>
+        {(Object.keys(labels) as T[]).map((option) => (
+          <label key={option} title={labels[option]}>
+            <input
+              type="radio"
+              name={name}
+              aria-label={labels[option]}
+              checked={value === option}
+              onChange={() => onChange(option)}
+            />
+            <span style={{ background: colors[option] }} />
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** One of many, as a native select. */
 export function Select<T extends string>({
   label,

@@ -213,7 +213,7 @@ $step: 35ms;
   translate: -50% 0;
   @include mono-label(10px, 0.02em, false);
   line-height: 12px;
-  color: var(--accent-warm);
+  color: var(--sun);
   white-space: nowrap;
 
   &::before {

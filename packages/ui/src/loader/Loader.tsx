@@ -1,7 +1,7 @@
 import type React from "react";
 import "./Loader.scss";
 
-/** Glass ring with a warm comet; sized by `--spinner-size` (default 1em). */
+/** Glass ring with a comet in the accent; sized by `--spinner-size` (default 1em). */
 export const Spinner = (): React.ReactElement => <span className="loader-spinner" aria-hidden="true" />;
 
 interface LoaderPillProps {

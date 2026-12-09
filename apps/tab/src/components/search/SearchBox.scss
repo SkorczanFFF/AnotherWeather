@@ -81,9 +81,9 @@
 .search-tool {
   width: 40px;
 
-  // Listening: the mic in the place pin's orange, breathing.
+  // Listening: the mic in the accent, breathing.
   &[aria-pressed="true"] {
-    color: var(--accent-warm);
+    color: var(--accent);
     animation: search-listening 1.2s ease-in-out infinite alternate;
 
     @media (prefers-reduced-motion: reduce) {
@@ -156,18 +156,18 @@
 }
 
 .lens-drop--over {
-  border-color: var(--accent-warm);
+  border-color: var(--accent);
   background: var(--fill);
 }
 
 .lens-upload {
-  color: var(--accent-warm);
+  color: var(--accent);
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
 
   &:hover {
-    color: var(--accent-warm-hover);
+    color: var(--accent-hover);
   }
 
   &:focus-within {

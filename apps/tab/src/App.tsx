@@ -15,7 +15,7 @@ import { SearchBox } from "./components/search/SearchBox";
 import { WeatherNow } from "./components/weather-now/WeatherNow";
 import { useAfterEntrance } from "./hooks/useAfterEntrance";
 import { usePlaceName } from "./hooks/usePlaceName";
-import { pageLang, savePlace, useSettings } from "./hooks/useSettings";
+import { ACCENT_HUES, pageLang, savePlace, useSettings } from "./hooks/useSettings";
 import { useSkyTime } from "./hooks/useSkyTime";
 import { useWeatherCache } from "./hooks/useWeatherCache";
 import { rememberSky, startTone } from "./platform/lastSky";
@@ -31,6 +31,10 @@ const App = (): React.ReactElement => {
     document.documentElement.lang = lang;
     document.title = t.title;
   }, [lang, t]);
+  const accent = settings?.accent;
+  useEffect(() => {
+    if (accent) document.documentElement.style.setProperty("--accent-h", ACCENT_HUES[accent]);
+  }, [accent]);
   const placeName = usePlaceName(settings?.location ?? null, lang);
   const { weather, weatherUnits, fetchedAt, ready, refreshing, refresh } = useWeatherCache(
     settings && (settings.location ?? DEFAULT_LOCATION),

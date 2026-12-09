@@ -1,6 +1,9 @@
 @use "glass" as *;
 @use "tokens" as *;
 
+// The warm colours' lightness: the accent's and the sun's, dark under dark ink.
+$warm-l: calc(0.82 - var(--ink) * 0.5);
+
 :root {
   --font-sans: "Chakra Petch", "Exo 2", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -8,6 +11,9 @@
   // 0 at night … 1 in full daylight, as <UiBacklight> measures it behind the page's column (inline);
   // this is the fallback without a scene.
   --scene-light: 0.4;
+  // The sun's hue (OKLCH), and the accent's unless the tab's setting writes another inline.
+  --sun-h: 62;
+  --accent-h: var(--sun-h);
 
   // Opaque base of the dark panels (the debug menu, the web app's map drawer); tint with color-mix.
   --panel: oklch(0.18 0.02 240);
@@ -47,8 +53,10 @@
   --fill-strong: oklch(var(--ink-l) 0 0 / 0.1);
   --fill-hover: oklch(var(--ink-l) 0 0 / 0.14);
 
-  --accent-warm: oklch(calc(0.82 - var(--ink) * 0.5) 0.14 62);
-  --accent-warm-hover: oklch(calc(0.86 - var(--ink) * 0.48) 0.16 62);
+  // The accent marks what the page does (a switch on, a pin, loading); the sun's warm keeps its own colour.
+  --accent: oklch(#{$warm-l} 0.12 var(--accent-h));
+  --accent-hover: oklch(calc(0.86 - var(--ink) * 0.48) 0.14 var(--accent-h));
+  --sun: oklch(#{$warm-l} 0.14 var(--sun-h));
   --danger: oklch(calc(0.78 - var(--ink) * 0.46) 0.14 30);
 }
 

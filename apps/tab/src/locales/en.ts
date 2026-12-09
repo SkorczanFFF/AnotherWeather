@@ -1,6 +1,7 @@
 import type { QualityTier } from "@yaw/scene/core/quality";
 import type { Sky } from "@yaw/scene/params/sky";
 import type { TimeFormat } from "@yaw/weather/format";
+import type { Accent } from "../hooks/useSettings";
 
 /** The source: every other language has the same keys, or the build fails. */
 export const en = {
@@ -79,6 +80,11 @@ export const en = {
     clock: "Clock",
     googleLinks: "Google links",
     googleLinksHint: "Gmail, Images, apps and your account, as on Chrome's new tab.",
+    accent: "Accent color",
+    accents: { amber: "Amber", green: "Green", teal: "Teal", blue: "Blue", violet: "Violet", pink: "Pink" } as Record<
+      Accent,
+      string
+    >,
     sky: "Sky",
     skyHint: "Live follows the clock. The others hold today's sky at that moment, with the live weather.",
     skies: { live: "Live", day: "Day", sunset: "Sunset", night: "Night" } as Record<Sky, string>,

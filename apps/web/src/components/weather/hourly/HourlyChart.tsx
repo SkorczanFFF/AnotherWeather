@@ -73,8 +73,8 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, unit
         <svg className="chart-svg" aria-hidden="true" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" style={{ stopColor: "var(--accent-warm)" }} stopOpacity="0.38" />
-              <stop offset="100%" style={{ stopColor: "var(--accent-warm)" }} stopOpacity="0" />
+              <stop offset="0%" style={{ stopColor: "var(--accent)" }} stopOpacity="0.38" />
+              <stop offset="100%" style={{ stopColor: "var(--accent)" }} stopOpacity="0" />
             </linearGradient>
           </defs>
           {chart.grid.map((y, i) => (

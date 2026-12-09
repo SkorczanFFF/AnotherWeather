@@ -95,7 +95,7 @@
 
   &:hover::before,
   &:active::before {
-    background: var(--accent-warm);
+    background: var(--accent);
   }
 }
 
@@ -131,7 +131,7 @@
   .map-picker-drawer__resize-handle:hover &,
   .map-picker-drawer__resize-handle:active & {
     background: var(--fill-strong);
-    border-color: var(--accent-warm);
+    border-color: var(--accent);
 
     span {
       background: var(--fg);
@@ -157,7 +157,7 @@
     border-radius: 8px;
     background: var(--fill);
     border: 1px solid var(--stroke);
-    color: var(--accent-warm);
+    color: var(--accent);
     flex: none;
 
     svg {
@@ -275,7 +275,7 @@
       color: var(--fg-dim) !important;
     }
     a:hover {
-      color: var(--accent-warm) !important;
+      color: var(--accent) !important;
     }
   }
 
@@ -343,8 +343,8 @@
   @include mono-label(11px, 0.12em);
   font-weight: 500;
   color: var(--fg);
-  background: var(--accent-warm);
-  border: 1px solid var(--accent-warm);
+  background: var(--accent);
+  border: 1px solid var(--accent);
   border-radius: 999px;
   cursor: pointer;
   transition:
@@ -361,8 +361,8 @@
   }
 
   &:hover:not(:disabled) {
-    background: var(--accent-warm-hover);
-    border-color: var(--accent-warm-hover);
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
   }
 
   &:disabled {

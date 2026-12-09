@@ -26,7 +26,7 @@ const MARKER_ICON = L.divIcon({
   html:
     `<span aria-hidden="true" class="map-picker-marker__pin" style="width:${PIN_SIZE}px;height:${PIN_SIZE}px;display:block">` +
     `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">` +
-    `<path d="${PIN_PATH}" stroke="${PIN_INK}" style="fill:var(--accent-warm)" />` +
+    `<path d="${PIN_PATH}" stroke="${PIN_INK}" style="fill:var(--accent)" />` +
     `<circle cx="12" cy="9" r="2.6" fill="${PIN_INK}" />` +
     `</svg></span>`,
   iconSize: [PIN_SIZE, PIN_SIZE],

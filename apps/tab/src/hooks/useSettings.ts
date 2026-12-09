@@ -9,6 +9,18 @@ import { type Area, read, subscribe, write } from "../platform/storage";
 /** A chosen place, with its name in each language the page has shown it in. */
 export type SavedPlace = Place & { names?: Partial<Record<Lang, string>> };
 
+/** The accent's hue (OKLCH) for each choice: a few, each as legible as the next (equal OKLCH lightness), none red,
+ * which means an error. Amber is the sun's (`--sun-h`, `@yaw/ui`'s _base.scss). */
+export const ACCENT_HUES = {
+  amber: "var(--sun-h)",
+  green: "150",
+  teal: "190",
+  blue: "255",
+  violet: "295",
+  pink: "350",
+} as const;
+export type Accent = keyof typeof ACCENT_HUES;
+
 /** The place's name in `lang`, until it is looked up the one it was chosen with. */
 export const placeName = (place: SavedPlace, lang: Lang): string => place.names?.[lang] ?? place.name;
 
@@ -29,6 +41,8 @@ export interface Settings {
   clock: boolean;
   /** Gmail, Images, the app launcher and the account in the top corner, as on Chrome's own new tab. */
   googleLinks: boolean;
+  /** The colour of what the page does: a switch on, the place pin, the listening mic. */
+  accent: Accent;
   /** The moment the scene shows, with the live weather. */
   sky: Sky;
   /** "auto": the device and the PerformanceMonitor decide. */
@@ -44,6 +58,7 @@ const AREA: Record<keyof Settings, Area> = {
   timeFormat: "sync",
   clock: "sync",
   googleLinks: "sync",
+  accent: "sync",
   sky: "sync",
   quality: "local",
   parallax: "local",
@@ -71,6 +86,7 @@ const defaults = (location: SavedPlace | null, lang: Settings["lang"]): Settings
   timeFormat: localeTimeFormat(pageLang(lang)),
   clock: true,
   googleLinks: true,
+  accent: "amber",
   sky: "live",
   quality: "auto",
   parallax: true,
@@ -100,6 +116,7 @@ const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
   timeFormat: (v) => v === "24h" || v === "12h",
   clock: (v) => typeof v === "boolean",
   googleLinks: (v) => typeof v === "boolean",
+  accent: (v) => typeof v === "string" && Object.hasOwn(ACCENT_HUES, v),
   sky: (v) => SKIES.includes(v as Sky),
   quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),
   parallax: (v) => typeof v === "boolean",
