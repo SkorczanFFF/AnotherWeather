@@ -76,7 +76,8 @@ function Drawn({ onDrawn }: { onDrawn: () => void }) {
 /**
  * Mount order is load-bearing: R3F runs useFrame callbacks in subscription
  * order, so the camera moves first, then SceneDriver computes this frame's
- * signals, then every layer reads them.
+ * signals and Thunder its flash (it draws over the clouds, but the sky and
+ * the clouds light up with it in the same frame), then every layer reads them.
  */
 function SceneRoot({
   params,
@@ -122,6 +123,13 @@ function SceneRoot({
       <FrameRateGate fps={budget.fps} />
       <CameraRig parallaxAmount={parallax} />
       <SceneDriver params={params} frame={celestialFrame} />
+      <Thunder
+        enabled={params.thunder}
+        cloudBaseM={params.cloudPhysics.baseM}
+        nonce={lightningNonce}
+        frame={frame}
+        isMobile={isMobile}
+      />
       <UiBacklight thunder={params.thunder} />
 
       <SkyLayer />
@@ -134,13 +142,6 @@ function SceneRoot({
       <VolumetricClouds params={params} budget={budget.volumetric} onReady={cloudsAreReady} />
 
       <Precipitation params={params} frame={frame} budget={budget} />
-      <Thunder
-        enabled={params.thunder}
-        cloudBaseM={params.cloudPhysics.baseM}
-        nonce={lightningNonce}
-        frame={frame}
-        isMobile={isMobile}
-      />
       <DiamondDust params={params} frame={frame} count={budget.sparkles} />
       <LensFlare source="sun" />
       <LensFlare source="moon" />
