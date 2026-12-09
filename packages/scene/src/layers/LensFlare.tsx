@@ -1,11 +1,11 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { Color, MathUtils, type Mesh, ShaderMaterial, Vector2 } from "three";
+import { BufferAttribute, BufferGeometry, Color, MathUtils, type Mesh, ShaderMaterial, Vector2 } from "three";
 import { projectToScreen, type ScreenPoint } from "../core/celestial";
 import { DISPLAY_OVERLAY, RENDER_ORDER } from "../core/constants";
 import { MOON_FLARE } from "../core/palette";
 import { useSceneSignals } from "../core/sceneSignals";
-import { LENS_FLARE_FRAG, LENS_FLARE_VERT } from "../shaders/lensFlare.glsl";
+import { FLARE_GHOSTS, LENS_FLARE_FRAG, LENS_FLARE_VERT } from "../shaders/lensFlare.glsl";
 
 /** Display brightness of the sun's flare at full strength (tuned by eye). */
 const SUN_GAIN = 0.11;
@@ -15,6 +15,23 @@ const MOON_GAIN = 0.0225;
 const TAP = 0.012;
 
 const onScreen: ScreenPoint = { u: 0, v: 0, w: 0, offFrame: 0 };
+
+/** A quad per flare element (position.xy its corner, z the element), placed by the vertex shader. */
+function flareQuads(): BufferGeometry {
+  const quads = FLARE_GHOSTS + 1;
+  const position = new Float32Array(quads * 12);
+  const index = new Uint16Array(quads * 6);
+  for (let q = 0; q < quads; q++) {
+    position.set([-1, -1, q, 1, -1, q, 1, 1, q, -1, 1, q], q * 12);
+    index.set(
+      [0, 1, 2, 0, 2, 3].map((i) => q * 4 + i),
+      q * 6,
+    );
+  }
+  return new BufferGeometry()
+    .setAttribute("position", new BufferAttribute(position, 3))
+    .setIndex(new BufferAttribute(index, 1));
+}
 
 interface LensFlareProps {
   source: "sun" | "moon";
@@ -43,6 +60,8 @@ export function LensFlare({ source }: LensFlareProps) {
     [],
   );
   useEffect(() => () => material.dispose(), [material]);
+  const geometry = useMemo(flareQuads, []);
+  useEffect(() => () => geometry.dispose(), [geometry]);
 
   useFrame((state) => {
     const mesh = ref.current;
@@ -70,8 +89,12 @@ export function LensFlare({ source }: LensFlareProps) {
   });
 
   return (
-    <mesh ref={ref} material={material} renderOrder={RENDER_ORDER.lensFlare} frustumCulled={false}>
-      <planeGeometry args={[2, 2]} />
-    </mesh>
+    <mesh
+      ref={ref}
+      geometry={geometry}
+      material={material}
+      renderOrder={RENDER_ORDER.lensFlare}
+      frustumCulled={false}
+    />
   );
 }
