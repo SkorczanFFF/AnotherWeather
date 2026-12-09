@@ -3,11 +3,10 @@ import { Choice, Select, Swatches, Toggle } from "@yaw/ui/controls";
 import { GlassDialog } from "@yaw/ui/glass-dialog";
 import { PlacePicker } from "@yaw/ui/place-picker";
 import { useLang } from "@yaw/ui/text";
-import { formatCountry } from "@yaw/weather/format";
+import { formatCountry, tempSymbol } from "@yaw/weather/format";
 import { LANG_NAMES } from "@yaw/weather/lang";
 import { WEATHER_TEXT } from "@yaw/weather/text";
 import type { Place } from "@yaw/weather/types";
-import { UNITS } from "@yaw/weather/units";
 import type React from "react";
 import { type RefObject, useEffect, useId, useRef, useState } from "react";
 import { ACCENT_HUES, type Accent, placeName, type Settings, savePlace, saveSettings } from "../../hooks/useSettings";
@@ -86,9 +85,10 @@ export function SettingsPanel({
     style: { "--i": TABS.indexOf(name) } as React.CSSProperties,
   });
   // A unit symbol, then the speed unit as the language writes it.
+  const unitsLabel = (u: Settings["units"]) => `${tempSymbol(u)}, ${WEATHER_TEXT[lang].speed[u]}`;
   const unitsLabels: Record<Settings["units"], string> = {
-    metric: `${UNITS.metric.tempSymbol}, ${WEATHER_TEXT[lang].speed.metric}`,
-    imperial: `${UNITS.imperial.tempSymbol}, ${WEATHER_TEXT[lang].speed.imperial}`,
+    metric: unitsLabel("metric"),
+    imperial: unitsLabel("imperial"),
   };
   // Shown at once; storage confirms each value a moment later, in every tab.
   const [pending, setPending] = useState<Partial<Settings>>({});

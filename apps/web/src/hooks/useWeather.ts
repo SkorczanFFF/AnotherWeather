@@ -1,7 +1,7 @@
 import type { Lang } from "@yaw/weather/lang";
 import { WeatherError } from "@yaw/weather/services/errors";
 import { fetchWeather, REFRESH_MS } from "@yaw/weather/services/weatherService";
-import type { Units, WeatherData } from "@yaw/weather/types";
+import type { Place, Units, WeatherData } from "@yaw/weather/types";
 import { useEffect, useRef, useState } from "react";
 import type { WebText } from "../locales/en";
 import { resolvePlace, type WeatherQuery } from "../services/place";
@@ -35,6 +35,7 @@ interface Cached {
   shape: string;
   view: WeatherView;
   fetchedAt: number;
+  place: Place;
   data: WeatherData;
 }
 
@@ -70,6 +71,8 @@ export const lastView = (): Pick<WeatherView, "query" | "units"> | null => {
 
 interface WeatherState {
   weather: WeatherData | null;
+  /** The place the shown data is for. */
+  place: Place | null;
   /**
    * Units the shown data was fetched in — the toggle flips `units` before the
    * new data arrives, and Open-Meteo returns °F/mph in imperial mode.
@@ -91,6 +94,7 @@ interface WeatherState {
  */
 export function useWeather(query: WeatherQuery, units: Units, lang: Lang): WeatherState {
   const [weather, setWeather] = useState<WeatherData | null>(null);
+  const [place, setPlace] = useState<Place | null>(null);
   const [weatherUnits, setWeatherUnits] = useState<Units>(units);
   const [fetchedAt, setFetchedAt] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -112,8 +116,9 @@ export function useWeather(query: WeatherQuery, units: Units, lang: Lang): Weath
       window.clearTimeout(timer);
       timer = window.setTimeout(refresh, Math.max(ms, 0));
     };
-    const show = (view: WeatherView, data: WeatherData, at: number) => {
+    const show = (view: WeatherView, place: Place, data: WeatherData, at: number) => {
       shown.current = { view, at };
+      setPlace(place);
       setWeather(data);
       setWeatherUnits(view.units);
       setFetchedAt(at);
@@ -122,10 +127,11 @@ export function useWeather(query: WeatherQuery, units: Units, lang: Lang): Weath
       later(at + REFRESH_MS - Date.now());
     };
     const fetchView = async (view: WeatherView) => {
-      const data = await fetchWeather(await resolvePlace(view.query, view.lang), view.units);
+      const place = await resolvePlace(view.query, view.lang);
+      const data = await fetchWeather(place, view.units);
       const at = Date.now();
-      if (!cancelled) writeCache({ shape: __WEATHER_SHAPE__, view, fetchedAt: at, data });
-      return { data, at };
+      if (!cancelled) writeCache({ shape: __WEATHER_SHAPE__, view, fetchedAt: at, place, data });
+      return { place, data, at };
     };
 
     // Silent: no loader, and a failure keeps the shown data and tries again later.
@@ -136,8 +142,8 @@ export function useWeather(query: WeatherQuery, units: Units, lang: Lang): Weath
       busy = true;
       setRefreshing(true);
       try {
-        const { data, at } = await fetchView(view);
-        if (!cancelled) show(view, data, at);
+        const { place, data, at } = await fetchView(view);
+        if (!cancelled) show(view, place, data, at);
       } catch (err) {
         console.warn(err);
         if (!cancelled) later(REFRESH_MS);
@@ -154,8 +160,8 @@ export function useWeather(query: WeatherQuery, units: Units, lang: Lang): Weath
       setError(null);
       const startedAt = Date.now();
       try {
-        const { data, at } = await fetchView(asked);
-        if (!cancelled) show(asked, data, at);
+        const { place, data, at } = await fetchView(asked);
+        if (!cancelled) show(asked, place, data, at);
       } catch (err) {
         if (cancelled) return;
         console.error(err);
@@ -180,7 +186,7 @@ export function useWeather(query: WeatherQuery, units: Units, lang: Lang): Weath
     const age = cached ? Date.now() - cached.fetchedAt : -1;
     // A clock set back makes an entry look new: it is refetched like an old one.
     if (cached && age >= 0 && age < REFRESH_MS) {
-      show(asked, cached.data, cached.fetchedAt);
+      show(asked, cached.place, cached.data, cached.fetchedAt);
       setLoading(false);
     } else {
       load();
@@ -194,5 +200,5 @@ export function useWeather(query: WeatherQuery, units: Units, lang: Lang): Weath
     };
   }, [query, units, lang]);
 
-  return { weather, weatherUnits, fetchedAt, loading, refreshing, error, refresh: () => refreshNow.current() };
+  return { weather, place, weatherUnits, fetchedAt, loading, refreshing, error, refresh: () => refreshNow.current() };
 }

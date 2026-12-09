@@ -82,6 +82,7 @@ const App = (): React.ReactElement => {
   }, [lang]);
   const {
     weather,
+    place,
     weatherUnits,
     fetchedAt,
     loading,
@@ -141,7 +142,7 @@ const App = (): React.ReactElement => {
               {error && <p className="error">{t.errors[error]}</p>}
               {weather && (
                 <>
-                  <CurrentWeather weather={weather} units={weatherUnits} />
+                  <CurrentWeather weather={weather} units={weatherUnits} countryCode={place?.countryCode} />
                   <HourlyChart hourly={weather.hourly} timezone={weather.timezone} units={weatherUnits} />
                   <WeeklyForecast items={weather.daily} timezone={weather.timezone} units={weatherUnits} />
                   <div className="footer">

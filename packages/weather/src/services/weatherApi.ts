@@ -1,5 +1,3 @@
-/** Raw OpenMeteo forecast API call + response types. */
-
 import { WeatherError } from "./errors";
 
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
@@ -67,7 +65,6 @@ export const CURRENT_FIELDS = [
   "cloud_cover_mid",
   "cloud_cover_high",
   "wind_gusts_10m",
-  // Upper-air, stability and radiation fields for the scene's cloud physics.
   "boundary_layer_height",
   "cape",
   "lifted_index",

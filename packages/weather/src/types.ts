@@ -1,5 +1,3 @@
-/** Weather domain types (API data as the app uses it). Scene parameters live in sceneParams.ts, WMO codes in codes.ts. */
-
 /** A place the weather is shown for, named when it was chosen (no geocoding per fetch). */
 export interface Place {
   name: string;
@@ -51,7 +49,6 @@ export interface QuarterForecast {
 export interface WeatherData {
   timezone: string;
   name: string;
-  country: string;
   lat: number;
   lon: number;
   temp: number;
@@ -61,7 +58,7 @@ export interface WeatherData {
   feels_like: number;
   sunrise: number;
   sunset: number;
-  /** Tomorrow's sunrise (Unix seconds) — used for night moon arc. */
+  /** Tomorrow's sunrise, Unix seconds. */
   next_sunrise?: number;
   humidity: number;
   speed: number;

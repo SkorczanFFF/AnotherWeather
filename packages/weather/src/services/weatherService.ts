@@ -1,5 +1,3 @@
-/** Forecast for a chosen place → WeatherData. */
-
 import type { Place, Units, WeatherData } from "../types";
 import { UNITS } from "../units";
 import { mapCurrent, mapForecast } from "./openMeteoMapper";
@@ -7,6 +5,8 @@ import { CURRENT_FIELDS, DAILY_FIELDS, getForecast, HOURLY_FIELDS, QUARTER_FIELD
 
 /** Current conditions and the hourly chart's "now" go stale without a refetch. */
 export const REFRESH_MS = 15 * 60_000;
+/** Hours ahead the hourly forecast shows (the tab's strip, the web app's chart, the outlook). */
+export const FORECAST_HOURS = 12;
 /** Forecast tiles after today. */
 const FORECAST_DAYS = 6;
 
@@ -22,12 +22,12 @@ export const fetchWeather = async (place: Place, units: Units): Promise<WeatherD
     hourly: HOURLY_FIELDS.join(","),
     minutely_15: QUARTER_FIELDS.join(","),
     daily: DAILY_FIELDS.join(","),
-    // From the current hour: 12 upcoming points + slack until the next refresh.
-    forecast_hours: 14,
+    // From the current hour: the hours shown + slack until the next refresh.
+    forecast_hours: FORECAST_HOURS + 2,
     // From the current quarter hour: the outlook's two hours + slack until the next refresh.
     forecast_minutely_15: 10,
     forecast_days: FORECAST_DAYS + 1,
   });
 
-  return { ...mapCurrent(data, place.name, place.countryCode), ...mapForecast(data) };
+  return { ...mapCurrent(data, place.name), ...mapForecast(data) };
 };

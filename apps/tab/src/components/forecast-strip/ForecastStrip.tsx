@@ -14,6 +14,7 @@ import {
 } from "@yaw/weather/format";
 import type { Lang } from "@yaw/weather/lang";
 import { clamp, smoothstep } from "@yaw/weather/math";
+import { FORECAST_HOURS } from "@yaw/weather/services/weatherService";
 import { codeLabel } from "@yaw/weather/text";
 import type { Units, WeatherData } from "@yaw/weather/types";
 import type React from "react";
@@ -40,7 +41,6 @@ interface Column {
   now?: number;
 }
 
-const HOURS = 12;
 /** Chances below this stay unshown: the strip only flags what may fall, %. */
 const SHOW_PRECIP = 30;
 /** Smaller daily sums are a trace, mm. */
@@ -79,7 +79,7 @@ const hourColumns = (
 ): Column[] =>
   weather.hourly
     .filter((h) => h.time > nowSeconds - 3600)
-    .slice(0, HOURS)
+    .slice(0, FORECAST_HOURS)
     .map((h, i) => {
       // A column is the hour around its point.
       const start = h.time - 1800;

@@ -1,5 +1,3 @@
-/** API response → WeatherData. Display formatting lives in format.ts. */
-
 import { DateTime } from "luxon";
 import { codeForCover } from "../codes";
 import type {
@@ -18,7 +16,6 @@ const localSeconds = (iso: string, zone: string) => DateTime.fromISO(iso, { zone
 export const mapCurrent = (
   data: OpenMeteoResponse,
   locationName?: string,
-  countryCode?: string,
 ): Omit<WeatherData, "daily" | "hourly" | "quarters" | "timezone"> => {
   const { latitude: lat, longitude: lon, timezone, current, daily } = data;
   const {
@@ -50,8 +47,7 @@ export const mapCurrent = (
   const next_sunrise = sunrise[1] ? localSeconds(sunrise[1], timezone) : undefined;
   const temp_max = temperature_2m_max[0];
   const temp_min = temperature_2m_min[0];
-  const name = locationName || timezone.split("/").pop()?.replace(/_/g, " ") || "Unknown";
-  const country = countryCode || timezone.split("/")[0] || "";
+  const name = locationName || (timezone.split("/").pop() ?? "").replace(/_/g, " ");
 
   return {
     lat,
@@ -63,7 +59,6 @@ export const mapCurrent = (
     pressure,
     humidity,
     name,
-    country,
     sunrise: sunrise_time,
     sunset: sunset_time,
     next_sunrise,
@@ -118,19 +113,17 @@ export const mapForecast = (
   data: OpenMeteoResponse,
 ): Pick<WeatherData, "timezone" | "daily" | "today" | "hourly" | "quarters"> => {
   const { timezone, daily, hourly } = data;
-  const day = (i: number): DailyWeather => {
-    return {
-      time: localSeconds(daily.time[i], timezone),
-      temp: daily.temperature_2m_max[i],
-      temp_min: daily.temperature_2m_min[i],
-      code: daily.weather_code[i],
-      precip_prob: daily.precipitation_probability_max?.[i] ?? 0,
-      precip_sum: daily.precipitation_sum?.[i] ?? 0,
-      wind_max: daily.wind_speed_10m_max?.[i] ?? 0,
-      wind_dir: daily.wind_direction_10m_dominant?.[i],
-      uv_max: daily.uv_index_max?.[i] ?? 0,
-    };
-  };
+  const day = (i: number): DailyWeather => ({
+    time: localSeconds(daily.time[i], timezone),
+    temp: daily.temperature_2m_max[i],
+    temp_min: daily.temperature_2m_min[i],
+    code: daily.weather_code[i],
+    precip_prob: daily.precipitation_probability_max?.[i] ?? 0,
+    precip_sum: daily.precipitation_sum?.[i] ?? 0,
+    wind_max: daily.wind_speed_10m_max?.[i] ?? 0,
+    wind_dir: daily.wind_direction_10m_dominant?.[i] ?? undefined,
+    uv_max: daily.uv_index_max?.[i] ?? 0,
+  });
   // Day 0 is today; the rest is the forecast.
   const weeklyData = daily.time.slice(1).map((_, index) => day(index + 1));
 

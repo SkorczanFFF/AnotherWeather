@@ -1,5 +1,3 @@
-/** Unit systems: what Open-Meteo is asked for, how values are labelled, and the way back to SI. */
-
 import type { Units } from "./types";
 
 interface UnitSystem {

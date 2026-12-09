@@ -1,5 +1,3 @@
-/** The weather's own words in every language: the WMO labels, the outlook, compass points, speed units. */
-
 import type { WmoCode } from "./codes";
 import type { Lang } from "./lang";
 import { cs } from "./locales/cs";

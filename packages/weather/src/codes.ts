@@ -1,11 +1,5 @@
-/**
- * The WMO weather codes Open-Meteo returns (a subset of the 0–99 table):
- * precipitation kind and intensity, flags, cloud-cover fallback; each language labels them in its texts.
- * The one lookup for the scene, the labels and the icons.
- */
-
 export type Intensity = "light" | "moderate" | "heavy";
-type CodeKind = "clear" | "fog" | "drizzle" | "rain" | "snow" | "thunder";
+export type CodeKind = "clear" | "fog" | "drizzle" | "rain" | "snow" | "thunder";
 
 export interface CodeInfo {
   kind: CodeKind;

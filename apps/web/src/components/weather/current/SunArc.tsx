@@ -1,4 +1,5 @@
-import { formatToLocalTime } from "@yaw/weather/format";
+import { useLang } from "@yaw/ui/text";
+import { formatClockTime, localeTimeFormat } from "@yaw/weather/format";
 import { clamp01 } from "@yaw/weather/math";
 import type { WeatherData } from "@yaw/weather/types";
 import type React from "react";
@@ -65,7 +66,10 @@ interface SunArcProps {
 
 /** The day's (or night's) arc with the sun or moon on it and the times at both ends. */
 export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds }) => {
+  const lang = useLang();
   const t = useText().sun;
+  const clock = (secs: number) =>
+    formatClockTime(new Date(secs * 1000), localeTimeFormat(lang), lang, weather.timezone);
   const clipId = `arc-clip${useId()}`;
   const arc = arcWindow(nowSeconds, weather.sunrise, weather.sunset, weather.next_sunrise);
   const point = arcAt(arc.progress);
@@ -74,7 +78,7 @@ export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds }) => {
       <div className="sun-end sun-end--start">
         <div>
           <div className="sun-label">{t[arc.leftLabel]}</div>
-          <div>{formatToLocalTime(arc.leftTime, weather.timezone, "HH:mm")}</div>
+          <div>{clock(arc.leftTime)}</div>
         </div>
       </div>
       <div className="sun-track" aria-hidden="true">
@@ -109,7 +113,7 @@ export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds }) => {
       <div className="sun-end sun-end--end">
         <div>
           <div className="sun-label">{t[arc.rightLabel]}</div>
-          <div>{formatToLocalTime(arc.rightTime, weather.timezone, "HH:mm")}</div>
+          <div>{clock(arc.rightTime)}</div>
         </div>
       </div>
     </div>

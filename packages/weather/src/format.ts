@@ -1,14 +1,8 @@
-/** Display formatting: times in the location zone, temperatures, speeds, bearings, coordinates. */
-
-import { DateTime } from "luxon";
 import { intlLocale, type Lang } from "./lang";
 import type { Outlook } from "./outlook";
 import { WEATHER_TEXT } from "./text";
 import type { Units } from "./types";
 import { UNITS } from "./units";
-
-export const formatToLocalTime = (secs: number, zone: string, format: string): string =>
-  DateTime.fromSeconds(secs).setZone(zone).toFormat(format);
 
 /** "Missouri, United States": the parts of a place under its name that are known. */
 export const formatPlaceDetail = (place: { region?: string; country?: string }): string =>
@@ -57,6 +51,34 @@ export const formatClockTime = (date: Date, format: TimeFormat, lang: Lang, time
     hourCycle: format === "12h" ? "h12" : "h23",
     timeZone,
   }).format(date);
+
+/**
+ * The hour alone, for a chart's axis: "09", "3 PM" (the day's half in the language's own words and order); after
+ * `previous`, the label before it, the day's half only where it changes: "11 PM", "1 AM", "3".
+ */
+export const formatClockHour = (
+  date: Date,
+  format: TimeFormat,
+  lang: Lang,
+  timeZone?: string,
+  previous?: Date,
+): string => {
+  const hourParts = (at: Date) =>
+    dateFormat(lang, {
+      hour: format === "12h" ? "numeric" : "2-digit",
+      hourCycle: format === "12h" ? "h12" : "h23",
+      timeZone,
+    })
+      .formatToParts(at)
+      .filter((part) => part.type === "hour" || part.type === "dayPeriod");
+  const parts = hourParts(date);
+  const period = (of: Intl.DateTimeFormatPart[]) => of.find((part) => part.type === "dayPeriod")?.value;
+  const samePeriod = previous !== undefined && period(hourParts(previous)) === period(parts);
+  return parts
+    .filter((part) => part.type === "hour" || !samePeriod)
+    .map((part) => part.value)
+    .join(" ");
+};
 
 /** "Tuesday, 8 December", the computer's day. */
 export const formatClockDate = (date: Date, lang: Lang): string =>

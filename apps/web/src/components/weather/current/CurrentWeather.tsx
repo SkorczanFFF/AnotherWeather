@@ -3,10 +3,12 @@ import { PinIcon, WeatherIcon } from "@yaw/ui/icons";
 import { useLang } from "@yaw/ui/text";
 import { Ticker } from "@yaw/ui/ticker";
 import {
+  formatClockTime,
+  formatCountry,
   formatLocalDate,
   formatTemperature,
   formatTempValue,
-  formatToLocalTime,
+  localeTimeFormat,
   tempSymbol,
 } from "@yaw/weather/format";
 import { codeLabel } from "@yaw/weather/text";
@@ -20,12 +22,15 @@ import "./CurrentWeather.scss";
 interface CurrentWeatherProps {
   weather: WeatherData;
   units: Units;
+  /** The shown place's; without one the place stands alone. */
+  countryCode?: string;
 }
 
-export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }) => {
+export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units, countryCode }) => {
   const lang = useLang();
   const t = useText().hero;
-  const nowSeconds = useMinute().getTime() / 1000;
+  const now = useMinute();
+  const nowSeconds = now.getTime() / 1000;
 
   return (
     <section className="hero">
@@ -42,14 +47,14 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units }
           })}
         </span>
         <span className="sep" aria-hidden="true" />
-        <Ticker text={formatToLocalTime(nowSeconds, weather.timezone, "HH:mm")} clock />
+        <Ticker text={formatClockTime(now, localeTimeFormat(lang), lang, weather.timezone)} clock />
       </div>
 
       <div className="hero-core">
         <div className="hero-temp-wrap">
           <div className="location">
             {weather.name}
-            {weather.country && <span className="country">, {weather.country}</span>}
+            {countryCode && <span className="country">, {formatCountry(countryCode, lang)}</span>}
           </div>
           <div className="condition">
             <WeatherIcon className="cond-icon" code={weather.weather_code} isDay={weather.is_day !== 0} />

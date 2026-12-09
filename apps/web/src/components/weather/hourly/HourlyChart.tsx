@@ -1,4 +1,6 @@
-import { formatDegrees, formatToLocalTime, tempSymbol } from "@yaw/weather/format";
+import { useLang } from "@yaw/ui/text";
+import { formatClockHour, formatDegrees, localeTimeFormat, tempSymbol } from "@yaw/weather/format";
+import { FORECAST_HOURS } from "@yaw/weather/services/weatherService";
 import type { HourlyForecast, Units } from "@yaw/weather/types";
 import type React from "react";
 import { useId, useMemo } from "react";
@@ -17,16 +19,19 @@ const PAD_L = 12;
 const PAD_R = 12;
 const PAD_T = 26;
 const PAD_B = 28;
-const POINTS = 12;
 
 export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, units }) => {
+  const lang = useLang();
+  const timeFormat = localeTimeFormat(lang);
+  // "11 PM" is twice as wide as "23": a 12-hour clock labels every other hour, or a phone overlaps them.
+  const hourStep = timeFormat === "24h" ? 1 : 2;
   const t = useText().hourly;
   const gradientId = `temp-grad${useId()}`;
   const slice = useMemo(() => {
     const nowSec = Date.now() / 1000;
     let startIdx = hourly.findIndex((h) => h.time >= nowSec);
     if (startIdx < 0) startIdx = 0;
-    return hourly.slice(startIdx, startIdx + POINTS);
+    return hourly.slice(startIdx, startIdx + FORECAST_HOURS);
   }, [hourly]);
 
   const chart = useMemo(() => {
@@ -64,7 +69,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, unit
   return (
     <section className="hourly">
       <div className="section-head">
-        <span className="section-title">{t.title(POINTS)}</span>
+        <span className="section-title">{t.title(FORECAST_HOURS)}</span>
         <span className="section-hint">
           {t.temperature} · {tempSymbol(units)}
         </span>
@@ -92,11 +97,21 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, unit
               </div>
             ) : null,
           )}
-          {chart.points.map((p) => (
-            <span key={`hr-${p.key}`} className="chart-hr" style={{ left: `${p.xPct}%` }}>
-              {formatToLocalTime(p.time, timezone, "HH")}
-            </span>
-          ))}
+          {chart.points.map((p, i, points) => {
+            if (i % hourStep) return null;
+            const previous = points[i - hourStep];
+            return (
+              <span key={`hr-${p.key}`} className="chart-hr" style={{ left: `${p.xPct}%` }}>
+                {formatClockHour(
+                  new Date(p.time * 1000),
+                  timeFormat,
+                  lang,
+                  timezone,
+                  previous && new Date(previous.time * 1000),
+                )}
+              </span>
+            );
+          })}
         </div>
       </div>
     </section>

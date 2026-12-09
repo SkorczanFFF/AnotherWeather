@@ -38,8 +38,7 @@ export const en = {
     99: "Thunderstorm with heavy hail",
   } satisfies Record<WmoCode, string>,
   unknown: "Unknown",
-  /** "Snow from 18:00", "Rain in 25 minutes", "Rain until 17:00", "Dry for the next 12 hours"; `at` comes formatted
-   * (for "soon" the minutes, as the language says them). */
+  /** `at` comes formatted: a time, or for "soon" the minutes as the language says them. */
   outlook: (o: Outlook, at: string): string => {
     if (o.change === "soon") return `${WET[o.kind]} ${at}`;
     if (o.change === "start") return `${WET[o.kind]} from ${at}`;

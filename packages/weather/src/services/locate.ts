@@ -1,5 +1,3 @@
-/** The device's position as a named place. */
-
 import { formatCoords } from "../format";
 import type { Lang } from "../lang";
 import type { Place } from "../types";
@@ -20,7 +18,6 @@ export async function locate(lang: Lang): Promise<Place> {
   );
   const lat = round(position.coords.latitude);
   const lon = round(position.coords.longitude);
-  // The name is fetched once here, then kept with the place.
   const named = await reverseGeocode(lat, lon, lang).catch(() => null);
   return { name: named?.name ?? formatCoords(lat, lon), lat, lon, countryCode: named?.countryCode };
 }

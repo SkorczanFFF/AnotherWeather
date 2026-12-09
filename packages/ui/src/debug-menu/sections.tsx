@@ -3,7 +3,7 @@ import { facingFor } from "@yaw/scene/core/worldFrame";
 import { getFrostAmount } from "@yaw/scene/params/frost";
 import type { Auto } from "@yaw/scene/params/overrides";
 import { WEATHER_PRESETS } from "@yaw/scene/params/scenePresets";
-import { formatToLocalTime, toCardinal } from "@yaw/weather/format";
+import { formatClockTime, toCardinal } from "@yaw/weather/format";
 import { DateTime } from "luxon";
 import { useId } from "react";
 import * as SunCalc from "suncalc";
@@ -54,7 +54,7 @@ export function TimeSection() {
           Local hour{" "}
           <span className="debug-menu-current">
             ({pinned ? "pinned" : e.time !== null ? "held by the sky setting" : "live"}{" "}
-            {formatToLocalTime(time / 1000, e.timezone, "HH:mm")})
+            {formatClockTime(new Date(time), "24h", "en", e.timezone)})
           </span>
         </label>
         <div className="debug-menu-row">

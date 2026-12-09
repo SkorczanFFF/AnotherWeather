@@ -1,5 +1,3 @@
-/** City search via Open-Meteo Geocoding; coordinates → place name via Nominatim. */
-
 import { browserLang, type Lang } from "../lang";
 import type { Place } from "../types";
 import { WeatherError } from "./errors";
@@ -127,7 +125,6 @@ export const reverseGeocode = async (
   url.searchParams.set("addressdetails", "1");
   url.searchParams.set("accept-language", lang);
 
-  // A stalled lookup must not hold the place back: without a name the coordinates stand in.
   const response = await fetch(url.toString(), { signal: AbortSignal.timeout(GEOCODE_TIMEOUT_MS) });
   if (!response.ok) return null;
   const data = (await response.json()) as {

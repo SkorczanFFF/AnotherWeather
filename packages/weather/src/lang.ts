@@ -51,7 +51,7 @@ export const LANG_NAMES: Record<Lang, string> = {
  * A browser's language tag as one of ours: Spanish outside Spain reads Mexico's, any Portuguese Brazil's,
  * every Norwegian bokmål; traditional Chinese has none.
  */
-export function langOf(tag: string): Lang | undefined {
+function langOf(tag: string): Lang | undefined {
   let locale: Intl.Locale;
   try {
     locale = new Intl.Locale(tag).maximize();

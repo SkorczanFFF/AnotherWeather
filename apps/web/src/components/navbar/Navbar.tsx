@@ -1,9 +1,9 @@
 import { useThumb } from "@yaw/ui/hooks/useThumb";
 import { LineIcon, PinIcon } from "@yaw/ui/icons";
 import { Spinner } from "@yaw/ui/loader";
+import { tempSymbol } from "@yaw/weather/format";
 import { LANG_NAMES, LANGS, type Lang } from "@yaw/weather/lang";
 import type { Units } from "@yaw/weather/types";
-import { UNITS } from "@yaw/weather/units";
 import type React from "react";
 import { useRef, useState } from "react";
 import { toast } from "react-toastify";
@@ -164,7 +164,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-pressed={units === u}
               onClick={() => setUnits(u)}
             >
-              {UNITS[u].tempSymbol}
+              {tempSymbol(u)}
             </button>
           ))}
         </div>
