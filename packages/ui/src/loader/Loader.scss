@@ -1,11 +1,10 @@
 @use "../styles/glass" as *;
 @use "../styles/tokens" as *;
 
-// Liquid-glass loaders: one spinner, a floating pill for work that happens
-// while data is on screen, and a panel for the first load.
+// A pill over data already on screen, a panel for the first load.
 
 @mixin loader-glass {
-  @include liquid-glass(18px);
+  @include liquid-glass;
   // Loaders float over the (blurred) cards, so they must never read as the
   // same grey: a deeper tint, a warm rim and a slowly breathing warm glow.
   background:
@@ -80,7 +79,7 @@
     transparent calc(100% - var(--spinner-ring)),
     #000 calc(100% - var(--spinner-ring) + 0.5px)
   );
-  animation: loader-spin 0.9s linear infinite;
+  animation: spin 0.9s linear infinite;
 }
 
 .loader-pill {
@@ -97,7 +96,7 @@
   pointer-events: none;
   transition:
     opacity 0.25s ease,
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.2),
+    transform 0.35s $ease-spring,
     visibility 0s linear 0s;
 
   .loader-spinner {
@@ -110,7 +109,7 @@
     visibility: hidden;
     transition:
       opacity 0.25s ease,
-      transform 0.25s ease,
+      transform 0.25s $ease-in,
       visibility 0s linear 0.25s;
     animation-play-state: paused;
 
@@ -156,12 +155,6 @@
   font-size: 20px;
   font-weight: 500;
   color: var(--fg);
-}
-
-@keyframes loader-spin {
-  to {
-    transform: rotate(1turn);
-  }
 }
 
 @keyframes loader-sheen {

@@ -28,6 +28,15 @@
   color: var(--fg-mute);
 }
 
+// The native input stays for focus and keyboard, invisible over its label.
+:is(.control-segments, .control-swatches) input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
 .control-segments {
   @include glass-reveal;
   @include thumb;
@@ -45,14 +54,6 @@
   label {
     position: relative;
     flex: 1;
-  }
-
-  input {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
   }
 
   span {
@@ -73,8 +74,7 @@
   }
 
   input:focus-visible + span {
-    outline: 2px solid var(--fg-dim);
-    outline-offset: 1px;
+    @include focus-ring(1px);
   }
 
   .control-row--wide & span {
@@ -97,14 +97,6 @@
     padding: 4px;
   }
 
-  input {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
   span {
     display: block;
     width: 18px;
@@ -124,8 +116,7 @@
   }
 
   input:focus-visible + span {
-    outline: 2px solid var(--fg-dim);
-    outline-offset: 3px;
+    @include focus-ring(3px);
   }
 }
 
@@ -153,8 +144,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--fg-dim);
-    outline-offset: 2px;
+    @include focus-ring;
   }
 }
 
@@ -211,7 +201,6 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--fg-dim);
-    outline-offset: 2px;
+    @include focus-ring;
   }
 }

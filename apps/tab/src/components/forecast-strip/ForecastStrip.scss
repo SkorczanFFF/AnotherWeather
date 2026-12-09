@@ -43,8 +43,7 @@ $step: 35ms;
     }
 
     &:focus-visible {
-      outline: 2px solid var(--fg-dim);
-      outline-offset: 2px;
+      @include focus-ring;
     }
   }
 }

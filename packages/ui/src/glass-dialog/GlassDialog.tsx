@@ -25,7 +25,6 @@ interface GlassDialogProps {
   onClose: () => void;
   /** The panel's own class (width, padding). */
   className: string;
-  initialFocus?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }
 
@@ -42,14 +41,13 @@ export const GlassDialog = ({
   opener,
   onClose,
   className,
-  initialFocus,
   children,
 }: GlassDialogProps): React.ReactElement => {
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const ui = useUiText();
   const leaving = useLeaving(panel);
-  useDialogFocus(!leaving, panel, onClose, initialFocus);
+  useDialogFocus(!leaving, panel, onClose);
   const [tab, setTab] = useState(() => Boolean(opener?.current));
 
   // The outline round the opener and the panel, from both boxes: the panel's top moves up to the opener's.

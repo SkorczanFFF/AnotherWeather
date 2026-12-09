@@ -35,6 +35,12 @@ $ease-spring: linear(
 );
 $ease-in: cubic-bezier(0.4, 0, 1, 1);
 
+// The keyboard focus mark, `$offset` outside the box (negative: inside, where the edge would clip it).
+@mixin focus-ring($offset: 2px) {
+  outline: 2px solid var(--fg-dim);
+  outline-offset: $offset;
+}
+
 // A press gives under the pointer and springs back; a component's own `transition` list adds $press-transition.
 $press-transition: scale 0.4s $ease-spring;
 @mixin press($scale: 0.94) {

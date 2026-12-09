@@ -25,14 +25,8 @@ function distanceTo(rect: DOMRect, x: number, y: number): number {
   return Math.hypot(dx, dy);
 }
 
-/**
- * Feeds the cursor position (`--mx` / `--my`, px in each element's box) to
- * every glass-reveal element within reach of it, hovered or not, at most once
- * per frame — the mixin lights the near part of each edge and, on :hover, the
- * inside of liquid glass. Elements out of reach get their light parked
- * off-screen once.
- * Mouse only: touch has no cursor to follow.
- */
+/** The cursor (`--mx` / `--my`, px in each box) for every glass-reveal element within reach, once a frame at most;
+ * mouse only, touch has no cursor to follow. */
 export function useGlassSpotlight(): void {
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;

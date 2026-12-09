@@ -1,5 +1,4 @@
-// Liquid glass and cursor reveal — see CLAUDE.md › UI conventions.
-// `--scene-light` darkens the backdrop so white text keeps its contrast over a
+// Liquid glass and its cursor reveal. `--scene-light` darkens the backdrop so white text keeps its contrast over a
 // bright sky; under dark ink (`--ink`, _base.scss) the glass is light instead.
 // Hover/active raise `--glass-lift`; replacing `background` would drop the tint.
 // The reveal glow fades in and out; a component with its own `transition` list adds this to it.
@@ -25,9 +24,7 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
   }
 }
 
-// Owns `::after` (can't decorate input/select/img). `$position: null` for an
-// element that is already absolute/fixed. Components that declare their own
-// `transition` list must add `$glass-glow-transition` to it.
+// Owns `::after` (can't decorate input/select/img). `$position: null` for an element that is already absolute/fixed.
 @mixin glass-reveal($position: relative) {
   --glass-spot: 1;
   position: $position;
@@ -62,8 +59,8 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
   }
 }
 
-@function glass-backdrop($blur) {
-  @return blur($blur) saturate(1.7) brightness(calc(1 - var(--scene-light) * 0.28 * (1 - var(--ink))));
+@function glass-backdrop() {
+  @return blur(var(--glass-blur)) saturate(1.7) brightness(calc(1 - var(--scene-light) * 0.28 * (1 - var(--ink))));
 }
 
 // The glass's tint, edge and depth; the backdrop filter is set beside it.
@@ -98,10 +95,10 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
     $glass-depth;
 }
 
-@mixin liquid-glass($blur: var(--glass-blur), $position: relative) {
-  @include glass-reveal($position);
+@mixin liquid-glass {
+  @include glass-reveal;
   @include glass-surface;
-  backdrop-filter: glass-backdrop($blur);
+  backdrop-filter: glass-backdrop();
 
   @include flat-glass {
     backdrop-filter: none;
@@ -162,7 +159,7 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
   @include when-lit {
     &::before {
       opacity: 1;
-      backdrop-filter: glass-backdrop(var(--glass-blur));
+      backdrop-filter: glass-backdrop();
     }
   }
 

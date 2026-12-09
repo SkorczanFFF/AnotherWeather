@@ -149,13 +149,8 @@ interface WeatherIconProps {
   tinted?: boolean;
 }
 
-/**
- * Line-art icon for a WMO weather code, coloured by `currentColor`. Covers
- * every code Open-Meteo returns: sky state (0–3, sun/moon by day/night),
- * fog and rime fog, drizzle, rain, freezing drizzle/rain, snow, snow grains,
- * rain/snow showers (sun or moon behind the cloud), thunderstorms with and
- * without hail; drop count follows the intensity. Anything else is a cloud.
- */
+/** Line-art icon for every WMO code Open-Meteo returns, in `currentColor`; drops follow the intensity, an unknown
+ * code is a cloud. */
 export const WeatherIcon = ({
   code,
   isDay = true,

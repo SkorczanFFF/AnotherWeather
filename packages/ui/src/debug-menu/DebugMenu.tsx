@@ -23,9 +23,7 @@ interface DebugMenuProps {
   overrides: SceneOverrides | null;
   /** A state setter: updates go through the latest overrides, so two in one tick both land. */
   onOverridesChange: React.Dispatch<React.SetStateAction<SceneOverrides | null>>;
-  /** Weather-driven values (no overrides) — shown as the "auto" hint. */
   currentParams: SceneParams;
-  /** What the scene is actually rendering. */
   effectiveParams: SceneParams;
   showPerf: boolean;
   onShowPerfChange: (show: boolean) => void;

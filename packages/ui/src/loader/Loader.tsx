@@ -12,7 +12,7 @@ interface LoaderPillProps {
   large?: boolean;
 }
 
-/** Floating liquid-glass capsule: spinner + short status label. */
+/** A short status over data already on screen. */
 export const LoaderPill = ({ label, visible, large = false }: LoaderPillProps): React.ReactElement => (
   <div
     className={`loader-pill${large ? " loader-pill--lg" : ""}`}
