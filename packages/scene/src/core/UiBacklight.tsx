@@ -38,7 +38,11 @@ export function UiBacklight({ thunder }: UiBacklightProps) {
     let target = s.day * MathUtils.lerp(0.55, 1, whiteout);
     if (thunder) target *= 0.55;
 
-    value.current = value.current < 0 ? target : MathUtils.damp(value.current, target, EASE, Math.min(delta, MAX_DT));
+    // Eased from a value the page started with (the tab's remembered sky), else straight to the first estimate.
+    if (value.current < 0) value.current = Number.parseFloat(document.documentElement.style.getPropertyValue(VAR));
+    value.current = !(value.current >= 0)
+      ? target
+      : MathUtils.damp(value.current, target, EASE, Math.min(delta, MAX_DT));
 
     if (Math.abs(value.current - written.current) >= STEP) {
       written.current = value.current;

@@ -19,6 +19,18 @@
   --start-light: oklch(0.66 0.02 250);
 }
 
+// The sky the last tab drew (public/sky.js) comes up out of the browser's own background, under everything.
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--last-sky, none);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: page-in 0.8s ease-out backwards;
+  }
+}
+
 // The page over the scene: weather and search in the middle, the forecast along the bottom.
 .page {
   position: relative;
@@ -35,18 +47,22 @@
     0 0 14px oklch(0.2 0.02 250 / calc(var(--scene-light) * 0.4));
 }
 
-// A new tab comes in with its sky: the weather, then the search a beat later (the strip draws itself in).
-// Each fades on its own: opacity on a parent would cut the search box's backdrop blur.
+// A new tab comes in with its sky: the search first, the weather and the corners a beat later (the strip draws itself
+// in). Each fades on its own: opacity on a parent would cut the search box's backdrop blur.
 @media (prefers-reduced-motion: no-preference) {
-  .page-center > *,
+  .search,
+  .now,
   .corner,
   .corner-settings,
   .page-credits {
     animation: page-in 0.5s $ease-out backwards;
   }
 
-  .page-center > :nth-child(2) {
-    animation-delay: 0.08s;
+  .now,
+  .corner,
+  .corner-settings,
+  .page-credits {
+    animation-delay: 0.15s;
   }
 }
 
@@ -62,6 +78,12 @@
   width: min(680px, 100%);
   // Optically centred: a little above the middle, clear of the strip.
   margin-bottom: 8vh;
+
+  // The first-run card stays put while its city matches come in: pinned near the top, it pushes the search down.
+  &:has(> .location-prompt) {
+    align-self: start;
+    margin-top: 12vh;
+  }
 }
 
 .page-bottom {

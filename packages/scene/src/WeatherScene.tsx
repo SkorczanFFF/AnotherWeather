@@ -1,6 +1,6 @@
 import { PerformanceMonitor, Stats } from "@react-three/drei";
-import { Canvas, useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { setConsoleFunction } from "three";
 import { CameraRig } from "./core/CameraRig";
 import { TONE_EXPOSURE } from "./core/constants";
@@ -35,6 +35,9 @@ setConsoleFunction((type, message, ...params) => {
   if (!message.startsWith("THREE.Clock:")) console[type](message, ...params);
 });
 
+/** Frames drawn before the scene is shown: a cold start can still stall on the first ones. */
+const DRAWN_FRAMES = 3;
+
 /** How the scene is viewed (not the weather): tier, parallax, debug tools. */
 export interface WeatherSceneViewProps {
   /** Pinned quality tier; null = auto (device + PerformanceMonitor decide). */
@@ -51,12 +54,21 @@ export interface WeatherSceneViewProps {
 
 interface WeatherSceneProps extends WeatherSceneViewProps {
   params: SceneParams;
+  /** Once the first frames are drawn: the page shows the scene then, not as it mounts. */
+  onDrawn: () => void;
 }
 
-interface SceneRootProps extends Omit<WeatherSceneViewProps, "quality"> {
-  params: SceneParams;
+interface SceneRootProps extends Omit<WeatherSceneProps, "quality"> {
   budget: QualityBudget;
   isMobile: boolean;
+}
+
+function Drawn({ onDrawn }: { onDrawn: () => void }) {
+  const frames = useRef(0);
+  useFrame(() => {
+    if (++frames.current === DRAWN_FRAMES) onDrawn();
+  });
+  return null;
 }
 
 /**
@@ -64,7 +76,16 @@ interface SceneRootProps extends Omit<WeatherSceneViewProps, "quality"> {
  * order, so the camera moves first, then SceneDriver computes this frame's
  * signals, then every layer reads them.
  */
-function SceneRoot({ params, budget, isMobile, parallax, showPerf, lightningNonce, onSkySample }: SceneRootProps) {
+function SceneRoot({
+  params,
+  budget,
+  isMobile,
+  parallax,
+  showPerf,
+  lightningNonce,
+  onSkySample,
+  onDrawn,
+}: SceneRootProps) {
   const signals = useMemo(createSceneSignals, []);
   const size = useThree((s) => s.size);
   const aspect = size.width / Math.max(1, size.height);
@@ -100,6 +121,7 @@ function SceneRoot({ params, budget, isMobile, parallax, showPerf, lightningNonc
       <LensFlare source="moon" />
       <FrostGlass params={params} />
       {onSkySample && <SkySample onSample={onSkySample} />}
+      <Drawn onDrawn={onDrawn} />
 
       {showPerf && (
         <>

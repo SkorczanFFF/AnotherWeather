@@ -3,16 +3,17 @@ import { WeatherSceneContainer } from "@yaw/scene/WeatherSceneContainer";
 import { DebugMenu } from "@yaw/ui/debug-menu";
 import { useSceneDebug } from "@yaw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@yaw/ui/hooks/useGlassSpotlight";
-import { Presence } from "@yaw/ui/presence";
 import { LangProvider } from "@yaw/ui/text";
 import { browserTimezone, DEFAULT_LOCATION } from "@yaw/weather/place";
 import type React from "react";
 import { useEffect } from "react";
 import { Corner } from "./components/corner/Corner";
 import { ForecastStrip } from "./components/forecast-strip/ForecastStrip";
+import { Isolated } from "./components/Isolated";
 import { LocationPrompt } from "./components/location-prompt/LocationPrompt";
 import { SearchBox } from "./components/search/SearchBox";
 import { WeatherNow } from "./components/weather-now/WeatherNow";
+import { useAfterEntrance } from "./hooks/useAfterEntrance";
 import { usePlaceName } from "./hooks/usePlaceName";
 import { pageLang, savePlace, useSettings } from "./hooks/useSettings";
 import { useSkyTime } from "./hooks/useSkyTime";
@@ -48,29 +49,38 @@ const App = (): React.ReactElement => {
     },
     heldTime,
   );
+  // Once the page has come in with the settings and the cached weather: the scene's start (WebGL, shaders) holds the
+  // main thread for up to a second when cold, and a weather change eased in just after it would cost more than the wait.
+  const sceneMayStart = useAfterEntrance(settings !== null && ready);
 
   return (
     <LangProvider value={lang}>
       <div className="App">
-        {/* Mounted once the settings and the cached weather are in: a tier switch or an
-          eased-in weather change right after the start would cost more than the wait. */}
-        {settings && ready && <WeatherSceneContainer {...debug.scene} onSkySample={rememberSky} />}
-        {settings?.location && (
-          <main className="page">
-            {/* The sun and moon keep to the sides of this column (useCoverColumn). */}
-            <div className="page-center" data-scene-cover>
-              <WeatherNow
-                key={forecastFor}
-                weather={weather}
-                place={placeName ?? ""}
-                units={weatherUnits}
-                timeFormat={settings.timeFormat}
-                showClock={settings.clock}
-              />
-              <SearchBox />
-            </div>
-            <footer className="page-bottom">
-              {weather && (
+        {sceneMayStart && <WeatherSceneContainer {...debug.scene} onSkySample={rememberSky} />}
+        <main className="page">
+          {/* The sun and moon keep to the sides of this column (useCoverColumn). */}
+          <div className="page-center" data-scene-cover>
+            {settings &&
+              (settings.location ? (
+                <Isolated key={forecastFor}>
+                  <WeatherNow
+                    weather={weather}
+                    place={placeName ?? ""}
+                    units={weatherUnits}
+                    timeFormat={settings.timeFormat}
+                    showClock={settings.clock}
+                  />
+                </Isolated>
+              ) : (
+                // Until a place is chosen the scene shows DEFAULT_LOCATION's live weather behind it.
+                <LocationPrompt onPick={(place) => savePlace(place, lang)} />
+              ))}
+            {/* Waits for nothing: the page is for searching first. */}
+            <SearchBox />
+          </div>
+          <footer className="page-bottom">
+            {settings?.location && weather && (
+              <Isolated>
                 <ForecastStrip
                   weather={weather}
                   units={weatherUnits}
@@ -79,20 +89,16 @@ const App = (): React.ReactElement => {
                   refreshing={refreshing}
                   onRefresh={refresh}
                 />
-              )}
-            </footer>
-            {/* Out to the page's right edge, under the corner's icons. */}
-            <p className="page-credits">
-              <a href="https://open-meteo.com/">{t.credits.weather}</a>
-              <a href="https://www.openstreetmap.org/copyright">{t.credits.places}</a>
-            </p>
-            <Corner settings={settings} />
-          </main>
-        )}
-        {/* Until a place is chosen the scene shows DEFAULT_LOCATION's live weather behind the card. */}
-        <Presence>
-          {settings && !settings.location && <LocationPrompt onPick={(place) => savePlace(place, lang)} />}
-        </Presence>
+              </Isolated>
+            )}
+          </footer>
+          {/* Out to the page's right edge, under the corner's icons. */}
+          <p className="page-credits">
+            <a href="https://open-meteo.com/">{t.credits.weather}</a>
+            <a href="https://www.openstreetmap.org/copyright">{t.credits.places}</a>
+          </p>
+          {settings && <Corner settings={settings} />}
+        </main>
         <DebugMenu {...debug.menu} />
       </div>
     </LangProvider>

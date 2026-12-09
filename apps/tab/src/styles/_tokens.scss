@@ -6,9 +6,6 @@
 $page-pad: clamp(16px, 4vw, 48px);
 $strip-width: 1080px;
 
-// The tab's own fixed layers.
-$z-location-prompt: 100;
-
 // Text or an icon over the scene, glass only while hovered, focused or open (the corners, the forecast's refresh).
 @mixin plain-control($focus-offset: 2px) {
   @include glass-on-hover;

@@ -1,6 +1,6 @@
 import type React from "react";
 import type { ReactNode } from "react";
-import { Component } from "react";
+import { Component, useCallback, useRef } from "react";
 import type { SceneParams } from "./params/sceneParams";
 import { WeatherScene as Scene3D, type WeatherSceneViewProps } from "./WeatherScene";
 
@@ -24,10 +24,13 @@ interface WeatherSceneContainerProps extends WeatherSceneViewProps {
 }
 
 export const WeatherSceneContainer: React.FC<WeatherSceneContainerProps> = ({ params, ...view }) => {
+  const box = useRef<HTMLDivElement>(null);
+  // `data-drawn`: the page's CSS shows the scene once it has drawn (a canvas is blank until then).
+  const drawn = useCallback(() => box.current?.setAttribute("data-drawn", ""), []);
   return (
-    <div className="weather-scene-container" aria-hidden="true">
+    <div ref={box} className="weather-scene-container" aria-hidden="true">
       <SceneErrorBoundary>
-        <Scene3D params={params} {...view} />
+        <Scene3D params={params} onDrawn={drawn} {...view} />
       </SceneErrorBoundary>
     </div>
   );

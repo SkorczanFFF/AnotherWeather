@@ -1,23 +1,11 @@
 @use "@yaw/ui/styles/glass" as *;
 @use "../../styles/tokens" as *;
 
-// First-run place picker: one glass card over the scene.
-
+// First run: one glass card in the weather's place, over the search.
 .location-prompt {
-  position: fixed;
-  inset: 0;
-  z-index: $z-location-prompt;
-  display: grid;
-  // Pinned near the top, so the card grows downwards and the field stays put while results come in.
-  place-items: start center;
-  padding: clamp(16px, 16vh, 140px) 16px 16px;
-  // The page scrolls, not the card: a scrolling glass element would carry its edge ring away.
-  overflow-y: auto;
-}
-
-.location-prompt-panel {
   @include liquid-glass;
   width: min(420px, 100%);
+  margin: 0 auto 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -42,15 +30,6 @@
   @include below($bp-phone) {
     --pad: 20px;
   }
-}
-
-// A place is chosen: the card lifts away as the page comes in under it.
-.location-prompt[data-leaving] .location-prompt-panel {
-  opacity: 0;
-  scale: 1.03;
-  translate: 0 -10px;
-  transition-duration: 0.35s;
-  transition-timing-function: $ease-in;
 }
 
 .location-prompt-title {

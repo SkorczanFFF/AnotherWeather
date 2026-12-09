@@ -5,8 +5,13 @@
 const KEY = "lastSky";
 
 export const rememberSky = (colors: string[]): void => {
+  // As the scene's UiBacklight wrote it on <html>.
+  const light = Number.parseFloat(document.documentElement.style.getPropertyValue("--scene-light"));
   try {
-    localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), colors }));
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({ at: Date.now(), colors, light: Number.isFinite(light) ? light : undefined }),
+    );
   } catch {
     // Storage full or blocked: the next tab starts from the plain background.
   }

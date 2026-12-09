@@ -96,10 +96,16 @@ body {
     position: fixed;
     inset: 0;
     z-index: 0;
+    // Shown once drawn: its first frames come a while after it mounts (WebGL, shaders), the slower the colder.
+    opacity: 0;
 
-    // The sky comes up out of the dark rather than popping in.
+    &[data-drawn] {
+      opacity: 1;
+    }
+
+    // The sky comes up out of what was there rather than popping in.
     @media (prefers-reduced-motion: no-preference) {
-      animation: scene-in 0.9s ease-out backwards;
+      transition: opacity 1.2s ease-out;
     }
   }
 }
@@ -109,12 +115,6 @@ body {
   from {
     opacity: 0;
     translate: 0 8px;
-  }
-}
-
-@keyframes scene-in {
-  from {
-    opacity: 0;
   }
 }
 
