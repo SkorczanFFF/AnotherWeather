@@ -89,7 +89,8 @@ export const de: TabText = {
       "Live folgt der Uhr. Die anderen zeigen den heutigen Himmel zu diesem Zeitpunkt, mit dem aktuellen Wetter.",
     skies: { live: "Live", day: "Tag", sunset: "Abend", night: "Nacht" },
     quality: "Szenenqualität",
-    qualityHint: "Auto senkt sie, wenn die Bildrate einbricht.",
+    qualityHint: "Auto senkt sie, wenn die Bildrate einbricht, und versucht einmal am Tag eine Stufe höher.",
+    qualityNow: (tier) => `Jetzt: ${tier}.`,
     qualities: {
       auto: "Auto",
       potato: "Kartoffel",

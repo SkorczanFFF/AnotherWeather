@@ -88,7 +88,8 @@ export const tr: TabText = {
     skyHint: "Canlı, saati izler. Diğerleri bugünün gökyüzünü o anda sabit tutar; hava durumu canlı kalır.",
     skies: { live: "Canlı", day: "Gündüz", sunset: "Gün batımı", night: "Gece" },
     quality: "Sahne kalitesi",
-    qualityHint: "Otomatik, kare hızı düştüğünde kaliteyi düşürür.",
+    qualityHint: "Otomatik, kare hızı düştüğünde kaliteyi düşürür ve günde bir kez bir üst seviyeyi dener.",
+    qualityNow: (tier) => `Şu an: ${tier}.`,
     qualities: {
       auto: "Otomatik",
       potato: "Patates",

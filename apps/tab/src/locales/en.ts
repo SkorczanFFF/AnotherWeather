@@ -100,7 +100,9 @@ export const en = {
     skyHint: "Live follows the clock. The others hold today's sky at that moment, with the live weather.",
     skies: { live: "Live", day: "Day", sunset: "Sunset", night: "Night" } as Record<Sky, string>,
     quality: "Scene quality",
-    qualityHint: "Auto steps down when frames drop.",
+    qualityHint: "Auto steps down when frames drop and tries a step up once a day.",
+    /** The auto tier now, after qualityHint. */
+    qualityNow: (tier: string): string => `Now: ${tier}.`,
     qualities: {
       auto: "Auto",
       potato: "Potato",

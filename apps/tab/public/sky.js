@@ -7,7 +7,7 @@ try {
   if (accent === "none") document.documentElement.dataset.accent = "none";
   else if (accent) document.documentElement.style.setProperty("--accent-h", accent);
   const sky = JSON.parse(localStorage.getItem("lastSky") ?? "null");
-  // A pinned scene tier, for the glass (flat on the lowest ones): a setting, as good after hours as now.
+  // The tier the scene starts at, pinned or remembered, for the glass (flat on the lowest ones): as good after hours.
   if (typeof sky?.tier === "string") document.documentElement.dataset.sceneTier = sky.tier;
   const age = sky ? Date.now() - sky.at : -1;
   // A sample "from the future" was written before the clock went back: as old as any.

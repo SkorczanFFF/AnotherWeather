@@ -88,7 +88,8 @@ export const hu: TabText = {
     skyHint: "Az Élő az órát követi. A többi a mai eget mutatja abban a pillanatban, az aktuális időjárással.",
     skies: { live: "Élő", day: "Nappal", sunset: "Napnyugta", night: "Éjszaka" },
     quality: "Jelenet minősége",
-    qualityHint: "Az Auto lejjebb lép, ha akadozik a kép.",
+    qualityHint: "Az Auto lejjebb lép, ha akadozik a kép, és naponta egyszer megpróbál egy fokkal feljebb.",
+    qualityNow: (tier) => `Most: ${tier}.`,
     qualities: {
       auto: "Auto",
       potato: "Krumpli",

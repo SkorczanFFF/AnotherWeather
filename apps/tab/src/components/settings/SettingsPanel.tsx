@@ -1,3 +1,4 @@
+import type { QualityTier } from "@yaw/scene/core/quality";
 import { Choice, Select, Swatches, Toggle } from "@yaw/ui/controls";
 import { GlassDialog } from "@yaw/ui/glass-dialog";
 import { PlacePicker } from "@yaw/ui/place-picker";
@@ -48,7 +49,16 @@ const SOURCES = [
   },
 ] as const;
 
-export function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () => void }): React.ReactElement {
+export function SettingsPanel({
+  settings,
+  autoTier,
+  onClose,
+}: {
+  settings: Settings;
+  /** The scene's auto tier now, shown under the quality while it is auto. */
+  autoTier: QualityTier | null;
+  onClose: () => void;
+}): React.ReactElement {
   const lang = useLang();
   const t = useText().settings;
   const id = useId();
@@ -217,7 +227,11 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
           />
           <Choice
             label={t.quality}
-            hint={t.qualityHint}
+            hint={
+              shown.quality === "auto" && autoTier
+                ? `${t.qualityHint} ${t.qualityNow(t.qualities[autoTier])}`
+                : t.qualityHint
+            }
             value={shown.quality}
             labels={t.qualities}
             onChange={(quality) => save({ quality })}

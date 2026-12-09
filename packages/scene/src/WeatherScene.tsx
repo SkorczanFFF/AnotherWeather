@@ -41,6 +41,10 @@ const DRAWN_FRAMES = 3;
 export interface WeatherSceneViewProps {
   /** Pinned quality tier; null = auto (device + PerformanceMonitor decide). */
   quality: QualityTier | null;
+  /** The auto tier to start at, read at mount (a page that remembers its measured one); default by device. */
+  startTier?: QualityTier;
+  /** The auto tier stepped down to `tier`: frames dropped under 75 % of its cap. */
+  onTierDecline?: (tier: QualityTier) => void;
   /** Camera parallax amount, 0..1. */
   parallax: number;
   /** fps graph + renderer.info probe. */
@@ -159,9 +163,9 @@ function SceneRoot({
   );
 }
 
-export function WeatherScene({ params, quality, ...view }: WeatherSceneProps) {
+export function WeatherScene({ params, quality, startTier, onTierDecline, ...view }: WeatherSceneProps) {
   const isMobile = useIsMobile();
-  const [autoTier, setAutoTier] = useState<QualityTier>(() => initialTier(isMobile));
+  const [autoTier, setAutoTier] = useState<QualityTier>(() => startTier ?? initialTier(isMobile));
   const tier = quality ?? autoTier;
   const budget = QUALITY[tier];
   const [ready, setReady] = useState(false);
@@ -210,7 +214,10 @@ export function WeatherScene({ params, quality, ...view }: WeatherSceneProps) {
           flipflops={3}
           onDecline={() => {
             // A pinned tier's fps says nothing about the auto one.
-            if (!quality) setAutoTier(lowerTier);
+            const lower = lowerTier(autoTier);
+            if (quality || lower === autoTier) return;
+            setAutoTier(lower);
+            onTierDecline?.(lower);
           }}
         />
         <SceneRoot params={params} budget={budget} isMobile={isMobile} onReady={isReady} {...view} />

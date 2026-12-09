@@ -12,6 +12,7 @@ import { Isolated } from "./components/Isolated";
 import { LocationPrompt } from "./components/location-prompt/LocationPrompt";
 import { SearchBox } from "./components/search/SearchBox";
 import { WeatherNow } from "./components/weather-now/WeatherNow";
+import { useAdaptiveTier } from "./hooks/useAdaptiveTier";
 import { useAfterEntrance } from "./hooks/useAfterEntrance";
 import { useHiddenFor } from "./hooks/useHiddenFor";
 import { usePlaceName } from "./hooks/usePlaceName";
@@ -68,6 +69,7 @@ const App = (): React.ReactElement => {
   const forecastFor = weather ? `${weather.lat} ${weather.lon}` : undefined;
   const place = settings?.location ?? DEFAULT_LOCATION;
   const pinnedQuality = settings && settings.quality !== "auto" ? settings.quality : undefined;
+  const autoTier = useAdaptiveTier(settings && pinnedQuality !== undefined);
   const heldTime = useSkyTime(settings?.sky ?? "live", place.lat, place.lon, weather?.timezone || browserTimezone());
   const debug = useSceneDebug(
     weather,
@@ -80,14 +82,21 @@ const App = (): React.ReactElement => {
   );
   // Once the page has come in with the settings and some weather: the scene's start (WebGL, shaders) holds the main
   // thread for up to a second when cold, and without weather it would draw a sky made up (the page's background instead).
-  const sceneMayStart = useAfterEntrance(settings !== null && ready && weather !== null);
+  const sceneMayStart = useAfterEntrance(
+    settings !== null && ready && weather !== null && (pinnedQuality !== undefined || autoTier.tier !== null),
+  );
   const parked = useHiddenFor(PARK_AFTER_MS);
 
   return (
     <LangProvider value={lang}>
       <div className="App">
         {WeatherScene && sceneMayStart && !parked && (
-          <WeatherScene {...debug.scene} onSkySample={(colors) => rememberSky(colors, pinnedQuality)} />
+          <WeatherScene
+            {...debug.scene}
+            startTier={autoTier.tier ?? undefined}
+            onTierDecline={autoTier.onDecline}
+            onSkySample={(colors) => rememberSky(colors, pinnedQuality ?? autoTier.remembered() ?? undefined)}
+          />
         )}
         <main className="page">
           {/* The sun and moon keep to the sides of this column (useCoverColumn). */}
@@ -131,7 +140,7 @@ const App = (): React.ReactElement => {
             <a href="https://open-meteo.com/">{t.credits.weather}</a>
             <a href="https://www.openstreetmap.org/copyright">{t.credits.places}</a>
           </p>
-          {settings && <Corner settings={settings} />}
+          {settings && <Corner settings={settings} autoTier={autoTier.tier} />}
         </main>
         {debug.menu.open && (
           <Isolated>

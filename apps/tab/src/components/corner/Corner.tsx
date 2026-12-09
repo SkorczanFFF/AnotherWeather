@@ -1,3 +1,4 @@
+import type { QualityTier } from "@yaw/scene/core/quality";
 import { GlassDialog } from "@yaw/ui/glass-dialog";
 import { Presence } from "@yaw/ui/presence";
 import type React from "react";
@@ -14,7 +15,14 @@ import "./Corner.scss";
  * The top corners: Google's links on the right, as on Chrome's own new tab (Gmail, Images, the
  * apps, the account), and this page's settings on the left.
  */
-export const Corner = ({ settings }: { settings: Settings }): React.ReactElement => {
+export const Corner = ({
+  settings,
+  autoTier,
+}: {
+  settings: Settings;
+  /** The scene's auto tier now, for the settings. */
+  autoTier: QualityTier | null;
+}): React.ReactElement => {
   const text = useText();
   const t = text.corner;
   const [open, setOpen] = useState<"apps" | "settings" | null>(null);
@@ -74,7 +82,9 @@ export const Corner = ({ settings }: { settings: Settings }): React.ReactElement
           </GlassDialog>
         )}
       </Presence>
-      <Presence>{open === "settings" && <SettingsPanel settings={settings} onClose={close} />}</Presence>
+      <Presence>
+        {open === "settings" && <SettingsPanel settings={settings} autoTier={autoTier} onClose={close} />}
+      </Presence>
     </>
   );
 };

@@ -88,7 +88,9 @@ export const fi: TabText = {
     skyHint: "Live seuraa kelloa. Muut näyttävät tämän päivän taivaan kyseisellä hetkellä, ja sää pysyy ajantasaisena.",
     skies: { live: "Live", day: "Päivä", sunset: "Auringonlasku", night: "Yö" },
     quality: "Näkymän laatu",
-    qualityHint: "Automaattinen tila heikentää laatua, kun kuvataajuus laskee.",
+    qualityHint:
+      "Automaattinen tila heikentää laatua, kun kuvataajuus laskee, ja kokeilee kerran päivässä tasoa ylempää.",
+    qualityNow: (tier) => `Nyt: ${tier}.`,
     qualities: {
       auto: "Auto",
       potato: "Peruna",

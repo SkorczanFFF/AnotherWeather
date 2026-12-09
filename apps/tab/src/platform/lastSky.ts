@@ -8,8 +8,8 @@ const KEY = "lastSky";
 
 type Tone = "light" | "dark";
 
-/** `pinnedTier`: the scene's quality when the settings pin it, so the next tab's glass starts as the scene will have it. */
-export const rememberSky = (colors: string[], pinnedTier?: QualityTier): void => {
+/** `tier`: the one the next tab's scene starts at (pinned or remembered), so its glass starts as the scene will have it. */
+export const rememberSky = (colors: string[], tier?: QualityTier): void => {
   // Also behind this page's scene, for when it starts again (parked while the tab was hidden).
   document.documentElement.style.setProperty("--last-sky", `linear-gradient(${colors.join(", ")})`);
   // As the scene's UiBacklight wrote it on <html>.
@@ -26,7 +26,7 @@ export const rememberSky = (colors: string[], pinnedTier?: QualityTier): void =>
         colors,
         light: Number.isFinite(light) ? light : undefined,
         tones,
-        tier: pinnedTier,
+        tier,
       }),
     );
   } catch {
