@@ -20,7 +20,7 @@ const float WEATHER_SCALE = 1.0 / ${glslFloat(COVER_TILE_M)};
 
 // Every noise lookup is explicit-LOD (no mips, same values): implicit
 // derivatives are undefined in the march's data-dependent loops and break
-// ANGLE/D3D11 (see CLAUDE.md › gotchas).
+// ANGLE/D3D11.
 vec4 noise3(vec3 p) {
   return textureLod(uNoise, p, 0.0);
 }

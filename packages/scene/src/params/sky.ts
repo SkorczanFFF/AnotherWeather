@@ -20,6 +20,6 @@ export function skyTime(sky: Exclude<Sky, "live">, lat: number, lon: number, tim
   if (sky === "night") return times.nadir.getTime();
   if (times.sunsetStart) return times.sunsetStart.getTime();
   // No sunset in a polar day or night: whichever of the lowest and highest sun is nearer the horizon.
-  const altitude = (date: Date) => Math.abs(SunCalc.getPosition(date, lat, lon).altitude);
+  const altitude = (date: Date) => Math.abs(sunAltitudeDeg(date.getTime(), lat, lon));
   return (altitude(times.nadir) < altitude(times.solarNoon) ? times.nadir : times.solarNoon).getTime();
 }

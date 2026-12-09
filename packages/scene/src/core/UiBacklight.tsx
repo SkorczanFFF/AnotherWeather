@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { MathUtils } from "three";
 import { type Area, backdropFor, luminances, sceneLight, skyColors, type Tone, texelsIn } from "./backdrop";
 import { useSceneSignals } from "./sceneSignals";
+import { COVER_SELECTOR } from "./useCoverColumn";
 
 const VAR = "--scene-light";
 /** Approach rate towards the measured light, 1/s — slow enough to never flicker. */
@@ -10,12 +11,11 @@ const EASE = 1.2;
 /** Only touch the DOM when a value moved this much: each change restyles and repaints the page's text and glass. */
 const LIGHT_STEP = 0.05;
 const HALO_STEP = 0.1;
-/** How often the frame is read, ms (the sky changes slowly, and a read costs a weak GPU a frame now and then), and how
- * many pixels across: each the mean of its block. */
+/** A read costs a weak GPU a frame now and then, and the sky changes slowly, ms. */
 const EVERY_MS = 1_000;
+/** The frame's copy, pixels across: each the mean of its block. */
 const WIDTH = 160;
-/** The first sky sample waits for the clouds to settle (their history builds over a few frames), ms from the first
- * read; then a new page finds a sky at most `SKY_EVERY_MS` old. */
+/** The clouds' history builds over a few frames before the first sky sample, ms from the first read. */
 const SKY_FIRST_MS = 2_000;
 const SKY_EVERY_MS = 10_000;
 
@@ -26,12 +26,9 @@ interface Sample {
 }
 
 /**
- * Reads how bright the drawn scene is behind the page and tells the page, once a second: `--scene-light` on
- * <html> (0 night … 1 full daylight, the mean behind the `[data-scene-cover]` column), which the liquid glass and the
- * secondary text follow; on each `[data-backdrop]` region `data-tone` (`light`: dark ink; also on <html> as
- * `data-tone-<name>`, for a region that mounts later) and `--halo` (how much its halo and glass must make up); and every few seconds the sky's colours to `onSkySample`. The frame is copied small
- * right after a render (`createImageBitmap`) and read back in a worker, so the page never waits for the GPU. Mount
- * after <SceneDriver>.
+ * The drawn frame, measured for the page's text and glass (`--scene-light`, each region's tone and halo, the sky's
+ * colours): copied small after a render and read in a worker, so the page never waits for the GPU. Mount after
+ * <SceneDriver>.
  */
 export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) => void }) {
   const s = useSceneSignals();
@@ -86,7 +83,7 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
       lum = luminances(data, lum);
       const frame = canvas.getBoundingClientRect();
 
-      const column = document.querySelector("[data-scene-cover]");
+      const column = document.querySelector(COVER_SELECTOR);
       if (!column || !areaOf(column, frame)) Object.assign(area, { left: 0, top: 0, right: 1, bottom: 1 });
       const target = sceneLight(texelsIn(lum, width, height, area, texels));
       // Eased from a value the page started with (the tab's remembered sky), else straight to the first measure.

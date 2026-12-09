@@ -1,6 +1,4 @@
-// Star points. Screen-space size by magnitude, gentle twinkle, round soft
-// dots via gl_PointCoord. One uniform fades the whole field (drei <Stars>
-// has no continuous opacity — that's why this exists).
+// drei <Stars> has no continuous opacity: one uniform fades this whole field.
 
 import { STAR } from "../core/palette";
 import { glslColor } from "./chunks.glsl";

@@ -1,18 +1,16 @@
+import { clamp, lerp, smoothstep } from "@yaw/weather/math";
 import { type Camera, MathUtils, type Object3D, type Vector3, Vector4 } from "three";
 import { CELESTIAL_DISTANCE } from "./constants";
 import type { ViewFrame } from "./viewVolume";
 import { CAMERA_PITCH, directionFromRelative } from "./worldFrame";
 
 // Sun and moon on screen: real altitude/azimuth → the display direction
-// squeezed into the frame (see CLAUDE.md › World convention), and the screen
-// position of a direction. Pure: no React, no renderer.
+// squeezed into the frame, and the screen position of a direction.
 
 /** Any azimuth up to ±135° from straight ahead is squeezed into 80 % of the half-frame. */
 const AZ_SQUEEZE_RANGE = 135 * MathUtils.DEG2RAD;
 /** The zenith maps this far under the frame's top edge, so the disc stays in view. */
 const ZENITH_MARGIN = 5 * MathUtils.DEG2RAD;
-
-const smoothstep = MathUtils.smoothstep;
 
 /**
  * Real altitude → on-screen altitude, zenith at `top`. sin() lifts the mid-sky
@@ -51,7 +49,7 @@ function displayAzimuth(rel: number, alt: number, frame: ViewFrame, crossShare =
   if (frame.coverHalf <= 0 || EDGE_NDC - g0 < MIN_GUTTER_NDC) {
     return rel * Math.min(1, (0.8 * frame.hHalfRaw) / AZ_SQUEEZE_RANGE);
   }
-  const u = MathUtils.clamp(rel / AZ_SQUEEZE_RANGE, -1, 1);
+  const u = clamp(rel / AZ_SQUEEZE_RANGE, -1, 1);
   const a = Math.abs(u);
   const x =
     a < crossShare
@@ -62,28 +60,22 @@ function displayAzimuth(rel: number, alt: number, frame: ViewFrame, crossShare =
   const A = Math.cos(alt);
   const B = k * A * Math.cos(CAMERA_PITCH);
   const C = k * Math.sin(alt) * Math.sin(CAMERA_PITCH);
-  return Math.atan2(B, A) + Math.asin(MathUtils.clamp(C / Math.hypot(A, B), -1, 1));
+  return Math.atan2(B, A) + Math.asin(clamp(C / Math.hypot(A, B), -1, 1));
 }
 
 /** How much nearer the frame's middle (rad) the moon must be than the sun to switch sides fully. */
 const PAIR_INSIDE = 15 * MathUtils.DEG2RAD;
 
 /**
- * The moon's relative azimuth for display. With both bodies up on the same
- * side, the moon — when it is the one nearer the middle — goes to the other
- * side (mirrored): an evening's waxing crescent rises on the left while the
- * sun sets on the right, a morning's waning moon the other way round, rather
- * than both in one gutter. The order stays true
- * (that moon is east of the evening sun, west of the morning one), the
- * mirror is continuous through the middle, and it eases out as either body
- * goes down — after twilight the moon glides back to its real side.
+ * The moon's relative azimuth for display: with both up on one side, a moon nearer the middle is mirrored to the other,
+ * so the evening crescent and the setting sun don't share a gutter (eased out as either goes down).
  */
 function pairedMoonAzimuth(moonRel: number, sunRel: number, moonAlt: number, sunAlt: number): number {
   if (Math.sign(moonRel) !== Math.sign(sunRel)) return moonRel;
   // The sun's side stays lit through civil twilight: keep the pair apart until its glow fades.
   const both = smoothstep(sunAlt * MathUtils.RAD2DEG, -10, -4) * smoothstep(moonAlt * MathUtils.RAD2DEG, -2, 2);
   const inside = smoothstep(Math.abs(sunRel) - Math.abs(moonRel), 0, PAIR_INSIDE);
-  return MathUtils.lerp(moonRel, -moonRel, both * inside);
+  return lerp(moonRel, -moonRel, both * inside);
 }
 
 interface CelestialDirections {

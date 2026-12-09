@@ -1,4 +1,5 @@
 import { Color, MathUtils, Matrix3, Vector3 } from "three";
+import { luminance } from "../../core/backdrop";
 import { TONE_EXPOSURE } from "../../core/constants";
 import { CLOUD_MOON, CLOUD_NIGHT_GLOW, CLOUD_SUN_HIGH, CLOUD_SUN_LOW } from "../../core/palette";
 import type { SceneSignals } from "../../core/sceneSignals";
@@ -69,8 +70,6 @@ function untoneFit(y: number): number {
   const c = -(0.000090537 + 0.238081 * out);
   return (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
 }
-
-const luminance = (r: number, g: number, b: number) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
 /**
  * The haze in the cloud composite's units: the horizon's colour (`<SkyGrade>` draws it untone-mapped) scaled to the

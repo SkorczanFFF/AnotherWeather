@@ -9,9 +9,10 @@ import { CIRRUS_TILES_M, MID_CELL_SCALE, MID_CELLS_TILE_M } from "../../shaders/
 // drift goes to the GPU wrapped by that common period or, for the cirrus (read
 // in the wind's rotated frame), as fractions of its tiles.
 
-/** Cover (10 km × 1, 0.43, 2.3) and shape (3.2 km) lookups all repeat after 2000 km of noise space. */
+/** The cover (`COVER_TILE_M` × each of `COVER_OCTAVES`) and shape (`SHAPE_TILE_M`) lookups all repeat after this, m. */
 const LOW_PERIOD = 2_000_000;
-/** The mid layer's cover (at ×2.5) and its 1.6 km cells, for its drift (half the 300 hPa one), m. */
+/** The mid layer's cover (× `MID_CELL_SCALE`) and its `MID_CELLS_TILE_M` cells repeat after this, m (its drift is
+ * half the 300 hPa one). */
 const MID_PERIOD = 400_000;
 
 function assertPeriod(period: number, scales: number[]): void {

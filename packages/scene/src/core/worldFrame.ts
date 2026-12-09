@@ -22,7 +22,7 @@ export const LOOK_DISTANCE = 30;
 /** Camera translation (scene units) at parallaxAmount = 1. */
 export const PARALLAX_RANGE = 1.5;
 
-/** One scene unit ≈ 20 m; decides how visibility in metres maps onto fog density. */
+/** One scene unit ≈ 20 m: the camera and the lightning in the cloud march's metres, the bolt's top in units. */
 export const METRES_PER_UNIT = 20;
 
 /** 0..1 heat shimmer (28 → 38 °C): hazes the horizon and shortens the visibility. */

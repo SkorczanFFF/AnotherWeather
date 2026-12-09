@@ -36,18 +36,6 @@ export const FBM_WEIGHTS = /* glsl */ `
 const vec3 FBM_WEIGHTS = vec3(0.625, 0.25, 0.125);
 `;
 
-/**
- * Cirrus alpha for a noise rank: streaks over the top `high` share of the
- * layer, denser as it fills; a closing high deck adds a milky cirrostratus veil.
- */
-export const CIRRUS_ALPHA = /* glsl */ `
-float cirrusAlpha(float rank, float high) {
-  float streaks = smoothstep(1.0 - high - 0.08, 1.0 - high + 0.12, rank) * (0.35 + 0.3 * high);
-  float veil = smoothstep(0.55, 1.0, high) * 0.18;
-  return min(streaks + veil, 0.7);
-}
-`;
-
 /** Vertex shader of a camera-facing quad (sun glow, moon): passes the UV through. */
 export const BILLBOARD_VERT = /* glsl */ `
 varying vec2 vUv;

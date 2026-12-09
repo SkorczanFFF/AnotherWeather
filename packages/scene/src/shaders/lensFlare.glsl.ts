@@ -1,14 +1,16 @@
 // Lens flare: what a camera lens adds around a bright source — ghosts of the
 // aperture strung along the line from the source through the frame's centre,
 // a faint rainbow ring and diffraction spikes at the source. Additive in
-// display space (never sRGB-encoded: the encoding's toe would lift every faint
-// ghost). One quad per ghost and one round the source for the ring and spikes,
+// display space. One quad per ghost and one round the source for the ring and spikes,
 // placed by the vertex shader: a full-screen pass paid for every pixel of a
 // frame the flare barely touches. Clouds over the source put it out: the vertex
 // shader reads the cloud cover around the source.
 
+import { FLARE_GHOST_TINTS, FLARE_RING_INNER, FLARE_RING_OUTER, FLARE_SPIKES } from "../core/palette";
+import { glslColor } from "./chunks.glsl";
+
 /** Quads: one per ghost, then the source's (ring and spikes). */
-export const FLARE_GHOSTS = 6;
+export const FLARE_GHOSTS = FLARE_GHOST_TINTS.length;
 
 export const LENS_FLARE_VERT = /* glsl */ `
 uniform sampler2D uClouds;  // the resolved cloud target (transparent 1×1 without one)
@@ -29,10 +31,7 @@ varying float vHex;
 // centre (1 = the source, −1 = mirrored through the centre), radius, tint.
 const float AT[${FLARE_GHOSTS}] = float[](0.55, 0.22, -0.18, -0.42, -0.7, -1.05);
 const float RADIUS[${FLARE_GHOSTS}] = float[](0.028, 0.05, 0.022, 0.075, 0.04, 0.12);
-const vec3 TINT[${FLARE_GHOSTS}] = vec3[](
-  vec3(1.0, 0.85, 0.55), vec3(0.55, 0.9, 0.75), vec3(0.85, 0.6, 1.0),
-  vec3(0.5, 0.75, 1.0), vec3(1.0, 0.7, 0.5), vec3(0.6, 0.85, 1.0)
-);
+const vec3 TINT[${FLARE_GHOSTS}] = vec3[](${FLARE_GHOST_TINTS.map(glslColor).join(", ")});
 const float GAIN[${FLARE_GHOSTS}] = float[](0.6, 0.35, 0.7, 0.3, 0.45, 0.22);
 // The source's quad: the ring's outer fade (0.42 + 3.5 × 0.035) and the spikes (0.5).
 const float SOURCE_REACH = 0.55;
@@ -109,13 +108,13 @@ void main() {
     float ds = length(p - vCentre);
     float dr = (ds - 0.42) / 0.035;
     if (abs(dr) < 3.5) {
-      col += mix(vec3(1.0, 0.45, 0.35), vec3(0.4, 0.6, 1.0), smoothstep(0.38, 0.46, ds)) * exp(-dr * dr) * 0.16;
+      col += mix(${glslColor(FLARE_RING_INNER)}, ${glslColor(FLARE_RING_OUTER)}, smoothstep(0.38, 0.46, ds)) * exp(-dr * dr) * 0.16;
     }
     // Diffraction spikes: six thin rays from the source, fading fast.
     if (ds < 0.5) {
       float ang = atan(p.y - vCentre.y, p.x - vCentre.x);
       float spikes = pow(abs(cos(ang * 3.0)), 60.0) * exp(-ds * 12.0) * uSpikes;
-      col += vec3(1.0, 0.95, 0.85) * spikes * 0.75;
+      col += ${glslColor(FLARE_SPIKES)} * spikes * 0.75;
     }
     if (col == vec3(0.0)) discard;
   }

@@ -1,9 +1,7 @@
 // Sun glow: a billboard around the displayed sun, additive and not tone-mapped.
 // Preetham's disc tone-maps to a flat white dot that doesn't read as a light
 // source; a bright rim hugging the disc plus a wide halo of lit air does.
-// Drawn under the cloud composite, so clouds in front hide it. Display-space
-// colour, never sRGB-encoded: the encoding's linear toe (×12.92) would lift
-// the faint halo into a white blob.
+// Drawn under the cloud composite, so clouds in front hide it.
 
 export const SUN_GLOW_FRAG = /* glsl */ `
 uniform vec3 uColor;      // display space, × strength

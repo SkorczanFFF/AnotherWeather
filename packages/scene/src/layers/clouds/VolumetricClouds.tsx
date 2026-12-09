@@ -37,7 +37,7 @@ const EYE_OFFSET = new Vector3(0, CAMERA_ALTITUDE_M, 0);
 
 /**
  * Low-res raymarch + temporal resolve into ping-pong targets, then one full-screen
- * composite in the main scene (see CLAUDE.md › Scene rendering pipeline).
+ * composite in the main scene.
  */
 export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsProps) {
   const s = useSceneSignals();

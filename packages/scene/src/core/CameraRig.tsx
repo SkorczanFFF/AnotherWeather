@@ -1,6 +1,7 @@
 import { useFrame } from "@react-three/fiber";
+import { lerp } from "@yaw/weather/math";
 import { useRef } from "react";
-import { MathUtils, Vector3 } from "three";
+import { Vector3 } from "three";
 import { useDeviceOrientation } from "./useDeviceOrientation";
 import { CAMERA_PITCH, LOOK_DISTANCE, PARALLAX_RANGE } from "./worldFrame";
 
@@ -28,8 +29,8 @@ export function CameraRig({ parallaxAmount }: CameraRigProps) {
     const inputX = gyro.available ? gyro.x : state.pointer.x;
     const inputY = gyro.available ? gyro.y : state.pointer.y;
 
-    smoothX.current = MathUtils.lerp(smoothX.current, inputX, SMOOTH);
-    smoothY.current = MathUtils.lerp(smoothY.current, inputY, SMOOTH);
+    smoothX.current = lerp(smoothX.current, inputX, SMOOTH);
+    smoothY.current = lerp(smoothY.current, inputY, SMOOTH);
 
     const range = parallaxAmount * PARALLAX_RANGE;
     const camera = state.camera;

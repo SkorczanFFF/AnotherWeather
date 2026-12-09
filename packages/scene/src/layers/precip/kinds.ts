@@ -2,8 +2,9 @@
 // what the weather sets on it (rates, fall speeds, colour, sway). Pure.
 
 import { clamp01 } from "@yaw/weather/math";
-import type { Texture } from "three";
+import type { Color, Texture } from "three";
 import { RenderMode } from "three.quarks";
+import { FREEZING_RAIN, HAIL, RAIN, SNOW, SNOW_GRAINS } from "../../core/palette";
 import type { QualityBudget } from "../../core/quality";
 import type { PrecipVolume, ViewFrame } from "../../core/viewVolume";
 import type { SceneParams } from "../../params/sceneParams";
@@ -76,6 +77,8 @@ interface SystemSpec {
   sway?: number;
 }
 
+const rgba = (color: Color, alpha: number): SystemSpec["color"] => [color.r, color.g, color.b, alpha];
+
 export function buildSpecs(params: SceneParams, budget: QualityBudget): SystemSpec[] {
   const { precip, wind } = params;
   const specs: SystemSpec[] = [];
@@ -84,9 +87,7 @@ export function buildSpecs(params: SceneParams, budget: QualityBudget): SystemSp
 
   if (precip.rainMmH > 0) {
     const r = precip.rainMmH;
-    const color: SystemSpec["color"] = precip.freezing
-      ? [0.92, 0.96, 1.0, 0.6]
-      : [0.84, 0.89, 0.96, precip.drizzle ? 0.4 : 0.5];
+    const color = precip.freezing ? rgba(FREEZING_RAIN, 0.6) : rgba(RAIN, precip.drizzle ? 0.4 : 0.5);
     specs.push(
       precip.drizzle
         ? {
@@ -111,7 +112,7 @@ export function buildSpecs(params: SceneParams, budget: QualityBudget): SystemSp
   if (precip.snowCmH > 0) {
     const intensity = clamp01((precip.snowCmH / 3) ** 0.6 + 0.06);
     if (precip.grains) {
-      specs.push({ kind: "grains", max: budget.snow, intensity, ...fall("grains"), color: [0.94, 0.96, 1, 0.85] });
+      specs.push({ kind: "grains", max: budget.snow, intensity, ...fall("grains"), color: rgba(SNOW_GRAINS, 0.85) });
     } else {
       const kind = sleet ? "wet-snow" : "snow";
       specs.push({
@@ -119,14 +120,14 @@ export function buildSpecs(params: SceneParams, budget: QualityBudget): SystemSp
         max: budget.snow,
         intensity: sleet ? intensity * 0.7 : intensity,
         ...fall(kind),
-        color: [1, 1, 1, 0.95],
+        color: rgba(SNOW, 0.95),
         sway: 0.3 + Math.min(wind.speedMs, 20) * 0.03,
       });
     }
   }
 
   if (precip.hail) {
-    specs.push({ kind: "hail", max: budget.hail, intensity: 0.6, ...fall("hail"), color: [0.97, 0.98, 1, 1] });
+    specs.push({ kind: "hail", max: budget.hail, intensity: 0.6, ...fall("hail"), color: rgba(HAIL, 1) });
   }
   return specs;
 }

@@ -2,7 +2,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { Color, type Mesh, ShaderMaterial } from "three";
 import { RENDER_ORDER } from "../core/constants";
-import { getCloudNoiseTexture } from "../core/noiseTexture";
+import { getFrostNoiseTexture } from "../core/noiseTexture";
 import { FROST_DAY, FROST_NIGHT } from "../core/palette";
 import { useSceneSignals } from "../core/sceneSignals";
 import { getFrostAmount } from "../params/frost";
@@ -20,7 +20,7 @@ const MELT_RATE = 0.25;
 
 /**
  * Procedural frosted pane over the scene (under the UI, so cards stay readable), easing
- * towards getFrostAmount() instead of snapping (see CLAUDE.md › Non-obvious gotchas).
+ * towards getFrostAmount() instead of snapping.
  */
 export function FrostGlass({ params }: FrostGlassProps) {
   const s = useSceneSignals();
@@ -61,7 +61,7 @@ export function FrostGlass({ params }: FrostGlassProps) {
     if (!mesh.visible) return;
     const u = material.uniforms;
     // Baked (~30 ms CPU) the first time frost shows, not on every page load.
-    u.uNoise.value ??= getCloudNoiseTexture();
+    u.uNoise.value ??= getFrostNoiseTexture();
     u.uAmount.value = amount.current;
     u.uAspect.value = size.width / Math.max(1, size.height);
     (u.uTint.value as Color).copy(FROST_DAY).lerp(FROST_NIGHT, s.night * 0.8);

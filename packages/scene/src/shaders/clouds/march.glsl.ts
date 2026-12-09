@@ -1,23 +1,10 @@
-// Volumetric clouds — Nubis-style (Schneider, Horizon Zero Dawn) raymarch
-// through a spherical shell above a curved Earth, in metres
-// (see CLAUDE.md › Volumetric clouds).
-//
-// Four passes per frame, all at a fraction of the canvas:
-//   1. CLOUD_MARCH_FRAG (here) marches a half × half target: each texel is the
-//      one pixel of its 2×2 block whose turn it is this frame (fresh jitter),
-//      so the per-frame cost is ~1/4 of the cloud target.
-//   2. CLOUD_RESOLVE_FRAG (resolve.glsl) rebuilds the full cloud target from
-//      the reprojected, variance-clipped history and the upsampled march.
-//   3. CLOUD_RAYS_FRAG (rays.glsl), with the sun up near the frame, radially
-//      blurs the open sky by the sun into god rays, half × half.
-//   4. CLOUD_COMPOSITE_FRAG (composite.glsl) tone-maps the clouds over the sky, adds the rays.
-//
-// Cloud output is premultiplied: rgb = in-scattered radiance (pre-tonemap,
-// "sky units"), a = 1 − transmittance.
+// A half × half target, each texel one pixel of its 2×2 block per frame: a frame costs ~1/4 of the cloud target.
+// Output is premultiplied, which the resolve and the composite expect: rgb = in-scattered radiance (pre-tonemap),
+// a = 1 − transmittance.
 
 import { CLOUD_LIGHTNING } from "../../core/palette";
 import { EARTH_RADIUS_M } from "../../core/worldFrame";
-import { CIRRUS_ALPHA, FBM_WEIGHTS, glslColor, glslFloat, IGN, NOISE_RANK, REMAP } from "../chunks.glsl";
+import { FBM_WEIGHTS, glslColor, glslFloat, IGN, NOISE_RANK, REMAP } from "../chunks.glsl";
 import { BLOCK_OFFSET, VIEW_RAY } from "./common.glsl";
 import { CLOUD_DENSITY } from "./density.glsl";
 import { CLOUD_LAYERS, LAYER_MIN } from "./layers.glsl";
@@ -36,6 +23,7 @@ uniform mat4 uCamWorld;
 uniform vec3 uCamPos;        // metres
 
 const float EARTH_R = ${glslFloat(EARTH_RADIUS_M)};   // m
+const float GOLDEN = 0.618034;   // the golden ratio's fraction: a jitter stepped by it spreads evenly
 uniform float uBase;         // cloud base altitude, m
 uniform float uThickness;    // shell thickness, m
 uniform float uCoverage;     // 0..1
@@ -75,7 +63,6 @@ ${VIEW_RAY}
 ${REMAP}
 ${NOISE_RANK}
 ${FBM_WEIGHTS}
-${CIRRUS_ALPHA}
 ${IGN}
 ${CLOUD_DENSITY}
 ${CLOUD_LIGHTING}
@@ -145,7 +132,7 @@ vec4 march(vec3 ro, vec3 rd, float jitter) {
         // Denser pockets are darker — gives a closed deck its mottled base.
         vec3 L = mix(uAmbientBottom, uAmbientTop, smoothstep(0.0, 0.9, hf)) * mix(1.15, 0.7, d);
         if (lightOn) {
-          float od = lightOpticalDepth(p, fract(jitter + float(lit) * 0.618034));
+          float od = lightOpticalDepth(p, fract(jitter + float(lit) * GOLDEN));
           L += uLightColor * max(sunEnergy(od, phase, cosTheta), diffuseLight(od, hf, column));
         }
         // Lightning lights the cloud from inside.
@@ -187,7 +174,7 @@ void main() {
   vec3 rd = viewRay((vec2(px) + 0.5) / uFullSize);
   // Interleaved gradient noise across the march texels, rotated by the golden
   // ratio each time this pixel's turn comes round: stratified in space and time.
-  float jitter = fract(ign(vec2(b)) + floor(uFrame / 4.0) * 0.618034);
+  float jitter = fract(ign(vec2(b)) + floor(uFrame / 4.0) * GOLDEN);
   gl_FragColor = march(uCamPos, rd, jitter);
 }
 `;

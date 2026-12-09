@@ -1,5 +1,3 @@
-/** Scalar helpers for code outside the scene (which uses three's MathUtils, same argument order). */
-
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 export const clamp01 = (v: number) => clamp(v, 0, 1);
 /** Hermite step of `x` between `e0` and `e1` (x first, like MathUtils — not GLSL's order). */

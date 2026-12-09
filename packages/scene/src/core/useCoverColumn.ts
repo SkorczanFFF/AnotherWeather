@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 /** The page marks its centred content column with this attribute. */
-const COVER_SELECTOR = "[data-scene-cover]";
+export const COVER_SELECTOR = "[data-scene-cover]";
 
 /**
  * Half-width of the centred content column as a share of the canvas'

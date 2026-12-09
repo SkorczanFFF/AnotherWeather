@@ -1,6 +1,6 @@
 import { MathUtils } from "three";
 import { effectiveVisibilityM } from "../../core/worldFrame";
-import { deckCover, LAPSE_K_PER_M } from "../../params/cloudPhysics";
+import { deckCover } from "../../params/cloudPhysics";
 import type { SceneParams } from "../../params/sceneParams";
 
 // Weather → shell parameters, from the cloud physics (params/cloudPhysics.ts):
@@ -104,8 +104,7 @@ export function shellTargets(params: SceneParams): ShellTargets {
     midAlt: p.midAltM,
     high,
     cirrusAlt: p.highAltM,
-    // Under ground when it freezes there: the clouds glaciate counting from the real 0 °C level.
-    freezeAlt: p.freezingLevelM > 0 ? p.freezingLevelM : Math.min(0, params.temperatureC / LAPSE_K_PER_M),
+    freezeAlt: p.freezingLevelM,
     gloom: STORM_GLOOM * stormDim(params),
     // The same visibility as the sky's haze (heat shimmer included).
     hazeDist: MathUtils.clamp(effectiveVisibilityM(params.fog.visibilityM, params.temperatureC) * 1.2, 1200, 60000),

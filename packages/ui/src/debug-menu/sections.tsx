@@ -121,7 +121,7 @@ export function CloudSection() {
           {p.opticalDepthMeasured ? " (radiation)" : " (estimated)"} · convection {Math.round(p.convection * 100)}%
           {p.liftedIndex != null && ` · LI ${fmt(p.liftedIndex)}`}
           {p.boundaryLayerM != null && ` · BL ${fmt(p.boundaryLayerM, 0)} m`}
-          {` · 0 °C at ${fmt(p.freezingLevelM, 0)} m`}
+          {` · 0 °C at ${fmt(Math.max(0, p.freezingLevelM), 0)} m`}
           {p.directFraction != null && ` · sun through clouds ${Math.round(p.directFraction * 100)}%`}
           {` · frost ${Math.round(getFrostAmount(e) * 100)}%`}
         </div>

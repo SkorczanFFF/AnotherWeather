@@ -8,8 +8,7 @@ import {
   UnsignedByteType,
 } from "three";
 
-// Tileable 256×256 FBM (one channel), baked once on the CPU (~30 ms) for the frost
-// glass; tiling lets UVs scroll seamlessly.
+// Tileable 256×256 FBM (one channel), baked once on the CPU (~30 ms) for the frost glass.
 // Never pass it through UniformsUtils.merge, which would clone it.
 
 const TEX_SIZE = 256;
@@ -56,7 +55,7 @@ function fbm(x: number, y: number, octaves: number): number {
 
 let cached: DataTexture | null = null;
 
-export function getCloudNoiseTexture(): DataTexture {
+export function getFrostNoiseTexture(): DataTexture {
   if (cached) return cached;
   const data = new Uint8Array(TEX_SIZE * TEX_SIZE);
   for (let y = 0; y < TEX_SIZE; y++) {

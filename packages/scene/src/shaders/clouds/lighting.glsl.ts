@@ -26,8 +26,9 @@ float hg(float c, float g) {
 // leaves the cloud, or the lit flanks show terraces. The start is jittered (as
 // the view march is) so a low sun draws no stripes; the resolve averages it.
 const float LIGHT_CONE_M = 1000.0;
+const float LIGHT_SPAN = 0.45;   // × thickness: the near steps' reach, and the far step's unit
 float lightOpticalDepth(vec3 p, float jitter) {
-  float stepLen = min(uThickness * 0.45, LIGHT_CONE_M) / float(uLightSteps);
+  float stepLen = min(uThickness * LIGHT_SPAN, LIGHT_CONE_M) / float(uLightSteps);
   float t = stepLen * (jitter - 0.5);
   float od = 0.0;
   for (int i = 0; i < ${MAX_LIGHT_STEPS}; i++) {
@@ -40,7 +41,7 @@ float lightOpticalDepth(vec3 p, float jitter) {
     od += density(q, hf, i < 2) * s;
   }
   // The far step covers the rest of the reach (1.24 × thickness at 6 steps).
-  float far = uThickness * 0.45 * (1.0 + 0.35 * float(uLightSteps - 1)) - t;
+  float far = uThickness * LIGHT_SPAN * (1.0 + 0.35 * float(uLightSteps - 1)) - t;
   if (far > 1.0) {
     vec3 q = p + uLightDir * (t + far * 0.5);
     float hf = heightFraction(q);

@@ -27,7 +27,7 @@ export interface ViewFrame {
   coverHalf: number;
 }
 
-export function createViewFrame(aspect: number, parallaxAmount: number, coverHalf = 0): ViewFrame {
+export function createViewFrame(aspect: number, parallaxAmount: number): ViewFrame {
   const vHalf = MathUtils.degToRad(CAMERA_FOV / 2);
   const hHalfRaw = Math.atan(Math.tan(vHalf) * aspect);
   const parallaxAngle = Math.atan((Math.max(0, parallaxAmount) * PARALLAX_RANGE) / LOOK_DISTANCE);
@@ -43,7 +43,7 @@ export function createViewFrame(aspect: number, parallaxAmount: number, coverHal
     tanTop: Math.tan(topElev),
     tanBottom: Math.tan(bottomElev),
     tanH: Math.tan(hHalf),
-    coverHalf,
+    coverHalf: 0,
   };
 }
 
@@ -70,10 +70,10 @@ export function bottomAt(f: ViewFrame, v: PrecipVolume, d: number): number {
 }
 
 /** Samples a horizontal distance in [dNear, dFar] with density ∝ d (uniform per volume). */
-export function sampleDistance(dNear: number, dFar: number, u = Math.random()): number {
+export function sampleDistance(dNear: number, dFar: number): number {
   const a = dNear * dNear;
   const b = dFar * dFar;
-  return Math.sqrt(a + (b - a) * u);
+  return Math.sqrt(a + (b - a) * Math.random());
 }
 
 /** Star patch: angular bounds of the frame on the sky sphere. */

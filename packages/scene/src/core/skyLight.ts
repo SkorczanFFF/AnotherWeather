@@ -40,15 +40,12 @@ const ease = (current: number, target: number, dt: number): number =>
 /** Refraction at the horizon (~0.6°) plus the deck's reach towards the sun in the frame, degrees. */
 const SHADOW_SLACK_DEG = 1;
 
-/**
- * Writes day, night, warmth, lowSun, underLit, underDeck, air, hiddenDusk, cloudShadowDeg, sunDisc, moonDisc, overcast,
- * haze, horizonColor, overcastColor, sunColorDisplay, moonIntensity, hemiSky and hemiGround. Needs this
- * frame's sunAltDeg, moonAltDeg and moonFraction.
- */
+/** The sky's light signals, from this frame's sunAltDeg, moonAltDeg and moonFraction: SceneDriver writes those first. */
 export function updateSkyLight(s: SceneSignals, params: SceneParams, dt: number): void {
   const a = s.sunAltDeg;
   daylight(s, a);
-  deckShading(s, params.clouds);
+  // Only a closing low/mid deck greys the sky — the gaps of a broken one show clear blue; cirrus only veils it.
+  s.overcast = Math.max(smoothstep(params.clouds.low, 0.8, 1), smoothstep(skyClosure(params.clouds), 0.85, 1) * 0.8);
   cloudShadow(s, params, dt);
   hazeAndHorizon(s, params, a, dt);
   lightColours(s, a);
@@ -63,17 +60,6 @@ function daylight(s: SceneSignals, a: number): void {
   s.sunDisc = smoothstep(a, -1, 0.5);
   // The moon's display position sits low in the horizon haze for longer.
   s.moonDisc = smoothstep(s.moonAltDeg, -1, 2);
-}
-
-/** The low cover closing from `lowFrom`, or (× 0.8) the low/mid sky closing from `skyFrom`. */
-function deckRamp(clouds: SceneParams["clouds"], lowFrom: number, skyFrom: number): number {
-  return Math.max(smoothstep(clouds.low, lowFrom, 1.0), smoothstep(skyClosure(clouds), skyFrom, 1.0) * 0.8);
-}
-
-function deckShading(s: SceneSignals, clouds: SceneParams["clouds"]): void {
-  // Only a closing low/mid deck greys the sky — the gaps of a broken one
-  // show clear blue; cirrus (in the total) only veils it.
-  s.overcast = deckRamp(clouds, 0.8, 0.85);
 }
 
 /** Earth's shadow climbs as the sun sinks: a deck h metres up leaves it at √(2h/R) of solar depression. */
@@ -92,7 +78,6 @@ function cloudShadow(s: SceneSignals, params: SceneParams, dt: number): void {
 
 function hazeAndHorizon(s: SceneSignals, params: SceneParams, a: number, dt: number): void {
   const { fog, temperatureC } = params;
-  // Koschmieder — 95 % extinction at the visibility distance.
   const heat = heatShimmer(temperatureC);
   const visibility = effectiveVisibilityM(fog.visibilityM, temperatureC);
   s.haze = MathUtils.clamp(1 - (Math.log10(visibility) - 2.5) / 1.9, 0, 1);

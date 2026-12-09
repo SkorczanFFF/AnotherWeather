@@ -60,6 +60,27 @@ export const MOON_DISC = new Color("#f4f1ea");
 /** Moon lens flare, used as display values like the sun's (LensFlare). */
 export const MOON_FLARE = new Color("#dfe7ff");
 
+// Lens flare (LensFlare), display values as written: each ghost's tint along the axis from the source, the rainbow
+// ring's inner and outer edge, the spikes.
+export const FLARE_GHOST_TINTS = [
+  new Color(1.0, 0.85, 0.55),
+  new Color(0.55, 0.9, 0.75),
+  new Color(0.85, 0.6, 1.0),
+  new Color(0.5, 0.75, 1.0),
+  new Color(1.0, 0.7, 0.5),
+  new Color(0.6, 0.85, 1.0),
+];
+export const FLARE_RING_INNER = new Color(1.0, 0.45, 0.35);
+export const FLARE_RING_OUTER = new Color(0.4, 0.6, 1.0);
+export const FLARE_SPIKES = new Color(1.0, 0.95, 0.85);
+
+// Precipitation particles (kinds.ts), as three.quarks takes them (no colour space); each kind sets its own alpha.
+export const RAIN = new Color(0.84, 0.89, 0.96);
+export const FREEZING_RAIN = new Color(0.92, 0.96, 1.0);
+export const SNOW = new Color(1.0, 1.0, 1.0);
+export const SNOW_GRAINS = new Color(0.94, 0.96, 1.0);
+export const HAIL = new Color(0.97, 0.98, 1.0);
+
 // Lightning bolt: glow and core (Thunder).
 export const BOLT_GLOW = new Color("#c9d6ff");
 export const BOLT_CORE = new Color("#f4f7ff");

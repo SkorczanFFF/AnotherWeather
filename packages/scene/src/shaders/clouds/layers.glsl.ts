@@ -43,6 +43,14 @@ void midLayer(vec3 ro, vec3 rd, float cosTheta, inout vec3 scat, inout float T) 
   }
 }
 
+// Cirrus alpha for a noise rank: streaks over the top share (high) of the layer, denser as it fills; a closing high
+// deck adds a milky cirrostratus veil.
+float cirrusAlpha(float rank, float high) {
+  float streaks = smoothstep(1.0 - high - 0.08, 1.0 - high + 0.12, rank) * (0.35 + 0.3 * high);
+  float veil = smoothstep(0.55, 1.0, high) * 0.18;
+  return min(streaks + veil, 0.7);
+}
+
 // Cirrus: thin streaks on a high shell, stretched along the wind, behind the volume.
 void cirrusLayer(vec3 ro, vec3 rd, float cosTheta, inout vec3 scat, inout float T) {
   float tc = raySphere(ro, rd, EARTH_R + uCirrusAlt).y;

@@ -1,7 +1,7 @@
 /**
  * Cloud base/top/optical depth/convection/winds aloft from Open-Meteo's upper-air,
  * stability and radiation fields. Pure, SI, heights in metres ABOVE GROUND; every
- * estimate has a fallback for missing model fields (see CLAUDE.md › Cloud physics).
+ * estimate has a fallback for missing model fields.
  */
 
 import { clamp, lerp, smoothstep } from "@yaw/weather/math";
@@ -44,7 +44,8 @@ export interface CloudPhysics {
   /** The model's inputs, echoed for the debug readout. */
   liftedIndex: number | null;
   boundaryLayerM: number | null;
-  /** 0 °C level above ground, m (standard lapse rate when the model has none). */
+  /** 0 °C level above ground, m (standard lapse rate when the model has none); under ground (< 0) where it freezes
+   * there: the clouds glaciate counting from the real 0 °C level. */
   freezingLevelM: number;
   windLow: WindVector;
   windHigh: WindVector;
@@ -118,7 +119,7 @@ export function toAtmosphereSI(data: AtmosphereData | undefined, units: Units): 
     boundaryLayerM: data.boundaryLayerM,
     cape: data.cape,
     liftedIndex: data.liftedIndex,
-    freezingLevelM: data.freezingLevelM != null ? Math.max(0, data.freezingLevelM - elevation) : undefined,
+    freezingLevelM: data.freezingLevelM != null ? data.freezingLevelM - elevation : undefined,
     shortwave: data.shortwave,
     direct: data.direct,
     topOfAtmosphere: data.topOfAtmosphere,
@@ -192,7 +193,7 @@ const MID_DECK_ABOVE_M = 450;
 /** Pressure levels below this count as the low band, m above ground. */
 const LOW_BAND_M = 2500;
 /** Standard-atmosphere temperature lapse rate. */
-export const LAPSE_K_PER_M = 0.0065;
+const LAPSE_K_PER_M = 0.0065;
 /** Pressure levels from here up count as the cirrus band, m above ground. */
 const HIGH_BAND_M = 6500;
 /** Convection without showers or a storm: cumulus, never a cumulonimbus. */
@@ -408,7 +409,7 @@ function deriveCloudPhysics(input: CloudPhysicsInput): CloudPhysics {
     cape: c.cape,
     liftedIndex: c.liftedIndex,
     boundaryLayerM: atm?.boundaryLayerM ?? null,
-    freezingLevelM: atm?.freezingLevelM ?? Math.max(0, input.temperatureC / LAPSE_K_PER_M),
+    freezingLevelM: atm?.freezingLevelM ?? input.temperatureC / LAPSE_K_PER_M,
     ...windsAloft(input),
   };
 }

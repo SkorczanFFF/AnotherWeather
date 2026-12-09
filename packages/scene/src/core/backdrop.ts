@@ -36,13 +36,16 @@ const toLinear = new Float32Array(256).map((_, i) => {
 
 const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 
+/** Relative luminance of linear Rec. 709 / sRGB components. */
+export const luminance = (r: number, g: number, b: number): number => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
 /** RGBA bytes (sRGB) → relative luminance per texel, same order. */
 export function luminances(pixels: Uint8ClampedArray, out: Float32Array): Float32Array {
   const n = pixels.length >> 2;
   const lum = out.length === n ? out : new Float32Array(n);
   for (let i = 0; i < n; i++) {
     const p = i << 2;
-    lum[i] = 0.2126 * toLinear[pixels[p]] + 0.7152 * toLinear[pixels[p + 1]] + 0.0722 * toLinear[pixels[p + 2]];
+    lum[i] = luminance(toLinear[pixels[p]], toLinear[pixels[p + 1]], toLinear[pixels[p + 2]]);
   }
   return lum;
 }
@@ -90,7 +93,7 @@ export function sceneLight(texels: number[]): number {
   return clamp(sum / Math.max(texels.length, 1) / FULL_LIGHT, 0, 1);
 }
 
-export interface Backdrop {
+interface Backdrop {
   tone: Tone;
   /** 0..1: how much a halo must add to the ink's contrast. */
   halo: number;

@@ -36,6 +36,8 @@ setConsoleFunction((type, message, ...params) => {
 
 /** Frames drawn before the scene is shown: the clouds' history builds over the first ones. */
 const DRAWN_FRAMES = 3;
+/** A tier steps down when it holds less than this share of its frame rate. */
+const DECLINE_SHARE = 0.75;
 
 /** How the scene is viewed (not the weather): tier, parallax, debug tools. */
 export interface WeatherSceneViewProps {
@@ -136,7 +138,11 @@ function SceneRoot({
   return (
     <SceneSignalsProvider value={signals}>
       {fps === null ? (
-        <StillGate inputs={[params, budget, size, frame, celestialFrame]} minFps={budget.fps * 0.75} onSlow={onSlow} />
+        <StillGate
+          inputs={[params, budget, size, frame, celestialFrame]}
+          minFps={budget.fps * DECLINE_SHARE}
+          onSlow={onSlow}
+        />
       ) : (
         <FrameRateGate fps={fps} />
       )}
@@ -244,7 +250,7 @@ export function WeatherScene({
             one asked for: a rate it doesn't draw says nothing. */}
         {fps !== null && (
           <PerformanceMonitor
-            bounds={() => [Math.min(fps, budget.fps) * 0.75, 10_000]}
+            bounds={() => [Math.min(fps, budget.fps) * DECLINE_SHARE, 10_000]}
             flipflops={3}
             onDecline={decline}
           />

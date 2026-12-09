@@ -10,8 +10,6 @@ import { SUN_GLOW_FRAG } from "../shaders/sunGlow.glsl";
 /** Half-size of the glow quad, degrees. */
 const HALF_DEG = 28;
 const SIZE = 2 * CELESTIAL_DISTANCE * Math.tan(MathUtils.degToRad(HALF_DEG));
-/** Display brightness of the glow at full strength (tuned by eye). */
-const GAIN = 1.0;
 /** Rim + halo gain with a sun high up: its sky is already near white, and more blew the disc out. */
 const HIGH_SUN_SPREAD = 0.3;
 
@@ -45,7 +43,7 @@ export function SunGlow() {
     if (!mesh.visible) return;
     placeBillboard(mesh, state.camera, s.sunDir);
     material.uniforms.uSpread.value = MathUtils.lerp(1, HIGH_SUN_SPREAD, MathUtils.smoothstep(s.sunAltDeg, 8, 35));
-    (material.uniforms.uColor.value as Color).copy(s.sunColorDisplay).multiplyScalar(strength * GAIN);
+    (material.uniforms.uColor.value as Color).copy(s.sunColorDisplay).multiplyScalar(strength);
   });
 
   return (
