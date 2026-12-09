@@ -92,6 +92,9 @@ export const es: TabText = {
     qualityHint: "Auto la reduce cuando bajan los fotogramas y prueba un nivel más alto una vez al día.",
     qualityNow: (tier) => `Ahora: ${tier}.`,
     qualities: { auto: "Auto", potato: "Patata", lite: "Ligera", low: "Baja", medium: "Media", high: "Alta" },
+    frameRate: "Fluidez",
+    frameRateHint: "Auto depende de la calidad. Estático: el cielo no se mueve y se actualiza cada minuto.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Máx.", still: "Estático" },
     parallax: "Paralaje",
     parallaxHint: "El cielo se mueve un poco con el cursor.",
     source: "Código fuente",
@@ -99,7 +102,7 @@ export const es: TabText = {
     placeNames: "Nombres de lugares",
     citySearch: "Búsqueda de ciudades",
     failed: "No se ha podido guardar el cambio. Inténtalo de nuevo.",
-    note: "La calidad de la escena y el paralaje se quedan en este ordenador. Todo lo demás se sincroniza con tu perfil de Chrome.",
+    note: "La calidad de la escena, la fluidez y el paralaje se quedan en este ordenador. Todo lo demás se sincroniza con tu perfil de Chrome.",
   },
   prompt: {
     title: "¿Dónde miramos el tiempo?",

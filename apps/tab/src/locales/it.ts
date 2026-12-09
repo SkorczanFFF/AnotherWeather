@@ -91,6 +91,9 @@ export const it: TabText = {
     qualityHint: "Auto la riduce quando la fluidità cala e prova un livello più alto una volta al giorno.",
     qualityNow: (tier) => `Ora: ${tier}.`,
     qualities: { auto: "Auto", potato: "Patata", lite: "Leggera", low: "Bassa", medium: "Media", high: "Alta" },
+    frameRate: "Fluidità",
+    frameRateHint: "Auto segue la qualità. Fermo: il cielo non si muove e si aggiorna ogni minuto.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Max", still: "Fermo" },
     parallax: "Parallasse",
     parallaxHint: "Il cielo si sposta leggermente con il cursore.",
     source: "Codice sorgente",
@@ -98,7 +101,7 @@ export const it: TabText = {
     placeNames: "Nomi dei luoghi",
     citySearch: "Ricerca città",
     failed: "Impossibile salvare la modifica. Riprova.",
-    note: "La qualità della scena e la parallasse restano su questo computer. Tutto il resto segue il tuo profilo Chrome.",
+    note: "La qualità della scena, la fluidità e la parallasse restano su questo computer. Tutto il resto segue il tuo profilo Chrome.",
   },
   prompt: {
     title: "Dove controlliamo il meteo?",

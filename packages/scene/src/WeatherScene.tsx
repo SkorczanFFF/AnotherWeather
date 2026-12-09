@@ -4,8 +4,8 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import { setConsoleFunction } from "three";
 import { CameraRig } from "./core/CameraRig";
 import { TONE_EXPOSURE } from "./core/constants";
-import { FrameRateGate } from "./core/FrameRateGate";
-import { initialTier, lowerTier, QUALITY, type QualityBudget, type QualityTier } from "./core/quality";
+import { FrameRateGate, StillGate } from "./core/FrameRateGate";
+import { type FrameRate, initialTier, lowerTier, QUALITY, type QualityBudget, type QualityTier } from "./core/quality";
 import { SceneDriver } from "./core/SceneDriver";
 import { createSceneSignals, SceneSignalsProvider } from "./core/sceneSignals";
 import { UiBacklight } from "./core/UiBacklight";
@@ -45,8 +45,10 @@ export interface WeatherSceneViewProps {
   startTier?: QualityTier;
   /** The auto tier stepped down to `tier`: frames dropped under 75 % of its cap. */
   onTierDecline?: (tier: QualityTier) => void;
-  /** Camera parallax amount, 0..1. */
+  /** Camera parallax amount, 0..1 (none when still). */
   parallax: number;
+  /** Default "auto": the tier's cap. */
+  frameRate?: FrameRate;
   /** fps graph + renderer.info probe. */
   showPerf: boolean;
   /** Increment to force a lightning strike. */
@@ -61,17 +63,25 @@ interface WeatherSceneProps extends WeatherSceneViewProps {
   onDrawn: () => void;
 }
 
-interface SceneRootProps extends Omit<WeatherSceneProps, "quality"> {
+interface SceneRootProps extends Omit<WeatherSceneProps, "quality" | "frameRate"> {
   budget: QualityBudget;
+  /** The fps cap; null: still. */
+  fps: number | null;
   isMobile: boolean;
   /** Once every program has linked and the clouds have their noise: no frame is drawn before. */
   onReady: () => void;
+  /** A still scene's settle ran under the tier's frame rate. */
+  onSlow: () => void;
 }
 
 function Drawn({ onDrawn }: { onDrawn: () => void }) {
   const frames = useRef(0);
   useFrame(() => {
-    if (++frames.current === DRAWN_FRAMES) onDrawn();
+    if (frames.current < 0) return;
+    if (++frames.current === DRAWN_FRAMES) {
+      frames.current = -1;
+      onDrawn();
+    }
   });
   return null;
 }
@@ -85,6 +95,7 @@ function Drawn({ onDrawn }: { onDrawn: () => void }) {
 function SceneRoot({
   params,
   budget,
+  fps,
   isMobile,
   parallax,
   showPerf,
@@ -92,6 +103,7 @@ function SceneRoot({
   onSkySample,
   onDrawn,
   onReady,
+  onSlow,
 }: SceneRootProps) {
   const signals = useMemo(createSceneSignals, []);
   const size = useThree((s) => s.size);
@@ -123,9 +135,13 @@ function SceneRoot({
 
   return (
     <SceneSignalsProvider value={signals}>
-      <FrameRateGate fps={budget.fps} />
-      <CameraRig parallaxAmount={parallax} />
-      <SceneDriver params={params} frame={celestialFrame} />
+      {fps === null ? (
+        <StillGate inputs={[params, budget, size, frame, celestialFrame]} minFps={budget.fps * 0.75} onSlow={onSlow} />
+      ) : (
+        <FrameRateGate fps={fps} />
+      )}
+      <CameraRig parallaxAmount={fps === null ? 0 : parallax} />
+      <SceneDriver params={params} frame={celestialFrame} still={fps === null} />
       <Thunder
         enabled={params.thunder}
         cloudBaseM={params.cloudPhysics.baseM}
@@ -144,8 +160,8 @@ function SceneRoot({
       </Suspense>
       <VolumetricClouds params={params} budget={budget.volumetric} onReady={cloudsAreReady} />
 
-      <Precipitation params={params} frame={frame} budget={budget} />
-      <DiamondDust params={params} frame={frame} count={budget.sparkles} />
+      <Precipitation params={params} frame={frame} budget={budget} still={fps === null} />
+      <DiamondDust params={params} frame={frame} count={budget.sparkles} still={fps === null} />
       <LensFlare source="sun" />
       <LensFlare source="moon" />
       <FrostGlass params={params} />
@@ -163,11 +179,26 @@ function SceneRoot({
   );
 }
 
-export function WeatherScene({ params, quality, startTier, onTierDecline, ...view }: WeatherSceneProps) {
+export function WeatherScene({
+  params,
+  quality,
+  startTier,
+  onTierDecline,
+  frameRate = "auto",
+  ...view
+}: WeatherSceneProps) {
   const isMobile = useIsMobile();
   const [autoTier, setAutoTier] = useState<QualityTier>(() => startTier ?? initialTier(isMobile));
   const tier = quality ?? autoTier;
   const budget = QUALITY[tier];
+  const fps = frameRate === "still" ? null : frameRate === "auto" ? budget.fps : frameRate;
+  const decline = () => {
+    // A pinned tier's fps says nothing about the auto one.
+    const lower = lowerTier(autoTier);
+    if (quality || lower === autoTier) return;
+    setAutoTier(lower);
+    onTierDecline?.(lower);
+  };
   const [ready, setReady] = useState(false);
   const isReady = useCallback(() => setReady(true), []);
   useEffect(() => {
@@ -209,18 +240,24 @@ export function WeatherScene({ params, quality, startTier, onTierDecline, ...vie
         eventPrefix="client"
         style={{ display: "block" }}
       >
-        <PerformanceMonitor
-          bounds={() => [budget.fps * 0.75, 10_000]}
-          flipflops={3}
-          onDecline={() => {
-            // A pinned tier's fps says nothing about the auto one.
-            const lower = lowerTier(autoTier);
-            if (quality || lower === autoTier) return;
-            setAutoTier(lower);
-            onTierDecline?.(lower);
-          }}
+        {/* A still scene draws in bursts (StillGate measures them). A tier is judged at its own rate or the lower
+            one asked for: a rate it doesn't draw says nothing. */}
+        {fps !== null && (
+          <PerformanceMonitor
+            bounds={() => [Math.min(fps, budget.fps) * 0.75, 10_000]}
+            flipflops={3}
+            onDecline={decline}
+          />
+        )}
+        <SceneRoot
+          params={params}
+          budget={budget}
+          fps={fps}
+          isMobile={isMobile}
+          onReady={isReady}
+          onSlow={decline}
+          {...view}
         />
-        <SceneRoot params={params} budget={budget} isMobile={isMobile} onReady={isReady} {...view} />
       </Canvas>
     </div>
   );

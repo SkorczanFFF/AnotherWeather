@@ -16,7 +16,7 @@ import { useAdaptiveTier } from "./hooks/useAdaptiveTier";
 import { useAfterEntrance } from "./hooks/useAfterEntrance";
 import { useHiddenFor } from "./hooks/useHiddenFor";
 import { usePlaceName } from "./hooks/usePlaceName";
-import { ACCENT_HUES, pageLang, savePlace, useSettings } from "./hooks/useSettings";
+import { ACCENT_HUES, FRAME_RATES, pageLang, savePlace, useSettings } from "./hooks/useSettings";
 import { useSkyTime } from "./hooks/useSkyTime";
 import { useWeatherCache } from "./hooks/useWeatherCache";
 import { rememberAccent, rememberSky, startTone } from "./platform/lastSky";
@@ -69,7 +69,7 @@ const App = (): React.ReactElement => {
   const forecastFor = weather ? `${weather.lat} ${weather.lon}` : undefined;
   const place = settings?.location ?? DEFAULT_LOCATION;
   const pinnedQuality = settings && settings.quality !== "auto" ? settings.quality : undefined;
-  const autoTier = useAdaptiveTier(settings && pinnedQuality !== undefined);
+  const autoTier = useAdaptiveTier(settings && (pinnedQuality !== undefined || settings.frameRate !== "auto"));
   const heldTime = useSkyTime(settings?.sky ?? "live", place.lat, place.lon, weather?.timezone || browserTimezone());
   const debug = useSceneDebug(
     weather,
@@ -93,6 +93,7 @@ const App = (): React.ReactElement => {
         {WeatherScene && sceneMayStart && !parked && (
           <WeatherScene
             {...debug.scene}
+            frameRate={FRAME_RATES[settings?.frameRate ?? "auto"]}
             startTier={autoTier.tier ?? undefined}
             onTierDecline={autoTier.onDecline}
             onSkySample={(colors) => rememberSky(colors, pinnedQuality ?? autoTier.remembered() ?? undefined)}

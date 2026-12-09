@@ -80,11 +80,11 @@ export function StarField({ frame, count }: StarFieldProps) {
   );
   useEffect(() => () => material.dispose(), [material]);
 
-  useFrame((state) => {
+  useFrame(() => {
     const opacity = s.night * (1 - s.overcast) * (1 - s.haze * 0.9) * (1 - s.flash);
     if (ref.current) ref.current.visible = opacity > 0.01;
     material.uniforms.uOpacity.value = opacity;
-    material.uniforms.uTime.value = state.clock.elapsedTime;
+    material.uniforms.uTime.value = s.motionTime;
     material.uniforms.uPixelRatio.value = dpr;
   });
 

@@ -91,6 +91,9 @@ export const fr: TabText = {
     qualityHint: "Auto la réduit quand la fluidité baisse et tente un cran au-dessus une fois par jour.",
     qualityNow: (tier) => `Actuellement : ${tier}.`,
     qualities: { auto: "Auto", potato: "Patate", lite: "Légère", low: "Basse", medium: "Moyenne", high: "Haute" },
+    frameRate: "Fluidité",
+    frameRateHint: "Auto suit la qualité. Fixe : le ciel ne bouge pas et se met à jour chaque minute.",
+    frameRates: { auto: "Auto", "30fps": "30 i/s", "60fps": "60 i/s", max: "Max", still: "Fixe" },
     parallax: "Parallaxe",
     parallaxHint: "Le ciel bouge légèrement avec le curseur.",
     source: "Code source",
@@ -98,7 +101,7 @@ export const fr: TabText = {
     placeNames: "Noms de lieux",
     citySearch: "Recherche de villes",
     failed: "Impossible d’enregistrer ce changement. Réessayez.",
-    note: "La qualité de la scène et la parallaxe restent sur cet ordinateur. Le reste suit votre profil Chrome.",
+    note: "La qualité de la scène, la fluidité et la parallaxe restent sur cet ordinateur. Le reste suit votre profil Chrome.",
   },
   prompt: {
     title: "Votre météo, c’est où ?",

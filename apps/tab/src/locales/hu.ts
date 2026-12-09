@@ -98,6 +98,9 @@ export const hu: TabText = {
       medium: "Közepes",
       high: "Magas",
     },
+    frameRate: "Gördülékenység",
+    frameRateHint: "Az Auto a minőséghez igazodik. Állókép: az ég nem mozog, és percenként frissül.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Max.", still: "Állókép" },
     parallax: "Parallaxis",
     parallaxHint: "Az ég kissé elmozdul a kurzorral.",
     source: "Forráskód",
@@ -105,7 +108,7 @@ export const hu: TabText = {
     placeNames: "Helynevek",
     citySearch: "Városkeresés",
     failed: "A módosítást nem sikerült menteni. Próbálja újra.",
-    note: "A jelenet minősége és a parallaxis ezen a számítógépen marad. Minden más a Chrome-profiljával szinkronizálódik.",
+    note: "A jelenet minősége, a gördülékenység és a parallaxis ezen a számítógépen marad. Minden más a Chrome-profiljával szinkronizálódik.",
   },
   prompt: {
     title: "Hol nézzük az időjárást?",

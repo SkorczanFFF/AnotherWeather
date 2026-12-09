@@ -83,6 +83,9 @@ export const zhCN: TabText = {
     qualityHint: "“自动”会在帧率下降时降低画质，并每天尝试提高一级。",
     qualityNow: (tier) => `当前：${tier}`,
     qualities: { auto: "自动", potato: "土豆", lite: "轻量", low: "低", medium: "中", high: "高" },
+    frameRate: "流畅度",
+    frameRateHint: "自动会根据画质调整。静止：天空不动，每分钟更新一次。",
+    frameRates: { auto: "自动", "30fps": "30 帧/秒", "60fps": "60 帧/秒", max: "最高", still: "静止" },
     parallax: "视差效果",
     parallaxHint: "天空会随光标轻微移动。",
     source: "源代码",
@@ -90,7 +93,7 @@ export const zhCN: TabText = {
     placeNames: "地名",
     citySearch: "城市搜索",
     failed: "无法保存此更改。请重试。",
-    note: "场景画质和视差效果仅保存在这台计算机上，其他设置会随您的 Chrome 个人资料同步。",
+    note: "场景画质、流畅度和视差效果仅保存在这台计算机上，其他设置会随您的 Chrome 个人资料同步。",
   },
   prompt: {
     title: "要查看哪里的天气？",

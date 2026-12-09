@@ -98,6 +98,9 @@ export const tr: TabText = {
       medium: "Orta",
       high: "Yüksek",
     },
+    frameRate: "Akıcılık",
+    frameRateHint: "Otomatik, kaliteye göre ayarlanır. Durağan: gökyüzü hareket etmez ve her dakika güncellenir.",
+    frameRates: { auto: "Otomatik", "30fps": "30 fps", "60fps": "60 fps", max: "Maks.", still: "Durağan" },
     parallax: "Paralaks",
     parallaxHint: "Gökyüzü imleçle birlikte hafifçe kayar.",
     source: "Kaynak kodu",
@@ -105,7 +108,7 @@ export const tr: TabText = {
     placeNames: "Yer adları",
     citySearch: "Şehir arama",
     failed: "Değişiklik kaydedilemedi. Tekrar deneyin.",
-    note: "Sahne kalitesi ve paralaks bu bilgisayarda kalır. Diğer ayarlar Chrome profilinizle senkronize edilir.",
+    note: "Sahne kalitesi, akıcılık ve paralaks bu bilgisayarda kalır. Diğer ayarlar Chrome profilinizle senkronize edilir.",
   },
   prompt: {
     title: "Nerenin havasını gösterelim?",

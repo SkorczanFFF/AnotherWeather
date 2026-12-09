@@ -3,8 +3,8 @@ import { Color, DataTexture, type Texture, Vector3 } from "three";
 
 // Per-frame shared state. Written once per frame by <SceneDriver> (mounted
 // right after the camera rig) — except `flash` / `flashPosition`, written by
-// <Thunder>, and `cloudCover`, written by <VolumetricClouds> — and read by
-// every layer inside its own useFrame.
+// <Thunder>, `cloudCover`, written by <VolumetricClouds>, and `settled`, by
+// <StillGate> — and read by every layer inside its own useFrame.
 // Plain mutable objects — never React state — so nothing re-renders at 60 fps.
 
 export interface SceneSignals {
@@ -70,6 +70,15 @@ export interface SceneSignals {
   flashPosition: Vector3;
   /** This frame's resolved cloud target (a = cover over the screen); NO_CLOUD_COVER with a clear sky. */
   cloudCover: Texture;
+  /** Nothing moves (FrameRate "still"): drifts, falling particles, twinkling and lightning stand, eases end at once. */
+  still: boolean;
+  /** This frame's step for what eases (weather, light), s: MAX_DT when still, so a settle ends every ease. */
+  dt: number;
+  /** This frame's step for what moves (drifts, particles), s, and their clock: 0 and stopped when still. */
+  motionDt: number;
+  motionTime: number;
+  /** A still scene's frame that ends a settle: the page reads it (UiBacklight), and the scene is shown after the first. */
+  settled: boolean;
 }
 
 /** Transparent 1×1 stand-in for the cloud target: nothing covers the screen. */
@@ -113,6 +122,11 @@ export function createSceneSignals(): SceneSignals {
     flash: 0,
     flashPosition: new Vector3(),
     cloudCover: NO_CLOUD_COVER,
+    still: false,
+    dt: 0,
+    motionDt: 0,
+    motionTime: 0,
+    settled: false,
   };
 }
 

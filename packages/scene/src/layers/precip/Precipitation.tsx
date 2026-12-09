@@ -23,6 +23,8 @@ interface PrecipitationProps {
   params: SceneParams;
   frame: ViewFrame;
   budget: QualityBudget;
+  /** Frozen particles never follow a new rate or frame: a still scene rebuilds for them. */
+  still: boolean;
 }
 
 interface LiveSystem {
@@ -39,7 +41,7 @@ interface LiveSystem {
  * Systems rebuild only when the set of kinds changes (a rebuild simulates 10 s ahead); the frame,
  * rate, fall speed, colour and sway update live so a resize or a changing rate never pops.
  */
-export function Precipitation({ params, frame, budget }: PrecipitationProps) {
+export function Precipitation({ params, frame, budget, still }: PrecipitationProps) {
   const s = useSceneSignals();
   const specs = useMemo(() => buildSpecs(params, budget), [params, budget]);
   const live = useRef(new Map<Kind, LiveSystem>());
@@ -48,10 +50,13 @@ export function Precipitation({ params, frame, budget }: PrecipitationProps) {
   const frameRef = useRef(frame);
   frameRef.current = frame;
 
-  const kinds = specs.map((sp) => sp.kind).join("|");
+  const kinds = still
+    ? specs.map((sp) => `${sp.kind}:${sp.intensity}:${sp.max}`).join("|")
+    : specs.map((sp) => sp.kind).join("|");
+  const stillFrame = still ? frame : null;
   // A fresh renderer per rebuild: quarks never drops a batch whose systems are
   // gone, so reusing one would pile up a geometry + material per rebuild.
-  const renderer = useMemo(() => new BatchedRenderer(), [kinds]);
+  const renderer = useMemo(() => new BatchedRenderer(), [kinds, stillFrame]);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -135,8 +140,8 @@ export function Precipitation({ params, frame, budget }: PrecipitationProps) {
     }
   }, [frame]);
 
-  useFrame((state, delta) => {
-    const t = state.clock.elapsedTime;
+  useFrame(() => {
+    const t = s.motionTime;
     const pulse = params.precip.showers
       ? 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.21) * Math.sin(t * 0.077 + 1.3))
       : 1;
@@ -149,7 +154,7 @@ export function Precipitation({ params, frame, budget }: PrecipitationProps) {
       entry.color.set(...spec.color);
       if (entry.sway && spec.sway != null) entry.sway.value = spec.sway;
     }
-    renderer.update(delta);
+    renderer.update(s.motionDt);
     // quarks rebuilds batch materials without toneMapped; at exposure 0.5 particles render grey.
     for (const batch of renderer.batches) {
       const m = batch.material as Material;

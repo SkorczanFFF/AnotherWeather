@@ -1,7 +1,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { Color, type Mesh, ShaderMaterial } from "three";
-import { MAX_DT, RENDER_ORDER } from "../core/constants";
+import { RENDER_ORDER } from "../core/constants";
 import { getCloudNoiseTexture } from "../core/noiseTexture";
 import { FROST_DAY, FROST_NIGHT } from "../core/palette";
 import { useSceneSignals } from "../core/sceneSignals";
@@ -50,12 +50,12 @@ export function FrostGlass({ params }: FrostGlassProps) {
 
   const target = getFrostAmount(params);
 
-  useFrame((_state, delta) => {
+  useFrame(() => {
     const mesh = ref.current;
     if (!mesh) return;
-    const dt = Math.min(delta, MAX_DT);
+    // Frost creeps over the pane, except in a still scene.
     const diff = target - amount.current;
-    const step = (diff > 0 ? GROW_RATE : MELT_RATE) * dt;
+    const step = s.still ? Number.POSITIVE_INFINITY : (diff > 0 ? GROW_RATE : MELT_RATE) * s.dt;
     amount.current += Math.sign(diff) * Math.min(Math.abs(diff), step);
     mesh.visible = amount.current > 0.003;
     if (!mesh.visible) return;

@@ -1,7 +1,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type Data3DTexture, MathUtils, Matrix4, type Mesh, Vector2, Vector3, type Vector4 } from "three";
-import { MAX_DT, RENDER_ORDER, WEATHER_EASE } from "../../core/constants";
+import { RENDER_ORDER, WEATHER_EASE } from "../../core/constants";
 import type { VolumetricBudget } from "../../core/quality";
 import { NO_CLOUD_COVER, useSceneSignals } from "../../core/sceneSignals";
 import { CAMERA_ALTITUDE_M, CLOUD_TIMELAPSE, METRES_PER_UNIT } from "../../core/worldFrame";
@@ -42,6 +42,7 @@ const EYE_OFFSET = new Vector3(0, CAMERA_ALTITUDE_M, 0);
 export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsProps) {
   const s = useSceneSignals();
   const gl = useThree((state) => state.gl);
+  const invalidate = useThree((state) => state.invalidate);
   const size = useThree((state) => state.size);
   const dpr = useThree((state) => state.viewport.dpr);
   const width = Math.max(16, Math.round(size.width * dpr * budget.scale));
@@ -52,7 +53,12 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
   useEffect(() => {
     let live = true;
     loadCloudNoise3D(gl, budget.noiseSize).then(
-      (texture) => live && setNoise(texture),
+      (texture) => {
+        if (!live) return;
+        setNoise(texture);
+        // Uniforms aren't React props: no frame would show it (a still scene).
+        invalidate();
+      },
       // Without any noise yet, to the scene's error boundary: the page goes on without the scene.
       (error) =>
         live &&
@@ -64,7 +70,7 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
     return () => {
       live = false;
     };
-  }, [gl, budget.noiseSize]);
+  }, [gl, budget.noiseSize, invalidate]);
 
   const targets = useMemo(() => createCloudTargets(width, height), [width, height]);
   useEffect(() => () => disposeCloudTargets(targets), [targets]);
@@ -121,7 +127,7 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
 
   const meshRef = useRef<Mesh>(null);
 
-  useFrame((frameState, delta) => {
+  useFrame((frameState) => {
     const st = state.current;
     const mesh = meshRef.current;
     if (!mesh) return;
@@ -135,10 +141,9 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
     // snapping; the resolve's variance clipping keeps that free of ghosts.
     st.shell ??= { ...targetsWanted };
     const sh = st.shell;
-    const dt = Math.min(delta, MAX_DT);
-    for (const key of SHELL_KEYS) sh[key] = MathUtils.damp(sh[key], targetsWanted[key], WEATHER_EASE, dt);
+    for (const key of SHELL_KEYS) sh[key] = MathUtils.damp(sh[key], targetsWanted[key], WEATHER_EASE, s.dt);
     withDerived(sh);
-    const drift = (CLOUD_TIMELAPSE * dt) / sh.featureScale;
+    const drift = (CLOUD_TIMELAPSE * s.motionDt) / sh.featureScale;
     st.windNoise.x += s.windVelocityLow.x * drift;
     st.windNoise.y += s.windVelocityLow.z * drift;
 
@@ -183,7 +188,7 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
       u.uMidDrift.value as Vector2,
       u.uCirrusDrift.value as Vector4,
     );
-    u.uEvolve.value = frameState.clock.elapsedTime * 0.002;
+    u.uEvolve.value = s.motionTime * 0.002;
 
     // Writes the lighting uniforms in place (they are `light`'s objects).
     cloudLighting(s, sh, light);

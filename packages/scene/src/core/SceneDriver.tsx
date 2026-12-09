@@ -13,6 +13,8 @@ import { azimuthFromCompassDeg, facingFor, MIN_DRIFT_MS, relativeAzimuth, windVe
 interface SceneDriverProps {
   params: SceneParams;
   frame: ViewFrame;
+  /** Nothing moves: see SceneSignals.still. */
+  still: boolean;
 }
 
 /** Celestial bodies move slowly — recompute suncalc at most this often (ms). */
@@ -29,14 +31,18 @@ function gustEnvelope(t: number): number {
  * direction), light/fog colours, gust-modulated wind. Mount after the camera
  * rig and before every layer — R3F runs useFrame callbacks in mount order.
  */
-export function SceneDriver({ params, frame }: SceneDriverProps) {
+export function SceneDriver({ params, frame, still }: SceneDriverProps) {
   const s = useSceneSignals();
   const lastCelestial = useRef(-Infinity);
   const lastParams = useRef<SceneParams | null>(null);
   const sunAz = useRef(0);
   const moonAz = useRef(0);
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
+    s.still = still;
+    s.dt = still ? MAX_DT : Math.min(delta, MAX_DT);
+    s.motionDt = still ? 0 : s.dt;
+    s.motionTime += s.motionDt;
     const time = params.time ?? Date.now();
     const facing = facingFor(params.lat);
 
@@ -63,20 +69,18 @@ export function SceneDriver({ params, frame }: SceneDriverProps) {
       relativeAzimuth(moonAz.current, facing),
       s,
     );
-    updateSkyLight(s, params, Math.min(delta, MAX_DT));
+    updateSkyLight(s, params, s.dt);
 
     // --- wind with gusts ---
     const { speedMs, gustMs, fromDeg } = params.wind;
-    const t = state.clock.elapsedTime;
-    const speed = Math.max(MIN_DRIFT_MS, speedMs + (gustMs - speedMs) * Math.min(1, gustEnvelope(t)));
+    const speed = Math.max(MIN_DRIFT_MS, speedMs + (gustMs - speedMs) * Math.min(1, gustEnvelope(s.motionTime)));
     windVelocity(fromDeg, speed, facing, s.windVelocity);
-    const dt = Math.min(delta, MAX_DT);
 
     // Clouds ride the winds aloft, not the surface wind (cloudPhysics.ts).
     const { windLow, windHigh } = params.cloudPhysics;
     windVelocity(windLow.fromDeg, Math.max(MIN_DRIFT_MS, windLow.speedMs), facing, s.windVelocityLow);
     windVelocity(windHigh.fromDeg, Math.max(MIN_DRIFT_MS, windHigh.speedMs), facing, s.windVelocityHigh);
-    s.windOffsetHigh.addScaledVector(s.windVelocityHigh, dt);
+    s.windOffsetHigh.addScaledVector(s.windVelocityHigh, s.motionDt);
   });
 
   return null;

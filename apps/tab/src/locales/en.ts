@@ -1,7 +1,7 @@
 import type { QualityTier } from "@yaw/scene/core/quality";
 import type { Sky } from "@yaw/scene/params/sky";
 import type { TimeFormat } from "@yaw/weather/format";
-import type { Accent } from "../hooks/useSettings";
+import type { Accent, FrameRateChoice } from "../hooks/useSettings";
 
 /** The source: every other language has the same keys, or the build fails. */
 export const en = {
@@ -111,6 +111,15 @@ export const en = {
       medium: "Medium",
       high: "High",
     } as Record<QualityTier | "auto", string>,
+    frameRate: "Smoothness",
+    frameRateHint: "Auto goes by the quality. Still keeps the sky motionless and updates it every minute.",
+    frameRates: {
+      auto: "Auto",
+      "30fps": "30 fps",
+      "60fps": "60 fps",
+      max: "Max",
+      still: "Still",
+    } as Record<FrameRateChoice, string>,
     parallax: "Parallax",
     parallaxHint: "The sky shifts a little with the cursor.",
     source: "Source code",
@@ -118,7 +127,7 @@ export const en = {
     placeNames: "Place names",
     citySearch: "City search",
     failed: "That change couldn't be saved. Try again.",
-    note: "Scene quality and parallax stay on this computer. Everything else follows your Chrome profile.",
+    note: "Scene quality, smoothness and parallax stay on this computer. Everything else follows your Chrome profile.",
   },
   prompt: {
     title: "Where's your weather?",

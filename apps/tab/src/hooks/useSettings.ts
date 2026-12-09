@@ -22,6 +22,16 @@ export const ACCENT_HUES = {
 /** none: black and white. */
 export type Accent = "none" | keyof typeof ACCENT_HUES;
 
+/** The scene's frame rate (`@yaw/scene`'s FrameRate) for each choice. */
+export const FRAME_RATES = {
+  auto: "auto",
+  "30fps": 30,
+  "60fps": 60,
+  max: Number.POSITIVE_INFINITY,
+  still: "still",
+} as const;
+export type FrameRateChoice = keyof typeof FRAME_RATES;
+
 /** The place's name in `lang`, until it is looked up the one it was chosen with. */
 export const placeName = (place: SavedPlace, lang: Lang): string => place.names?.[lang] ?? place.name;
 
@@ -48,6 +58,8 @@ export interface Settings {
   sky: Sky;
   /** "auto": the device and the PerformanceMonitor decide. */
   quality: QualityTier | "auto";
+  /** Unless chosen: still when the system asks for less motion. */
+  frameRate: FrameRateChoice;
   parallax: boolean;
 }
 
@@ -62,6 +74,7 @@ const AREA: Record<keyof Settings, Area> = {
   accent: "sync",
   sky: "sync",
   quality: "local",
+  frameRate: "local",
   parallax: "local",
 };
 const KEYS = Object.keys(AREA) as (keyof Settings)[];
@@ -90,6 +103,7 @@ const defaults = (location: SavedPlace | null, lang: Settings["lang"]): Settings
   accent: "amber",
   sky: "live",
   quality: "auto",
+  frameRate: matchMedia("(prefers-reduced-motion: reduce)").matches ? "still" : "auto",
   parallax: true,
 });
 
@@ -120,6 +134,7 @@ const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
   accent: (v) => v === "none" || (typeof v === "string" && Object.hasOwn(ACCENT_HUES, v)),
   sky: (v) => SKIES.includes(v as Sky),
   quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),
+  frameRate: (v) => typeof v === "string" && Object.hasOwn(FRAME_RATES, v),
   parallax: (v) => typeof v === "boolean",
 };
 

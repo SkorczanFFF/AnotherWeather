@@ -91,6 +91,9 @@ export const sv: TabText = {
     qualityHint: "Auto sänker kvaliteten när bildfrekvensen sjunker och provar en nivå högre en gång om dagen.",
     qualityNow: (tier) => `Nu: ${tier}.`,
     qualities: { auto: "Auto", potato: "Potatis", lite: "Lätt", low: "Låg", medium: "Medel", high: "Hög" },
+    frameRate: "Flyt",
+    frameRateHint: "Auto följer kvaliteten. Stillbild: himlen står still och uppdateras varje minut.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Max", still: "Stillbild" },
     parallax: "Parallax",
     parallaxHint: "Himlen rör sig lite med markören.",
     source: "Källkod",
@@ -98,7 +101,7 @@ export const sv: TabText = {
     placeNames: "Platsnamn",
     citySearch: "Stadssökning",
     failed: "Ändringen kunde inte sparas. Försök igen.",
-    note: "Scenkvalitet och parallax sparas på den här datorn. Allt annat följer din Chrome-profil.",
+    note: "Scenkvalitet, flyt och parallax sparas på den här datorn. Allt annat följer din Chrome-profil.",
   },
   prompt: {
     title: "Var vill du se vädret?",

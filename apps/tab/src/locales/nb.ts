@@ -91,6 +91,9 @@ export const nb: TabText = {
     qualityHint: "Auto senker kvaliteten når bildefrekvensen faller, og prøver ett nivå høyere én gang om dagen.",
     qualityNow: (tier) => `Nå: ${tier}.`,
     qualities: { auto: "Auto", potato: "Potet", lite: "Lett", low: "Lav", medium: "Middels", high: "Høy" },
+    frameRate: "Flyt",
+    frameRateHint: "Auto følger kvaliteten. Stillbilde: himmelen står stille og oppdateres hvert minutt.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Maks", still: "Stillbilde" },
     parallax: "Parallakse",
     parallaxHint: "Himmelen flytter seg litt med markøren.",
     source: "Kildekode",
@@ -98,7 +101,7 @@ export const nb: TabText = {
     placeNames: "Stedsnavn",
     citySearch: "Bysøk",
     failed: "Kunne ikke lagre endringen. Prøv igjen.",
-    note: "Scenekvalitet og parallakse lagres på denne datamaskinen. Alt annet følger Chrome-profilen din.",
+    note: "Scenekvalitet, flyt og parallakse lagres på denne datamaskinen. Alt annet følger Chrome-profilen din.",
   },
   prompt: {
     title: "Hvor vil du se været?",

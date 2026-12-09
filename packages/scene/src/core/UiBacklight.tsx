@@ -36,6 +36,7 @@ interface Sample {
 export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) => void }) {
   const s = useSceneSignals();
   const gl = useThree((state) => state.gl);
+  const invalidate = useThree((state) => state.invalidate);
   const skySample = useRef(onSkySample);
   skySample.current = onSkySample;
 
@@ -47,6 +48,8 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
     const area: Area = { left: 0, top: 0, right: 1, bottom: 1 };
     let lum: Float32Array = new Float32Array(0);
     let busy = false;
+    // A still scene's settled frame came while the worker was busy: another settle is asked for once it answers.
+    let missed = false;
     let stopped = false;
     let next = 0;
     let skyNext = -1;
@@ -72,6 +75,10 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
     worker.onmessage = ({ data: sample }: MessageEvent<Sample | null>) => {
       if (!sample) return stop();
       busy = false;
+      if (missed) {
+        missed = false;
+        invalidate();
+      }
       const now = performance.now();
       const dt = last < 0 ? 0 : Math.min((now - last) / 1000, 1);
       last = now;
@@ -84,7 +91,7 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
       const target = sceneLight(texelsIn(lum, width, height, area, texels));
       // Eased from a value the page started with (the tab's remembered sky), else straight to the first measure.
       if (light < 0) light = Number.parseFloat(root.style.getPropertyValue(VAR));
-      light = !(light >= 0) ? target : MathUtils.damp(light, target, EASE, dt);
+      light = !(light >= 0) || s.still ? target : MathUtils.damp(light, target, EASE, dt);
       if (Math.abs(light - written) >= LIGHT_STEP) {
         written = light;
         root.style.setProperty(VAR, light.toFixed(2));
@@ -102,15 +109,18 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
       }
 
       if (skyNext < 0) skyNext = now + SKY_FIRST_MS;
-      if (skySample.current && now >= skyNext) {
+      if (skySample.current && (now >= skyNext || s.still)) {
         skyNext = now + SKY_EVERY_MS;
         skySample.current(skyColors(data, width, height));
       }
     };
 
     const remove = addAfterEffect((now) => {
-      // A lightning flash would light the page's text for a frame it is already gone from.
-      if (stopped || busy || now < next || s.flash > 0.01 || !canvas.width || !canvas.height) return;
+      // A lightning flash would light the page's text for a frame it is already gone from. A still scene is read once
+      // per settle, on its last frame, and the page takes that measure as it is, sky sample included.
+      if (busy && s.still && s.settled) missed = true;
+      if (stopped || busy || (s.still ? !s.settled : now < next) || s.flash > 0.01 || !canvas.width || !canvas.height)
+        return;
       next = now + EVERY_MS;
       busy = true;
       const resizeWidth = Math.min(WIDTH, canvas.width);
@@ -129,7 +139,7 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
       remove();
       stop();
     };
-  }, [gl, s]);
+  }, [gl, s, invalidate]);
 
   return null;
 }

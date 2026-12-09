@@ -99,6 +99,9 @@ export const fi: TabText = {
       medium: "Keskitaso",
       high: "Korkea",
     },
+    frameRate: "Sujuvuus",
+    frameRateHint: "Auto määräytyy laadun mukaan. Pysäytetty: taivas ei liiku ja päivittyy minuutin välein.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Maks.", still: "Pysäytetty" },
     parallax: "Parallaksi",
     parallaxHint: "Taivas siirtyy hieman osoittimen mukana.",
     source: "Lähdekoodi",
@@ -106,7 +109,7 @@ export const fi: TabText = {
     placeNames: "Paikannimet",
     citySearch: "Kaupunkihaku",
     failed: "Muutosta ei voitu tallentaa. Yritä uudelleen.",
-    note: "Näkymän laatu ja parallaksi tallennetaan tälle tietokoneelle. Kaikki muu seuraa Chrome-profiiliasi.",
+    note: "Näkymän laatu, sujuvuus ja parallaksi tallennetaan tälle tietokoneelle. Kaikki muu seuraa Chrome-profiiliasi.",
   },
   prompt: {
     title: "Minkä paikan sään haluat nähdä?",

@@ -91,6 +91,9 @@ export const ptBR: TabText = {
     qualityHint: "Auto reduz a qualidade quando a fluidez cai e tenta um nível acima uma vez por dia.",
     qualityNow: (tier) => `Agora: ${tier}.`,
     qualities: { auto: "Auto", potato: "Batata", lite: "Leve", low: "Baixa", medium: "Média", high: "Alta" },
+    frameRate: "Fluidez",
+    frameRateHint: "Auto segue a qualidade. Estático: o céu não se move e é atualizado a cada minuto.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Máx.", still: "Estático" },
     parallax: "Paralaxe",
     parallaxHint: "O céu se move um pouco com o cursor.",
     source: "Código-fonte",
@@ -98,7 +101,7 @@ export const ptBR: TabText = {
     placeNames: "Nomes de lugares",
     citySearch: "Busca de cidades",
     failed: "Não foi possível salvar a alteração. Tente de novo.",
-    note: "A qualidade da cena e a paralaxe ficam neste computador. Todo o resto segue seu perfil do Chrome.",
+    note: "A qualidade da cena, a fluidez e a paralaxe ficam neste computador. Todo o resto segue seu perfil do Chrome.",
   },
   prompt: {
     title: "Onde você quer ver o tempo?",

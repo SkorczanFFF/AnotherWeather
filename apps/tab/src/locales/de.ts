@@ -99,6 +99,10 @@ export const de: TabText = {
       medium: "Mittel",
       high: "Hoch",
     },
+    frameRate: "Bildrate",
+    frameRateHint:
+      "Auto richtet sich nach der Qualität. Standbild: Der Himmel steht still und wird jede Minute aktualisiert.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Max.", still: "Standbild" },
     parallax: "Parallaxe",
     parallaxHint: "Der Himmel bewegt sich leicht mit dem Cursor.",
     source: "Quellcode",
@@ -106,7 +110,7 @@ export const de: TabText = {
     placeNames: "Ortsnamen",
     citySearch: "Ortssuche",
     failed: "Die Änderung konnte nicht gespeichert werden. Versuchen Sie es noch einmal.",
-    note: "Szenenqualität und Parallaxe bleiben auf diesem Computer. Alles andere wird mit Ihrem Chrome-Profil synchronisiert.",
+    note: "Szenenqualität, Bildrate und Parallaxe bleiben auf diesem Computer. Alles andere wird mit Ihrem Chrome-Profil synchronisiert.",
   },
   prompt: {
     title: "Wetter für welchen Ort?",

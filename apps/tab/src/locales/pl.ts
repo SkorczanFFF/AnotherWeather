@@ -91,6 +91,9 @@ export const pl: TabText = {
     qualityHint: "Auto obniża ją, gdy spada płynność, i raz dziennie próbuje wyższej.",
     qualityNow: (tier) => `Teraz: ${tier}.`,
     qualities: { auto: "Auto", potato: "Ziemniak", lite: "Lekka", low: "Niska", medium: "Średnia", high: "Wysoka" },
+    frameRate: "Płynność",
+    frameRateHint: "Auto zależy od jakości. Bez animacji: niebo stoi i odświeża się co minutę.",
+    frameRates: { auto: "Auto", "30fps": "30 kl./s", "60fps": "60 kl./s", max: "Maks.", still: "Bez animacji" },
     parallax: "Paralaksa",
     parallaxHint: "Niebo przesuwa się lekko za kursorem.",
     source: "Kod źródłowy",
@@ -98,7 +101,7 @@ export const pl: TabText = {
     placeNames: "Nazwy miejsc",
     citySearch: "Wyszukiwanie miast",
     failed: "Nie udało się zapisać zmiany. Spróbuj ponownie.",
-    note: "Jakość sceny i paralaksa zostają na tym komputerze. Reszta synchronizuje się z profilem Chrome.",
+    note: "Jakość sceny, płynność i paralaksa zostają na tym komputerze. Reszta synchronizuje się z profilem Chrome.",
   },
   prompt: {
     title: "Gdzie sprawdzamy pogodę?",

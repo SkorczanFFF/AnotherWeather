@@ -46,12 +46,12 @@ const load = (): Promise<TierRecord | null> =>
 
 /**
  * The scene's auto tier, remembered per computer: every tab starts at the one measured last, the scene steps it down
- * when frames drop (`onDecline`), and once a day a tab tries the tier above (not while `pinned`): it holds after
+ * when frames drop (`onDecline`), and once a day a tab tries the tier above (not while `fixed`): it holds after
  * TRY_S seconds shown at it, or is paused for a week. A try that ends unfinished (the tab closed) leaves the day's try
- * to the next tab. `tier` is null until the record is read; `pinned` null until the settings are. `remembered` is the
- * tier the next tab starts at.
+ * to the next tab. `fixed`: no try (a pinned quality, or a frame rate chosen: a try passed at 30 fps says nothing of auto's 60); null until the
+ * settings are read. `tier` is null until the record is. `remembered` is the tier the next tab starts at.
  */
-export function useAdaptiveTier(pinned: boolean | null): {
+export function useAdaptiveTier(fixed: boolean | null): {
   tier: QualityTier | null;
   onDecline: (tier: QualityTier) => void;
   remembered: () => QualityTier | null;
@@ -80,7 +80,7 @@ export function useAdaptiveTier(pinned: boolean | null): {
   }, []);
 
   useEffect(() => {
-    if (pinned === null || record.current) return;
+    if (fixed === null || record.current) return;
     let live = true;
     load().then((saved) => {
       if (!live) return;
@@ -90,7 +90,7 @@ export function useAdaptiveTier(pinned: boolean | null): {
       const index = QUALITY_TIERS.indexOf(base.tier);
       const above = index < TOP ? QUALITY_TIERS[index + 1] : null;
       const due =
-        !pinned && above !== null && past(base.triedAt, DAY_MS, now) && past(base.failedAt[above], PAUSE_MS, now);
+        !fixed && above !== null && past(base.triedAt, DAY_MS, now) && past(base.failedAt[above], PAUSE_MS, now);
       record.current = base;
       if (due) setTrying(above);
       setTier(due ? above : base.tier);
@@ -98,12 +98,12 @@ export function useAdaptiveTier(pinned: boolean | null): {
     return () => {
       live = false;
     };
-  }, [pinned]);
+  }, [fixed]);
 
-  // A quality pinned meanwhile ends the try unfinished.
+  // A quality pinned or a frame rate chosen meanwhile ends the try unfinished.
   useEffect(() => {
-    if (pinned) setTrying(null);
-  }, [pinned]);
+    if (fixed) setTrying(null);
+  }, [fixed]);
 
   const onDecline = useCallback(
     (lower: QualityTier) => {
@@ -112,9 +112,7 @@ export function useAdaptiveTier(pinned: boolean | null): {
       setTrying(null);
       const now = Date.now();
       update((r) =>
-        failed
-          ? { tier: lower, triedAt: now, failedAt: { ...r.failedAt, [failed]: now } }
-          : { ...r, tier: lower },
+        failed ? { tier: lower, triedAt: now, failedAt: { ...r.failedAt, [failed]: now } } : { ...r, tier: lower },
       );
     },
     [trying, update],

@@ -8,6 +8,12 @@ export type QualityTier = (typeof QUALITY_TIERS)[number];
  */
 export const DEFAULT_PARALLAX = 0.15;
 
+/**
+ * How often the scene draws: "auto" at its tier's cap, a cap in fps (Infinity: every frame the display shows), or
+ * "still": nothing moves, and it draws only to settle after a change and once a minute for the sun and moon.
+ */
+export type FrameRate = "auto" | "still" | number;
+
 // Per-tier budgets; PerformanceMonitor steps the tier down one at a time. Every tier
 // draws the same sky: the lowest two render the canvas under the CSS pixel size
 // (a frame costs ∝ its pixels — every full-screen layer at once). Particle counts are

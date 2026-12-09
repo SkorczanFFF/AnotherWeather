@@ -237,6 +237,14 @@ export function SettingsPanel({
             onChange={(quality) => save({ quality })}
             wide
           />
+          <Choice
+            label={t.frameRate}
+            hint={t.frameRateHint}
+            value={shown.frameRate}
+            labels={t.frameRates}
+            onChange={(frameRate) => save({ frameRate })}
+            wide
+          />
           <Toggle
             label={t.parallax}
             hint={t.parallaxHint}

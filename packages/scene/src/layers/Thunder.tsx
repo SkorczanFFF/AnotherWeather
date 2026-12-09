@@ -131,6 +131,13 @@ export function Thunder({ enabled, cloudBaseM, nonce, frame, isMobile }: Thunder
   }, [nonce]);
 
   useFrame((state) => {
+    // A still scene never flashes: a strike would stand lit, or flicker past in a settle.
+    if (s.still) {
+      s.flash = 0;
+      forced.current = false;
+      if (group.current) group.current.visible = false;
+      return;
+    }
     const t = state.clock.elapsedTime;
     if (next.current < 0) next.current = t + 1 + Math.random() * 2;
 

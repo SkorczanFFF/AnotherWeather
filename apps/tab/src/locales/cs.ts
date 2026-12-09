@@ -91,6 +91,9 @@ export const cs: TabText = {
     qualityHint: "Auto ji sníží, když klesne plynulost, a jednou denně zkusí vyšší.",
     qualityNow: (tier) => `Nyní: ${tier}.`,
     qualities: { auto: "Auto", potato: "Brambora", lite: "Lehká", low: "Nízká", medium: "Střední", high: "Vysoká" },
+    frameRate: "Plynulost",
+    frameRateHint: "Auto se řídí kvalitou. Bez animace: obloha stojí a obnovuje se každou minutu.",
+    frameRates: { auto: "Auto", "30fps": "30 sn./s", "60fps": "60 sn./s", max: "Max.", still: "Bez animace" },
     parallax: "Paralaxa",
     parallaxHint: "Obloha se mírně posouvá s kurzorem.",
     source: "Zdrojový kód",
@@ -98,7 +101,7 @@ export const cs: TabText = {
     placeNames: "Názvy míst",
     citySearch: "Hledání měst",
     failed: "Změnu se nepodařilo uložit. Zkuste to znovu.",
-    note: "Kvalita scény a paralaxa zůstávají v tomto počítači. Vše ostatní se synchronizuje s vaším profilem Chrome.",
+    note: "Kvalita scény, plynulost a paralaxa zůstávají v tomto počítači. Vše ostatní se synchronizuje s vaším profilem Chrome.",
   },
   prompt: {
     title: "Kde sledujeme počasí?",

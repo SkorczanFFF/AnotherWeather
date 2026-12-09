@@ -11,12 +11,14 @@ interface DiamondDustProps {
   params: SceneParams;
   frame: ViewFrame;
   count: number;
+  /** Nothing moves. */
+  still: boolean;
 }
 
 const DEPTH = 14;
 
 /** drei <Sparkles> in a near box sized to the frame at that depth — nothing outside the view. */
-export function DiamondDust({ params, frame, count }: DiamondDustProps) {
+export function DiamondDust({ params, frame, count, still }: DiamondDustProps) {
   const box = useMemo(() => {
     const top = DEPTH * frame.tanTop;
     const bottom = DEPTH * frame.tanBottom;
@@ -47,7 +49,7 @@ export function DiamondDust({ params, frame, count }: DiamondDustProps) {
       scale={box.scale}
       count={count}
       size={6}
-      speed={0.15}
+      speed={still ? 0 : 0.15}
       opacity={1}
       color={DIAMOND_DUST}
       noise={0.6}

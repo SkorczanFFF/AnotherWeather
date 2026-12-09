@@ -5,6 +5,7 @@ import { DebugMenu } from "@yaw/ui/debug-menu";
 import { useSceneDebug } from "@yaw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@yaw/ui/hooks/useGlassSpotlight";
 import { useMinute } from "@yaw/ui/hooks/useMinute";
+import { useReducedMotion } from "@yaw/ui/hooks/useReducedMotion";
 import { RefreshIcon } from "@yaw/ui/icons";
 import { LoaderPanel, LoaderPill } from "@yaw/ui/loader";
 import { LangProvider } from "@yaw/ui/text";
@@ -90,6 +91,7 @@ const App = (): React.ReactElement => {
   } = useWeather(query, units, lang);
   const [loadSource, setLoadSource] = useState<LoadSource>("initial");
   const debug = useSceneDebug(weather, weatherUnits, { quality: null, parallax: DEFAULT_PARALLAX });
+  const reducedMotion = useReducedMotion();
   const [mapPanelOpen, setMapPanelOpen] = useState(false);
 
   const gmtOffset = formatGmtOffset(weather?.timezone);
@@ -117,7 +119,7 @@ const App = (): React.ReactElement => {
   return (
     <LangProvider value={lang}>
       <div className="App">
-        <WeatherSceneContainer {...debug.scene} />
+        <WeatherSceneContainer {...debug.scene} frameRate={reducedMotion ? "still" : "auto"} />
         <div className="shell">
           <Navbar
             setQuery={requestQuery}
