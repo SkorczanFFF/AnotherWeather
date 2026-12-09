@@ -46,22 +46,29 @@ float lightOpticalDepth(vec3 p, float jitter) {
   return od * uDensity;
 }
 
+// The phase of each scattering octave, once per ray (the angle to the light doesn't change along it):
+// a narrow forward lobe (silver lining only close to the sun), a broad main lobe, a little back-scatter.
+vec3 octavePhases(float cosTheta) {
+  vec3 phase;
+  float c = 1.0;
+  for (int i = 0; i < 3; i++) {
+    phase[i] = 0.18 * hg(cosTheta, 0.88 * c) + 0.62 * hg(cosTheta, 0.3 * c) + 0.2 * hg(cosTheta, -0.25 * c);
+    c *= 0.5;
+  }
+  return phase;
+}
+
 // Beer + powder with a 3-octave multiple-scattering approximation (Wrenninge).
-float sunEnergy(float od, float cosTheta) {
+float sunEnergy(float od, vec3 phase, float cosTheta) {
   float sum = 0.0;
   float a = 1.0;
   float b = 1.0;
-  float c = 1.0;
   for (int i = 0; i < 3; i++) {
-    // Narrow forward lobe (silver lining only close to the sun), broad main
-    // lobe, a little back-scatter.
-    float phase = 0.18 * hg(cosTheta, 0.88 * c) + 0.62 * hg(cosTheta, 0.3 * c) + 0.2 * hg(cosTheta, -0.25 * c);
     // Higher orders need medium to scatter in, or thin edges get white outlines.
     float depthWeight = i == 0 ? 1.0 : 1.0 - exp(-od * 1.5);
-    sum += a * exp(-od * b) * phase * depthWeight;
+    sum += a * exp(-od * b) * phase[i] * depthWeight;
     a *= 0.7;
     b *= 0.2;
-    c *= 0.5;
   }
   // Powder darkens crevices only when the sun is behind the viewer; looking
   // towards the sun the edges must stay bright (silver lining).

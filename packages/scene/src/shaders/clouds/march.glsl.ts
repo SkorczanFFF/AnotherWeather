@@ -107,6 +107,9 @@ vec4 march(vec3 ro, vec3 rd, float jitter) {
   float cosTheta = dot(rd, uPhaseDir);
 
   if (tStart < tEnd) {
+    vec3 phase = octavePhases(cosTheta);
+    // No key light (the sun in Earth's shadow and no moon up): its march would add nothing.
+    bool lightOn = max(uLightColor.r, max(uLightColor.g, uLightColor.b)) > 0.0;
     float minStep = max(25.0, uThickness / float(uSteps));
     float t = tStart + fineStep(tStart, minStep) * jitter;
     bool cheap = true;
@@ -139,10 +142,12 @@ vec4 march(vec3 ro, vec3 rd, float jitter) {
         lit++;
         if (tFirst < 0.0) tFirst = t;
         float sigma = d * uDensity;
-        float od = lightOpticalDepth(p, fract(jitter + float(lit) * 0.618034));
         // Denser pockets are darker — gives a closed deck its mottled base.
-        vec3 ambient = mix(uAmbientBottom, uAmbientTop, smoothstep(0.0, 0.9, hf)) * mix(1.15, 0.7, d);
-        vec3 L = uLightColor * max(sunEnergy(od, cosTheta), diffuseLight(od, hf, column)) + ambient;
+        vec3 L = mix(uAmbientBottom, uAmbientTop, smoothstep(0.0, 0.9, hf)) * mix(1.15, 0.7, d);
+        if (lightOn) {
+          float od = lightOpticalDepth(p, fract(jitter + float(lit) * 0.618034));
+          L += uLightColor * max(sunEnergy(od, phase, cosTheta), diffuseLight(od, hf, column));
+        }
         // Lightning lights the cloud from inside.
         L += ${glslColor(CLOUD_LIGHTNING)} * uFlash * 6.0 * exp(-distance(p, uFlashPos) / 1800.0);
         float tr = exp(-sigma * dt);
