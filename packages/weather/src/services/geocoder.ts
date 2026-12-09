@@ -1,6 +1,6 @@
 /** City search via Open-Meteo Geocoding; coordinates → place name via Nominatim. */
 
-import type { Lang } from "../lang";
+import { browserLang, type Lang } from "../lang";
 import type { Place } from "../types";
 import { WeatherError } from "./errors";
 
@@ -44,7 +44,19 @@ const rank = (r: GeocodingResult): number => {
 /** A stalled lookup must not hold back a first load or the place picker. */
 const GEOCODE_TIMEOUT_MS = 8_000;
 
-/** Up to 5 places matching `query`, named in `lang` (in English when it knows none). */
+const byId = async (id: number, language: string, signal: AbortSignal): Promise<GeocodingResult | null> => {
+  const url = new URL(GEOCODING_GET_URL);
+  url.searchParams.set("id", String(id));
+  url.searchParams.set("language", language);
+  const response = await fetch(url.toString(), { signal });
+  return response.ok ? ((await response.json()) as GeocodingResult) : null;
+};
+
+/**
+ * Up to 5 places matching `query`, named in `lang` (in English when it knows none). Open-Meteo matches names in
+ * the asked language and English only, so the browser's language is searched too: a Pole on a Czech page finds
+ * "Warszawa" (as Varšava).
+ */
 export const searchCities = async (query: string, lang: Lang, signal?: AbortSignal): Promise<CityMatch[]> => {
   const trimmed = query.trim();
   if (trimmed.length < 2) return [];
@@ -65,21 +77,41 @@ export const searchCities = async (query: string, lang: Lang, signal?: AbortSign
     return data.results ?? [];
   };
 
-  let results = await search(apiLanguage(lang));
-  if (results.length === 0 && lang !== "en") results = await search("en");
+  const own = apiLanguage(lang);
+  const browser = apiLanguage(browserLang());
+  // The browser's language only adds matches: its failure must not fail the search.
+  const [inOwn, inBrowser] = await Promise.all([search(own), browser === own ? [] : search(browser).catch(() => [])]);
+  signals.throwIfAborted();
+  const ownIds = new Set(inOwn.map((r) => r.id));
+  const foreign = inBrowser.filter((r) => !ownIds.has(r.id));
+  let results = [...inOwn, ...foreign];
+  if (results.length === 0 && own !== "en" && browser !== "en") results = await search("en");
 
-  return results
-    .sort((a, b) => rank(b) - rank(a))
-    .slice(0, MAX_MATCHES)
-    .map((r) => ({
-      name: r.name,
-      lat: r.latitude,
-      lon: r.longitude,
-      countryCode: r.country_code?.toUpperCase() || undefined,
-      id: r.id,
-      region: r.admin1 && r.admin1 !== r.name ? r.admin1 : undefined,
-      country: r.country,
-    }));
+  const top = results.sort((a, b) => rank(b) - rank(a)).slice(0, MAX_MATCHES);
+  // Found only by its name in the browser's language: named again in the page's, or kept as found.
+  const renamed = await Promise.all(
+    top.map((r) =>
+      !foreign.includes(r)
+        ? r
+        : byId(r.id, own, signals).then(
+            (found) => found ?? r,
+            (error) => {
+              if (signals.aborted) throw error;
+              return r;
+            },
+          ),
+    ),
+  );
+
+  return renamed.map((r) => ({
+    name: r.name,
+    lat: r.latitude,
+    lon: r.longitude,
+    countryCode: r.country_code?.toUpperCase() || undefined,
+    id: r.id,
+    region: r.admin1 && r.admin1 !== r.name ? r.admin1 : undefined,
+    country: r.country,
+  }));
 };
 
 /** Nominatim reverse geocode: (lat, lon) → place name, in `lang`, and country. */
@@ -121,10 +153,5 @@ export const reverseGeocode = async (
 /** A chosen place's name in `lang`: a searched one by its id, any other by its coordinates; null if none is found. */
 export const placeNameIn = async (place: Place, lang: Lang): Promise<string | null> => {
   if (place.id == null) return (await reverseGeocode(place.lat, place.lon, lang))?.name ?? null;
-  const url = new URL(GEOCODING_GET_URL);
-  url.searchParams.set("id", String(place.id));
-  url.searchParams.set("language", apiLanguage(lang));
-  const response = await fetch(url.toString(), { signal: AbortSignal.timeout(GEOCODE_TIMEOUT_MS) });
-  if (!response.ok) return null;
-  return ((await response.json()) as { name?: string }).name ?? null;
+  return (await byId(place.id, apiLanguage(lang), AbortSignal.timeout(GEOCODE_TIMEOUT_MS)))?.name ?? null;
 };
