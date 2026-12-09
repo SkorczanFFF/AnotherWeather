@@ -1,109 +1,60 @@
-# Yet Another Weather App
+# Yet Another Weather Tab
 
-Yet another weather app — but the background is a live 3D sky computed from the forecast: volumetric clouds from the model's cloud layers and atmosphere, real sun and moon positions, rain, snow, hail, lightning and frost on the glass. Liquid-glass UI that adapts to how bright the sky is.
+A new tab page for Chrome with the sky outside on it: a live 3D scene drawn from the forecast for your place (volumetric clouds, the real sun and moon, rain, snow, lightning and frost on the glass) under a search box that always comes first.
 
-Don't get wet — check the weather first!
+## Install
 
-## Live Demo
-
-[https://www.yet-another-weather-app.skoftware.pl](https://www.yet-another-weather-app.skoftware.pl) (mirror: [yet-another-weather-app.vercel.app](https://yet-another-weather-app.vercel.app))
+- **Chrome Web Store:** the listing is on its way.
+- **From source:** `pnpm install` and `pnpm build:tab` in the repository's root, then `chrome://extensions` → Developer mode → Load unpacked → `apps/tab/build`.
 
 ## Features
 
-- **City search** — worldwide geocoding (Open-Meteo); matches are ranked capitals first, then regional capitals, then by population. The search runs in the browser's language and falls back to English when that finds nothing, so local names like "Warszawa" or "Waszyngton" resolve too. The app opens on Katowice
-- **Geolocation** — weather for your current location via the browser Geolocation API; the place name comes from Nominatim reverse geocoding
-- **Map picker** — resizable drawer with a Leaflet/OpenStreetMap map (a full-width sheet on narrow phones); click to drop a pin, confirm to load it
-- **Current conditions** — condition and icon, temperature, feels like, today's high/low, wind (speed and direction), humidity, pressure, UV index, visibility, cloud cover, precipitation and dew point; a live clock and the sun's arc from sunrise to sunset (the moon's from sunset to sunrise at night), all in the location's time zone
-- **Next 12 hours** — temperature chart
-- **6-day forecast** — the next six days as tiles with icon, condition, high/low, precipitation chance, max wind with its direction and max UV
-- **Unit toggle** — Metric (°C, km/h) or Imperial (°F, mph); pressure (hPa), visibility (km) and precipitation (mm) stay metric
-- **Weather-driven 3D scene** — see below
-- **Parallax** — the camera shifts slightly with device tilt on phones (iOS asks for permission on the first tap) and with the mouse elsewhere
-- **Adaptive liquid glass** — cards darken and firm up their text as the sky behind them brightens; edges light up near the cursor
-- **Silent refresh** — data reloads every 15 minutes without a loader; a failed refresh keeps the data on screen
-- **Quality tiers** — phones start on `low`, desktops on `high`; the scene steps down (high → medium → low → lite → potato) when the frame rate can't keep up; every tier draws the same sky, the lowest two at a lower render resolution
-- **Debug menu** — F7 (or 5 quick taps on the footer status on phones): weather presets, time and date, every scene input, cloud physics pins and readout, quality tier and parallax pins, perf readout, forced lightning
+- **Search first.** The box is ready before anything else and keeps working whatever fails (the weather, the scene, the whole page). It searches with the browser's own search engine; voice search, Google Lens and AI Mode sit beside it. Typing anywhere on the page goes into it.
+- **The weather now.** The temperature, the sky and what comes next ("Rain in 25 minutes", from Open-Meteo's quarter hours), with the clock.
+- **The forecast strip.** The next 12 hours (a temperature line over the coming sky, from night through the low sun's glow to day, with sunrise and sunset marked) or the next 8 days (low–high bars on one scale, the day's precipitation, today's temperature now on its bar). "Updated" says when the forecast was fetched, beside a button that fetches it again.
+- **The sky.** The scene of the web app (see the [root README](../../README.md#how-the-weather-scene-works)): clouds built from the forecast's layers, the real sun and moon, precipitation, lightning, fog and frost. The Sky setting holds it at today's noon, sunset or night with the live weather.
+- **Readable over any sky.** Each part of the page measures the sky drawn behind it and turns its text dark and its glass light over a bright sky, with a halo where neither ink reads well. A new tab opens in the colours the last one drew, so a daytime tab doesn't open black.
+- **Chrome's corners.** Gmail, Images, the Google apps and the account on the right, as on Chrome's own new tab (a setting turns them off); the settings under the gear on the left. Both dialogs grow out of their buttons.
+- **Settings.** The place (the device's location or a city search), units, 20 languages, 24- or 12-hour time, the clock, Google's links, an accent colour that also tints the glass, the sky, the scene's quality, smoothness and parallax. Everything but the last three follows your browser profile to your other computers.
+- **Light on the computer.** The scene measures which quality tier the graphics card keeps up with and starts every tab at it, trying a step up once a day. Smoothness can cap the frame rate or keep the sky still (redrawn once a minute; the default when the system reduces motion). A tab left in the background lets its scene go after 5 minutes; three.js loads in its own chunk after the search.
 
-## How the Weather Scene Works
+## Permissions
 
-- **Clouds** — a raymarched volumetric layer whose base, top, cover, type (stratus → cumulus → cumulonimbus) and density come from the forecast: temperature and dew point, boundary layer height, CAPE and lifted index, cloud cover and height per pressure level, and measured sunlight. A mid-level layer shows as a thin sheet above a low deck, cirrus as a separate high layer; no layer is drawn above the measured total cover. Low and mid clouds drift with the 850 hPa wind, cirrus with the 300 hPa wind (sped up, as a time-lapse).
-- **Sun and moon** — real positions (suncalc), squeezed into the frame so they stay visible: on wide screens they travel in the margins beside the cards (morning on the left, afternoon on the right). The moon shows its real phase, lit on the side facing the sun. Cloud undersides glow red at sunset; stars come out at night.
-- **Light** — god rays through gaps in the cloud when the sun is near the frame, a glow round the sun, and a lens flare (from a bright moon too) that cloud in front puts out.
-- **Precipitation** — rain, drizzle, freezing rain, snow, sleet (rain with wet snow), snow grains and hail, with rates from the forecast; gusty wind slants rain and pushes snow, showers come in pulses.
-- **Thunderstorms** — lightning bolts that light up the cloud they strike from.
-- **Fog and haze** — from the reported visibility: horizon haze, and fog under 1 km.
-- **Frost** — the window frosts from the edges, gradually from 0 °C to −20 °C (more in humid air), and glazes under freezing rain or rime fog.
-- **Diamond dust** — sparkling ice crystals in very cold (≤ −10 °C), mostly clear, humid air with nothing falling.
-
-## Tech Stack
-
-| Category | Technology |
+| Permission | Why |
 |---|---|
-| Framework | React 19 + TypeScript 7 |
-| Build | Vite 8 |
-| Styling | Sass (SCSS); Chakra Petch + Geist Mono (Google Fonts) |
-| Weather API | [Open-Meteo](https://open-meteo.com/) (free, no API key required) |
-| Geocoding | [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api), Nominatim (reverse) |
-| 3D Scene | Three.js, React Three Fiber, @react-three/drei, three.quarks (particles), suncalc; own GLSL shaders (volumetric clouds, sky, frost) |
-| Maps | React Leaflet + OpenStreetMap |
-| Date/Time | Luxon |
-| Icons | Own line-art SVG (`components/icons.tsx`) |
-| Notifications | react-toastify (invalid city name, geolocation errors) |
-| Analytics | Vercel Analytics |
-| Deployment | Vercel |
+| `storage` | The settings (synced) and, on this computer, the last forecast, the scene's measured quality and the last sky |
+| `search` | The search box sends the query to the browser's default search engine (`chrome.search`), as the Web Store asks of new tab pages |
 
-## Prerequisites
+No host permissions: Open-Meteo and Nominatim answer the page directly.
 
-- **Node.js** 24 (use [nvm](https://github.com/nvm-sh/nvm) or [fnm](https://github.com/Schniz/fnm) to match)
-- **pnpm** 12 (`corepack enable pnpm` picks the version pinned in `packageManager`)
-- A WebGL-capable browser
+## Privacy
 
-## Getting Started
+No account, analytics, ads or servers of its own. Your place stays in the browser and goes only to Open-Meteo (the forecast, the city search) and Nominatim (its name). The full policy: [skoftware.pl/en/privacy/yet-another-weather-tab](https://skoftware.pl/en/privacy/yet-another-weather-tab).
 
-```bash
-# Clone the repository
-git clone https://github.com/SkorczanFFF/YetAnotherWeatherApp.git
-cd YetAnotherWeatherApp
+## Development
 
-# Install dependencies
-pnpm install
-
-# Start the development server
-pnpm start
-```
-
-The dev server opens [http://localhost:3000](http://localhost:3000) in the browser.
-
-## Available Scripts
-
-| Script | Description |
+| Command (from the root) | What it does |
 |---|---|
-| `pnpm start` / `pnpm dev` | Run the development server |
-| `pnpm build` | Type-check and create a production build in `build/` |
-| `pnpm preview` | Serve the production build |
+| `pnpm dev:tab` | The page at [localhost:3000](http://localhost:3000): `localStorage` instead of `chrome.storage`, a Google link instead of `chrome.search` |
+| `pnpm build:tab` | The unpacked extension in `apps/tab/build/` |
+| `pnpm zip:tab` | Builds and packs `apps/tab/yet-another-weather-tab-<version>.zip` for the store, without source maps |
 
-## Project Structure
+F7 opens the scene's debug menu (after a click on the page: a new tab starts with focus in the address bar). The version lives only in `public/manifest.json`.
 
 ```
-src/
-├── App.tsx                # Top-level state and layout
-├── hooks/                 # useWeather (fetch + refresh), useDebugToggle, useGlassSpotlight, useLiveClock, useDialogFocus
-├── services/              # Open-Meteo forecast, geocoding (Open-Meteo + Nominatim), API → app data mapping
-├── weather/               # Domain: WMO codes, units, scene parameters, precipitation, fog, frost, cloud physics, debug overrides, presets
-├── utils/                 # Display formatting, math helpers
-├── components/            # UI: navbar, current/hourly/weekly cards, map picker, loaders, debug menu, icons
-├── styles/                # Liquid-glass and token SCSS
-└── weather-scene/
-    ├── WeatherSceneContainer.tsx  # Error boundary around the scene
-    ├── WeatherScene.tsx   # R3F canvas, quality tiers, layer mount order
-    ├── core/              # World frame, view volumes, per-frame signals, scene driver, sun/moon placement, sky light, camera, quality, palette
-    ├── layers/            # Sky, sun glow, stars, moon, clouds/, cloud deck, precip/, thunder, lens flare, frost, diamond dust
-    ├── shaders/           # GLSL (clouds/ holds the volumetric passes)
-    └── debug/             # Perf probe
+apps/tab/
+├── public/             # manifest.json, _locales/ (the store description), icons/, sky.js (the last sky, before anything loads)
+├── scripts/zip.mjs     # The store's zip
+└── src/
+    ├── App.tsx         # The page: the scene, the weather and the search, the strip, the corners
+    ├── components/     # weather-now, search (+ Lens), forecast-strip, corner, settings, location-prompt
+    ├── hooks/          # Settings, the shared forecast cache, the remembered tier, the held sky, the place's name
+    ├── platform/       # chrome.storage, chrome.search, speech, Google's links, the last sky, the version
+    └── locales/        # The page's words in 20 languages
 ```
 
-More detail for contributors (and AI agents) is in `CLAUDE.md`; the history is in `CHANGELOG.md`.
+The data, the scene and the design system are the workspace's packages (`@yaw/weather`, `@yaw/scene`, `@yaw/ui`). The history is in [CHANGELOG.md](CHANGELOG.md).
 
-## API
+## Credits
 
-This app uses the [Open-Meteo API](https://open-meteo.com/) — a free, open-source weather API that requires no API key or registration. No environment variables are needed.
+Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Place names © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL) and [GeoNames](https://www.geonames.org/) (CC BY 4.0). Fonts: Chakra Petch, Geist Mono and Exo 2 (SIL Open Font License).

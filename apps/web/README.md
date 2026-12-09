@@ -1,0 +1,73 @@
+# Yet Another Weather App
+
+Yet another weather app — but the background is a live 3D sky computed from the forecast: volumetric clouds from the model's cloud layers and atmosphere, real sun and moon positions, rain, snow, hail, lightning and frost on the glass. Liquid-glass UI that adapts to how bright the sky is.
+
+Don't get wet — check the weather first!
+
+## Live Demo
+
+[https://www.yet-another-weather-app.skoftware.pl](https://www.yet-another-weather-app.skoftware.pl) (mirror: [yet-another-weather-app.vercel.app](https://yet-another-weather-app.vercel.app))
+
+## Features
+
+- **City search** — worldwide geocoding (Open-Meteo); matches are ranked capitals first, then regional capitals, then by population. The search runs in the browser's language and falls back to English when that finds nothing, so local names like "Warszawa" or "Waszyngton" resolve too. The app opens on Katowice
+- **Geolocation** — weather for your current location via the browser Geolocation API; the place name comes from Nominatim reverse geocoding
+- **Map picker** — resizable drawer with a Leaflet/OpenStreetMap map (a full-width sheet on narrow phones); click to drop a pin, confirm to load it
+- **Current conditions** — condition and icon, temperature, feels like, today's high/low, wind (speed and direction), humidity, pressure, UV index, visibility, cloud cover, precipitation and dew point; a live clock and the sun's arc from sunrise to sunset (the moon's from sunset to sunrise at night), all in the location's time zone
+- **Next 12 hours** — temperature chart
+- **6-day forecast** — the next six days as tiles with icon, condition, high/low, precipitation chance, max wind with its direction and max UV
+- **Unit toggle** — Metric (°C, km/h) or Imperial (°F, mph); pressure (hPa), visibility (km) and precipitation (mm) stay metric
+- **Weather-driven 3D scene** — see [how the weather scene works](../../README.md#how-the-weather-scene-works)
+- **Parallax** — the camera shifts slightly with device tilt on phones (iOS asks for permission on the first tap) and with the mouse elsewhere
+- **Adaptive liquid glass** — cards darken and firm up their text as the sky behind them brightens; edges light up near the cursor
+- **Silent refresh** — data reloads every 15 minutes without a loader; a failed refresh keeps the data on screen
+- **Quality tiers** — phones start on `low`, desktops on `high`; the scene steps down (high → medium → low → lite → potato) when the frame rate can't keep up. Every tier draws the same sky; the two lowest render it below the screen's pixel size
+- **Debug menu** — F7 (or 5 quick taps on the footer status on phones): weather presets, time and date, every scene input, cloud physics pins and readout, quality tier and parallax pins, perf readout, forced lightning
+
+## Tech Stack
+
+| Category | Technology |
+|---|---|
+| Framework | React 19 + TypeScript 7 |
+| Build | Vite 8 |
+| Styling | Sass (SCSS); Chakra Petch + Geist Mono, bundled from @fontsource |
+| Weather API | [Open-Meteo](https://open-meteo.com/) (free, no API key required) |
+| Geocoding | [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api), Nominatim (reverse) |
+| 3D Scene | Three.js, React Three Fiber, @react-three/drei, three.quarks (particles), suncalc; own GLSL shaders (volumetric clouds, sky, frost) |
+| Maps | React Leaflet + OpenStreetMap |
+| Date/Time | Luxon |
+| Icons | Own line-art SVG (`@yaw/ui/icons`) |
+| Notifications | react-toastify (invalid city name, geolocation errors) |
+| Analytics | Vercel Analytics |
+| Deployment | Vercel |
+
+## Getting Started
+
+From the repository's root (see [its README](../../README.md#getting-started) for pnpm and the other app):
+
+```bash
+pnpm install
+pnpm dev
+```
+
+The dev server opens [http://localhost:3000](http://localhost:3000) in the browser. `pnpm build` type-checks and builds it into `apps/web/build/`, `pnpm preview` serves that build.
+
+## Project Structure
+
+```
+apps/web/
+├── index.html, public/     # The page, favicon and manifest
+└── src/
+    ├── App.tsx             # Top-level state and layout
+    ├── hooks/useWeather.ts # Fetch + refresh
+    ├── services/place.ts   # A searched name or a map point → a named place
+    ├── components/         # UI: navbar, current/hourly/weekly cards, map picker
+    ├── locales/            # The app's words in 20 languages
+    └── styles/             # The app's own tokens
+```
+
+The weather data, the scene and the design system are the workspace's packages (`@yaw/weather`, `@yaw/scene`, `@yaw/ui`). The history is in [CHANGELOG.md](CHANGELOG.md).
+
+## API
+
+This app uses the [Open-Meteo API](https://open-meteo.com/) — a free, open-source weather API that requires no API key or registration. No environment variables are needed.
