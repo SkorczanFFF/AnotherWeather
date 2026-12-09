@@ -10,6 +10,7 @@ import { UNITS } from "@yaw/weather/units";
 import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { ACCENT_HUES, type Accent, placeName, type Settings, savePlace, saveSettings } from "../../hooks/useSettings";
+import { extensionVersion } from "../../platform/version";
 import { useText } from "../../text";
 import "./SettingsPanel.scss";
 
@@ -22,8 +23,30 @@ const ACCENT_COLORS = {
 } as Record<Accent, string>;
 
 /** Thematic, in this order; every panel stays laid out, so the dialog keeps the tallest one's height. */
-const TABS = ["general", "page", "scene"] as const;
+const TABS = ["general", "page", "scene", "about"] as const;
+
 type Tab = (typeof TABS)[number];
+
+const SOURCE_CODE = "https://github.com/SkorczanFFF/YetAnotherWeatherApp";
+const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
+/** Where the page's data comes from, with each licence in full: the page's own credits are the short form. */
+const SOURCES = [
+  { label: "forecast", name: "Open-Meteo", href: "https://open-meteo.com/", licence: "CC BY 4.0", licenceHref: CC_BY },
+  {
+    label: "placeNames",
+    name: "© OpenStreetMap contributors",
+    href: "https://www.openstreetmap.org/copyright",
+    licence: "ODbL",
+    licenceHref: "https://opendatacommons.org/licenses/odbl/",
+  },
+  {
+    label: "citySearch",
+    name: "GeoNames",
+    href: "https://www.geonames.org/",
+    licence: "CC BY 4.0",
+    licenceHref: CC_BY,
+  },
+] as const;
 
 export function SettingsPanel({ settings, onClose }: { settings: Settings; onClose: () => void }): React.ReactElement {
   const lang = useLang();
@@ -207,6 +230,27 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
             onChange={(parallax) => save({ parallax })}
           />
         </section>
+
+        <section {...panel("about")}>
+          <div className="control-row">
+            <span className="control-label">{t.source}</span>
+            <span className="settings-links">
+              <a href={SOURCE_CODE}>GitHub</a>
+            </span>
+          </div>
+          {SOURCES.map((source) => (
+            <div key={source.label} className="control-row">
+              <span className="control-label">{t[source.label]}</span>
+              <span className="settings-links">
+                <a href={source.href}>{source.name}</a>
+                <a href={source.licenceHref} className="settings-licence">
+                  {source.licence}
+                </a>
+              </span>
+            </div>
+          ))}
+          {extensionVersion && <p className="settings-version">Yet Another Weather Tab {extensionVersion}</p>}
+        </section>
       </div>
 
       {failed && (
@@ -214,7 +258,10 @@ export function SettingsPanel({ settings, onClose }: { settings: Settings; onClo
           {t.failed}
         </p>
       )}
-      <p className="settings-note">{t.note}</p>
+      {/* Hidden, not gone, on About (nothing there syncs): the dialog keeps its height. */}
+      <p className="settings-note" style={tab === "about" ? { visibility: "hidden" } : undefined}>
+        {t.note}
+      </p>
     </GlassDialog>
   );
 }

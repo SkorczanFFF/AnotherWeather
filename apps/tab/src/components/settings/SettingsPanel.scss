@@ -28,7 +28,10 @@
   }
 
   button {
+    overflow: hidden;
     padding: 10px 4px 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     border: 0;
     background: none;
     color: var(--fg-mute);
@@ -122,6 +125,42 @@
     outline: 2px solid var(--fg-dim);
     outline-offset: 2px;
   }
+}
+
+.settings-links {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+
+  a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: var(--stroke-strong);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fg-dim);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+
+  .settings-licence {
+    @include mono-label(11px, 0.02em, false);
+    color: var(--fg-dim);
+  }
+}
+
+.settings-version {
+  margin: 0;
+  @include mono-label(11px, 0.02em, false);
+  color: var(--fg-mute);
 }
 
 .settings-error {
