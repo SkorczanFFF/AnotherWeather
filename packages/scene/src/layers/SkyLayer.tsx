@@ -12,7 +12,7 @@ const SUN_EDGE = (1 - SUN_COS) * 0.46;
 
 /**
  * drei <Sky> (Preetham) at the displayed sun; haze/overcast raise turbidity, warmth rayleigh.
- * Hidden at full night, where SkyGrade's night gradient covers it anyway.
+ * Hidden at full night and in dense fog (haze 1), where SkyGrade covers it anyway.
  */
 export function SkyLayer() {
   const s = useSceneSignals();
@@ -40,7 +40,7 @@ export function SkyLayer() {
   useFrame(() => {
     const sky = ref.current;
     if (!sky) return;
-    sky.visible = s.night < 0.995;
+    sky.visible = s.night < 0.995 && s.haze < 1;
     if (!sky.visible) return;
     const u = (sky.material as ShaderMaterial).uniforms;
     (u.sunPosition.value as Vector3).copy(s.sunDir).multiplyScalar(100);

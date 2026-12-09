@@ -9,7 +9,7 @@ import {
   type WebGLRenderer,
 } from "three";
 import { projectToScreen, type ScreenPoint } from "../../core/celestial";
-import type { SceneSignals } from "../../core/sceneSignals";
+import { NO_CLOUD_COVER, type SceneSignals } from "../../core/sceneSignals";
 import type { CloudTargets } from "./cloudPasses";
 import type { FullscreenPass } from "./fullscreenPass";
 
@@ -70,6 +70,7 @@ export function drawRays(
   }
   const ru = rays.material.uniforms;
   ru.uClouds.value = clouds;
+  ru.uCloudy.value = clouds !== NO_CLOUD_COVER;
   (ru.uSunUv.value as Vector2).set(sun.u, sun.v);
   ru.uAspect.value = targets.rays.width / targets.rays.height;
   ru.uHorizonV.value = projectToScreen(HORIZON_DIR, camera, horizon).v;

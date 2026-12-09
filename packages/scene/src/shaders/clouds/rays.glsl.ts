@@ -14,6 +14,7 @@ uniform vec2 uSunUv;          // on-screen sun; may lie off the frame
 uniform float uAspect;        // width / height
 uniform float uHorizonV;      // screen v of the horizon — the ground occludes below
 uniform int uSamples;
+uniform bool uCloudy;         // false: a clear sky, nothing to read
 
 varying vec2 vUv;
 
@@ -60,7 +61,7 @@ void main() {
   for (int i = 0; i < ${MAX_RAY_SAMPLES}; i++) {
     if (i >= uSamples) break;
     float g = glow(uv, GLOW_FALLOFF) * w;
-    lit += g * (1.0 - smoothstep(OCCLUDER.x, OCCLUDER.y, texture2D(uClouds, uv).a));
+    lit += uCloudy ? g * (1.0 - smoothstep(OCCLUDER.x, OCCLUDER.y, texture2D(uClouds, uv).a)) : g;
     open += g;
     norm += w;
     w *= DECAY;
@@ -68,7 +69,7 @@ void main() {
   }
   float clearShare = lit / max(open, 1e-5);
   vec2 tap = vec2(DISC_TAP / uAspect, DISC_TAP);
-  float hidden = (texture2D(uClouds, clamp(uSunUv, 0.0, 1.0)).a
+  float hidden = !uCloudy ? 0.0 : (texture2D(uClouds, clamp(uSunUv, 0.0, 1.0)).a
     + texture2D(uClouds, clamp(uSunUv + vec2(tap.x, 0.0), 0.0, 1.0)).a
     + texture2D(uClouds, clamp(uSunUv - vec2(tap.x, 0.0), 0.0, 1.0)).a
     + texture2D(uClouds, clamp(uSunUv + vec2(0.0, tap.y), 0.0, 1.0)).a
