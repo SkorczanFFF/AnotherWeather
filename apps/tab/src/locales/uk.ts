@@ -30,6 +30,9 @@ export const uk: TabText = {
     noSpeech: "Не вдалося розпізнати мовлення. Повторіть спробу",
     noMic: "Мікрофон не знайдено",
     voiceUnavailable: "Голосовий пошук недоступний",
+    suggestions: "Підказки",
+    suggestOffer: (engine: string): string => `Увімкнути підказки пошукової системи ${engine}`,
+    suggestDecline: "Ні, дякую",
   },
   lens: {
     title: "Пошук за будь-яким зображенням у Google Об’єктиві",
@@ -74,6 +77,10 @@ export const uk: TabText = {
     clock: "Годинник",
     googleLinks: "Посилання Google",
     googleLinksHint: "Gmail, Зображення, додатки й обліковий запис, як на новій вкладці Chrome.",
+    suggest: "Пошукові підказки",
+    suggestHint:
+      "Під час введення, від цієї пошукової системи: вона отримує введений текст. Пошук і далі йде через пошукову систему Chrome.",
+    suggestOff: "Вимк.",
     accent: "Колір акценту",
     accents: {
       none: "Чорно-білий",

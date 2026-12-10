@@ -1,14 +1,17 @@
 import { Presence } from "@yaw/ui/presence";
 import { useLang } from "@yaw/ui/text";
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { TabText } from "../../locales/en";
 import { aiModeUrl } from "../../platform/google";
 import { searchWeb } from "../../platform/search";
+import { allowSuggest, canSuggest, enginesFor, isSuggestEngine, keepOnly } from "../../platform/suggest";
+import { SUGGEST_ENGINES, type SuggestEngine } from "../../platform/suggestEngines";
 import { canListen, listen } from "../../platform/voice";
 import { useText } from "../../text";
 import { LensIcon, MicIcon, SearchIcon, SparkIcon } from "../icons";
 import { LensDialog } from "./LensDialog";
+import { useSuggestions } from "./useSuggestions";
 import "./SearchBox.scss";
 
 /** What a failed voice search says, by SpeechRecognitionErrorEvent code. */
@@ -19,16 +22,51 @@ const voiceProblem = (code: string, t: TabText["search"]): string => {
   return t.voiceUnavailable;
 };
 
+/** The suggestion with what was typed plain and the rest bold, as Chrome shows it. */
+const completed = (suggestion: string, typed: string): React.ReactNode => {
+  const start = typed.trim();
+  return suggestion.toLowerCase().startsWith(start.toLowerCase()) ? (
+    <>
+      {suggestion.slice(0, start.length)}
+      <b>{suggestion.slice(start.length)}</b>
+    </>
+  ) : (
+    suggestion
+  );
+};
+
 /**
  * The page's search box, as on Chrome's new tab: the browser's default search engine in the
- * current tab, voice search, Google Lens and Google's AI Mode.
+ * current tab, suggestions as you type, voice search, Google Lens and Google's AI Mode.
  */
-export const SearchBox = (): React.ReactElement => {
+export const SearchBox = ({
+  suggest,
+  region,
+  onSuggestChange,
+}: {
+  /** Where suggestions come from; null until the user takes or turns down the box's offer; none until read (or in the
+   * page's fallback). */
+  suggest?: SuggestEngine | "off" | null;
+  /** The country whose engines Chrome offers: the first is the one the box offers. */
+  region?: string;
+  onSuggestChange?: (suggest: SuggestEngine | "off") => void;
+}): React.ReactElement => {
   const lang = useLang();
   const t = useText().search;
-  const form = useRef<HTMLFormElement>(null);
+  /** Lens opens over the bar, whatever is open under it. */
+  const bar = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const listId = useId();
   const [text, setText] = useState("");
+  /** What was typed: the suggestions are for it, and Escape brings it back after ↑ or ↓ put one in the box. */
+  const [typed, setTyped] = useState("");
+  /** The suggestion ↑ and ↓ are on, −1 for none. */
+  const [active, setActive] = useState(-1);
+  const [focused, setFocused] = useState(false);
+  /** Escape put the list away until the next key. */
+  const [dismissed, setDismissed] = useState(false);
+  /** The browser's dialog was closed without a yes: the offer waits for another tab, the setting stays. */
+  const [offerClosed, setOfferClosed] = useState(false);
   /** Replaces the placeholder: "listening", or the code of a voice search that failed. */
   const [status, setStatus] = useState<string | null>(null);
   const stopListening = useRef<(() => void) | null>(null);
@@ -64,10 +102,26 @@ export const SearchBox = (): React.ReactElement => {
     return () => window.removeEventListener("resize", close);
   }, [lensAnchor]);
 
+  // Every tab, on every computer, follows a choice made anywhere by giving the other engines' permissions back.
+  useEffect(() => {
+    if (suggest == null) return;
+    keepOnly(isSuggestEngine(suggest) ? suggest : null).catch((err) =>
+      console.error("Permissions not given back:", err),
+    );
+  }, [suggest]);
+
   const onSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     const query = text.trim();
     if (query) searchWeb(query);
+  };
+
+  const typeIn = (value: string, spoken = false) => {
+    setText(value);
+    // Only typed text is asked about: a voice search's words stay with the browser, until typing goes on from them.
+    setTyped(spoken ? "" : value);
+    setActive(-1);
+    setDismissed(false);
   };
 
   const voice = () => {
@@ -80,7 +134,7 @@ export const SearchBox = (): React.ReactElement => {
     let ended = false;
     const stop = listen(lang, {
       onText: (said, final) => {
-        setText(said);
+        typeIn(said, true);
         if (final && said.trim()) searchWeb(said.trim());
       },
       onError: setStatus,
@@ -94,51 +148,168 @@ export const SearchBox = (): React.ReactElement => {
   };
   const listening = status === "listening";
 
+  const asking = focused && !dismissed && !listening && typed.trim() !== "";
+  const engine = isSuggestEngine(suggest) ? suggest : null;
+  const { allowed, suggestions: shown } = useSuggestions(asking ? typed : "", engine, lang);
+  // A new list while ↑ or ↓ had put a row in the box: back to what was typed, rather than point at another row.
+  const [listed, setListed] = useState(shown);
+  if (listed !== shown) {
+    setListed(shown);
+    if (active >= 0) {
+      setActive(-1);
+      setText(typed);
+    }
+  }
+  // Offered once: before the user has chosen, or again for a chosen engine whose permission is gone.
+  const offer =
+    canSuggest && asking && !offerClosed && (suggest === null || (engine !== null && allowed === false))
+      ? (engine ?? enginesFor(region)[0])
+      : null;
+
+  const step = (by: number) => {
+    // −1 is the typed text, between the last suggestion and the first.
+    const next = ((active + 1 + by + shown.length + 1) % (shown.length + 1)) - 1;
+    setActive(next);
+    setText(next < 0 ? typed : shown[next]);
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    // An IME's keys while it composes are its own.
+    if (event.nativeEvent.isComposing) return;
+    if ((event.key === "ArrowDown" || event.key === "ArrowUp") && shown.length > 0) {
+      event.preventDefault();
+      step(event.key === "ArrowDown" ? 1 : -1);
+    } else if (event.key === "Escape" && (shown.length > 0 || offer)) {
+      // Not the search field's own Escape, which would clear it.
+      event.preventDefault();
+      if (active >= 0) {
+        setActive(-1);
+        setText(typed);
+      } else setDismissed(true);
+    }
+  };
+
+  const takeOffer = (engine: SuggestEngine) => {
+    allowSuggest(engine).then(
+      (granted) => (granted ? onSuggestChange?.(engine) : setOfferClosed(true)),
+      (err) => console.error("Suggestions not allowed:", err),
+    );
+    input.current?.focus();
+  };
+
   return (
     <>
-      <form ref={form} className="search" role="search" onSubmit={onSubmit}>
-        <SearchIcon />
-        <input
-          ref={input}
-          type="search"
-          name="q"
-          value={text}
-          onChange={(e) => {
-            setText(e.target.value);
-            if (!listening) setStatus(null);
-          }}
-          placeholder={listening ? t.listening : status ? voiceProblem(status, t) : t.placeholder}
-          aria-label={t.placeholder}
-          autoComplete="off"
-          spellCheck={false}
-          enterKeyHint="search"
-        />
-        {canListen && (
-          <button type="button" className="search-tool" aria-label={t.voice} aria-pressed={listening} onClick={voice}>
-            <MicIcon />
-          </button>
-        )}
-        <button
-          type="button"
-          className="search-tool"
-          aria-label={t.image}
-          aria-haspopup="dialog"
-          aria-expanded={lensAnchor !== null}
-          onClick={() => form.current && setLensAnchor(form.current.getBoundingClientRect())}
+      <div className="search-place">
+        <form
+          className="search"
+          role="search"
+          data-open={shown.length > 0 || offer !== null || undefined}
+          onSubmit={onSubmit}
+          // A press anywhere in the card but the field keeps the focus in it: a blur would close the card under the click.
+          onMouseDown={(e) => e.target !== input.current && e.preventDefault()}
+          onFocus={() => setFocused(true)}
+          onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
         >
-          <LensIcon />
-        </button>
-        {/* Named for the phone layout, where only the spark shows. */}
-        <button
-          type="button"
-          className="search-ai"
-          aria-label={t.aiMode}
-          onClick={() => window.location.assign(aiModeUrl(text.trim()))}
-        >
-          <SparkIcon />
-          <span>{t.aiMode}</span>
-        </button>
-      </form>
+          <div ref={bar} className="search-bar">
+            <SearchIcon />
+            <input
+              ref={input}
+              type="search"
+              name="q"
+              value={text}
+              onChange={(e) => {
+                typeIn(e.target.value);
+                if (!listening) setStatus(null);
+              }}
+              onKeyDown={onKeyDown}
+              placeholder={listening ? t.listening : status ? voiceProblem(status, t) : t.placeholder}
+              aria-label={t.placeholder}
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={shown.length > 0}
+              aria-controls={listId}
+              aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="search"
+            />
+            {canListen && (
+              <button
+                type="button"
+                className="search-tool"
+                aria-label={t.voice}
+                aria-pressed={listening}
+                onClick={voice}
+              >
+                <MicIcon />
+              </button>
+            )}
+            <button
+              type="button"
+              className="search-tool"
+              aria-label={t.image}
+              aria-haspopup="dialog"
+              aria-expanded={lensAnchor !== null}
+              onClick={() => bar.current && setLensAnchor(bar.current.getBoundingClientRect())}
+            >
+              <LensIcon />
+            </button>
+            {/* Named for the phone layout, where only the spark shows. */}
+            <button
+              type="button"
+              className="search-ai"
+              aria-label={t.aiMode}
+              onClick={() => window.location.assign(aiModeUrl(text.trim()))}
+            >
+              <SparkIcon />
+              <span>{t.aiMode}</span>
+            </button>
+          </div>
+          <div
+            id={listId}
+            className="search-suggestions"
+            role="listbox"
+            aria-label={t.suggestions}
+            hidden={!shown.length}
+          >
+            {shown.map((suggestion, i) => (
+              // biome-ignore lint/a11y/useKeyWithClickEvents: the keys are the box's (↑, ↓, Enter), as in a combobox
+              <div
+                key={suggestion}
+                id={`${listId}-${i}`}
+                role="option"
+                aria-selected={i === active}
+                // Never focused: the box keeps the focus, and points at the option (aria-activedescendant).
+                tabIndex={-1}
+                onClick={() => {
+                  setText(suggestion);
+                  searchWeb(suggestion);
+                }}
+              >
+                <SearchIcon />
+                <span>{completed(suggestion, typed)}</span>
+              </div>
+            ))}
+          </div>
+          {offer && (
+            <div className="search-offer">
+              <button type="button" className="search-offer-take" onClick={() => takeOffer(offer)}>
+                {t.suggestOffer(SUGGEST_ENGINES[offer].name)}
+              </button>
+              <button
+                type="button"
+                className="search-offer-decline"
+                onClick={() => {
+                  onSuggestChange?.("off");
+                  input.current?.focus();
+                }}
+              >
+                {t.suggestDecline}
+              </button>
+            </div>
+          )}
+        </form>
+      </div>
       <Presence>{lensAnchor && <LensDialog anchor={lensAnchor} onClose={() => setLensAnchor(null)} />}</Presence>
     </>
   );

@@ -9,7 +9,7 @@ A new tab page for Chrome with the sky outside on it: a live 3D scene drawn from
 
 ## Features
 
-- **Search first.** The box is ready before anything else and keeps working whatever fails (the weather, the scene, the whole page). It searches with the browser's own search engine; voice search, Google Lens and AI Mode sit beside it. Typing anywhere on the page goes into it.
+- **Search first.** The box is ready before anything else and keeps working whatever fails (the weather, the scene, the whole page). It searches with the browser's own search engine, with suggestions as you type from one of the engines Chrome offers in your country, once you turn them on; voice search, Google Lens and AI Mode sit beside it. Typing anywhere on the page goes into it.
 - **The weather now.** The temperature, the sky and what comes next ("Rain in 25 minutes", from Open-Meteo's quarter hours), with the clock.
 - **The forecast strip.** The next 12 hours (a temperature line over the coming sky, from night through the low sun's glow to day, with sunrise and sunset marked) or the next 8 days (low–high bars on one scale, the day's precipitation, today's temperature now on its bar). "Updated" says when the forecast was fetched, beside a button that fetches it again.
 - **The sky.** The scene of the web app (see the [root README](../../README.md#how-the-weather-scene-works)): clouds built from the forecast's layers, the real sun and moon, precipitation, lightning, fog and frost. The Sky setting holds it at today's noon, sunset or night with the live weather.
@@ -24,32 +24,34 @@ A new tab page for Chrome with the sky outside on it: a live 3D scene drawn from
 |---|---|
 | `storage` | The settings (synced) and, on this computer, the last forecast, the scene's measured quality and the last sky |
 | `search` | The search box sends the query to the browser's default search engine (`chrome.search`), as the Web Store asks of new tab pages |
+| Optional: one engine's suggestion address | Asked only when you turn suggestions on, for the engine you pick, which then gets what you type (without cookies); given back when you pick another or turn them off |
 
-No host permissions: Open-Meteo and Nominatim answer the page directly.
+No other host permissions: Open-Meteo and Nominatim answer the page directly.
 
 ## Privacy
 
-No account, analytics, ads or servers of its own. Your place stays in the browser and goes only to Open-Meteo (the forecast, the city search) and Nominatim (its name). The full policy: [skoftware.pl/en/privacy/yet-another-weather-tab](https://skoftware.pl/en/privacy/yet-another-weather-tab).
+No account, analytics, ads or servers of its own. Your place stays in the browser and goes only to Open-Meteo (the forecast, the city search) and Nominatim (its name). With suggestions on, what you type in the search box goes to the engine you picked for them. The full policy: [skoftware.pl/en/privacy/yet-another-weather-tab](https://skoftware.pl/en/privacy/yet-another-weather-tab).
 
 ## Development
 
 | Command (from the root) | What it does |
 |---|---|
-| `pnpm dev:tab` | The page at [localhost:3000](http://localhost:3000): `localStorage` instead of `chrome.storage`, a Google link instead of `chrome.search` |
+| `pnpm dev:tab` | The page at [localhost:3000](http://localhost:3000): `localStorage` instead of `chrome.storage`, a Google link instead of `chrome.search`, no suggestions |
 | `pnpm build:tab` | The unpacked extension in `apps/tab/build/` |
 | `pnpm zip:tab` | Builds and packs `apps/tab/yet-another-weather-tab-<version>.zip` for the store, without source maps |
+| `pnpm --filter @yaw/tab suggest-engines` | Reads Chromium's search engine data again: each country's engines with suggestions and their addresses (`src/platform/suggestEngines.ts`, the manifest's optional host permissions); then `pnpm fix` |
 
 F7 opens the scene's debug menu (after a click on the page: a new tab starts with focus in the address bar). The version lives only in `public/manifest.json`.
 
 ```
 apps/tab/
 ├── public/             # manifest.json, _locales/ (the store description), icons/, sky.js (the last sky, before anything loads)
-├── scripts/zip.mjs     # The store's zip
+├── scripts/            # The store's zip, the suggestion engines from Chromium's data
 └── src/
     ├── App.tsx         # The page: the scene, the weather and the search, the strip, the corners
     ├── components/     # weather-now, search (+ Lens), forecast-strip, corner, settings, location-prompt
     ├── hooks/          # Settings, the shared forecast cache, the remembered tier, the held sky, the place's name
-    ├── platform/       # chrome.storage, chrome.search, speech, Google's links, the last sky, the version
+    ├── platform/       # chrome.storage, chrome.search, suggestions, speech, Google's links, the last sky, the version
     └── locales/        # The page's words in 20 languages
 ```
 

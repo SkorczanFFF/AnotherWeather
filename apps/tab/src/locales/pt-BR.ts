@@ -30,6 +30,9 @@ export const ptBR: TabText = {
     noSpeech: "Não entendi. Tente de novo",
     noMic: "Nenhum microfone encontrado",
     voiceUnavailable: "A pesquisa por voz não está disponível",
+    suggestions: "Sugestões",
+    suggestOffer: (engine: string): string => `Ativar sugestões de ${engine}`,
+    suggestDecline: "Dispensar",
   },
   lens: {
     title: "Pesquise qualquer imagem com o Google Lens",
@@ -74,6 +77,10 @@ export const ptBR: TabText = {
     clock: "Relógio",
     googleLinks: "Links do Google",
     googleLinksHint: "Gmail, Imagens, apps e sua conta, como na nova guia do Chrome.",
+    suggest: "Sugestões de pesquisa",
+    suggestHint:
+      "Enquanto você digita, deste mecanismo, que recebe o que você digita. As pesquisas continuam indo para o mecanismo do Chrome.",
+    suggestOff: "Desativadas",
     accent: "Cor de destaque",
     accents: {
       none: "Preto e branco",

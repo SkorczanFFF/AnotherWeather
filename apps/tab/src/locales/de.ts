@@ -30,6 +30,9 @@ export const de: TabText = {
     noSpeech: "Nicht verstanden. Versuchen Sie es noch einmal",
     noMic: "Kein Mikrofon gefunden",
     voiceUnavailable: "Die Sprachsuche ist nicht verfügbar",
+    suggestions: "Vorschläge",
+    suggestOffer: (engine: string): string => `Vorschläge von ${engine} aktivieren`,
+    suggestDecline: "Nein danke",
   },
   lens: {
     title: "Beliebiges Bild mit Google Lens suchen",
@@ -74,6 +77,10 @@ export const de: TabText = {
     clock: "Uhr",
     googleLinks: "Google-Links",
     googleLinksHint: "Gmail, Bilder, Apps und Ihr Konto, wie im neuen Tab von Chrome.",
+    suggest: "Suchvorschläge",
+    suggestHint:
+      "Beim Tippen, von dieser Suchmaschine, die Ihre Eingabe erhält. Gesucht wird weiter mit der Suchmaschine von Chrome.",
+    suggestOff: "Aus",
     accent: "Akzentfarbe",
     accents: {
       none: "Schwarzweiß",

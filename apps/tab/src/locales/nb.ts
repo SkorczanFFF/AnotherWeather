@@ -30,6 +30,9 @@ export const nb: TabText = {
     noSpeech: "Oppfattet ikke det. Prøv igjen",
     noMic: "Fant ingen mikrofon",
     voiceUnavailable: "Talesøk er ikke tilgjengelig",
+    suggestions: "Forslag",
+    suggestOffer: (engine: string): string => `Slå på forslag fra ${engine}`,
+    suggestDecline: "Nei takk",
   },
   lens: {
     title: "Søk etter et hvilket som helst bilde med Google Lens",
@@ -74,6 +77,10 @@ export const nb: TabText = {
     clock: "Klokke",
     googleLinks: "Google-lenker",
     googleLinksHint: "Gmail, Bilder, apper og kontoen din, som på den nye fanen i Chrome.",
+    suggest: "Søkeforslag",
+    suggestHint:
+      "Mens du skriver, fra denne søkemotoren, som får det du skriver. Søk går fortsatt til Chromes søkemotor.",
+    suggestOff: "Av",
     accent: "Aksentfarge",
     accents: {
       none: "Svart-hvitt",

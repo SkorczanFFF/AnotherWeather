@@ -30,6 +30,9 @@ export const sv: TabText = {
     noSpeech: "Uppfattade inte det. Försök igen",
     noMic: "Ingen mikrofon hittades",
     voiceUnavailable: "Röstsökning är inte tillgänglig",
+    suggestions: "Förslag",
+    suggestOffer: (engine: string): string => `Aktivera förslag från ${engine}`,
+    suggestDecline: "Nej tack",
   },
   lens: {
     title: "Sök efter valfri bild med Google Lens",
@@ -74,6 +77,10 @@ export const sv: TabText = {
     clock: "Klocka",
     googleLinks: "Google-länkar",
     googleLinksHint: "Gmail, Bilder, appar och ditt konto, som på Chromes nya flik.",
+    suggest: "Sökförslag",
+    suggestHint:
+      "Medan du skriver, från den här sökmotorn, som får det du skriver. Sökningar går fortfarande till Chromes sökmotor.",
+    suggestOff: "Av",
     accent: "Accentfärg",
     accents: {
       none: "Svartvitt",

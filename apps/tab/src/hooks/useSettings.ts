@@ -5,6 +5,8 @@ import { browserLang, LANGS, type Lang } from "@yaw/weather/lang";
 import type { Place, Units } from "@yaw/weather/types";
 import { useEffect, useState } from "react";
 import { type Area, read, subscribe, write } from "../platform/storage";
+import { isSuggestEngine } from "../platform/suggest";
+import type { SuggestEngine } from "../platform/suggestEngines";
 
 /** A chosen place, with its name in each language the page has shown it in. */
 export type SavedPlace = Place & { names?: Partial<Record<Lang, string>> };
@@ -52,6 +54,8 @@ export interface Settings {
   clock: boolean;
   /** Gmail, Images, the app launcher and the account in the top corner, as on Chrome's own new tab. */
   googleLinks: boolean;
+  /** Where the search box's suggestions come from; null until the user takes or turns down its offer. */
+  suggest: SuggestEngine | "off" | null;
   /** The colour of what the page does: a switch on, the place pin, the listening mic. */
   accent: Accent;
   /** The moment the scene shows, with the live weather. */
@@ -71,6 +75,7 @@ const AREA: Record<keyof Settings, Area> = {
   timeFormat: "sync",
   clock: "sync",
   googleLinks: "sync",
+  suggest: "sync",
   accent: "sync",
   sky: "sync",
   quality: "local",
@@ -93,13 +98,17 @@ function browserRegion(): string | undefined {
 
 export const pageLang = (lang: Settings["lang"]): Lang => (lang === "auto" ? browserLang() : lang);
 
+/** The page's country: the place's, or the browser's region before there is a place. */
+export const pageRegion = (location: SavedPlace | null): string | undefined => location?.countryCode ?? browserRegion();
+
 const defaults = (location: SavedPlace | null, lang: Settings["lang"]): Settings => ({
   location,
-  units: FAHRENHEIT.has(location?.countryCode ?? browserRegion() ?? "") ? "imperial" : "metric",
+  units: FAHRENHEIT.has(pageRegion(location) ?? "") ? "imperial" : "metric",
   lang,
   timeFormat: localeTimeFormat(pageLang(lang)),
   clock: true,
   googleLinks: true,
+  suggest: null,
   accent: "none",
   sky: "live",
   quality: "auto",
@@ -131,6 +140,7 @@ const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
   timeFormat: (v) => v === "24h" || v === "12h",
   clock: (v) => typeof v === "boolean",
   googleLinks: (v) => typeof v === "boolean",
+  suggest: (v) => v === "off" || isSuggestEngine(v),
   accent: (v) => v === "none" || (typeof v === "string" && Object.hasOwn(ACCENT_HUES, v)),
   sky: (v) => SKIES.includes(v as Sky),
   quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),

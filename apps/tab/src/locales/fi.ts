@@ -30,6 +30,9 @@ export const fi: TabText = {
     noSpeech: "Puhetta ei tunnistettu. Yritä uudelleen",
     noMic: "Mikrofonia ei löytynyt",
     voiceUnavailable: "Puhehaku ei ole käytettävissä",
+    suggestions: "Ehdotukset",
+    suggestOffer: (engine: string): string => `Ota käyttöön hakuehdotukset: ${engine}`,
+    suggestDecline: "Ei kiitos",
   },
   lens: {
     title: "Hae mitä tahansa kuvaa Google Lensillä",
@@ -74,6 +77,10 @@ export const fi: TabText = {
     clock: "Kello",
     googleLinks: "Google-linkit",
     googleLinksHint: "Gmail, Kuvahaku, sovellukset ja tilisi, kuten Chromen uudella välilehdellä.",
+    suggest: "Hakuehdotukset",
+    suggestHint:
+      "Kirjoittaessasi tältä hakukoneelta, joka saa kirjoittamasi tekstin. Haut menevät edelleen Chromen hakukoneelle.",
+    suggestOff: "Pois",
     accent: "Korostusväri",
     accents: {
       none: "Mustavalkoinen",

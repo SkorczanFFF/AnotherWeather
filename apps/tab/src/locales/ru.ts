@@ -30,6 +30,9 @@ export const ru: TabText = {
     noSpeech: "Не удалось распознать речь. Повторите попытку",
     noMic: "Микрофон не найден",
     voiceUnavailable: "Голосовой поиск недоступен",
+    suggestions: "Подсказки",
+    suggestOffer: (engine: string): string => `Включить подсказки поисковой системы ${engine}`,
+    suggestDecline: "Нет, спасибо",
   },
   lens: {
     title: "Поиск по любому изображению в Google Объективе",
@@ -74,6 +77,10 @@ export const ru: TabText = {
     clock: "Часы",
     googleLinks: "Ссылки Google",
     googleLinksHint: "Gmail, Картинки, приложения и аккаунт, как на новой вкладке Chrome.",
+    suggest: "Поисковые подсказки",
+    suggestHint:
+      "При вводе, от этой поисковой системы: она получает вводимый текст. Поиск по-прежнему идёт через поисковую систему Chrome.",
+    suggestOff: "Выкл.",
     accent: "Цвет акцента",
     accents: {
       none: "Чёрно-белый",

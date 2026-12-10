@@ -30,6 +30,9 @@ export const esMX: TabText = {
     noSpeech: "No te entendí. Vuelve a intentarlo",
     noMic: "No se encontró ningún micrófono",
     voiceUnavailable: "La búsqueda por voz no está disponible",
+    suggestions: "Sugerencias",
+    suggestOffer: (engine: string): string => `Activar sugerencias de ${engine}`,
+    suggestDecline: "No, gracias",
   },
   lens: {
     title: "Busca cualquier imagen con Google Lens",
@@ -74,6 +77,10 @@ export const esMX: TabText = {
     clock: "Reloj",
     googleLinks: "Vínculos de Google",
     googleLinksHint: "Gmail, Imágenes, aplicaciones y tu cuenta, como en la pestaña nueva de Chrome.",
+    suggest: "Sugerencias de búsqueda",
+    suggestHint:
+      "Mientras escribes, de este buscador, que recibe lo que escribes. Las búsquedas siguen yendo al buscador de Chrome.",
+    suggestOff: "Desactivadas",
     accent: "Color de acento",
     accents: {
       none: "Blanco y negro",

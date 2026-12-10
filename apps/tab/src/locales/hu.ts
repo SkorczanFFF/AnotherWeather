@@ -30,6 +30,9 @@ export const hu: TabText = {
     noSpeech: "Nem értettem. Próbálja újra",
     noMic: "Nem található mikrofon",
     voiceUnavailable: "A hangalapú keresés nem érhető el",
+    suggestions: "Javaslatok",
+    suggestOffer: (engine: string): string => `Keresési javaslatok bekapcsolása: ${engine}`,
+    suggestDecline: "Köszönöm, nem",
   },
   lens: {
     title: "Bármilyen kép keresése a Google Lens segítségével",
@@ -74,6 +77,10 @@ export const hu: TabText = {
     clock: "Óra",
     googleLinks: "Google-linkek",
     googleLinksHint: "Gmail, Képek, alkalmazások és fiók, mint a Chrome új lapján.",
+    suggest: "Keresési javaslatok",
+    suggestHint:
+      "Gépelés közben ettől a keresőtől, amely megkapja, amit begépel. A keresés továbbra is a Chrome keresőjével történik.",
+    suggestOff: "Ki",
     accent: "Kiemelőszín",
     accents: {
       none: "Fekete-fehér",

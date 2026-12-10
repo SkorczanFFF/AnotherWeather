@@ -30,6 +30,9 @@ export const pl: TabText = {
     noSpeech: "Nie udało się rozpoznać mowy. Spróbuj ponownie",
     noMic: "Nie znaleziono mikrofonu",
     voiceUnavailable: "Wyszukiwanie głosowe jest niedostępne",
+    suggestions: "Podpowiedzi",
+    suggestOffer: (engine: string): string => `Włącz podpowiedzi z wyszukiwarki ${engine}`,
+    suggestDecline: "Nie, dziękuję",
   },
   lens: {
     title: "Wyszukaj dowolny obraz w Obiektywie Google",
@@ -74,6 +77,10 @@ export const pl: TabText = {
     clock: "Zegar",
     googleLinks: "Linki Google",
     googleLinksHint: "Gmail, Grafika, aplikacje i konto, jak na nowej karcie Chrome.",
+    suggest: "Podpowiedzi wyszukiwania",
+    suggestHint:
+      "Podczas pisania, z tej wyszukiwarki: trafia do niej wpisywany tekst. Samo wyszukiwanie idzie dalej do wyszukiwarki Chrome.",
+    suggestOff: "Wyłączone",
     accent: "Kolor akcentu",
     accents: {
       none: "Czarno-biały",

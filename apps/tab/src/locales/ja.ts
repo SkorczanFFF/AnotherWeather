@@ -30,6 +30,9 @@ export const ja: TabText = {
     noSpeech: "聞き取れませんでした。もう一度お試しください",
     noMic: "マイクが見つかりません",
     voiceUnavailable: "音声検索は利用できません",
+    suggestions: "検索候補",
+    suggestOffer: (engine: string): string => `${engine} の検索候補を表示する`,
+    suggestDecline: "表示しない",
   },
   lens: {
     title: "Google レンズで画像を検索",
@@ -74,6 +77,10 @@ export const ja: TabText = {
     clock: "時計",
     googleLinks: "Google のリンク",
     googleLinksHint: "Chrome の新しいタブと同じように、Gmail、画像、アプリ、アカウントを表示します。",
+    suggest: "検索候補",
+    suggestHint:
+      "入力中に、ここで選んだ検索エンジンから表示します（入力内容はその検索エンジンに送信されます）。検索自体は Chrome の検索エンジンで行います。",
+    suggestOff: "オフ",
     accent: "アクセントカラー",
     accents: {
       none: "モノクロ",

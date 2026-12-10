@@ -9,8 +9,18 @@ import { WEATHER_TEXT } from "@yaw/weather/text";
 import type { Place } from "@yaw/weather/types";
 import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
-import { ACCENT_HUES, type Accent, placeName, type Settings, savePlace, saveSettings } from "../../hooks/useSettings";
+import {
+  ACCENT_HUES,
+  type Accent,
+  pageRegion,
+  placeName,
+  type Settings,
+  savePlace,
+  saveSettings,
+} from "../../hooks/useSettings";
 import { extension } from "../../platform/manifest";
+import { allowSuggest, canSuggest, enginesFor, isSuggestEngine } from "../../platform/suggest";
+import { SUGGEST_ENGINES, type SuggestEngine } from "../../platform/suggestEngines";
 import { SOURCES } from "../../sources";
 import { useText } from "../../text";
 import "./SettingsPanel.scss";
@@ -22,6 +32,9 @@ const ACCENT_COLORS = {
     Object.entries(ACCENT_HUES).map(([accent, hue]) => [accent, `oklch(var(--warm-l) var(--accent-c) ${hue})`]),
   ),
 } as Record<Accent, string>;
+
+/** How long the suggestion engine's select rests on a choice before the browser asks for it, ms. */
+const PICK_MS = 500;
 
 /** Thematic, in this order; every panel stays laid out, so the dialog keeps the tallest one's height. */
 const TABS = ["general", "page", "scene", "about"] as const;
@@ -86,6 +99,41 @@ export function SettingsPanel({
       dropPending((key, value) => patch[key] === value);
       setFailed(true);
     });
+  };
+
+  // The country's engines in Chrome's order, and a chosen one from elsewhere (another computer, another place); before
+  // the box's offer is answered, neither on nor off.
+  const chosenEngine = isSuggestEngine(shown.suggest) ? shown.suggest : null;
+  const suggestLabels = {
+    ...(shown.suggest === null && { unset: "—" }),
+    ...Object.fromEntries(
+      [...new Set([...enginesFor(pageRegion(settings.location)), ...(chosenEngine ? [chosenEngine] : [])])].map(
+        (engine) => [engine, SUGGEST_ENGINES[engine].name],
+      ),
+    ),
+    off: t.suggestOff,
+  } as Record<SuggestEngine | "off" | "unset", string>;
+  // A closed select commits every arrow key: the browser is asked once the choice rests (the key's activation lasts),
+  // and the engine saved once it may be reached (SearchBox gives the old one's permission back).
+  const [pickedEngine, setPickedEngine] = useState<SuggestEngine | "off" | null>(null);
+  const pickTimer = useRef(0);
+  const chooseSuggest = (next: SuggestEngine | "off" | "unset") => {
+    if (next === "unset") return;
+    setPickedEngine(next);
+    window.clearTimeout(pickTimer.current);
+    pickTimer.current = window.setTimeout(() => {
+      if (next === "off") {
+        save({ suggest: next });
+        setPickedEngine(null);
+        return;
+      }
+      allowSuggest(next)
+        .then(
+          (granted) => granted && save({ suggest: next }),
+          (err) => console.error("Suggestions not allowed:", err),
+        )
+        .finally(() => setPickedEngine(null));
+    }, PICK_MS);
   };
 
   const [changingPlace, setChangingPlace] = useState(false);
@@ -189,6 +237,15 @@ export function SettingsPanel({
             checked={shown.googleLinks}
             onChange={(googleLinks) => save({ googleLinks })}
           />
+          {canSuggest && (
+            <Select
+              label={t.suggest}
+              hint={t.suggestHint}
+              value={pickedEngine ?? (shown.suggest === null ? "unset" : (chosenEngine ?? "off"))}
+              labels={suggestLabels}
+              onChange={chooseSuggest}
+            />
+          )}
           <Swatches
             label={t.accent}
             value={shown.accent}

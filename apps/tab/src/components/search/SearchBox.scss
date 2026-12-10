@@ -1,15 +1,21 @@
 @use "@yaw/ui/styles/glass" as *;
 @use "../../styles/tokens" as *;
 
-// The one glass element on the page: the thing you came to use.
+// Holds the box's place on the page: with suggestions the box grows down over what is below, moving nothing.
+.search-place {
+  position: relative;
+  z-index: 1;
+  height: 60px;
+}
+
+// The one glass element on the page: the thing you came to use. With suggestions, one card round the bar and the list.
 .search {
   @include liquid-glass;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 60px;
-  padding: 0 10px 0 24px;
-  border-radius: 999px;
+  position: absolute;
+  inset: 0 0 auto;
+  border-radius: 30px;
+  // The rows' highlight stays inside the rounded corners (the glass's ring is drawn inside the padding box).
+  overflow: hidden;
   color: var(--fg-mute);
   transition:
     color 0.2s,
@@ -20,11 +26,25 @@
     color: var(--fg);
   }
 
+  // Open, the card lies over the strip: on the tiers without blur, dense enough to hide it (as a dialog's glass).
+  &[data-open] {
+    --glass-flat-tint: 0.85;
+  }
+
   svg {
     width: 20px;
     height: 20px;
     flex: none;
   }
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  // The place's 60 px with the glass's border round it.
+  height: 58px;
+  padding: 0 10px 0 24px;
 
   input {
     flex: 1;
@@ -46,6 +66,92 @@
     &::-webkit-search-cancel-button {
       display: none;
     }
+  }
+}
+
+// As on Chrome's new tab: what was typed plain, the rest bold; a hairline under the bar.
+.search-suggestions {
+  padding: 6px 0 10px;
+  border-top: 1px solid var(--stroke);
+
+  [role="option"] {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 40px;
+    padding: 0 24px;
+    color: var(--fg);
+    font: 400 16px / 1.2 var(--font-sans);
+    text-shadow: none;
+    cursor: pointer;
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    b {
+      font-weight: 600;
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+      color: var(--fg-dim);
+    }
+
+    &:hover,
+    &[aria-selected="true"] {
+      background: var(--fill);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.15s $ease-out;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+// The one offer of suggestions, under what was typed.
+.search-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 14px 20px;
+  border-top: 1px solid var(--stroke);
+
+  button {
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid var(--stroke);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg);
+    font: 500 14px var(--font-sans);
+    text-shadow: none;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+
+    &:hover {
+      background: var(--fill);
+      border-color: var(--stroke-strong);
+    }
+
+    &:focus-visible {
+      @include focus-ring(1px);
+    }
+  }
+
+  .search-offer-decline {
+    border-color: transparent;
+    color: var(--fg-dim);
   }
 }
 

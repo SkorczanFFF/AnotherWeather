@@ -30,6 +30,9 @@ export const cs: TabText = {
     noSpeech: "Řeč se nepodařilo rozpoznat. Zkuste to znovu",
     noMic: "Nebyl nalezen žádný mikrofon",
     voiceUnavailable: "Hlasové vyhledávání není k dispozici",
+    suggestions: "Návrhy",
+    suggestOffer: (engine: string): string => `Zapnout návrhy z vyhledávače ${engine}`,
+    suggestDecline: "Ne, díky",
   },
   lens: {
     title: "Vyhledávejte libovolný obrázek pomocí Google Lens",
@@ -74,6 +77,10 @@ export const cs: TabText = {
     clock: "Hodiny",
     googleLinks: "Odkazy Google",
     googleLinksHint: "Gmail, Obrázky, aplikace a účet, jako na nové kartě Chromu.",
+    suggest: "Návrhy vyhledávání",
+    suggestHint:
+      "Při psaní, z tohoto vyhledávače, který dostává, co píšete. Vyhledávání dál jde do vyhledávače Chromu.",
+    suggestOff: "Vypnuto",
     accent: "Barva zvýraznění",
     accents: {
       none: "Černobílá",

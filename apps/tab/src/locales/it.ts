@@ -30,6 +30,9 @@ export const it: TabText = {
     noSpeech: "Non ho capito. Riprova",
     noMic: "Nessun microfono trovato",
     voiceUnavailable: "La ricerca vocale non è disponibile",
+    suggestions: "Suggerimenti",
+    suggestOffer: (engine: string): string => `Attiva i suggerimenti di ${engine}`,
+    suggestDecline: "No, grazie",
   },
   lens: {
     title: "Cerca qualsiasi immagine con Google Lens",
@@ -74,6 +77,10 @@ export const it: TabText = {
     clock: "Orologio",
     googleLinks: "Link Google",
     googleLinksHint: "Gmail, Immagini, app e account, come nella nuova scheda di Chrome.",
+    suggest: "Suggerimenti di ricerca",
+    suggestHint:
+      "Durante la digitazione, da questo motore, che riceve il testo digitato. Le ricerche vanno comunque al motore di Chrome.",
+    suggestOff: "Disattivati",
     accent: "Colore di accento",
     accents: {
       none: "Bianco e nero",

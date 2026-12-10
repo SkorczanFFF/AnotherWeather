@@ -30,6 +30,9 @@ export const tr: TabText = {
     noSpeech: "Anlaşılamadı. Tekrar deneyin",
     noMic: "Mikrofon bulunamadı",
     voiceUnavailable: "Sesli arama kullanılamıyor",
+    suggestions: "Öneriler",
+    suggestOffer: (engine: string): string => `${engine} arama önerilerini aç`,
+    suggestDecline: "Hayır, teşekkürler",
   },
   lens: {
     title: "Google Lens ile herhangi bir görseli arayın",
@@ -74,6 +77,10 @@ export const tr: TabText = {
     clock: "Saat",
     googleLinks: "Google bağlantıları",
     googleLinksHint: "Chrome'un yeni sekmesindeki gibi Gmail, Görseller, uygulamalar ve hesabınız.",
+    suggest: "Arama önerileri",
+    suggestHint:
+      "Yazarken, buradan seçilen arama motorundan gelir; yazdıklarınız ona gönderilir. Aramalar yine Chrome'un arama motoruyla yapılır.",
+    suggestOff: "Kapalı",
     accent: "Vurgu rengi",
     accents: {
       none: "Siyah beyaz",

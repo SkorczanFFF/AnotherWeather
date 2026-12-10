@@ -30,6 +30,9 @@ export const ko: TabText = {
     noSpeech: "잘 듣지 못했습니다. 다시 시도해 주세요",
     noMic: "마이크를 찾을 수 없습니다",
     voiceUnavailable: "음성 검색을 사용할 수 없습니다",
+    suggestions: "추천 검색어",
+    suggestOffer: (engine: string): string => `${engine} 추천 검색어 사용`,
+    suggestDecline: "사용 안함",
   },
   lens: {
     title: "Google 렌즈로 이미지 검색",
@@ -74,6 +77,10 @@ export const ko: TabText = {
     clock: "시계",
     googleLinks: "Google 링크",
     googleLinksHint: "Chrome 새 탭처럼 Gmail, 이미지, 앱, 계정을 표시합니다.",
+    suggest: "추천 검색어",
+    suggestHint:
+      "입력하는 동안 여기서 선택한 검색엔진에서 표시하며, 입력한 내용이 해당 검색엔진으로 전송됩니다. 검색은 계속 Chrome의 검색엔진으로 합니다.",
+    suggestOff: "사용 안함",
     accent: "강조 색상",
     accents: {
       none: "흑백",

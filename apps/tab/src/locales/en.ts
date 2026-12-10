@@ -40,6 +40,10 @@ export const en = {
     noSpeech: "Didn't catch that. Try again",
     noMic: "No microphone found",
     voiceUnavailable: "Voice search is unavailable",
+    suggestions: "Suggestions",
+    /** Offered once, under what was typed first; the name is the engine's. */
+    suggestOffer: (engine: string): string => `Turn on suggestions from ${engine}`,
+    suggestDecline: "No thanks",
   },
   lens: {
     title: "Search any image with Google Lens",
@@ -86,6 +90,9 @@ export const en = {
     clock: "Clock",
     googleLinks: "Google links",
     googleLinksHint: "Gmail, Images, apps and your account, as on Chrome's new tab.",
+    suggest: "Search suggestions",
+    suggestHint: "As you type, from this engine, which gets what you type. Searches still go to Chrome's engine.",
+    suggestOff: "Off",
     accent: "Accent color",
     accents: {
       none: "Black and white",

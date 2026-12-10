@@ -16,7 +16,15 @@ import { useAdaptiveTier } from "./hooks/useAdaptiveTier";
 import { useAfterEntrance } from "./hooks/useAfterEntrance";
 import { useHiddenFor } from "./hooks/useHiddenFor";
 import { usePlaceName } from "./hooks/usePlaceName";
-import { ACCENT_HUES, FRAME_RATES, pageLang, savePlace, useSettings } from "./hooks/useSettings";
+import {
+  ACCENT_HUES,
+  FRAME_RATES,
+  pageLang,
+  pageRegion,
+  savePlace,
+  saveSettings,
+  useSettings,
+} from "./hooks/useSettings";
 import { useSkyTime } from "./hooks/useSkyTime";
 import { useWeatherCache } from "./hooks/useWeatherCache";
 import { rememberAccent, rememberSky, startTone } from "./platform/lastSky";
@@ -121,7 +129,13 @@ const App = (): React.ReactElement => {
                 <LocationPrompt onPick={(place) => savePlace(place, lang)} />
               ))}
             {/* Waits for nothing: the page is for searching first. */}
-            <SearchBox />
+            <SearchBox
+              suggest={settings?.suggest}
+              region={settings ? pageRegion(settings.location) : undefined}
+              onSuggestChange={(suggest) =>
+                saveSettings({ suggest }).catch((err) => console.error("Settings not saved:", err))
+              }
+            />
           </div>
           <footer className="page-bottom" data-backdrop="bottom" data-tone={startTone("bottom")}>
             {settings?.location && weather && (
