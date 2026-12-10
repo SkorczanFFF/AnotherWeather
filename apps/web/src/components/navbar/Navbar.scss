@@ -239,7 +239,7 @@
       color: var(--fg);
     }
 
-    // Invisible over the code, so a click opens the list; its options keep the browser's dark menu.
+    // Invisible over the code, so a click opens the list; where the list is the browser's own, dark.
     select {
       position: absolute;
       inset: 0;
@@ -247,6 +247,7 @@
       opacity: 0;
       color-scheme: dark;
       cursor: pointer;
+      @include select-picker;
     }
 
     &:has(select:focus-visible) {

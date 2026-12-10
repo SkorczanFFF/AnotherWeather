@@ -134,10 +134,11 @@
     var(--fill);
   color: var(--fg);
   font: 500 13px var(--font-sans);
-  // The open list is the browser's own: dark, like the panel.
+  // Where the open list is the browser's own: dark, like the panel.
   color-scheme: dark;
   cursor: pointer;
   text-overflow: ellipsis;
+  @include select-picker;
 
   &:hover {
     background-color: var(--fill-hover);

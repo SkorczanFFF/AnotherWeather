@@ -1,3 +1,5 @@
+@use "tokens" as *;
+
 // Liquid glass and its cursor reveal. `--scene-light` darkens the backdrop so white text keeps its contrast over a
 // bright sky; under dark ink (`--ink`, _base.scss) the glass is light instead.
 // Hover/active raise `--glass-lift`; replacing `background` would drop the tint.
@@ -162,6 +164,84 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
   @include flat-glass {
     &::before {
       backdrop-filter: none;
+    }
+  }
+}
+
+// A native <select>'s open list in the glass where CSS may draw it (`appearance: base-select`, Chrome 135+); the
+// browser's own list elsewhere. The select keeps its keyboard, its screen reader and its choice.
+@mixin select-picker {
+  @supports (appearance: base-select) {
+    &,
+    &::picker(select) {
+      appearance: base-select;
+    }
+
+    // The control draws its own chevron.
+    &::picker-icon {
+      display: none;
+    }
+
+    &::picker(select) {
+      @include glass-surface;
+      // Over other UI: nearly opaque on the flat tiers, or the text under it reads through.
+      --glass-flat-tint: 0.85;
+      backdrop-filter: glass-backdrop();
+      margin-block: 6px;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      color: var(--fg);
+      font: 500 13px / 1.3 var(--font-sans);
+      scrollbar-width: thin;
+      scrollbar-color: var(--stroke) transparent;
+    }
+
+    @include flat-glass {
+      &::picker(select) {
+        backdrop-filter: none;
+      }
+    }
+
+    option {
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+
+      &::checkmark {
+        order: 1;
+        margin-left: auto;
+        color: var(--accent);
+      }
+
+      &:hover {
+        background: var(--fill-hover);
+      }
+
+      &:focus-visible {
+        @include focus-ring(-2px);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      // Opacity alone: the list opens below or above its select, wherever it fits.
+      &::picker(select) {
+        opacity: 0;
+        transition:
+          opacity 0.15s $ease-in,
+          overlay 0.15s allow-discrete,
+          display 0.15s allow-discrete;
+      }
+
+      &:open::picker(select) {
+        opacity: 1;
+        transition-duration: 0.25s;
+        transition-timing-function: $ease-out;
+
+        @starting-style {
+          opacity: 0;
+        }
+      }
     }
   }
 }

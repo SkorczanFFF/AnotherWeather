@@ -24,7 +24,7 @@ The first release for the Chrome Web Store.
 ### Settings
 - In four tabs under a sliding mark (General, Page, Scene, About), the dialog as tall as the tallest so a switch never moves it. Every tab follows a change at once; quality, smoothness and parallax stay on this computer, the rest follows the browser profile.
 - The place: the device's location (asked once on opening, rounded to 0.01° and named once via Nominatim) or a city search with region and country, shared with the first-run card. The first pick wins in every tab, and the units follow the place's country until changed.
-- 20 languages for every text, date and place name (the browser's unless chosen), with the store description in each. A saved place is named again in a new language by its GeoNames id.
+- 20 languages for every text, date and place name (the browser's unless chosen), with the store description in each. The list opens in the page's glass, as do the other lists in the settings (Chrome 135+). A saved place is named again in a new language by its GeoNames id.
 - An accent colour: black and white (the default), or one of six hues, each as legible as amber and none red. A hue tints the glass lightly, as Aero did, from the first paint.
 - The sky: live, or held at today's noon, sunset or night at the place, with the live weather. It moves to the new day by itself; a debug hour or date pin wins.
 - About: the source code, each data source with its licence in full, and the version.

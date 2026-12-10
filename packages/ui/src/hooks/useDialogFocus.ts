@@ -51,6 +51,8 @@ export function useDialogFocus(
 
     const onKey = (e: KeyboardEvent) => {
       if (openDialogs[openDialogs.length - 1] !== panel) return;
+      // A select's open list drawn in the page (base-select) has its keys: Escape closes the list, not the dialog.
+      if (e.target instanceof HTMLOptionElement) return;
       if (e.key === "Escape") {
         e.preventDefault();
         close.current();
