@@ -167,7 +167,7 @@ function SceneRoot({
       <VolumetricClouds params={params} budget={budget.volumetric} onReady={cloudsAreReady} />
 
       <Precipitation params={params} frame={frame} budget={budget} still={fps === null} />
-      <DiamondDust params={params} frame={frame} count={budget.sparkles} still={fps === null} />
+      <DiamondDust params={params} frame={frame} count={budget.sparkles} />
       <LensFlare source="sun" />
       <LensFlare source="moon" />
       <FrostGlass params={params} />

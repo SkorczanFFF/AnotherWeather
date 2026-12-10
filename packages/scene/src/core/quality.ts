@@ -43,6 +43,7 @@ export interface QualityBudget {
   snow: number;
   hail: number;
   stars: number;
+  /** Diamond dust crystals: each shows only in its glints, a few % of the time. */
   sparkles: number;
 }
 
@@ -65,7 +66,7 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
     snow: 1100,
     hail: 260,
     stars: 1600,
-    sparkles: 320,
+    sparkles: 8000,
   },
   medium: {
     dprMax: 1.25,
@@ -75,7 +76,7 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
     snow: 650,
     hail: 150,
     stars: 1000,
-    sparkles: 180,
+    sparkles: 6000,
   },
   low: {
     dprMax: 1,
@@ -85,7 +86,7 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
     snow: 300,
     hail: 80,
     stars: 500,
-    sparkles: 90,
+    sparkles: 4000,
   },
   lite: {
     dprMax: 0.75,
@@ -95,7 +96,7 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
     snow: 250,
     hail: 70,
     stars: 450,
-    sparkles: 75,
+    sparkles: 3000,
   },
   potato: {
     dprMax: 0.5,
@@ -105,7 +106,7 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
     snow: 200,
     hail: 60,
     stars: 400,
-    sparkles: 60,
+    sparkles: 1500,
   },
 };
 
