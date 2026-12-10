@@ -142,8 +142,8 @@ const App = (): React.ReactElement => {
             <a href={FORECAST_SOURCE.href}>{t.credits.weather}</a>
             <a href={PLACE_NAMES_SOURCE.href}>{t.credits.places}</a>
           </p>
+          {settings && <Corner settings={settings} autoTier={autoTier.tier} />}
         </main>
-        {settings && <Corner settings={settings} autoTier={autoTier.tier} />}
         {debug.menu.open && (
           <Isolated>
             <Suspense>

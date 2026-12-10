@@ -1,22 +1,6 @@
 @use "@yaw/ui/styles/glass" as *;
 @use "../../styles/tokens" as *;
 
-// Out of the page (`main`) and over it, so a button a dialog grew out of can rise over that dialog, whose glass would blur it.
-.corner,
-.corner-settings {
-  z-index: 1;
-}
-
-.corner:has([data-dialog-tab]),
-.corner-settings[data-dialog-tab] {
-  z-index: $z-dialog + 1;
-}
-
-// The rest of the row stays under the dialog's overlay: a press there closes it, as anywhere outside.
-.corner:has([data-dialog-tab]) > :not([data-dialog-tab]) {
-  pointer-events: none;
-}
-
 .corner {
   position: absolute;
   top: $corner-top;

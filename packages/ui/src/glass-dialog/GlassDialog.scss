@@ -61,38 +61,6 @@
   }
 }
 
-// Grown out of the button that opened it (`opener`): one glass from the button's top down, cut to the outline GlassDialog
-// draws round both boxes (`--tab-clip`, which keeps the shadow outside), its edge drawn along that outline (`--tab-edge`).
-.glass-dialog-panel[data-tab] {
-  margin-top: calc(-1 * var(--tab-h, 0px));
-  border: 0;
-  // The content stays under the corner row; the glass and its cursor glow (border-box) cover the tab too.
-  border-top: var(--tab-h, 0px) solid transparent;
-  border-radius: 0 0 var(--radius) var(--radius);
-  background-origin: border-box;
-  // Without the inset highlights, which would cross the tab.
-  box-shadow: $glass-depth;
-  clip-path: var(--tab-clip, none);
-  transform-origin: var(--tab-origin, top left);
-
-  &::after {
-    inset: calc(-1 * var(--tab-h, 0px)) 0 0;
-    background: $glass-ring, $glass-edge;
-    mask: var(--tab-edge) 0 0 / 100% 100% no-repeat;
-  }
-
-  // It unfolds from the button, which stays where it is.
-  @media (prefers-reduced-motion: no-preference) {
-    @starting-style {
-      translate: none;
-    }
-  }
-}
-
-.glass-dialog[data-leaving] .glass-dialog-panel[data-tab] {
-  translate: none;
-}
-
 // Over its anchor, at the anchor's place and width (inline style).
 .glass-dialog-panel--anchored {
   position: absolute;
