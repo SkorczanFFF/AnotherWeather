@@ -94,6 +94,12 @@ export const SearchBox = ({
   const [dismissed, setDismissed] = useState(false);
   /** The browser's dialog was closed without a yes: the offer waits for another tab, the setting stays. */
   const [offerClosed, setOfferClosed] = useState(false);
+  /** The box holds a voice search's words: none of it is asked about until it is emptied or its text replaced. */
+  const [voiced, setVoiced] = useState(false);
+  /** The coming change is typed over all of the box's text (beforeinput: the selection before it). */
+  const replacing = useRef(false);
+  /** A voice search has put words in the box: undo or redo may bring them back. */
+  const heard = useRef(false);
   /** Replaces the placeholder: "listening", or the code of a voice search that failed. */
   const [status, setStatus] = useState<string | null>(null);
   const stopListening = useRef<(() => void) | null>(null);
@@ -121,6 +127,16 @@ export const SearchBox = ({
 
   useEffect(() => () => stopListening.current?.(), []);
 
+  useEffect(() => {
+    const box = input.current;
+    if (!box) return;
+    const onBeforeInput = () => {
+      replacing.current = box.value !== "" && box.selectionStart === 0 && box.selectionEnd === box.value.length;
+    };
+    box.addEventListener("beforeinput", onBeforeInput);
+    return () => box.removeEventListener("beforeinput", onBeforeInput);
+  }, []);
+
   // Lens sits over the box where it was: a resize that moves the box closes it.
   useEffect(() => {
     if (!lensAnchor) return;
@@ -143,10 +159,16 @@ export const SearchBox = ({
     if (query) searchWeb(query);
   };
 
-  const typeIn = (value: string, spoken = false) => {
+  const typeIn = (value: string, spoken = false, history = false) => {
+    // Only typed text is asked about: a voice search's words stay with the browser, a key more or less included, until
+    // the box is emptied or its text replaced.
+    const replaced = replacing.current;
+    replacing.current = false;
+    const fromVoice = value.trim() !== "" && (spoken || (history ? heard.current : voiced && !replaced));
+    if (spoken && fromVoice) heard.current = true;
+    setVoiced(fromVoice);
     setText(value);
-    // Only typed text is asked about: a voice search's words stay with the browser, until typing goes on from them.
-    setTyped(spoken ? "" : value);
+    setTyped(fromVoice ? "" : value);
     setActive(-1);
     setDismissed(false);
   };
@@ -156,22 +178,37 @@ export const SearchBox = ({
       stopListening.current();
       return;
     }
+    // What the box shows, a row ↑ or ↓ chose too, stays if nothing is heard.
+    const empty = text.trim() === "";
+    setActive(-1);
+    if (!voiced) setTyped(text);
     setStatus("listening");
     // A start that fails ends at once, inside listen(): then there is nothing to stop.
     let ended = false;
+    // A result already on its way when typing stopped it would overwrite the typing (and search, were it final).
+    let stopped = false;
     const stop = listen(lang, {
       onText: (said, final) => {
+        if (stopped) return;
         typeIn(said, true);
         if (final && said.trim()) searchWeb(said.trim());
       },
-      onError: setStatus,
+      onError: (code) => {
+        // Into an empty box: words heard before the failure would hide its message (the placeholder).
+        if (empty) typeIn("");
+        setStatus(code);
+      },
       onEnd: () => {
         ended = true;
         stopListening.current = null;
         setStatus((shown) => (shown === "listening" ? null : shown));
       },
     });
-    if (!ended) stopListening.current = stop;
+    if (!ended)
+      stopListening.current = () => {
+        stopped = true;
+        stop();
+      };
   };
   const listening = status === "listening";
 
@@ -244,8 +281,11 @@ export const SearchBox = ({
               name="q"
               value={text}
               onChange={(e) => {
-                typeIn(e.target.value);
-                if (!listening) setStatus(null);
+                // Undo or redo may bring back a voice search's words.
+                typeIn(e.target.value, false, (e.nativeEvent as InputEvent).inputType?.startsWith("history"));
+                // Typing takes the box back from a voice search still listening.
+                if (listening) stopListening.current?.();
+                else setStatus(null);
               }}
               onKeyDown={onKeyDown}
               placeholder={listening ? t.listening : status ? voiceProblem(status, t) : t.placeholder}
