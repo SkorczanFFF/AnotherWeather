@@ -14,6 +14,7 @@ import {
 } from "@yaw/weather/format";
 import type { Lang } from "@yaw/weather/lang";
 import { clamp, smoothstep } from "@yaw/weather/math";
+import { HALF_HOUR_S, hourFrom, type Reading, readingAt } from "@yaw/weather/now";
 import { FORECAST_HOURS } from "@yaw/weather/services/weatherService";
 import { codeLabel } from "@yaw/weather/text";
 import type { Units, WeatherData } from "@yaw/weather/types";
@@ -78,44 +79,49 @@ const skyTint = (altitude: number): string => {
 const hourColumns = (
   weather: WeatherData,
   nowSeconds: number,
+  /** The weather now (`readingAt`): the first column's, as the weather above shows it. */
+  reading: Reading | null,
   format: TimeFormat,
   lang: Lang,
   t: TabText["strip"],
-): Column[] =>
-  weather.hourly
-    .filter((h) => h.time > nowSeconds - 3600)
-    .slice(0, FORECAST_HOURS)
-    .map((h, i) => {
-      // A column is the hour around its point.
-      const start = h.time - 1800;
-      const times = Array.from({ length: SKY_STEPS + 1 }, (_, k) => start + (k * 3600) / SKY_STEPS);
-      const altitudes = times.map((s) => sunAltitudeDeg(s * 1000, weather.lat, weather.lon));
-      const k = altitudes.findIndex((a, j) => j < SKY_STEPS && a < HORIZON_DEG !== altitudes[j + 1] < HORIZON_DEG);
-      let sun: Column["sun"];
-      if (k >= 0) {
-        const at = (HORIZON_DEG - altitudes[k]) / (altitudes[k + 1] - altitudes[k]);
-        const seconds = times[k] + (at * 3600) / SKY_STEPS;
-        sun = {
-          kind: altitudes[k + 1] > altitudes[k] ? "sunrise" : "sunset",
-          x: (k + at) / SKY_STEPS,
-          time: formatClockTime(new Date(seconds * 1000), format, lang),
-        };
-      }
-      return {
-        label: i === 0 ? t.now : formatClockTime(new Date(h.time * 1000), format, lang),
-        current: i === 0,
-        code: h.code,
-        isDay: h.is_day !== 0,
-        temp: h.temp,
-        precip: (h.precip_prob ?? 0) >= SHOW_PRECIP ? `${h.precip_prob}%` : "",
-        sky: altitudes.map(skyTint),
-        sun,
+): Column[] => {
+  // From the hour now (@yaw/weather's, as the weather now reads it); none once the hours have run out.
+  const from = hourFrom(weather.hourly, nowSeconds);
+  return (from < 0 ? [] : weather.hourly.slice(from, from + FORECAST_HOURS)).map((h, i) => {
+    // A column is the hour around its point.
+    const start = h.time - HALF_HOUR_S;
+    const times = Array.from({ length: SKY_STEPS + 1 }, (_, k) => start + (k * 3600) / SKY_STEPS);
+    const altitudes = times.map((s) => sunAltitudeDeg(s * 1000, weather.lat, weather.lon));
+    const k = altitudes.findIndex((a, j) => j < SKY_STEPS && a < HORIZON_DEG !== altitudes[j + 1] < HORIZON_DEG);
+    let sun: Column["sun"];
+    if (k >= 0) {
+      const at = (HORIZON_DEG - altitudes[k]) / (altitudes[k + 1] - altitudes[k]);
+      const seconds = times[k] + (at * 3600) / SKY_STEPS;
+      sun = {
+        kind: altitudes[k + 1] > altitudes[k] ? "sunrise" : "sunset",
+        x: (k + at) / SKY_STEPS,
+        time: formatClockTime(new Date(seconds * 1000), format, lang),
       };
-    });
+    }
+    const now = i === 0 ? reading : null;
+    return {
+      label: i === 0 ? t.now : formatClockTime(new Date(h.time * 1000), format, lang),
+      current: i === 0,
+      code: now?.code ?? h.code,
+      isDay: now ? now.isDay : h.is_day !== 0,
+      temp: now?.temp ?? h.temp,
+      precip: (h.precip_prob ?? 0) >= SHOW_PRECIP ? `${h.precip_prob}%` : "",
+      sky: altitudes.map(skyTint),
+      sun,
+    };
+  });
+};
 
 const dayColumns = (
   weather: WeatherData,
   nowSeconds: number,
+  /** The temperature now (`readingAt`), marked on the day it was fetched. */
+  nowTemp: number | undefined,
   units: Units,
   lang: Lang,
   t: TabText["strip"],
@@ -133,8 +139,8 @@ const dayColumns = (
       temp: d.temp,
       low: d.temp_min,
       precip: d.precip_sum >= SHOW_SUM ? formatPrecip(d.precip_sum, units, lang) : "",
-      // The temperature now is the fetch's: only on the day it was fetched.
-      now: today && d === weather.today ? weather.temp : undefined,
+      // Only on the day it was fetched.
+      now: today && d === weather.today ? nowTemp : undefined,
     };
   });
 };
@@ -165,11 +171,16 @@ export const ForecastStrip = ({
   const [picked, setPicked] = useState<View>("hours");
   const now = useMinute();
   const nowSeconds = now.getTime() / 1000;
-  const hours = weather ? hourColumns(weather, nowSeconds, timeFormat, lang, text) : [];
+  const reading = weather && readingAt(weather, fetchedAt, now.getTime());
+  const hours = weather ? hourColumns(weather, nowSeconds, reading, timeFormat, lang, text) : [];
   // A cache older than the fetched hours (a laptop waking offline) has days only.
   const daysOnly = weather !== null && !hours.length;
   const view = daysOnly ? "days" : picked;
-  const columns = !weather ? [] : view === "hours" ? hours : dayColumns(weather, nowSeconds, units, lang, text);
+  const columns = !weather
+    ? []
+    : view === "hours"
+      ? hours
+      : dayColumns(weather, nowSeconds, reading?.temp, units, lang, text);
   const views = useRef<HTMLDivElement>(null);
   useThumb(views, '[aria-pressed="true"]', view);
 

@@ -122,6 +122,7 @@ const App = (): React.ReactElement => {
                 <Isolated key={forecastFor}>
                   <WeatherNow
                     weather={weather}
+                    fetchedAt={fetchedAt}
                     ready={ready}
                     failed={failed}
                     place={placeName ?? ""}

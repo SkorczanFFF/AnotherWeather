@@ -10,6 +10,7 @@ import {
   type TimeFormat,
   tempSymbol,
 } from "@yaw/weather/format";
+import { readingAt } from "@yaw/weather/now";
 import { outlook } from "@yaw/weather/outlook";
 import { codeLabel } from "@yaw/weather/text";
 import type { Units, WeatherData } from "@yaw/weather/types";
@@ -30,6 +31,8 @@ const subscribeOnline = (change: () => void): (() => void) => {
 interface WeatherNowProps {
   /** null until the first forecast is in: a line saying why, and the clock. */
   weather: WeatherData | null;
+  /** When it was fetched, ms. */
+  fetchedAt: number;
   /** The cache has been read: until then no line says the weather is missing. */
   ready: boolean;
   /** The last fetch failed. */
@@ -44,6 +47,7 @@ interface WeatherNowProps {
 /** Above the search box: the temperature, what it's doing and what comes next, and the clock. */
 export const WeatherNow = ({
   weather,
+  fetchedAt,
   ready,
   failed,
   place,
@@ -55,20 +59,21 @@ export const WeatherNow = ({
   const t = useText().now;
   const now = useMinute();
   const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine);
-  const next = weather && outlook(weather.weather_code, weather.hourly, weather.quarters, now.getTime() / 1000);
+  const reading = weather && readingAt(weather, fetchedAt, now.getTime());
+  const next = reading && outlook(reading.code, weather.hourly, weather.quarters, now.getTime() / 1000);
 
   return (
     <section className="now" aria-label={t.label}>
-      {weather ? (
+      {reading ? (
         <>
           <p className="now-temp">
-            <Ticker text={formatTempValue(weather.temp)} />
+            <Ticker text={formatTempValue(reading.temp)} />
             <span className="now-unit">{tempSymbol(units)}</span>
           </p>
           <div className="now-text">
             <p className="now-condition">
-              <WeatherIcon className="now-icon" code={weather.weather_code} isDay={weather.is_day !== 0} />
-              <span>{t.condition(codeLabel(weather.weather_code, lang), place)}</span>
+              <WeatherIcon className="now-icon" code={reading.code} isDay={reading.isDay} />
+              <span>{t.condition(codeLabel(reading.code, lang), place)}</span>
             </p>
             {next && <p className="now-next">{formatOutlook(next, timeFormat, lang)}</p>}
           </div>
@@ -76,7 +81,8 @@ export const WeatherNow = ({
       ) : (
         ready && (
           <p className="now-waiting" role="status">
-            {failed ? (online ? t.failed : t.offline) : t.loading}
+            {/* A forecast whose hours have run out waits for the next one as the first did. */}
+            {!online ? t.offline : failed ? t.failed : t.loading}
           </p>
         )
       )}

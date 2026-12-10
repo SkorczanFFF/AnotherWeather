@@ -1,4 +1,5 @@
 import { type CodeInfo, type CodeKind, codeInfo } from "./codes";
+import { QUARTER_S } from "./now";
 import { FORECAST_HOURS } from "./services/weatherService";
 import type { HourlyForecast, QuarterForecast } from "./types";
 
@@ -16,7 +17,6 @@ export type Outlook =
 
 /** A coming hour counts as wet from this chance of precipitation, %; hours without a chance count as wet. */
 const LIKELY = 50;
-const QUARTER_S = 900;
 
 const wetKind = (info: CodeInfo): WetKind | null => (info.kind === "clear" || info.kind === "fog" ? null : info.kind);
 
