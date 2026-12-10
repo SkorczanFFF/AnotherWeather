@@ -21,10 +21,13 @@ interface CachedWeather {
 }
 
 interface WeatherCacheState {
+  /** The place's forecast; null while there is only the place before's. */
   weather: WeatherData | null;
+  /** The latest forecast, the place before's until this one's is in: the scene keeps its sky meanwhile. */
+  sceneWeather: WeatherData | null;
   /** Units the shown data was fetched in (Open-Meteo returns °F/mph in imperial mode). */
   weatherUnits: Units;
-  /** When the shown data was fetched, here or in another tab, ms; 0 before any. */
+  /** When `weather` was fetched, here or in another tab, ms; 0 before any. */
   fetchedAt: number;
   /** This tab is fetching (the timed refetch or `refresh`). */
   refreshing: boolean;
@@ -41,7 +44,14 @@ interface WeatherCacheState {
  * is visible; coming back to the tab or online again retries a stale or failed one.
  */
 export function useWeatherCache(place: Place | null, units: Units | null): WeatherCacheState {
-  const [shown, setShown] = useState<{ data: WeatherData; units: Units; fetchedAt: number } | null>(null);
+  const [shown, setShown] = useState<{
+    data: WeatherData;
+    units: Units;
+    fetchedAt: number;
+    /** The place's coordinates it was asked for (Open-Meteo's own are its grid's). */
+    lat: number;
+    lon: number;
+  } | null>(null);
   const [ready, setReady] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -66,7 +76,7 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
       if (cancelled || entry?.shape !== __WEATHER_SHAPE__ || entry.target !== target) return;
       if (!own && entry.fetchedAt <= fetchedAt) return;
       fetchedAt = entry.fetchedAt;
-      setShown({ data: entry.data, units, fetchedAt: entry.fetchedAt });
+      setShown({ data: entry.data, units, fetchedAt: entry.fetchedAt, lat, lon });
     };
 
     const schedule = () => {
@@ -137,10 +147,13 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
     };
   }, [lat, lon, name, countryCode, units]);
 
+  // A new unit or name keeps the place's forecast on until the refetch; another place's never reads as this one's.
+  const here = shown && shown.lat === lat && shown.lon === lon ? shown : null;
   return {
-    weather: shown?.data ?? null,
+    weather: here?.data ?? null,
+    sceneWeather: shown?.data ?? null,
     weatherUnits: shown?.units ?? "metric",
-    fetchedAt: shown?.fetchedAt ?? 0,
+    fetchedAt: here?.fetchedAt ?? 0,
     ready,
     failed,
     refreshing,

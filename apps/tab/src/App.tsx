@@ -71,7 +71,7 @@ const App = (): React.ReactElement => {
   }, [accent]);
   const placeName = usePlaceName(settings?.location ?? null, lang);
   const place = settings?.location ?? DEFAULT_LOCATION;
-  const { weather, weatherUnits, fetchedAt, ready, failed, refreshing, refresh } = useWeatherCache(
+  const { weather, sceneWeather, weatherUnits, fetchedAt, ready, failed, refreshing, refresh } = useWeatherCache(
     settings && place,
     settings?.units ?? null,
   );
@@ -79,9 +79,15 @@ const App = (): React.ReactElement => {
   const forecastFor = weather ? `${weather.lat} ${weather.lon}` : undefined;
   const pinnedQuality = settings && settings.quality !== "auto" ? settings.quality : undefined;
   const autoTier = useAdaptiveTier(settings && (pinnedQuality !== undefined || settings.frameRate !== "auto"));
-  const heldTime = useSkyTime(settings?.sky ?? "live", place.lat, place.lon, weather?.timezone || browserTimezone());
+  // For the place the scene shows: the one before, until the new place's forecast is in.
+  const heldTime = useSkyTime(
+    settings?.sky ?? "live",
+    sceneWeather?.lat ?? place.lat,
+    sceneWeather?.lon ?? place.lon,
+    sceneWeather?.timezone || browserTimezone(),
+  );
   const debug = useSceneDebug(
-    weather,
+    sceneWeather,
     weatherUnits,
     {
       quality: pinnedQuality ?? null,
@@ -92,7 +98,7 @@ const App = (): React.ReactElement => {
   // Once the page has come in with the settings and some weather: the scene's start (WebGL, shaders) holds the main
   // thread for up to a second when cold, and without weather it would draw a sky made up (the page's background instead).
   const sceneMayStart = useAfterEntrance(
-    settings !== null && ready && weather !== null && (pinnedQuality !== undefined || autoTier.tier !== null),
+    settings !== null && ready && sceneWeather !== null && (pinnedQuality !== undefined || autoTier.tier !== null),
   );
   const parked = useHiddenFor(PARK_AFTER_MS);
 
@@ -138,7 +144,8 @@ const App = (): React.ReactElement => {
             />
           </div>
           <footer className="page-bottom" data-backdrop="bottom" data-tone={startTone("bottom")}>
-            {settings?.location && weather && (
+            {/* Kept while a new place's forecast comes in, its columns gone: the chosen view and the refresh stay. */}
+            {settings?.location && sceneWeather && (
               <Isolated>
                 <ForecastStrip
                   weather={weather}

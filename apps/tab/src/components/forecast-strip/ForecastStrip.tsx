@@ -39,6 +39,8 @@ interface Column {
   sun?: { kind: "sunrise" | "sunset"; x: number; time: string };
   /** Today: the temperature now, marked on its bar. */
   now?: number;
+  /** The hour now, or today: written in full. */
+  current: boolean;
 }
 
 /** Chances below this stay unshown: the strip only flags what may fall, %. */
@@ -60,6 +62,8 @@ const MIN_SPAN = 8;
 const HORIZON_DEG = -0.35;
 /** Samples of the sky per hour column: its edges and every quarter hour. */
 const SKY_STEPS = 4;
+/** The last day's length, with no next day to end it (one with a clock change has its own), s. */
+const DAY_S = 86_400;
 
 /** Lighter by day than at night (in light ink the day is tinted, in dark ink the night: `--ink`), warm while the sun is
  * near the horizon, less so in dark ink, whose sun colour is dark: the sun times are written over it. Mixed in oklab:
@@ -100,6 +104,7 @@ const hourColumns = (
       }
       return {
         label: i === 0 ? t.now : formatClockTime(new Date(h.time * 1000), format, lang),
+        current: i === 0,
         code: h.code,
         isDay: h.is_day !== 0,
         temp: h.temp,
@@ -109,22 +114,35 @@ const hourColumns = (
       };
     });
 
-const dayColumns = (weather: WeatherData, units: Units, lang: Lang, t: TabText["strip"]): Column[] =>
-  (weather.today ? [weather.today, ...weather.daily] : weather.daily).map((d, i) => {
-    const today = i === 0 && weather.today !== undefined;
+const dayColumns = (
+  weather: WeatherData,
+  nowSeconds: number,
+  units: Units,
+  lang: Lang,
+  t: TabText["strip"],
+): Column[] => {
+  const days = weather.today ? [weather.today, ...weather.daily] : weather.daily;
+  // A cache from days before (a laptop waking offline) starts with days gone by: the strip starts at the place's today.
+  const first = days.findIndex((d, i) => (days[i + 1]?.time ?? d.time + DAY_S) > nowSeconds);
+  return (first < 0 ? [] : days.slice(first)).map((d, i) => {
+    const today = i === 0 && d.time <= nowSeconds;
     return {
       label: today ? t.today : formatLocalDate(d.time, weather.timezone, lang, { weekday: "short" }),
+      current: today,
       code: d.code,
       isDay: true,
       temp: d.temp,
       low: d.temp_min,
       precip: d.precip_sum >= SHOW_SUM ? formatPrecip(d.precip_sum, units, lang) : "",
-      now: today ? weather.temp : undefined,
+      // The temperature now is the fetch's: only on the day it was fetched.
+      now: today && d === weather.today ? weather.temp : undefined,
     };
   });
+};
 
 interface ForecastStripProps {
-  weather: WeatherData;
+  /** Null while a new place's forecast comes in: the strip keeps its header. */
+  weather: WeatherData | null;
   /** The ones the weather was fetched in. */
   units: Units;
   timeFormat: TimeFormat;
@@ -147,10 +165,12 @@ export const ForecastStrip = ({
   const text = useText().strip;
   const [picked, setPicked] = useState<View>("hours");
   const now = useMinute();
-  const hours = hourColumns(weather, now.getTime() / 1000, timeFormat, lang, text);
+  const nowSeconds = now.getTime() / 1000;
+  const hours = weather ? hourColumns(weather, nowSeconds, timeFormat, lang, text) : [];
   // A cache older than the fetched hours (a laptop waking offline) has days only.
-  const view = hours.length ? picked : "days";
-  const columns = view === "hours" ? hours : dayColumns(weather, units, lang, text);
+  const daysOnly = weather !== null && !hours.length;
+  const view = daysOnly ? "days" : picked;
+  const columns = !weather ? [] : view === "hours" ? hours : dayColumns(weather, nowSeconds, units, lang, text);
   const views = useRef<HTMLDivElement>(null);
   useThumb(views, '[aria-pressed="true"]', view);
 
@@ -169,7 +189,7 @@ export const ForecastStrip = ({
             key={v}
             type="button"
             aria-pressed={view === v}
-            disabled={v === "hours" && !hours.length}
+            disabled={v === "hours" && daysOnly}
             onClick={() => setPicked(v)}
           >
             {text[v]}
@@ -184,7 +204,7 @@ export const ForecastStrip = ({
       </div>
       {/* Another place's forecast draws in anew, in the view chosen. */}
       <ol
-        key={`${weather.lat} ${weather.lon}`}
+        key={weather ? `${weather.lat} ${weather.lon}` : ""}
         className="strip-columns"
         style={{ "--columns": columns.length, "--plot-h": `${PLOT_H}px` } as React.CSSProperties}
       >
@@ -195,7 +215,7 @@ export const ForecastStrip = ({
           return (
             <li
               key={`${view}${i}`}
-              className={i === 0 ? "is-first" : undefined}
+              className={c.current ? "is-now" : undefined}
               style={{ "--i": i } as React.CSSProperties}
             >
               <span className="strip-label">{c.label}</span>

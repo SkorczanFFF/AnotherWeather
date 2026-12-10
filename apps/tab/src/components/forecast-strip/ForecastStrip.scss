@@ -3,6 +3,11 @@
 
 // The stagger between columns, and each line segment's draw time: the line draws on as one stroke.
 $step: 35ms;
+// A column's rows: the label and precipitation, the icon, their gap and the padding above.
+$text-row: 14px;
+$icon-size: 24px;
+$row-gap: 8px;
+$column-pad: 4px;
 
 // No card: the forecast sits on the scene's horizon, in the page's text halo.
 .strip {
@@ -80,39 +85,42 @@ $step: 35ms;
   overflow-x: auto;
   scrollbar-width: none;
 
+  // As tall without columns (a new place's forecast coming in), so the page doesn't move.
+  min-height: calc($column-pad + 2 * $text-row + $icon-size + var(--plot-h) + 3 * $row-gap);
+
   li {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding-top: 4px;
+    gap: $row-gap;
+    padding-top: $column-pad;
     color: var(--fg-dim);
   }
 
-  .is-first {
+  .is-now {
     color: var(--fg);
   }
 }
 
 .strip-label,
 .strip-precip {
-  height: 14px;
+  height: $text-row;
   @include mono-label(11px, 0.02em, false);
-  line-height: 14px;
+  line-height: $text-row;
   white-space: nowrap;
 }
 
 .strip-label {
   color: var(--fg-mute);
 
-  .is-first & {
+  .is-now & {
     color: var(--fg);
   }
 }
 
 .strip-icon {
-  width: 24px;
-  height: 24px;
+  width: $icon-size;
+  height: $icon-size;
   flex: none;
 
   // The same weather as the column before: the change is what stands out.
@@ -179,7 +187,7 @@ $step: 35ms;
   height: 5px;
   background: currentColor;
 
-  .is-first & {
+  .is-now & {
     width: 7px;
     height: 7px;
   }
