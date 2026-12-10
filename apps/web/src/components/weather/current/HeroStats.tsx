@@ -2,6 +2,7 @@ import { CLOUD_PATH, LineIcon } from "@yaw/ui/icons";
 import { useLang } from "@yaw/ui/text";
 import { formatDecimal, formatPrecip, formatSpeed, formatTemperature, formatUv, toCardinal } from "@yaw/weather/format";
 import type { Lang } from "@yaw/weather/lang";
+import { WEATHER_TEXT } from "@yaw/weather/text";
 import type { Units, WeatherData } from "@yaw/weather/types";
 import type React from "react";
 import type { WebText } from "../../../locales/en";
@@ -30,9 +31,10 @@ interface Stat {
 
 function stats(weather: WeatherData, units: Units, lang: Lang, text: WebText): Stat[] {
   const t = text.stats;
+  const { measures } = WEATHER_TEXT[lang];
   return [
     {
-      label: t.wind,
+      label: measures.wind,
       icon: (
         <>
           <path d="M3 8h10a3 3 0 1 0-3-3" />
@@ -44,7 +46,7 @@ function stats(weather: WeatherData, units: Units, lang: Lang, text: WebText): S
       unit: ` ${toCardinal(weather.wind_direction, lang) || "—"}`,
     },
     {
-      label: t.humidity,
+      label: measures.humidity,
       icon: <path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z" />,
       value: `${weather.humidity.toFixed()}`,
       unit: "%",

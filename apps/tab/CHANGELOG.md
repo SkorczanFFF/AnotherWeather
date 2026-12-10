@@ -22,9 +22,12 @@ The first release for the Chrome Web Store.
 - A new tab opens in the sky the last one drew (sampled every few seconds, painted by `sky.js` before anything loads, if under 2 hours old), in the tone each region last had, and in the scene tier and accent it will have. Else it opens in the browser's light or dark. The scene fades in over it once it has drawn.
 
 ### Settings
-- In four tabs under a sliding mark (General, Page, Scene, About), the dialog as tall as the tallest so a switch never moves it. Every tab follows a change at once; quality, smoothness and parallax stay on this computer, the rest follows the browser profile.
+- In four tabs under a sliding mark (General, Page, Scene, About), each as wide as its word, the dialog as tall as the tallest so a switch never moves it. The accent and the glass had a Style tab of their own; two rows didn't need one, and General with them stays lower than Scene. Every tab follows a change at once; quality, smoothness and parallax stay on this computer, the rest follows the browser profile.
 - The place: the device's location (asked once on opening, rounded to 0.01° and named once via Nominatim) or a city search with region and country, shared with the first-run card. The first pick wins in every tab, and the units follow the place's country until changed.
 - 20 languages for every text, date and place name (the browser's unless chosen), with the store description in each. The list opens in the page's glass, as do the other lists in the settings (Chrome 135+). A saved place is named again in a new language by its GeoNames id.
+- The layout: the weather over the search, a large clock over both, or the search alone; the forecast strip on or off, whatever the layout. A switch the layout leaves nothing to do stays in its place, greyed.
+- On request, off by default: the weather's details (feels like, wind and humidity, while the reading is fresh). Seconds in the clock were tried and taken out: they didn't fit the page.
+- The glass: clear, default or frosted (less blur and a thinner tint, or more of both, never thinner than the text needs), from the first paint.
 - An accent colour: black and white (the default), or one of six hues, each as legible as amber and none red. A hue tints the glass lightly, as Aero did, from the first paint.
 - The sky: live, or held at today's noon, sunset or night at the place, with the live weather. It moves to the new day by itself; a debug hour or date pin wins.
 - About: the source code, each data source with its licence in full, and the version.

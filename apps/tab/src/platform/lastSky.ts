@@ -33,14 +33,15 @@ export const rememberSky = (colors: string[], tier?: QualityTier): void => {
 };
 
 /**
- * The accent (its hue, or none: black and white), so public/sky.js starts the page in it before the settings are read.
- * Kept by this computer's tabs: after a change on another computer the first tab here starts in the one before.
+ * The accent (its hue, or none: black and white) and the glass, so public/sky.js starts the page in them before the
+ * settings are read. Kept by this computer's tabs: after a change on another computer the first tab here starts in the
+ * one before.
  */
-export const rememberAccent = (accent: string): void => {
+export const rememberLook = (key: "accent" | "glass", value: string): void => {
   try {
-    localStorage.setItem("accent", accent);
+    localStorage.setItem(key, value);
   } catch {
-    // Storage blocked: the page starts in the default accent.
+    // Storage blocked: the page starts in the defaults.
   }
 };
 

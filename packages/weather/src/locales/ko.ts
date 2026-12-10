@@ -59,6 +59,7 @@ export const ko: WeatherText = {
     "북서",
     "북북서",
   ],
+  measures: { feels: "체감", wind: "바람", humidity: "습도" },
   speed: { metric: "km/h", imperial: "mph" },
   precip: { metric: "mm", imperial: "인치" },
 };

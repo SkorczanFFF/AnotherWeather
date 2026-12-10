@@ -43,6 +43,7 @@ export const zhCN: WeatherText = {
   },
   // Chinese forecasts name eight points.
   cardinals: ["北", "东北", "东", "东南", "南", "西南", "西", "西北"],
+  measures: { feels: "体感", wind: "风", humidity: "湿度" },
   speed: { metric: "km/h", imperial: "英里/时" },
   precip: { metric: "mm", imperial: "英寸" },
 };

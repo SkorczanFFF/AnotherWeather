@@ -33,13 +33,10 @@ export const ru: WebText = {
     failed: "Не удалось определить местоположение.",
   },
   hero: {
-    feels: "Ощущается",
     high: "Макс.",
     low: "Мин.",
   },
   stats: {
-    wind: "Ветер",
-    humidity: "Влажность",
     pressure: "Давление",
     uv: "УФ-индекс",
     uvLevels: { low: "низкий", moderate: "умер.", high: "высокий", veryHigh: "оч. высокий", extreme: "экстрем." },
@@ -64,7 +61,6 @@ export const ru: WebText = {
     label: (days) =>
       `Прогноз на ${days} ${plural("ru", days, { one: "день", few: "дня", many: "дней", other: "дня" })}`,
     precip: "Осадки",
-    wind: "Ветер",
     uvMax: "УФ макс.",
   },
   footer: {

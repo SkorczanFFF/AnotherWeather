@@ -44,6 +44,7 @@ export const sk: WeatherText = {
     return `${o.kind ? WET[o.kind] : "Bez zrážok"} ${nextHours(o.hours)}`;
   },
   cardinals: ["S", "SSV", "SV", "VSV", "V", "VJV", "JV", "JJV", "J", "JJZ", "JZ", "ZJZ", "Z", "ZSZ", "SZ", "SSZ"],
+  measures: { feels: "Pocitovo", wind: "Vietor", humidity: "Vlhkosť" },
   speed: en.speed,
   precip: en.precip,
 };

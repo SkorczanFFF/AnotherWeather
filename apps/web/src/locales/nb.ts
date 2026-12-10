@@ -33,13 +33,10 @@ export const nb: WebText = {
     failed: "Kunne ikke hente posisjonen.",
   },
   hero: {
-    feels: "Føles",
     high: "Maks",
     low: "Min",
   },
   stats: {
-    wind: "Vind",
-    humidity: "Luftfuktighet",
     pressure: "Lufttrykk",
     uv: "UV-indeks",
     uvLevels: { low: "lav", moderate: "moderat", high: "høy", veryHigh: "svært høy", extreme: "ekstrem" },
@@ -57,7 +54,6 @@ export const nb: WebText = {
   weekly: {
     label: (days) => `${days}-dagersvarsel`,
     precip: "Nedbør",
-    wind: "Vind",
     uvMax: "UV maks",
   },
   footer: {

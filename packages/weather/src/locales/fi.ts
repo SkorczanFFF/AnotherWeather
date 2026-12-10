@@ -52,6 +52,7 @@ export const fi: WeatherText = {
   },
   // Finnish forecasts name eight points.
   cardinals: ["P", "KO", "I", "KA", "E", "LO", "L", "LU"],
+  measures: { feels: "Tuntuu", wind: "Tuuli", humidity: "Kosteus" },
   speed: { metric: "km/h", imperial: "mph" },
   precip: { metric: "mm", imperial: "in" },
 };

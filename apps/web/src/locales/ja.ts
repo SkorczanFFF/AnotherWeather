@@ -32,13 +32,10 @@ export const ja: WebText = {
     failed: "位置情報を取得できませんでした。",
   },
   hero: {
-    feels: "体感",
     high: "最高",
     low: "最低",
   },
   stats: {
-    wind: "風",
-    humidity: "湿度",
     pressure: "気圧",
     uv: "UV 指数",
     uvLevels: { low: "弱い", moderate: "中程度", high: "強い", veryHigh: "非常に強い", extreme: "極端に強い" },
@@ -56,7 +53,6 @@ export const ja: WebText = {
   weekly: {
     label: (days) => `${days} 日間の天気予報`,
     precip: "降水確率",
-    wind: "風",
     uvMax: "最大 UV",
   },
   footer: {

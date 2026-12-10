@@ -125,6 +125,16 @@ export const formatDecimal = (value: number, digits: number, lang: Lang): string
 export const formatSpeed = (value: number, units: Units, lang: Lang): string =>
   `${value.toFixed()} ${WEATHER_TEXT[lang].speed[units]}`;
 
+/** The speed and, when known, the compass point the wind blows from. */
+export const formatWind = (speed: number, fromDeg: number | undefined, units: Units, lang: Lang): string => {
+  const point = toCardinal(fromDeg, lang);
+  return point ? `${formatSpeed(speed, units, lang)} ${point}` : formatSpeed(speed, units, lang);
+};
+
+/** n of 100 as the language writes a percentage: "45 %" in French, "%45" in Turkish. */
+export const formatPercent = (n: number, lang: Lang): string =>
+  (n / 100).toLocaleString(intlLocale(lang), { style: "percent", maximumFractionDigits: 0 });
+
 /** Precipitation given in mm: mm to one decimal, or inches to two. */
 export const formatPrecip = (mm: number, units: Units, lang: Lang): string =>
   `${units === "imperial" ? formatDecimal(mm / 25.4, 2, lang) : formatDecimal(mm, 1, lang)} ${WEATHER_TEXT[lang].precip[units]}`;

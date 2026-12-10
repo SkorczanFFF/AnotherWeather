@@ -33,13 +33,10 @@ export const fi: WebText = {
     failed: "Sijaintia ei saatu.",
   },
   hero: {
-    feels: "Tuntuu",
     high: "Ylin",
     low: "Alin",
   },
   stats: {
-    wind: "Tuuli",
-    humidity: "Kosteus",
     pressure: "Ilmanpaine",
     uv: "UV-indeksi",
     uvLevels: {
@@ -63,7 +60,6 @@ export const fi: WebText = {
   weekly: {
     label: (days) => `${days} päivän ennuste`,
     precip: "Sade",
-    wind: "Tuuli",
     uvMax: "UV maks.",
   },
   footer: {

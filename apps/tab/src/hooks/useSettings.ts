@@ -24,6 +24,14 @@ export const ACCENT_HUES = {
 /** none: black and white, the default. */
 export type Accent = "none" | keyof typeof ACCENT_HUES;
 
+/** What the page's column holds: the weather over the search, a large clock over both, or the search alone. */
+const LAYOUTS = ["center", "clock", "minimum"] as const;
+export type Layout = (typeof LAYOUTS)[number];
+
+/** How much of the sky shows through the glass: its blur and tint (`data-glass` on <html>, index.scss). */
+const GLASSES = ["clear", "default", "frosted"] as const;
+export type Glass = (typeof GLASSES)[number];
+
 /** The scene's frame rate (`@yaw/scene`'s FrameRate) for each choice. */
 export const FRAME_RATES = {
   auto: "auto",
@@ -50,14 +58,20 @@ export interface Settings {
   lang: Lang | "auto";
   /** Every time on the page; unless chosen, the language's. */
   timeFormat: TimeFormat;
-  /** The clock beside the weather. */
+  layout: Layout;
+  /** The forecast strip along the bottom, whatever the layout. */
+  strip: boolean;
+  /** The clock beside the weather (the clock layout always has one). */
   clock: boolean;
+  /** Feels like, wind and humidity under the weather. */
+  details: boolean;
   /** Gmail, Images, the app launcher and the account in the top corner, as on Chrome's own new tab. */
   googleLinks: boolean;
   /** Where the search box's suggestions come from; null until the user takes or turns down its offer. */
   suggest: SuggestEngine | "off" | null;
   /** The colour of what the page does: a switch on, the place pin, the listening mic. */
   accent: Accent;
+  glass: Glass;
   /** The moment the scene shows, with the live weather. */
   sky: Sky;
   /** "auto": the device and the PerformanceMonitor decide. */
@@ -73,10 +87,14 @@ const AREA: Record<keyof Settings, Area> = {
   units: "sync",
   lang: "sync",
   timeFormat: "sync",
+  layout: "sync",
+  strip: "sync",
   clock: "sync",
+  details: "sync",
   googleLinks: "sync",
   suggest: "sync",
   accent: "sync",
+  glass: "sync",
   sky: "sync",
   quality: "local",
   frameRate: "local",
@@ -106,10 +124,14 @@ const defaults = (location: SavedPlace | null, lang: Settings["lang"]): Settings
   units: FAHRENHEIT.has(pageRegion(location) ?? "") ? "imperial" : "metric",
   lang,
   timeFormat: localeTimeFormat(pageLang(lang)),
+  layout: "center",
+  strip: true,
   clock: true,
+  details: false,
   googleLinks: true,
   suggest: null,
   accent: "none",
+  glass: "default",
   sky: "live",
   quality: "auto",
   frameRate: matchMedia("(prefers-reduced-motion: reduce)").matches ? "still" : "auto",
@@ -138,10 +160,14 @@ const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
   units: (v) => v === "metric" || v === "imperial",
   lang: (v) => v === "auto" || LANGS.includes(v as Lang),
   timeFormat: (v) => v === "24h" || v === "12h",
+  layout: (v) => LAYOUTS.includes(v as Layout),
+  strip: (v) => typeof v === "boolean",
   clock: (v) => typeof v === "boolean",
+  details: (v) => typeof v === "boolean",
   googleLinks: (v) => typeof v === "boolean",
   suggest: (v) => v === "off" || isSuggestEngine(v),
   accent: (v) => v === "none" || (typeof v === "string" && Object.hasOwn(ACCENT_HUES, v)),
+  glass: (v) => GLASSES.includes(v as Glass),
   sky: (v) => SKIES.includes(v as Sky),
   quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),
   frameRate: (v) => typeof v === "string" && Object.hasOwn(FRAME_RATES, v),

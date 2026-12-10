@@ -32,13 +32,10 @@ export const ko: WebText = {
     failed: "위치를 가져올 수 없습니다.",
   },
   hero: {
-    feels: "체감",
     high: "최고",
     low: "최저",
   },
   stats: {
-    wind: "바람",
-    humidity: "습도",
     pressure: "기압",
     uv: "자외선 지수",
     uvLevels: { low: "낮음", moderate: "보통", high: "높음", veryHigh: "매우 높음", extreme: "위험" },
@@ -56,7 +53,6 @@ export const ko: WebText = {
   weekly: {
     label: (days) => `${days}일 예보`,
     precip: "강수 확률",
-    wind: "바람",
     uvMax: "최대 UV",
   },
   footer: {

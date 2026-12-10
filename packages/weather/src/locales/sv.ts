@@ -46,6 +46,7 @@ export const sv: WeatherText = {
     return `${o.kind ? WET[o.kind] : "Uppehåll"} ${nextHours(o.hours)}`;
   },
   cardinals: ["N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSV", "SV", "VSV", "V", "VNV", "NV", "NNV"],
+  measures: { feels: "Känns", wind: "Vind", humidity: "Luftfuktighet" },
   speed: { metric: "km/h", imperial: "mph" },
   precip: { metric: "mm", imperial: "tum" },
 };

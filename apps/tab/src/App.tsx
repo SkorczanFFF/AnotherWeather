@@ -27,7 +27,7 @@ import {
 } from "./hooks/useSettings";
 import { useSkyTime } from "./hooks/useSkyTime";
 import { useWeatherCache } from "./hooks/useWeatherCache";
-import { rememberAccent, rememberSky, startTone } from "./platform/lastSky";
+import { rememberLook, rememberSky, startTone } from "./platform/lastSky";
 import { FORECAST_SOURCE, PLACE_NAMES_SOURCE } from "./sources";
 import { TAB_TEXT } from "./text";
 
@@ -67,8 +67,15 @@ const App = (): React.ReactElement => {
       delete root.dataset.accent;
       root.style.setProperty("--accent-h", ACCENT_HUES[accent]);
     }
-    rememberAccent(accent === "none" ? "none" : ACCENT_HUES[accent]);
+    rememberLook("accent", accent === "none" ? "none" : ACCENT_HUES[accent]);
   }, [accent]);
+  const glass = settings?.glass;
+  useEffect(() => {
+    if (!glass) return;
+    if (glass === "default") delete document.documentElement.dataset.glass;
+    else document.documentElement.dataset.glass = glass;
+    rememberLook("glass", glass);
+  }, [glass]);
   const placeName = usePlaceName(settings?.location ?? null, lang);
   const place = settings?.location ?? DEFAULT_LOCATION;
   const { weather, sceneWeather, weatherUnits, fetchedAt, ready, failed, refreshing, refresh } = useWeatherCache(
@@ -119,18 +126,21 @@ const App = (): React.ReactElement => {
           <div className="page-center" data-scene-cover data-backdrop="center" data-tone={startTone("center")}>
             {settings &&
               (settings.location ? (
-                <Isolated key={forecastFor}>
-                  <WeatherNow
-                    weather={weather}
-                    fetchedAt={fetchedAt}
-                    ready={ready}
-                    failed={failed}
-                    place={placeName ?? ""}
-                    units={weatherUnits}
-                    timeFormat={settings.timeFormat}
-                    showClock={settings.clock}
-                  />
-                </Isolated>
+                settings.layout !== "minimum" && (
+                  <Isolated key={forecastFor}>
+                    <WeatherNow
+                      weather={weather}
+                      fetchedAt={fetchedAt}
+                      ready={ready}
+                      failed={failed}
+                      place={placeName ?? ""}
+                      units={weatherUnits}
+                      timeFormat={settings.timeFormat}
+                      clock={settings.layout === "clock" ? "large" : settings.clock}
+                      details={settings.details}
+                    />
+                  </Isolated>
+                )
               ) : (
                 // Until a place is chosen the scene shows DEFAULT_LOCATION's live weather behind it.
                 <LocationPrompt onPick={(place) => savePlace(place, lang)} />
@@ -146,7 +156,7 @@ const App = (): React.ReactElement => {
           </div>
           <footer className="page-bottom" data-backdrop="bottom" data-tone={startTone("bottom")}>
             {/* Kept while a new place's forecast comes in, its columns gone: the chosen view and the refresh stay. */}
-            {settings?.location && sceneWeather && (
+            {settings?.location && settings.strip && sceneWeather && (
               <Isolated>
                 <ForecastStrip
                   weather={weather}

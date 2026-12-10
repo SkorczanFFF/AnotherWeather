@@ -62,6 +62,7 @@ export const hu: WeatherText = {
     "ÉNy",
     "ÉÉNy",
   ],
+  measures: { feels: "Hőérzet", wind: "Szél", humidity: "Páratartalom" },
   speed: en.speed,
   precip: en.precip,
 };

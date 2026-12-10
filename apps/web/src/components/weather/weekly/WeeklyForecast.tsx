@@ -1,7 +1,7 @@
 import { WeatherIcon } from "@yaw/ui/icons";
 import { useLang } from "@yaw/ui/text";
 import { formatDegrees, formatLocalDate, formatSpeed, formatUv, toCardinal } from "@yaw/weather/format";
-import { codeLabel } from "@yaw/weather/text";
+import { codeLabel, WEATHER_TEXT } from "@yaw/weather/text";
 import type { DailyWeather, Units } from "@yaw/weather/types";
 import type React from "react";
 import { useText } from "../../../text";
@@ -50,7 +50,7 @@ export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ items, timezone,
                 <span className="v">{d.precip_prob}%</span>
               </div>
               <div className="row">
-                <span className="k">{t.wind}</span>
+                <span className="k">{WEATHER_TEXT[lang].measures.wind}</span>
                 <span className="v">{windText}</span>
               </div>
               {d.uv_max > 0 && (

@@ -47,6 +47,7 @@ export const it: WeatherText = {
     return `${o.kind ? WET[o.kind] : "Tempo asciutto"} ${hours}`;
   },
   cardinals: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
+  measures: { feels: "Percepita", wind: "Vento", humidity: "Umidità" },
   speed: en.speed,
   precip: en.precip,
 };

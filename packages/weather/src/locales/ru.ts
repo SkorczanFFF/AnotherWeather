@@ -48,6 +48,7 @@ export const ru: WeatherText = {
     return `${o.kind ? WET[o.kind] : "Без осадков"} ${nextHours(o.hours)}`;
   },
   cardinals: ["С", "ССВ", "СВ", "ВСВ", "В", "ВЮВ", "ЮВ", "ЮЮВ", "Ю", "ЮЮЗ", "ЮЗ", "ЗЮЗ", "З", "ЗСЗ", "СЗ", "ССЗ"],
+  measures: { feels: "Ощущается", wind: "Ветер", humidity: "Влажность" },
   speed: { metric: "км/ч", imperial: "миль/ч" },
   precip: { metric: "мм", imperial: "дюйм" },
 };

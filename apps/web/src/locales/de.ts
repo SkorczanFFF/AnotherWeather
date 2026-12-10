@@ -33,13 +33,10 @@ export const de: WebText = {
     failed: "Standort konnte nicht ermittelt werden.",
   },
   hero: {
-    feels: "Gefühlt",
     high: "Max.",
     low: "Min.",
   },
   stats: {
-    wind: "Wind",
-    humidity: "Luftfeuchte",
     pressure: "Luftdruck",
     uv: "UV-Index",
     uvLevels: { low: "niedrig", moderate: "mäßig", high: "hoch", veryHigh: "s. hoch", extreme: "extrem" },
@@ -57,7 +54,6 @@ export const de: WebText = {
   weekly: {
     label: (days) => `${days}-Tage-Vorhersage`,
     precip: "Niederschlag",
-    wind: "Wind",
     uvMax: "UV max.",
   },
   footer: {

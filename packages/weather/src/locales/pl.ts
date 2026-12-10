@@ -49,6 +49,7 @@ export const pl: WeatherText = {
   },
   // Polish forecasts use the international letters.
   cardinals: en.cardinals,
+  measures: { feels: "Odczuwalna", wind: "Wiatr", humidity: "Wilgotność" },
   speed: en.speed,
   precip: en.precip,
 };

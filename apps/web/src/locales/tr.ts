@@ -32,13 +32,10 @@ export const tr: WebText = {
     failed: "Konum alınamadı.",
   },
   hero: {
-    feels: "Hissedilen",
     high: "Maks.",
     low: "Min.",
   },
   stats: {
-    wind: "Rüzgar",
-    humidity: "Nem",
     pressure: "Basınç",
     uv: "UV indeksi",
     uvLevels: { low: "düşük", moderate: "orta", high: "yüksek", veryHigh: "çok yüksek", extreme: "aşırı" },
@@ -56,7 +53,6 @@ export const tr: WebText = {
   weekly: {
     label: (days) => `${days} günlük tahmin`,
     precip: "Yağış",
-    wind: "Rüzgar",
     uvMax: "Maks. UV",
   },
   footer: {

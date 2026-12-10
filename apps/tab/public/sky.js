@@ -1,4 +1,4 @@
-// Before anything else loads, what src/platform/lastSky.ts keeps: the accent, and the last tab's sky (left out once
+// Before anything else loads, what src/platform/lastSky.ts keeps: the accent and the glass, and the last tab's sky (left out once
 // hours old), its light and each region's ink, so a new tab comes up as it is about to look. A file, not inline: the CSP.
 try {
   // The page starts black and white (index.html), the default; a remembered hue takes its place.
@@ -7,6 +7,8 @@ try {
     delete document.documentElement.dataset.accent;
     document.documentElement.style.setProperty("--accent-h", accent);
   }
+  const glass = localStorage.getItem("glass");
+  if (glass === "clear" || glass === "frosted") document.documentElement.dataset.glass = glass;
   const sky = JSON.parse(localStorage.getItem("lastSky") ?? "null");
   // The tier the scene starts at, pinned or remembered, for the glass (flat on the lowest ones): as good after hours.
   if (typeof sky?.tier === "string") document.documentElement.dataset.sceneTier = sky.tier;

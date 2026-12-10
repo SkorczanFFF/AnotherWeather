@@ -49,6 +49,7 @@ export const uk: WeatherText = {
   },
   // Ukrainian forecasts name eight points.
   cardinals: ["Пн", "Пн-Сх", "Сх", "Пд-Сх", "Пд", "Пд-Зх", "Зх", "Пн-Зх"],
+  measures: { feels: "Відчувається", wind: "Вітер", humidity: "Вологість" },
   speed: { metric: "км/год", imperial: "миль/год" },
   precip: { metric: "мм", imperial: "дюйм" },
 };

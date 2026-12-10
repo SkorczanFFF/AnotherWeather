@@ -72,6 +72,11 @@
   color: var(--fg-dim);
 }
 
+.now-details {
+  font-size: 13px;
+  color: var(--fg-mute);
+}
+
 // Where the temperature and its words will be.
 .now-waiting {
   grid-column: 1 / 3;
@@ -96,4 +101,65 @@
 .now-date {
   font-size: 13px;
   color: var(--fg-mute);
+}
+
+// The clock layout's weather line between two flexible columns: rows spanning all of them widen those, not the line's.
+.now--clock {
+  grid-template-columns: 1fr auto minmax(0, auto) 1fr;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 0;
+  text-align: center;
+
+  .now-clock {
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 26px;
+    padding-bottom: 0;
+
+    time {
+      font-size: clamp(72px, 11vw, 128px);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+    }
+  }
+
+  .now-date {
+    font-size: 15px;
+  }
+
+  // Its rows join the grid: the condition beside the temperature, the rest under both.
+  .now-text {
+    display: contents;
+  }
+
+  .now-temp {
+    grid-column: 2;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .now-unit {
+    font-size: 0.4em;
+    vertical-align: 1.1em;
+  }
+
+  .now-condition {
+    grid-column: 3;
+  }
+
+  .now-next,
+  .now-details,
+  .now-waiting {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+  }
+
+  @include below($bp-tablet) {
+    .now-clock {
+      display: flex;
+    }
+  }
 }

@@ -118,15 +118,18 @@ export function Toggle({
   label,
   hint,
   checked,
+  disabled = false,
   onChange,
 }: {
   label: string;
   hint?: string;
   checked: boolean;
+  /** Kept in its place where another setting leaves it nothing to do. */
+  disabled?: boolean;
   onChange: (checked: boolean) => void;
 }): React.ReactElement {
   return (
-    <label className="control-row">
+    <label className="control-row" aria-disabled={disabled || undefined}>
       <span className="control-label">
         {label}
         {hint && <span className="control-hint">{hint}</span>}
@@ -137,6 +140,7 @@ export function Toggle({
         // biome-ignore lint/a11y/useAriaPropsForRole: a native checkbox carries its own checked state
         role="switch"
         checked={checked}
+        disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
       />
     </label>

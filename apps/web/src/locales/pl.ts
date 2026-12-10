@@ -33,13 +33,10 @@ export const pl: WebText = {
     failed: "Nie udało się ustalić lokalizacji.",
   },
   hero: {
-    feels: "Odczuwalna",
     high: "Maks.",
     low: "Min.",
   },
   stats: {
-    wind: "Wiatr",
-    humidity: "Wilgotność",
     pressure: "Ciśnienie",
     uv: "Indeks UV",
     uvLevels: { low: "niski", moderate: "umiark.", high: "wysoki", veryHigh: "b. wysoki", extreme: "ekstremalny" },
@@ -58,7 +55,6 @@ export const pl: WebText = {
   weekly: {
     label: (days) => `Prognoza na ${days} ${plural("pl", days, { one: "dzień", other: "dni" })}`,
     precip: "Opady",
-    wind: "Wiatr",
     uvMax: "UV maks.",
   },
   footer: {

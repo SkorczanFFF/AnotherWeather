@@ -33,13 +33,10 @@ export const cs: WebText = {
     failed: "Polohu se nepodařilo zjistit.",
   },
   hero: {
-    feels: "Pocitově",
     high: "Max.",
     low: "Min.",
   },
   stats: {
-    wind: "Vítr",
-    humidity: "Vlhkost",
     pressure: "Tlak",
     uv: "UV index",
     uvLevels: { low: "nízký", moderate: "střední", high: "vysoký", veryHigh: "velmi vys.", extreme: "extrémní" },
@@ -64,7 +61,6 @@ export const cs: WebText = {
     label: (days) =>
       `Předpověď na ${days} ${plural("cs", days, { one: "den", few: "dny", many: "dne", other: "dní" })}`,
     precip: "Srážky",
-    wind: "Vítr",
     uvMax: "UV max.",
   },
   footer: {

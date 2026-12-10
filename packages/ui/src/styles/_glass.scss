@@ -57,16 +57,22 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
 }
 
 @function glass-backdrop() {
-  @return blur(var(--glass-blur)) saturate(1.7) brightness(calc(1 - var(--scene-light) * 0.28 * (1 - var(--ink))));
+  @return blur(calc(var(--glass-blur) * var(--glass-blur-scale, 1))) saturate(1.7)
+    brightness(calc(1 - var(--scene-light) * 0.28 * (1 - var(--ink))));
 }
 
 // The glass's tint, edge and depth; the backdrop filter is set beside it.
 @mixin glass-surface {
-  // Light glass under dark ink (`--ink`), thicker where neither ink reads well (`--halo`).
+  // Light glass under dark ink (`--ink`), thicker where neither ink reads well (`--halo`). `--glass-density` thins or
+  // thickens the tint, never below what keeps the text (and, flat, the UI under the glass) from reading through.
   $tint-l: calc(0.24 + var(--ink) * 0.72);
   $tint-a: calc(
-    0.08 + var(--scene-light) * 0.26 * (1 - var(--ink)) + var(--ink) * 0.4 + var(--halo) * 0.2 +
-      var(--glass-flat, 0) * var(--glass-flat-tint)
+    0.08 * var(--glass-density, 1) +
+      (
+        var(--scene-light) * 0.26 * (1 - var(--ink)) + var(--ink) * 0.4 + var(--halo) * 0.2 +
+          var(--glass-flat, 0) * var(--glass-flat-tint)
+      ) *
+        max(1, var(--glass-density, 1))
   );
   // Top layer: inner glow under the cursor while hovered.
   background:
@@ -76,11 +82,12 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
       oklch(1 0 0 / calc(var(--glass-glow) * 0.05)) 45%,
       transparent 70%
     ),
+    // The sheen thins with a thinner glass, never thickens: white over light text would cost it contrast.
     linear-gradient(
       135deg,
-      oklch(1 0 0 / calc(0.13 + var(--glass-lift, 0))),
-      oklch(1 0 0 / calc(0.03 + var(--glass-lift, 0) * 0.5)) 50%,
-      oklch(1 0 0 / calc(0.07 + var(--glass-lift, 0)))
+      oklch(1 0 0 / calc(0.13 * min(1, var(--glass-density, 1)) + var(--glass-lift, 0))),
+      oklch(1 0 0 / calc(0.03 * min(1, var(--glass-density, 1)) + var(--glass-lift, 0) * 0.5)) 50%,
+      oklch(1 0 0 / calc(0.07 * min(1, var(--glass-density, 1)) + var(--glass-lift, 0)))
     ),
     var(--glass-grain, none),
     oklch(#{$tint-l} var(--glass-c) var(--glass-h) / #{$tint-a});

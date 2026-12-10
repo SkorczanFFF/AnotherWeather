@@ -46,6 +46,7 @@ export const de: WeatherText = {
     return `${o.kind ? WET[o.kind] : "Trocken"} ${nextHours(o.hours)}`;
   },
   cardinals: ["N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"],
+  measures: { feels: "Gefühlt", wind: "Wind", humidity: "Luftfeuchte" },
   speed: en.speed,
   precip: en.precip,
 };

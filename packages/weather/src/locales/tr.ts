@@ -61,6 +61,7 @@ export const tr: WeatherText = {
     return `Önümüzdeki ${o.hours} saat ${rest}`;
   },
   cardinals: ["K", "KKD", "KD", "DKD", "D", "DGD", "GD", "GGD", "G", "GGB", "GB", "BGB", "B", "BKB", "KB", "KKB"],
+  measures: { feels: "Hissedilen", wind: "Rüzgar", humidity: "Nem" },
   speed: { metric: "km/sa", imperial: "mil/sa" },
   precip: { metric: "mm", imperial: "inç" },
 };

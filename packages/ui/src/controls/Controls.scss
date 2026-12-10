@@ -149,6 +149,15 @@
   }
 }
 
+// A setting another one leaves nothing to do.
+.control-row[aria-disabled] {
+  opacity: 0.45;
+
+  .control-switch {
+    cursor: default;
+  }
+}
+
 .control-switch {
   appearance: none;
   position: relative;

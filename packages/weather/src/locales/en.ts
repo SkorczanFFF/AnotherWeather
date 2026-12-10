@@ -64,6 +64,8 @@ export const en = {
     "NW",
     "NNW",
   ] as readonly string[],
+  /** Labels before a value: "Feels 2°", "Wind 12 km/h SW". */
+  measures: { feels: "Feels", wind: "Wind", humidity: "Humidity" },
   speed: { metric: "km/h", imperial: "mph" } as Record<Units, string>,
   precip: { metric: "mm", imperial: "in" } as Record<Units, string>,
 };

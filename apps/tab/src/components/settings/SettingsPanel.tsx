@@ -1,6 +1,7 @@
 import type { QualityTier } from "@yaw/scene/core/quality";
 import { Choice, Select, Swatches, Toggle } from "@yaw/ui/controls";
 import { GlassDialog } from "@yaw/ui/glass-dialog";
+import { useThumb } from "@yaw/ui/hooks/useThumb";
 import { PlacePicker } from "@yaw/ui/place-picker";
 import { useLang } from "@yaw/ui/text";
 import { formatCountry, tempSymbol } from "@yaw/weather/format";
@@ -58,6 +59,8 @@ export function SettingsPanel({
   const id = useId();
   const [tab, setTab] = useState<Tab>("general");
   const tabButtons = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabList = useRef<HTMLDivElement>(null);
+  useThumb(tabList, '[aria-selected="true"]', tab);
   // Arrows, Home and End move between the tabs and open each (the WAI-ARIA tabs pattern).
   const onTabKey = (e: React.KeyboardEvent) => {
     const at = TABS.indexOf(tab);
@@ -154,13 +157,7 @@ export function SettingsPanel({
   const place = settings.location;
   return (
     <GlassDialog label={t.title} heading side="left" onClose={onClose} className="settings-panel">
-      <div
-        className="settings-tabs"
-        role="tablist"
-        aria-label={t.title}
-        style={{ "--tab": TABS.indexOf(tab), "--tabs": TABS.length } as React.CSSProperties}
-        onKeyDown={onTabKey}
-      >
+      <div ref={tabList} className="settings-tabs" role="tablist" aria-label={t.title} onKeyDown={onTabKey}>
         {TABS.map((name, i) => (
           <button
             key={name}
@@ -227,10 +224,46 @@ export function SettingsPanel({
             labels={t.timeFormats}
             onChange={(timeFormat) => save({ timeFormat })}
           />
+          <hr className="settings-rule" />
+          <Swatches
+            label={t.accent}
+            value={shown.accent}
+            colors={ACCENT_COLORS}
+            labels={t.accents}
+            onChange={(accent) => save({ accent })}
+          />
+          <Choice
+            label={t.glass}
+            hint={t.glassHint}
+            value={shown.glass}
+            labels={t.glasses}
+            onChange={(glass) => save({ glass })}
+            wide
+          />
         </section>
 
         <section {...panel("page")}>
-          <Toggle label={t.clock} checked={shown.clock} onChange={(clock) => save({ clock })} />
+          <Choice
+            label={t.layout}
+            value={shown.layout}
+            labels={t.layouts}
+            onChange={(layout) => save({ layout })}
+            wide
+          />
+          <Toggle label={t.strip} checked={shown.strip} onChange={(strip) => save({ strip })} />
+          <Toggle
+            label={t.clock}
+            checked={shown.clock || shown.layout === "clock"}
+            disabled={shown.layout !== "center"}
+            onChange={(clock) => save({ clock })}
+          />
+          <Toggle
+            label={t.details}
+            hint={t.detailsHint}
+            checked={shown.details}
+            disabled={shown.layout === "minimum"}
+            onChange={(details) => save({ details })}
+          />
           <Toggle
             label={t.googleLinks}
             hint={t.googleLinksHint}
@@ -246,13 +279,6 @@ export function SettingsPanel({
               onChange={chooseSuggest}
             />
           )}
-          <Swatches
-            label={t.accent}
-            value={shown.accent}
-            colors={ACCENT_COLORS}
-            labels={t.accents}
-            onChange={(accent) => save({ accent })}
-          />
         </section>
 
         <section {...panel("scene")}>

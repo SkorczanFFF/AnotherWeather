@@ -33,13 +33,10 @@ export const sv: WebText = {
     failed: "Det gick inte att hämta platsen.",
   },
   hero: {
-    feels: "Känns",
     high: "Max",
     low: "Min",
   },
   stats: {
-    wind: "Vind",
-    humidity: "Luftfuktighet",
     pressure: "Lufttryck",
     uv: "UV-index",
     uvLevels: { low: "låg", moderate: "måttlig", high: "hög", veryHigh: "mkt hög", extreme: "extrem" },
@@ -57,7 +54,6 @@ export const sv: WebText = {
   weekly: {
     label: (days) => `${days}-dagarsprognos`,
     precip: "Nederb.",
-    wind: "Vind",
     uvMax: "UV max",
   },
   footer: {

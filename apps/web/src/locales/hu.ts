@@ -32,13 +32,10 @@ export const hu: WebText = {
     failed: "Nem sikerült meghatározni a helyet.",
   },
   hero: {
-    feels: "Hőérzet",
     high: "Max.",
     low: "Min.",
   },
   stats: {
-    wind: "Szél",
-    humidity: "Páratartalom",
     pressure: "Légnyomás",
     uv: "UV-index",
     uvLevels: { low: "alacsony", moderate: "mérsékelt", high: "magas", veryHigh: "igen magas", extreme: "extrém" },
@@ -56,7 +53,6 @@ export const hu: WebText = {
   weekly: {
     label: (days) => `${days} napos előrejelzés`,
     precip: "Csapadék",
-    wind: "Szél",
     uvMax: "UV max.",
   },
   footer: {

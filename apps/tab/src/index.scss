@@ -33,6 +33,23 @@
   --glass-c: calc(0.035 + var(--ink) * 0.015);
 }
 
+// The glass setting (`data-glass`): less blur and a thinner tint, or more of both.
+:root[data-glass="clear"] {
+  --glass-blur-scale: 0.35;
+  --glass-density: 0.35;
+}
+
+:root[data-glass="frosted"] {
+  --glass-blur-scale: 2;
+  --glass-density: 1.8;
+}
+
+// A dialog over the page's text is never clearer than the default: the text under it would read through.
+:root[data-glass="clear"] .glass-dialog-panel {
+  --glass-blur-scale: 1;
+  --glass-density: 1;
+}
+
 // Black and white (the accent setting's none): the accent is the ink, a switch's knob the other ink, the glass
 // @yaw/ui's grey.
 :root[data-accent="none"],

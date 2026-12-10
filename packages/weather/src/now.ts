@@ -12,6 +12,8 @@ export interface Reading {
   temp: number;
   code: number;
   isDay: boolean;
+  /** The fetch's own reading: its feels like, wind and humidity hold (the hours carry none). */
+  fresh: boolean;
 }
 
 /**
@@ -28,8 +30,9 @@ export const hourFrom = (hourly: HourlyForecast[], nowSeconds: number): number =
  */
 export function readingAt(weather: WeatherData, fetchedAt: number, nowMs: number): Reading | null {
   // A clock set back since the fetch leaves its reading as old as any.
-  if (Math.abs(nowMs - fetchedAt) < READING_MS || !weather.hourly.length) {
-    return { temp: weather.temp, code: weather.weather_code, isDay: weather.is_day !== 0 };
+  const fresh = Math.abs(nowMs - fetchedAt) < READING_MS;
+  if (fresh || !weather.hourly.length) {
+    return { temp: weather.temp, code: weather.weather_code, isDay: weather.is_day !== 0, fresh };
   }
   const now = nowMs / 1000;
   const hour = weather.hourly[hourFrom(weather.hourly, now)];
@@ -42,5 +45,6 @@ export function readingAt(weather: WeatherData, fetchedAt: number, nowMs: number
     temp: hour.temp,
     code: cloudOnly(code) && cloudOnly(weather.weather_code) ? weather.weather_code : code,
     isDay: hour.is_day !== 0,
+    fresh: false,
   };
 }

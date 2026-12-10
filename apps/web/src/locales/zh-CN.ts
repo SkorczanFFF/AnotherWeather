@@ -32,13 +32,10 @@ export const zhCN: WebText = {
     failed: "无法获取位置。",
   },
   hero: {
-    feels: "体感",
     high: "最高",
     low: "最低",
   },
   stats: {
-    wind: "风",
-    humidity: "湿度",
     pressure: "气压",
     uv: "紫外线指数",
     uvLevels: { low: "弱", moderate: "中等", high: "强", veryHigh: "很强", extreme: "极强" },
@@ -56,7 +53,6 @@ export const zhCN: WebText = {
   weekly: {
     label: (days) => `${days} 天预报`,
     precip: "降水概率",
-    wind: "风",
     uvMax: "最高 UV",
   },
   footer: {

@@ -31,13 +31,10 @@ export const en = {
     failed: "Unable to get location.",
   },
   hero: {
-    feels: "Feels",
     high: "High",
     low: "Low",
   },
   stats: {
-    wind: "Wind",
-    humidity: "Humidity",
     pressure: "Pressure",
     uv: "UV index",
     uvLevels: { low: "low", moderate: "mod", high: "high", veryHigh: "v.high", extreme: "extreme" },
@@ -56,7 +53,6 @@ export const en = {
   weekly: {
     label: (days: number): string => `${days}-day forecast`,
     precip: "Precip",
-    wind: "Wind",
     uvMax: "UV max",
   },
   footer: {

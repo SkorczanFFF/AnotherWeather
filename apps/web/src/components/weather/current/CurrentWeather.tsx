@@ -11,7 +11,7 @@ import {
   localeTimeFormat,
   tempSymbol,
 } from "@yaw/weather/format";
-import { codeLabel } from "@yaw/weather/text";
+import { codeLabel, WEATHER_TEXT } from "@yaw/weather/text";
 import type { Units, WeatherData } from "@yaw/weather/types";
 import type React from "react";
 import { useText } from "../../../text";
@@ -66,7 +66,7 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units, 
           </div>
           <div className="temp-sub">
             <span className="kv">
-              <span className="k">{t.feels}</span>
+              <span className="k">{WEATHER_TEXT[lang].measures.feels}</span>
               <span className="v">{formatTemperature(weather.feels_like, units)}</span>
             </span>
             <span className="kv">

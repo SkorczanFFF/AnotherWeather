@@ -1,7 +1,7 @@
 import type { QualityTier } from "@yaw/scene/core/quality";
 import type { Sky } from "@yaw/scene/params/sky";
 import type { TimeFormat } from "@yaw/weather/format";
-import type { Accent, FrameRateChoice } from "../hooks/useSettings";
+import type { Accent, FrameRateChoice, Glass, Layout } from "../hooks/useSettings";
 
 /** The source: every other language has the same keys, or the build fails. */
 export const en = {
@@ -87,7 +87,12 @@ export const en = {
     languageAuto: "Same as Chrome",
     time: "Time",
     timeFormats: { "24h": "24-hour", "12h": "12-hour" } satisfies Record<TimeFormat, string>,
+    layout: "Layout",
+    layouts: { center: "Weather", clock: "Clock", minimum: "Search only" } satisfies Record<Layout, string>,
+    strip: "Forecast strip",
     clock: "Clock",
+    details: "Weather details",
+    detailsHint: "Feels like, wind and humidity under the weather.",
     googleLinks: "Google links",
     googleLinksHint: "Gmail, Images, apps and your account, as on Chrome's new tab.",
     suggest: "Search suggestions",
@@ -103,6 +108,9 @@ export const en = {
       violet: "Violet",
       pink: "Pink",
     } satisfies Record<Accent, string>,
+    glass: "Glass",
+    glassHint: "How much of the sky shows through the search box and the panels.",
+    glasses: { clear: "Clear", default: "Default", frosted: "Frosted" } satisfies Record<Glass, string>,
     sky: "Sky",
     skyHint: "Live follows the clock. The others hold today's sky at that moment, with the live weather.",
     skies: { live: "Live", day: "Day", sunset: "Sunset", night: "Night" } satisfies Record<Sky, string>,

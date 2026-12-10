@@ -33,13 +33,10 @@ export const ptBR: WebText = {
     failed: "Não foi possível obter a localização.",
   },
   hero: {
-    feels: "Sensação",
     high: "Máx.",
     low: "Mín.",
   },
   stats: {
-    wind: "Vento",
-    humidity: "Umidade",
     pressure: "Pressão",
     uv: "Índice UV",
     uvLevels: { low: "baixo", moderate: "moderado", high: "alto", veryHigh: "muito alto", extreme: "extremo" },
@@ -57,7 +54,6 @@ export const ptBR: WebText = {
   weekly: {
     label: (days) => `Previsão para ${days} ${plural("pt-BR", days, { one: "dia", other: "dias" })}`,
     precip: "Precip.",
-    wind: "Vento",
     uvMax: "UV máx.",
   },
   footer: {

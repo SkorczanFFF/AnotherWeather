@@ -20,6 +20,8 @@ export function useThumb(box: RefObject<HTMLElement | null>, chosen: string, val
     };
     place();
     const observer = new ResizeObserver(place);
+    // The box too: spread out, its options move as it resizes without resizing themselves.
+    observer.observe(el);
     for (const child of el.children) observer.observe(child);
     return () => {
       cancelAnimationFrame(frame);

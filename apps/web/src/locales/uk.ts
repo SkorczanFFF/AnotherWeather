@@ -33,13 +33,10 @@ export const uk: WebText = {
     failed: "Не вдалося визначити місцезнаходження.",
   },
   hero: {
-    feels: "Відчувається",
     high: "Макс.",
     low: "Мін.",
   },
   stats: {
-    wind: "Вітер",
-    humidity: "Вологість",
     pressure: "Тиск",
     uv: "УФ-індекс",
     uvLevels: { low: "низький", moderate: "помірний", high: "високий", veryHigh: "дуже високий", extreme: "екстрем." },
@@ -64,7 +61,6 @@ export const uk: WebText = {
     label: (days) =>
       `Прогноз на ${days} ${plural("uk", days, { one: "день", few: "дні", many: "днів", other: "дня" })}`,
     precip: "Опади",
-    wind: "Вітер",
     uvMax: "УФ макс.",
   },
   footer: {
