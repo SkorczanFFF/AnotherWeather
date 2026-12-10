@@ -1,8 +1,10 @@
 import { Sparkles } from "@react-three/drei";
+import { useFrame } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef } from "react";
-import type { Material, Points } from "three";
+import type { Points, ShaderMaterial } from "three";
 import { RENDER_ORDER } from "../core/constants";
 import { DIAMOND_DUST } from "../core/palette";
+import { useSceneSignals } from "../core/sceneSignals";
 import { halfWidthAt, type ViewFrame } from "../core/viewVolume";
 import { hasDiamondDust } from "../params/frost";
 import type { SceneParams } from "../params/sceneParams";
@@ -19,6 +21,7 @@ const DEPTH = 14;
 
 /** drei <Sparkles> in a near box sized to the frame at that depth — nothing outside the view. */
 export function DiamondDust({ params, frame, count, still }: DiamondDustProps) {
+  const s = useSceneSignals();
   const box = useMemo(() => {
     const top = DEPTH * frame.tanTop;
     const bottom = DEPTH * frame.tanBottom;
@@ -31,19 +34,31 @@ export function DiamondDust({ params, frame, count, still }: DiamondDustProps) {
 
   const ref = useRef<Points>(null);
   const active = hasDiamondDust(params);
+  // Sparkles makes new points for a new box or count and forwards its ref only once: the key remounts it.
+  const key = `${count}:${box.scale.join(",")}`;
   useLayoutEffect(() => {
-    // Sparkles' shader tone-maps; with the scene's 0.5 exposure that turns
+    const m = ref.current?.material as ShaderMaterial | undefined;
+    if (!m || m.uniforms.uGlitter) return;
+    // Its shader tone-maps; with the scene's 0.5 exposure that turns
     // white glints into grey specks against a bright winter sky.
-    const m = ref.current?.material as Material | undefined;
-    if (m?.toneMapped) {
-      m.toneMapped = false;
-      m.needsUpdate = true;
-    }
-  }, [active]);
+    m.toneMapped = false;
+    m.uniforms.uGlitter = { value: 0 };
+    m.fragmentShader = `uniform float uGlitter;\n${m.fragmentShader.replace("strength * vOpacity", "strength * vOpacity * uGlitter")}`;
+    m.needsUpdate = true;
+  }, [active, key]);
+  useFrame(() => {
+    const points = ref.current;
+    const glitter = (points?.material as ShaderMaterial | undefined)?.uniforms.uGlitter;
+    if (!points || !glitter) return;
+    // The crystals glitter only in the sun's own light: in twilight and at night they would read as stars.
+    glitter.value = s.sunDisc;
+    points.visible = s.sunDisc > 0.003;
+  });
 
   if (!active) return null;
   return (
     <Sparkles
+      key={key}
       ref={ref}
       position={box.position}
       scale={box.scale}

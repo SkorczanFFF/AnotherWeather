@@ -19,6 +19,8 @@ mat2 rot(float a) {
 
 // Furthest the frost grows at uAmount 1, in units of the shorter screen side.
 const float MAX_REACH = 0.32;
+// How much shorter it reaches along a corner's diagonal at uAmount 1: heavy frost keeps to the edges.
+const float CORNER_TRIM = 0.4;
 
 void main() {
   // Work in units of the shorter screen side so the frost isn't stretched.
@@ -34,7 +36,9 @@ void main() {
   // Blurred, coarse noise for a wavy front instead of a jagged one.
   float nA = texture2D(uNoise, p * 0.9, 2.0).r;
   float nB = texture2D(uNoise, p * 2.7 + 0.37, 1.5).r;
-  float front = reach * (0.55 + 0.9 * (nA * 0.7 + nB * 0.3));
+  float diagonal = 1.0 - abs(e.x - e.y) / max(e.x + e.y, 1e-4);
+  float corner = 1.0 - CORNER_TRIM * smoothstep(0.3, 1.0, uAmount) * diagonal * diagonal;
+  float front = reach * corner * (0.55 + 0.9 * (nA * 0.7 + nB * 0.3));
   float soft = 0.45 * front + 0.01;
   float mask = 1.0 - smoothstep(front - soft, front + 0.25 * soft, d);
   if (mask < 0.004) discard;

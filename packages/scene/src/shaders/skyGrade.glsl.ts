@@ -1,9 +1,16 @@
 // Sky grade: a camera-centred inverted sphere drawn right after drei <Sky>.
-// Composites, back to front: night gradient → overcast grey → horizon haze /
+// Composites, back to front: blue hour / night gradient → overcast grey → horizon haze /
 // fog → below-horizon ground haze → lightning flash. One draw call does all
 // the "what Preetham can't" work. z = w pins it to the far plane.
 
-import { SKY_FLASH, SKY_GROUND } from "../core/palette";
+import {
+  SKY_FLASH,
+  SKY_GROUND,
+  SKY_NIGHT_HORIZON,
+  SKY_NIGHT_ZENITH,
+  SKY_TWILIGHT_HORIZON,
+  SKY_TWILIGHT_ZENITH,
+} from "../core/palette";
 import { glslColor } from "./chunks.glsl";
 
 export const SKY_GRADE_VERT = /* glsl */ `
@@ -16,8 +23,7 @@ void main() {
 `;
 
 export const SKY_GRADE_FRAG = /* glsl */ `
-uniform vec3 uNightZenith;
-uniform vec3 uNightHorizon;
+uniform float uTwilight;
 uniform vec3 uOvercastColor;
 uniform vec3 uHazeColor;
 uniform float uNight;
@@ -38,7 +44,10 @@ void main() {
   vec3 d = normalize(vDir);
   float h = d.y;
 
-  vec4 acc = vec4(mix(uNightHorizon, uNightZenith, smoothstep(-0.02, 0.55, h)), uNight);
+  float up = smoothstep(-0.02, 0.55, h);
+  vec3 night = mix(${glslColor(SKY_NIGHT_HORIZON)}, ${glslColor(SKY_NIGHT_ZENITH)}, up);
+  vec3 twilight = mix(${glslColor(SKY_TWILIGHT_HORIZON)}, ${glslColor(SKY_TWILIGHT_ZENITH)}, up);
+  vec4 acc = vec4(mix(night, twilight, uTwilight), uNight);
 
   vec3 oc = uOvercastColor * (0.92 + 0.14 * (1.0 - smoothstep(0.0, 0.5, h)));
   acc = over(vec4(oc, uOvercast), acc);

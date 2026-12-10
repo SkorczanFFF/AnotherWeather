@@ -1,7 +1,7 @@
 import { Color, MathUtils, Matrix3, Vector3 } from "three";
 import { luminance } from "../../core/backdrop";
 import { TONE_EXPOSURE } from "../../core/constants";
-import { CLOUD_MOON, CLOUD_NIGHT_GLOW, CLOUD_SUN_HIGH, CLOUD_SUN_LOW } from "../../core/palette";
+import { CLOUD_MOON, CLOUD_NIGHT_GLOW, CLOUD_SUN_HIGH, CLOUD_SUN_LOW, CLOUD_TWILIGHT } from "../../core/palette";
 import type { SceneSignals } from "../../core/sceneSignals";
 import { deckClosing, TWO_STREAM_K } from "../../params/cloudPhysics";
 import type { ShellTargets } from "./shellTargets";
@@ -90,13 +90,11 @@ export function cloudLighting(
   shell: Pick<ShellTargets, "coverage" | "opticalDepth" | "gloom">,
   out: CloudLight,
 ): CloudLight {
-  // Key light: the sun keeps lighting cloud bases after it sets until Earth's
-  // shadow reaches the deck (that's the red underside glow: ~2° for a low deck,
-  // ~4° for cirrus), then the twilight sky (ambient) and later the moon. Where
-  // its light can't reach the clouds (underLit), they see only grey light,
-  // fading with the day.
-  const shadow = s.cloudShadowDeg;
-  const sunVis = MathUtils.lerp(s.day, MathUtils.smoothstep(s.sunAltDeg, -shadow, 1.5 - shadow), s.underLit);
+  // Key light: the low sun lights the deck's base (red) until Earth's shadow reaches it; light through a deck fades
+  // with the daylight (the twilight sky's blue in that shadow), light through mist with the sun.
+  const under = s.underLit * s.sunOnDeck;
+  const sunVis = under + (1 - s.underDeck) * s.daylight + s.underDeck * (1 - s.air) * s.day;
+  const red = (1 - MathUtils.smoothstep(s.sunAltDeg, -3, 22)) * (under / Math.max(sunVis, 1e-4));
   // Sun and moon crossfade: a switch would jump ~6× in brightness at dusk.
   // The light march uses the real altitude (signals.sunLightDir); the phase
   // (silver lining, forward glow) the full display direction, so it sits
@@ -104,13 +102,15 @@ export function cloudLighting(
   const sunEnergy = 1.3 * sunVis;
   const moonEnergy = 1.4 * s.moonIntensity * (1 - sunVis);
   const lightColor = out.lightColor
-    .copy(CLOUD_SUN_LOW)
-    .lerp(CLOUD_SUN_HIGH, 1 - (1 - MathUtils.smoothstep(s.sunAltDeg, -3, 22)) * s.underLit)
+    .copy(CLOUD_TWILIGHT)
+    .lerp(CLOUD_SUN_HIGH, s.sunOnDeck)
+    .lerp(CLOUD_SUN_LOW, red)
     .multiplyScalar(sunEnergy);
   lightColor.add(moonColor.copy(CLOUD_MOON).multiplyScalar(moonEnergy));
   // A low sun that can't get under the deck lights it through the top: from above,
   // with no silver lining or forward glow round the hidden disc (mist only dims it).
-  const through = (1 - s.underDeck) * s.lowSun;
+  // A thick one scatters any sun's light past all direction: from above at noon too.
+  const through = (1 - s.underDeck) * Math.max(s.lowSun, MathUtils.smoothstep(shell.opticalDepth, 10, 30));
   const lightDir = out.lightDir
     .copy(s.sunLightDir)
     .lerp(UP, through)
@@ -127,7 +127,8 @@ export function cloudLighting(
   phaseDir.normalize();
   // Daylight adaptation under a closed deck (see ADAPT_POWER).
   const closed = deckClosing(shell.coverage);
-  const adapt = 1 + closed * s.day * (Math.min(ADAPT_MAX, (1 + TWO_STREAM_K * shell.opticalDepth) ** ADAPT_POWER) - 1);
+  const adapt =
+    1 + closed * s.daylight * (Math.min(ADAPT_MAX, (1 + TWO_STREAM_K * shell.opticalDepth) ** ADAPT_POWER) - 1);
   lightColor.multiplyScalar(adapt);
   // Thick storm and rain clouds starve their own bases of light.
   const gloom = shell.gloom;

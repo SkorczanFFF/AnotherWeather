@@ -14,7 +14,7 @@ export const HAZE_OVERCAST_DAY = new Color("#a3abb5");
 export const HAZE_OVERCAST_NIGHT = new Color("#2b2729");
 /** Under a deck whose base glows at sunset: a dimmed, desaturated cousin of the cloud light. */
 export const HAZE_OVERCAST_DUSK = new Color("#6e4038");
-/** The same, when the low sun can't get under the deck (signals.underLit): grey, not red. */
+/** Under a deck as the daylight fails after sunset: grey, not red. */
 export const HAZE_OVERCAST_DIM = new Color("#4b4f58");
 export const RIME_FOG = new Color("#e2e8ef");
 export const HEAT_HAZE = new Color("#dccdb0");
@@ -32,7 +32,9 @@ export const HEMI_OVERCAST_DAY = new Color("#d4d8dc");
 export const GROUND_DAY = new Color("#5b5a55");
 export const GROUND_NIGHT = new Color("#0d1018");
 
-// Sky overlay (SkyGrade): night gradient and the overcast veil.
+// Sky overlay (SkyGrade): the blue hour's and the night's gradients, and the overcast veil.
+export const SKY_TWILIGHT_ZENITH = new Color("#16305e");
+export const SKY_TWILIGHT_HORIZON = new Color("#3f5a8a");
 export const SKY_NIGHT_ZENITH = new Color("#05081a");
 export const SKY_NIGHT_HORIZON = new Color("#172443");
 export const SKY_OVERCAST_DAY = new Color("#b2bac4");
@@ -45,6 +47,8 @@ export const SKY_OVERCAST_DIM = new Color("#474b54");
 // −3…22°: light reaching a cloud base at dusk has crossed far more air.
 export const CLOUD_SUN_LOW = new Color("#ff5f2e");
 export const CLOUD_SUN_HIGH = new Color("#fff3e4");
+/** Light through a deck in Earth's shadow: the twilight sky's blue, about as bright to an adapted eye. */
+export const CLOUD_TWILIGHT = new Color("#d6e2ff");
 export const CLOUD_MOON = new Color("#a9bedf");
 /** Faint warm town glow on cloud undersides at night (linear, added to the ambient). */
 export const CLOUD_NIGHT_GLOW = new Color(0.03, 0.022, 0.017);

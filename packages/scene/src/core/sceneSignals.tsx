@@ -23,20 +23,28 @@ export interface SceneSignals {
   moonFraction: number;
   /** 0..1 direct sunlight. */
   day: number;
+  /**
+   * 0..1 how light the world looks to an eye adapted through the day: 1 while there is daylight, falling through
+   * twilight after sunset (sooner under a thick deck), 0 at night. Eased (−1 before the first frame).
+   */
+  daylight: number;
   /** 0..1, 1 = full night. */
   night: number;
   /** 0..1, peaks with the sun near the horizon. */
   warmth: number;
   /** 0..1 how much the cloud deck hides the sky. */
   overcast: number;
-  /** 0 with the sun ≥ 10° … 1 at or below the horizon: an overcast's dusk tint (night takes over after). */
+  /** 0 with the sun ≥ 10° … 1 at or below the horizon. */
   lowSun: number;
   /**
    * 0..1 how much of a low sun's light reaches the clouds: the red base at dusk.
    * underDeck × air.
    */
   underLit: number;
-  /** 0..1 the deck's share: a closed deck leaves the low sun only a far gap at the horizon. Eased (−1 before the first frame). */
+  /**
+   * 0..1 the deck's share: a closed deck leaves the low sun only a far gap at the horizon, with the sun within ~2° of
+   * it. Eased (−1 before the first frame).
+   */
   underDeck: number;
   /** 0..1 the air's share: mist swallows the low sun's long path to the clouds. Eased (−1 before the first frame). */
   air: number;
@@ -44,6 +52,8 @@ export interface SceneSignals {
   hiddenDusk: number;
   /** Solar depression, degrees, from which Earth's shadow covers the main cloud deck (low decks go dark first). Eased (−1 before the first frame). */
   cloudShadowDeg: number;
+  /** 0..1 the sun still reaches the main deck: gone once Earth's shadow covers it. */
+  sunOnDeck: number;
   /** 0..1 the REAL sun's / moon's disc above the horizon — the disc, its glow and its flare fade on it. */
   sunDisc: number;
   moonDisc: number;
@@ -100,6 +110,7 @@ export function createSceneSignals(): SceneSignals {
     moonPhase: 0,
     moonFraction: 0,
     day: 0,
+    daylight: -1,
     night: 0,
     sunDisc: 0,
     moonDisc: 0,
@@ -111,6 +122,7 @@ export function createSceneSignals(): SceneSignals {
     air: -1,
     hiddenDusk: 0,
     cloudShadowDeg: -1,
+    sunOnDeck: 0,
     haze: 0,
     horizonColor: new Color(),
     overcastColor: new Color(),
