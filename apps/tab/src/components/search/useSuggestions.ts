@@ -40,6 +40,8 @@ export function useSuggestions(
 
   const query = text.trim();
   useEffect(() => {
+    // Cleared: the next text's list mustn't open with this one's.
+    if (!query) setSuggestions(NONE);
     if (!engine || !allowed || !query) return;
     const known = cache.current.get(query);
     if (known) {

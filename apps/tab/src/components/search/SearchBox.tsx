@@ -1,4 +1,4 @@
-import { Presence } from "@yaw/ui/presence";
+import { Presence, useLeaving } from "@yaw/ui/presence";
 import { useLang } from "@yaw/ui/text";
 import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
@@ -20,6 +20,33 @@ const voiceProblem = (code: string, t: TabText["search"]): string => {
   if (code === "no-speech") return t.noSpeech;
   if (code === "audio-capture") return t.noMic;
   return t.voiceUnavailable;
+};
+
+/**
+ * Under the bar, inside Presence: it unfolds as it comes and folds away as it goes, handing the focus back to
+ * `field`. Once its rows have risen in (`data-settled`), rows added later just show.
+ */
+const Unfold = ({
+  field,
+  ...props
+}: Omit<React.ComponentProps<"div">, "ref"> & { field: React.RefObject<HTMLInputElement | null> }) => {
+  const box = useRef<HTMLDivElement>(null);
+  const leaving = useLeaving(box);
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    if (leaving && box.current?.contains(document.activeElement)) field.current?.focus();
+  }, [leaving, field]);
+  return (
+    <div
+      {...props}
+      ref={box}
+      data-leaving={leaving || undefined}
+      data-settled={settled || undefined}
+      inert={leaving}
+      // The last row rises in last.
+      onAnimationEnd={(e) => e.target === e.currentTarget.lastElementChild && setSettled(true)}
+    />
+  );
 };
 
 /** The suggestion with what was typed plain and the rest bold, as Chrome shows it. */
@@ -203,7 +230,6 @@ export const SearchBox = ({
         <form
           className="search"
           role="search"
-          data-open={shown.length > 0 || offer !== null || undefined}
           onSubmit={onSubmit}
           // A press anywhere in the card but the field keeps the focus in it: a blur would close the card under the click.
           onMouseDown={(e) => e.target !== input.current && e.preventDefault()}
@@ -227,7 +253,7 @@ export const SearchBox = ({
               role="combobox"
               aria-autocomplete="list"
               aria-expanded={shown.length > 0}
-              aria-controls={listId}
+              aria-controls={shown.length > 0 ? listId : undefined}
               aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
               autoComplete="off"
               spellCheck={false}
@@ -265,49 +291,56 @@ export const SearchBox = ({
               <span>{t.aiMode}</span>
             </button>
           </div>
-          <div
-            id={listId}
-            className="search-suggestions"
-            role="listbox"
-            aria-label={t.suggestions}
-            hidden={!shown.length}
-          >
-            {shown.map((suggestion, i) => (
-              // biome-ignore lint/a11y/useKeyWithClickEvents: the keys are the box's (↑, ↓, Enter), as in a combobox
-              <div
-                key={suggestion}
-                id={`${listId}-${i}`}
-                role="option"
-                aria-selected={i === active}
-                // Never focused: the box keeps the focus, and points at the option (aria-activedescendant).
-                tabIndex={-1}
-                onClick={() => {
-                  setText(suggestion);
-                  searchWeb(suggestion);
-                }}
+          <Presence>
+            {shown.length > 0 && (
+              <Unfold
+                field={input}
+                id={listId}
+                className="search-suggestions"
+                role="listbox"
+                aria-label={t.suggestions}
               >
-                <SearchIcon />
-                <span>{completed(suggestion, typed)}</span>
-              </div>
-            ))}
-          </div>
-          {offer && (
-            <div className="search-offer">
-              <button type="button" className="search-offer-take" onClick={() => takeOffer(offer)}>
-                {t.suggestOffer(SUGGEST_ENGINES[offer].name)}
-              </button>
-              <button
-                type="button"
-                className="search-offer-decline"
-                onClick={() => {
-                  onSuggestChange?.("off");
-                  input.current?.focus();
-                }}
-              >
-                {t.suggestDecline}
-              </button>
-            </div>
-          )}
+                {shown.map((suggestion, i) => (
+                  // biome-ignore lint/a11y/useKeyWithClickEvents: the keys are the box's (↑, ↓, Enter), as in a combobox
+                  <div
+                    // By place: a new list while typing keeps its rows and changes their words.
+                    key={i}
+                    id={`${listId}-${i}`}
+                    role="option"
+                    aria-selected={i === active}
+                    // Never focused: the box keeps the focus, and points at the option (aria-activedescendant).
+                    tabIndex={-1}
+                    onClick={() => {
+                      setText(suggestion);
+                      searchWeb(suggestion);
+                    }}
+                  >
+                    <SearchIcon />
+                    <span>{completed(suggestion, typed)}</span>
+                  </div>
+                ))}
+              </Unfold>
+            )}
+          </Presence>
+          <Presence>
+            {offer && (
+              <Unfold field={input} className="search-offer">
+                <button type="button" className="search-offer-take" onClick={() => takeOffer(offer)}>
+                  {t.suggestOffer(SUGGEST_ENGINES[offer].name)}
+                </button>
+                <button
+                  type="button"
+                  className="search-offer-decline"
+                  onClick={() => {
+                    onSuggestChange?.("off");
+                    input.current?.focus();
+                  }}
+                >
+                  {t.suggestDecline}
+                </button>
+              </Unfold>
+            )}
+          </Presence>
         </form>
       </div>
       <Presence>{lensAnchor && <LensDialog anchor={lensAnchor} onClose={() => setLensAnchor(null)} />}</Presence>

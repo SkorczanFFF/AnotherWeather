@@ -38,7 +38,7 @@ The first release for the Chrome Web Store.
 - One forecast in local storage serves every tab. Only a visible tab refetches it, after 15 minutes, and retries on `online` and on coming back. A changed data shape drops it, and a clock set back can't freeze it.
 
 ### Motion
-- Airy, and all off when the system reduces motion. The search fades up first, the rest a beat later. The strip's columns come in one after another while its line draws on. Dialogs unfold from where they open and leave quicker than they came, turning back if reopened. The settings' panels slide in from their tab's side, rows and launcher icons come in one after another, presses give and spring back, the gear turns, and the clock and temperature tick.
+- Airy, and all off when the system reduces motion. The search fades up first, the rest a beat later. The strip's columns come in one after another while its line draws on. Dialogs unfold from where they open and leave quicker than they came, turning back if reopened. The search's suggestions unfold under the box on a spring, their rows rising one after another, and fold away quicker; a new list while typing changes the words in place. The settings' panels slide in from their tab's side, rows and launcher icons come in one after another, presses give and spring back, the gear turns, and the clock and temperature tick.
 
 ### History
 - 2026-12-08: started as its own repository from the web app at `4bb7e3d` (an MV3 new tab page with the scene and the F7 debug menu), then joined the web app's repository as `apps/tab`, with its history rewritten under that path and the same build byte for byte. The scene, the weather data and the design system it shared with the web app became the workspace's packages.

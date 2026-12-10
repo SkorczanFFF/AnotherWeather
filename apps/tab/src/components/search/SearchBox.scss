@@ -26,8 +26,9 @@
     color: var(--fg);
   }
 
-  // Open, the card lies over the strip: on the tiers without blur, dense enough to hide it (as a dialog's glass).
-  &[data-open] {
+  // Open (till its list has folded away), the card lies over the strip: on the tiers without blur, dense enough to
+  // hide it (as a dialog's glass).
+  &:has(.search-suggestions, .search-offer) {
     --glass-flat-tint: 0.85;
   }
 
@@ -69,10 +70,45 @@
   }
 }
 
-// As on Chrome's new tab: what was typed plain, the rest bold; a hairline under the bar.
+// What opens under the bar (Presence) unfolds on a spring and folds away quicker; the card's edge follows it.
+@mixin unfold {
+  overflow: hidden;
+
+  @media (prefers-reduced-motion: no-preference) {
+    // To and from its own height where interpolate-size is (Chrome 129+); elsewhere the edge moves at once, the rest
+    // still fades.
+    interpolate-size: allow-keywords;
+    transition:
+      height 0.45s $ease-spring,
+      padding-block 0.45s $ease-spring,
+      border-top-width 0.45s $ease-spring,
+      opacity 0.25s $ease-out;
+
+    @starting-style {
+      height: 0;
+      padding-block: 0;
+      border-top-width: 0;
+      opacity: 0;
+    }
+
+    &[data-leaving] {
+      height: 0;
+      padding-block: 0;
+      border-top-width: 0;
+      opacity: 0;
+      transition-duration: 0.18s;
+      transition-timing-function: $ease-in;
+    }
+  }
+}
+
+// As on Chrome's new tab: what was typed plain, the rest bold; a hairline under the bar. The rows rise in as the list
+// opens (the place picker's matches); a new list while typing changes their words, and rows it adds just show.
 .search-suggestions {
   padding: 6px 0 10px;
   border-top: 1px solid var(--stroke);
+  // After the padding: Sass writes what follows a mixin's nested rules after them, over its starting style.
+  @include unfold;
 
   [role="option"] {
     display: flex;
@@ -108,10 +144,9 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    transition: opacity 0.15s $ease-out;
-
-    @starting-style {
-      opacity: 0;
+    &:not([data-settled]) [role="option"] {
+      animation: rise-in 0.4s $ease-spring backwards;
+      @include stagger(30ms, 8);
     }
   }
 }
@@ -124,6 +159,7 @@
   gap: 8px;
   padding: 10px 16px 14px 20px;
   border-top: 1px solid var(--stroke);
+  @include unfold;
 
   button {
     height: 36px;
