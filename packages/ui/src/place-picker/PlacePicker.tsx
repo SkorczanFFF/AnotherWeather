@@ -1,5 +1,5 @@
 import { formatPlaceDetail } from "@yaw/weather/format";
-import { type CityMatch, searchCities } from "@yaw/weather/services/geocoder";
+import { type CityMatch, MIN_QUERY, placeOf, searchCities } from "@yaw/weather/services/geocoder";
 import { locate } from "@yaw/weather/services/locate";
 import type { Place } from "@yaw/weather/types";
 import React, { type RefObject, useEffect, useRef, useState } from "react";
@@ -52,8 +52,7 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
     if (closed.current) return;
     closed.current = true;
     try {
-      // Only the place itself is kept, not a match's region and country names.
-      await onPick({ name: place.name, lat: place.lat, lon: place.lon, countryCode: place.countryCode, id: place.id });
+      await onPick(placeOf(place));
     } catch (err) {
       console.error("Place not saved:", err);
       closed.current = false;
@@ -91,7 +90,7 @@ export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePic
     const trimmed = query.trim();
     pendingSubmit.current = false;
     setSearchFailed(false);
-    if (trimmed.length < 2) {
+    if (trimmed.length < MIN_QUERY) {
       setMatches(null);
       setSearching(false);
       return;

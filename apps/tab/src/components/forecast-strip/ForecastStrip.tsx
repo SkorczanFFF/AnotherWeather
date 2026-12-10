@@ -9,6 +9,7 @@ import {
   formatDegrees,
   formatFetchTime,
   formatLocalDate,
+  formatPercent,
   formatPrecip,
   type TimeFormat,
 } from "@yaw/weather/format";
@@ -110,7 +111,7 @@ const hourColumns = (
       code: now?.code ?? h.code,
       isDay: now ? now.isDay : h.is_day !== 0,
       temp: now?.temp ?? h.temp,
-      precip: (h.precip_prob ?? 0) >= SHOW_PRECIP ? `${h.precip_prob}%` : "",
+      precip: (h.precip_prob ?? 0) >= SHOW_PRECIP ? formatPercent(h.precip_prob ?? 0, lang) : "",
       sky: altitudes.map(skyTint),
       sun,
     };

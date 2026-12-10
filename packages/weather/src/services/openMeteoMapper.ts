@@ -15,7 +15,7 @@ const localSeconds = (iso: string, zone: string) => DateTime.fromISO(iso, { zone
 
 export const mapCurrent = (
   data: OpenMeteoResponse,
-  locationName?: string,
+  locationName: string,
 ): Omit<WeatherData, "daily" | "hourly" | "quarters" | "timezone"> => {
   const { latitude: lat, longitude: lon, timezone, current, daily } = data;
   const {

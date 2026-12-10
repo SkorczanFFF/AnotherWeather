@@ -10,7 +10,6 @@
   },
   "devDependencies": {
     "@types/luxon": "catalog:",
-    "typescript": "catalog:",
-    "vite": "catalog:"
+    "typescript": "catalog:"
   }
 }

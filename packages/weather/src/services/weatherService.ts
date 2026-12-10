@@ -7,7 +7,7 @@ import { CURRENT_FIELDS, DAILY_FIELDS, getForecast, HOURLY_FIELDS, QUARTER_FIELD
 export const REFRESH_MS = 15 * 60_000;
 /** Hours ahead the hourly forecast shows (the tab's strip, the web app's chart, the outlook). */
 export const FORECAST_HOURS = 12;
-/** Forecast tiles after today. */
+/** Days after today. */
 const FORECAST_DAYS = 6;
 
 export const fetchWeather = async (place: Place, units: Units): Promise<WeatherData> => {

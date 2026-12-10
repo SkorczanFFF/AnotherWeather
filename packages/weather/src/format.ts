@@ -146,7 +146,7 @@ export const formatUv = (uv: number | undefined, lang: Lang): string => (uv != n
 export const toCardinal = (deg: number | undefined, lang: Lang): string => {
   if (deg == null || Number.isNaN(deg)) return "";
   const points = WEATHER_TEXT[lang].cardinals;
-  return points[Math.round((deg % 360) / (360 / points.length)) % points.length];
+  return points[Math.round((((deg % 360) + 360) % 360) / (360 / points.length)) % points.length];
 };
 
 /** "50.26, 19.02" */

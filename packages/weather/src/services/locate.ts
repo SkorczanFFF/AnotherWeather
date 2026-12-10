@@ -18,6 +18,6 @@ export async function locate(lang: Lang): Promise<Place> {
   );
   const lat = round(position.coords.latitude);
   const lon = round(position.coords.longitude);
-  const named = await reverseGeocode(lat, lon, lang).catch(() => null);
+  const named = await reverseGeocode(lat, lon, lang);
   return { name: named?.name ?? formatCoords(lat, lon), lat, lon, countryCode: named?.countryCode };
 }

@@ -6,6 +6,8 @@ const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const GEOCODING_GET_URL = "https://geocoding-api.open-meteo.com/v1/get";
 const NOMINATIM_REVERSE_URL = "https://nominatim.openstreetmap.org/reverse";
 const MAX_MATCHES = 5;
+/** Shorter queries aren't searched. */
+export const MIN_QUERY = 2;
 
 /** A search match, with what tells same-named places apart. */
 export interface CityMatch extends Place {
@@ -57,7 +59,7 @@ const byId = async (id: number, language: string, signal: AbortSignal): Promise<
  */
 export const searchCities = async (query: string, lang: Lang, signal?: AbortSignal): Promise<CityMatch[]> => {
   const trimmed = query.trim();
-  if (trimmed.length < 2) return [];
+  if (trimmed.length < MIN_QUERY) return [];
   const timeout = AbortSignal.timeout(GEOCODE_TIMEOUT_MS);
   const signals = signal ? AbortSignal.any([signal, timeout]) : timeout;
 
@@ -112,7 +114,10 @@ export const searchCities = async (query: string, lang: Lang, signal?: AbortSign
   }));
 };
 
-/** Nominatim reverse geocode: (lat, lon) → place name, in `lang`, and country. */
+/** The place itself, without a match's region and country names. */
+export const placeOf = ({ name, lat, lon, countryCode, id }: Place): Place => ({ name, lat, lon, countryCode, id });
+
+/** Nominatim reverse geocode: (lat, lon) → place name, in `lang`, and country; null when none is found or it fails. */
 export const reverseGeocode = async (
   lat: number,
   lon: number,
@@ -125,9 +130,9 @@ export const reverseGeocode = async (
   url.searchParams.set("addressdetails", "1");
   url.searchParams.set("accept-language", lang);
 
-  const response = await fetch(url.toString(), { signal: AbortSignal.timeout(GEOCODE_TIMEOUT_MS) });
-  if (!response.ok) return null;
-  const data = (await response.json()) as {
+  const response = await fetch(url.toString(), { signal: AbortSignal.timeout(GEOCODE_TIMEOUT_MS) }).catch(() => null);
+  if (!response?.ok) return null;
+  const data = (await response.json().catch(() => null)) as {
     address?: {
       city?: string;
       town?: string;
@@ -137,7 +142,7 @@ export const reverseGeocode = async (
       country?: string;
       country_code?: string;
     };
-  };
+  } | null;
   const addr = data?.address;
   if (!addr) return null;
 
@@ -147,8 +152,11 @@ export const reverseGeocode = async (
   return { name: name.split(";")[0], countryCode: addr.country_code?.toUpperCase() || undefined };
 };
 
-/** A chosen place's name in `lang`: a searched one by its id, any other by its coordinates; null if none is found. */
+/** A chosen place's name in `lang`: a searched one by its id, any other by its coordinates; null if none is found or
+ * the lookup fails. */
 export const placeNameIn = async (place: Place, lang: Lang): Promise<string | null> => {
   if (place.id == null) return (await reverseGeocode(place.lat, place.lon, lang))?.name ?? null;
-  return (await byId(place.id, apiLanguage(lang), AbortSignal.timeout(GEOCODE_TIMEOUT_MS)))?.name ?? null;
+  return (
+    (await byId(place.id, apiLanguage(lang), AbortSignal.timeout(GEOCODE_TIMEOUT_MS)).catch(() => null))?.name ?? null
+  );
 };

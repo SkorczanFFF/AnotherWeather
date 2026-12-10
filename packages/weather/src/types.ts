@@ -37,8 +37,7 @@ export interface HourlyForecast {
   is_day: number;
 }
 
-/** A quarter hour ahead: a 15-minute model over central Europe and North America, the hourly one interpolated
- * elsewhere (Open-Meteo). */
+/** A quarter hour ahead (Open-Meteo's minutely_15). */
 export interface QuarterForecast {
   /** Unix seconds: the quarter hour's end. */
   time: number;

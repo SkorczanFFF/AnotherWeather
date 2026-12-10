@@ -1,6 +1,6 @@
 import { WeatherIcon } from "@yaw/ui/icons";
 import { useLang } from "@yaw/ui/text";
-import { formatDegrees, formatLocalDate, formatSpeed, formatUv, toCardinal } from "@yaw/weather/format";
+import { formatDegrees, formatLocalDate, formatPercent, formatUv, formatWind } from "@yaw/weather/format";
 import { codeLabel, WEATHER_TEXT } from "@yaw/weather/text";
 import type { DailyWeather, Units } from "@yaw/weather/types";
 import type React from "react";
@@ -24,8 +24,7 @@ export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ items, timezone,
       style={{ "--days": items.length } as React.CSSProperties}
     >
       {items.map((d, i) => {
-        const cardinal = toCardinal(d.wind_dir, lang);
-        const windText = `${formatSpeed(d.wind_max, units, lang)}${cardinal ? ` ${cardinal}` : ""}`;
+        const windText = formatWind(d.wind_max, d.wind_dir, units, lang);
         return (
           <article key={i} className={`day${i === 0 ? " active" : ""}`}>
             <div className="day-head">
@@ -47,7 +46,7 @@ export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ items, timezone,
               </div>
               <div className="row">
                 <span className="k">{t.precip}</span>
-                <span className="v">{d.precip_prob}%</span>
+                <span className="v">{formatPercent(d.precip_prob, lang)}</span>
               </div>
               <div className="row">
                 <span className="k">{WEATHER_TEXT[lang].measures.wind}</span>
