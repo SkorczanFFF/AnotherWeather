@@ -27,6 +27,8 @@ export const SUN_HIGH = new Color("#fff3df");
 export const HEMI_DAY = new Color("#a9c6e8");
 export const HEMI_NIGHT = new Color("#1c2740");
 export const HEMI_OVERCAST = new Color("#8f98a3");
+/** A plain deck by day: whiter; a storm's (stormDim) keeps HEMI_OVERCAST. */
+export const HEMI_OVERCAST_DAY = new Color("#d4d8dc");
 export const GROUND_DAY = new Color("#5b5a55");
 export const GROUND_NIGHT = new Color("#0d1018");
 
@@ -76,6 +78,8 @@ export const FLARE_SPIKES = new Color(1.0, 0.95, 0.85);
 
 // Precipitation particles (kinds.ts), as three.quarks takes them (no colour space); each kind sets its own alpha.
 export const RAIN = new Color(0.84, 0.89, 0.96);
+/** Rain and drizzle against a bright sky: darker than it, as each drop shows the ground below it. */
+export const RAIN_DAY = new Color(0.16, 0.18, 0.22);
 export const FREEZING_RAIN = new Color(0.92, 0.96, 1.0);
 export const SNOW = new Color(1.0, 1.0, 1.0);
 export const SNOW_GRAINS = new Color(0.94, 0.96, 1.0);

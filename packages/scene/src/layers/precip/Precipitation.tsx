@@ -1,6 +1,6 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { type Material, MeshBasicMaterial, NormalBlending } from "three";
+import { type Material, MathUtils, MeshBasicMaterial, NormalBlending } from "three";
 import {
   BatchedRenderer,
   ConstantColor,
@@ -18,6 +18,11 @@ import type { ViewFrame } from "../../core/viewVolume";
 import type { SceneParams } from "../../params/sceneParams";
 import { buildSpecs, initialMeanLife, KINDS, type Kind } from "./kinds";
 import { ViewVolumeEmitter } from "./ViewVolumeEmitter";
+
+/** The measured light (`measuredLight`) over which dark rain reads better than light: the sky past ~66 % sRGB. */
+const DARK_RAIN_FROM = 0.82;
+const DARK_RAIN_FULL = 0.92;
+const dayColor = new Vector4();
 
 interface PrecipitationProps {
   params: SceneParams;
@@ -145,6 +150,8 @@ export function Precipitation({ params, frame, budget, still }: PrecipitationPro
     const pulse = params.precip.showers
       ? 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.21) * Math.sin(t * 0.077 + 1.3))
       : 1;
+    // Unmeasured (the first frames, or no worker to read them in): light streaks, which show on all but a bright sky.
+    const dark = s.measuredLight < 0 ? 0 : MathUtils.smoothstep(s.measuredLight, DARK_RAIN_FROM, DARK_RAIN_FULL);
     for (const spec of specsRef.current) {
       const entry = live.current.get(spec.kind);
       if (!entry) continue;
@@ -152,6 +159,7 @@ export function Precipitation({ params, frame, budget, still }: PrecipitationPro
       entry.emitter.options.fallMin = spec.fallMin;
       entry.emitter.options.fallMax = spec.fallMax;
       entry.color.set(...spec.color);
+      if (spec.dayColor) entry.color.lerp(dayColor.set(...spec.dayColor), dark);
       if (entry.sway && spec.sway != null) entry.sway.value = spec.sway;
     }
     renderer.update(s.motionDt);

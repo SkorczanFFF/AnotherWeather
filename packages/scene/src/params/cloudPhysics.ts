@@ -184,6 +184,9 @@ export const deckCover = (clouds: { low: number; mid: number }) => Math.max(clou
 export const skyClosure = (clouds: { low: number; mid: number }) => Math.max(clouds.low, clouds.mid);
 /** 0 → 1 as a cover closes into a deck (80 → 100 %). */
 export const deckClosing = (cover: number) => smoothstep(cover, 0.8, 1);
+/** How dark storms and precipitation make the clouds, 0..1: a storm 1, heavy rain or snow up to 0.6. */
+export const stormDim = (params: SceneParams): number =>
+  params.thunder ? 1 : Math.min(0.6, params.precip.rainMmH / 12 + params.precip.snowCmH / 6);
 
 /** Mid cover from which a low deck gets a mid layer above it, 0..1. */
 const MID_LAYER_MIN = 0.1;

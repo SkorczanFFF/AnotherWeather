@@ -51,8 +51,15 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
     let next = 0;
     let skyNext = -1;
     let last = -1;
-    let light = -1;
+    // The value the page started with (the tab's remembered sky) until the first measure, else none (−1).
+    let light = Number.parseFloat(root.style.getPropertyValue(VAR));
+    if (!(light >= 0)) light = -1;
+    s.measuredLight = light;
     let written = -1;
+    /** The light the frame being read was drawn with. */
+    let drawnWith = -1;
+    /** The still scene is settling again for a new light: that settle's measure doesn't ask once more. */
+    let relit = false;
 
     const areaOf = (el: Element, frame: DOMRect) => {
       const r = el.getBoundingClientRect();
@@ -86,9 +93,11 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
       const column = document.querySelector(COVER_SELECTOR);
       if (!column || !areaOf(column, frame)) Object.assign(area, { left: 0, top: 0, right: 1, bottom: 1 });
       const target = sceneLight(texelsIn(lum, width, height, area, texels));
-      // Eased from a value the page started with (the tab's remembered sky), else straight to the first measure.
-      if (light < 0) light = Number.parseFloat(root.style.getPropertyValue(VAR));
-      light = !(light >= 0) || s.still ? target : MathUtils.damp(light, target, EASE, dt);
+      light = light < 0 || s.still ? target : MathUtils.damp(light, target, EASE, dt);
+      s.measuredLight = light;
+      // A still scene draws nothing more: what was drawn with the old light (the rain's colour) gets one more settle.
+      relit = s.still && !relit && Math.abs(light - drawnWith) >= LIGHT_STEP;
+      if (relit) invalidate();
       if (Math.abs(light - written) >= LIGHT_STEP) {
         written = light;
         root.style.setProperty(VAR, light.toFixed(2));
@@ -120,6 +129,7 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
         return;
       next = now + EVERY_MS;
       busy = true;
+      drawnWith = s.measuredLight;
       const resizeWidth = Math.min(WIDTH, canvas.width);
       const resizeHeight = Math.max(1, Math.round((resizeWidth * canvas.height) / canvas.width));
       // Now, while the drawing buffer still holds this frame.

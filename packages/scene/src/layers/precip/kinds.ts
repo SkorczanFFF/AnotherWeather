@@ -4,7 +4,7 @@
 import { clamp01 } from "@yaw/weather/math";
 import type { Color, Texture } from "three";
 import { RenderMode } from "three.quarks";
-import { FREEZING_RAIN, HAIL, RAIN, SNOW, SNOW_GRAINS } from "../../core/palette";
+import { FREEZING_RAIN, HAIL, RAIN, RAIN_DAY, SNOW, SNOW_GRAINS } from "../../core/palette";
 import type { QualityBudget } from "../../core/quality";
 import type { PrecipVolume, ViewFrame } from "../../core/viewVolume";
 import type { SceneParams } from "../../params/sceneParams";
@@ -37,7 +37,7 @@ const HAIL_VOLUME: PrecipVolume = { dNear: 3, dFar: 30, pad: 1 };
 export const KINDS: Record<Kind, KindDef> = {
   drizzle: {
     mode: RenderMode.StretchedBillBoard, texture: getDotTexture, volume: RAIN_VOLUME,
-    windFactor: 0.9, sizeMin: 0.016, sizeMax: 0.024, fall: [6.5, 9], stretch: 0.9,
+    windFactor: 0.9, sizeMin: 0.022, sizeMax: 0.032, fall: [6.5, 9], stretch: 0.9,
   },
   rain: {
     mode: RenderMode.StretchedBillBoard, texture: getDotTexture, volume: RAIN_VOLUME,
@@ -73,6 +73,8 @@ interface SystemSpec {
   fallMin: number;
   fallMax: number;
   color: [number, number, number, number];
+  /** Rain's colour against a bright sky, where `color` wouldn't show. */
+  dayColor?: [number, number, number, number];
   /** Sway amplitude (scene units) for snow. */
   sway?: number;
 }
@@ -88,6 +90,7 @@ export function buildSpecs(params: SceneParams, budget: QualityBudget): SystemSp
   if (precip.rainMmH > 0) {
     const r = precip.rainMmH;
     const color = precip.freezing ? rgba(FREEZING_RAIN, 0.6) : rgba(RAIN, precip.drizzle ? 0.4 : 0.5);
+    const dayColor = rgba(RAIN_DAY, precip.drizzle ? 0.5 : 0.55);
     specs.push(
       precip.drizzle
         ? {
@@ -96,6 +99,7 @@ export function buildSpecs(params: SceneParams, budget: QualityBudget): SystemSp
             intensity: clamp01(0.35 + (r / 1.5) * 0.65) * (sleet ? 0.6 : 1),
             ...fall("drizzle"),
             color,
+            dayColor,
           }
         : {
             kind: "rain",
@@ -105,6 +109,7 @@ export function buildSpecs(params: SceneParams, budget: QualityBudget): SystemSp
             fallMin: KINDS.rain.fall[0] + Math.min(r, 20) * 0.2,
             fallMax: KINDS.rain.fall[1] + Math.min(r, 20) * 0.25,
             color,
+            dayColor,
           },
     );
   }

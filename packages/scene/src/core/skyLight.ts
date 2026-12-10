@@ -1,5 +1,5 @@
 import { Color, MathUtils } from "three";
-import { skyClosure } from "../params/cloudPhysics";
+import { skyClosure, stormDim } from "../params/cloudPhysics";
 import type { SceneParams } from "../params/sceneParams";
 import { WEATHER_EASE } from "./constants";
 import {
@@ -14,6 +14,7 @@ import {
   HEMI_DAY,
   HEMI_NIGHT,
   HEMI_OVERCAST,
+  HEMI_OVERCAST_DAY,
   NIGHT_HAZE,
   RIME_FOG,
   SKY_OVERCAST_DAY,
@@ -48,7 +49,7 @@ export function updateSkyLight(s: SceneSignals, params: SceneParams, dt: number)
   s.overcast = Math.max(smoothstep(params.clouds.low, 0.8, 1), smoothstep(skyClosure(params.clouds), 0.85, 1) * 0.8);
   cloudShadow(s, params, dt);
   hazeAndHorizon(s, params, a, dt);
-  lightColours(s, a);
+  lightColours(s, params, a);
 }
 
 /** Day / night factors from the real sun altitude (degrees). */
@@ -115,7 +116,7 @@ function overcastTint(out: Color, s: SceneSignals, day: Color, dim: Color, dusk:
 }
 
 /** Light colours for the clouds, and the overcast's grey. */
-function lightColours(s: SceneSignals, a: number): void {
+function lightColours(s: SceneSignals, params: SceneParams, a: number): void {
   overcastTint(s.overcastColor, s, SKY_OVERCAST_DAY, SKY_OVERCAST_DIM, SKY_OVERCAST_DUSK, SKY_OVERCAST_NIGHT);
   s.sunColorDisplay
     .copy(SUN_LOW)
@@ -125,6 +126,7 @@ function lightColours(s: SceneSignals, a: number): void {
     s.night * smoothstep(s.moonAltDeg, -1, 5) * (0.25 + 0.75 * s.moonFraction) * 0.45 * (1 - 0.7 * s.overcast);
   // The twilight sky still lights clouds in Earth's shadow, fading out by −8°.
   s.hemiSky.copy(HEMI_NIGHT).lerp(HEMI_DAY, Math.max(s.day, 0.35 * smoothstep(a, -8, -1)));
-  s.hemiSky.lerp(scratch.copy(HEMI_OVERCAST).multiplyScalar(0.25 + 0.75 * s.day), s.overcast * 0.7);
+  const deckLight = scratch.copy(HEMI_OVERCAST).lerp(HEMI_OVERCAST_DAY, s.day * (1 - stormDim(params)));
+  s.hemiSky.lerp(deckLight.multiplyScalar(0.25 + 0.75 * s.day), s.overcast * 0.7);
   s.hemiGround.copy(GROUND_NIGHT).lerp(GROUND_DAY, s.day);
 }

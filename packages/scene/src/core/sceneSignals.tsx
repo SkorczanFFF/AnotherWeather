@@ -3,8 +3,9 @@ import { Color, DataTexture, type Texture, Vector3 } from "three";
 
 // Per-frame shared state. Written once per frame by <SceneDriver> (mounted
 // right after the camera rig) — except `flash` / `flashPosition`, written by
-// <Thunder>, `cloudCover`, written by <VolumetricClouds>, and `settled`, by
-// <StillGate> — and read by every layer inside its own useFrame.
+// <Thunder>, `cloudCover`, written by <VolumetricClouds>, `settled`, by
+// <StillGate>, and `measuredLight`, by <UiBacklight> — and read by every
+// layer inside its own useFrame.
 // Plain mutable objects — never React state — so nothing re-renders at 60 fps.
 
 export interface SceneSignals {
@@ -79,6 +80,8 @@ export interface SceneSignals {
   motionTime: number;
   /** A still scene's frame that ends a settle: the page reads it (UiBacklight), and the scene is shown after the first. */
   settled: boolean;
+  /** The drawn frame's light behind the page (`--scene-light`, eased), 0..1; before the first read the page's own, else −1. */
+  measuredLight: number;
 }
 
 /** Transparent 1×1 stand-in for the cloud target: nothing covers the screen. */
@@ -127,6 +130,7 @@ export function createSceneSignals(): SceneSignals {
     motionDt: 0,
     motionTime: 0,
     settled: false,
+    measuredLight: -1,
   };
 }
 

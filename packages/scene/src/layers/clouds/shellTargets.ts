@@ -1,6 +1,6 @@
 import { MathUtils } from "three";
 import { effectiveVisibilityM } from "../../core/worldFrame";
-import { deckCover } from "../../params/cloudPhysics";
+import { deckCover, stormDim } from "../../params/cloudPhysics";
 import type { SceneParams } from "../../params/sceneParams";
 
 // Weather → shell parameters, from the cloud physics (params/cloudPhysics.ts):
@@ -62,10 +62,6 @@ const SHELL_KEY_SET = {
   hazeDist: 1,
 } satisfies Record<Exclude<keyof ShellTargets, DerivedKey>, 1>;
 export const SHELL_KEYS = Object.keys(SHELL_KEY_SET) as Exclude<keyof ShellTargets, DerivedKey>[];
-
-/** How dark storms and precipitation make the clouds, 0..1: a storm 1, heavy rain or snow up to 0.6. */
-const stormDim = (params: SceneParams): number =>
-  params.thunder ? 1 : Math.min(0.6, params.precip.rainMmH / 12 + params.precip.snowCmH / 6);
 
 /** Fills in the derived fields from the eased ones (in place). */
 export function withDerived(sh: ShellTargets): ShellTargets {
