@@ -139,7 +139,7 @@ function SceneRoot({
     <SceneSignalsProvider value={signals}>
       {fps === null ? (
         <StillGate
-          inputs={[params, budget, size, frame, celestialFrame]}
+          inputs={[params, budget, size, celestialFrame]}
           minFps={budget.fps * DECLINE_SHARE}
           onSlow={onSlow}
         />

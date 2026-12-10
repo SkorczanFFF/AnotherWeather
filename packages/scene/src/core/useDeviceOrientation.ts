@@ -13,11 +13,10 @@ interface DeviceOrientationState {
 }
 
 /**
- * Provides normalized device orientation (-1..1) for parallax on mobile.
- * On iOS 13+, automatically requests permission on first user tap.
- * Falls back gracefully: if no gyroscope or permission denied, available stays false.
+ * The device's tilt, −1..1, for parallax; nothing is listened to (or asked on iOS) while `enabled` is false. iOS asks
+ * on the first tap: Safari grants it only from a user's act.
  */
-export function useDeviceOrientation(): React.MutableRefObject<DeviceOrientationState> {
+export function useDeviceOrientation(enabled: boolean): React.MutableRefObject<DeviceOrientationState> {
   const orientation = useRef<DeviceOrientationState>({
     x: 0,
     y: 0,
@@ -25,7 +24,7 @@ export function useDeviceOrientation(): React.MutableRefObject<DeviceOrientation
   });
 
   useEffect(() => {
-    if (!window.DeviceOrientationEvent) return;
+    if (!enabled || !window.DeviceOrientationEvent) return;
 
     const handleOrientation = (e: DeviceOrientationEvent) => {
       if (e.beta === null || e.gamma === null) return;
@@ -65,7 +64,6 @@ export function useDeviceOrientation(): React.MutableRefObject<DeviceOrientation
       return () => window.removeEventListener("deviceorientation", handleOrientation);
     }
 
-    // iOS 13+: request permission on first user tap
     let requested = false;
     let disposed = false;
     const onFirstInteraction = async () => {
@@ -77,7 +75,7 @@ export function useDeviceOrientation(): React.MutableRefObject<DeviceOrientation
           window.addEventListener("deviceorientation", handleOrientation);
         }
       } catch {
-        // Permission denied or error — fall back to pointer
+        // Denied: the pointer drives the parallax.
       }
       document.removeEventListener("click", onFirstInteraction);
       document.removeEventListener("touchend", onFirstInteraction);
@@ -91,8 +89,10 @@ export function useDeviceOrientation(): React.MutableRefObject<DeviceOrientation
       document.removeEventListener("click", onFirstInteraction);
       document.removeEventListener("touchend", onFirstInteraction);
       window.removeEventListener("deviceorientation", handleOrientation);
+      // Off, the pointer drives the parallax again.
+      Object.assign(orientation.current, { x: 0, y: 0, available: false });
     };
-  }, []);
+  }, [enabled]);
 
   return orientation;
 }

@@ -3,7 +3,7 @@ export const QUALITY_TIERS = ["potato", "lite", "low", "medium", "high"] as cons
 export type QualityTier = (typeof QUALITY_TIERS)[number];
 
 /**
- * Parallax amount unless the debug menu pins one (0..1): with the tier, the scene's other view setting. Here, not in
+ * The default parallax amount (0..1): with the tier, the scene's other view setting. Here, not in
  * worldFrame, so a page can read it without three.js (the tab loads the scene later, in its own chunk).
  */
 export const DEFAULT_PARALLAX = 0.15;
@@ -14,10 +14,8 @@ export const DEFAULT_PARALLAX = 0.15;
  */
 export type FrameRate = "auto" | "still" | number;
 
-// Per-tier budgets; PerformanceMonitor steps the tier down one at a time. Every tier
-// draws the same sky: the lowest two render the canvas under the CSS pixel size
-// (a frame costs ∝ its pixels — every full-screen layer at once). Particle counts are
-// simultaneous maxima at full intensity: emission rate = count × intensity / mean life.
+// Every tier draws the same sky: the lowest two render under the CSS pixel size, as a frame costs ∝ its pixels.
+// Particle counts are simultaneous maxima at full intensity: emission rate = count × intensity / mean life.
 
 export interface VolumetricBudget {
   /** Cloud render-target size relative to the canvas (per axis). */

@@ -5,7 +5,7 @@ import { DateTime } from "luxon";
 import type { QualityTier } from "../core/quality";
 import { dewPointFromHumidity, physicsFor } from "./cloudPhysics";
 import { RIME_VISIBILITY_M } from "./fog";
-import { finalizePrecip, type PrecipState } from "./precip";
+import { falls, finalizePrecip, type PrecipState } from "./precip";
 import type { CloudLayers, SceneParams } from "./sceneParams";
 
 export type Auto<T> = T | "auto";
@@ -131,10 +131,9 @@ function cloudsFromOverrides(
 ): { clouds: CloudLayers; touched: boolean } {
   let low = pick(o.cloudLow, base.clouds.low);
   // Precipitation pinned in the debug menu brings its deck to fall from.
-  // (Measured weather keeps the model's cover — see sceneParams.ts fromWeather.)
   if (!isSet(o.cloudLow) && precipPinned) {
     if (thunder) low = Math.max(low, 0.95);
-    else if (precip.rainMmH > 0 || precip.snowCmH > 0) low = Math.max(low, precip.showers ? 0.6 : 0.85);
+    else if (falls(precip)) low = Math.max(low, precip.showers ? 0.6 : 0.85);
   }
   const mid = pick(o.cloudMid, base.clouds.mid);
   const high = pick(o.cloudHigh, base.clouds.high);

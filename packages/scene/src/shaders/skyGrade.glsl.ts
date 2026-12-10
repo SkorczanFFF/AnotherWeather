@@ -1,7 +1,5 @@
-// Sky grade: a camera-centred inverted sphere drawn right after drei <Sky>.
-// Composites, back to front: blue hour / night gradient → overcast grey → horizon haze /
-// fog → below-horizon ground haze → lightning flash. One draw call does all
-// the "what Preetham can't" work. z = w pins it to the far plane.
+// Sky grade, one draw over drei <Sky>, back to front: blue hour / night gradient, overcast grey, horizon haze / fog,
+// ground haze, lightning flash. z = w pins it to the far plane.
 
 import {
   SKY_FLASH,

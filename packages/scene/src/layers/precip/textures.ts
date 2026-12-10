@@ -22,30 +22,31 @@ function makeAlphaTexture(width: number, height: number, alpha: Uint8Array): Dat
   return texture;
 }
 
+/** Side of the dot and of each snow tile, px: the snow atlas reads the dot's pixels by it. */
+const TILE = 64;
+
 let dot: DataTexture | null = null;
 
 /** Soft round dot — stretched into rain streaks, used as-is for hail and snow grains. */
 export function getDotTexture(): DataTexture {
   if (dot) return dot;
-  const size = 64;
-  const alpha = new Uint8Array(size * size);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const dx = (x + 0.5) / size - 0.5;
-      const dy = (y + 0.5) / size - 0.5;
+  const alpha = new Uint8Array(TILE * TILE);
+  for (let y = 0; y < TILE; y++) {
+    for (let x = 0; x < TILE; x++) {
+      const dx = (x + 0.5) / TILE - 0.5;
+      const dy = (y + 0.5) / TILE - 0.5;
       const r = Math.sqrt(dx * dx + dy * dy) * 2;
       const a = r < 0.35 ? 1 - (r / 0.35) * 0.2 : Math.max(0, 0.8 * (1 - (r - 0.35) / 0.65));
-      alpha[y * size + x] = Math.round(a * 255);
+      alpha[y * TILE + x] = Math.round(a * 255);
     }
   }
-  dot = makeAlphaTexture(size, size, alpha);
+  dot = makeAlphaTexture(TILE, TILE, alpha);
   return dot;
 }
 
 let snow: DataTexture | null = null;
 const SNOWFLAKES = [snowflake1, snowflake2, snowflake3];
 export const SNOW_TILES = SNOWFLAKES.length;
-const TILE = 64;
 
 /**
  * 3×1 atlas of assets/snowflake1–3.png (alpha only). Starts as soft

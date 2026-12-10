@@ -19,7 +19,7 @@ export interface CloudLayers {
 }
 
 export interface SceneParams {
-  /** Fixed instant (unix ms) when pinned by debug; null = follow the real clock. */
+  /** A held instant (unix ms): a debug pin or the sky setting's; null = follow the real clock. */
   time: number | null;
   lat: number;
   lon: number;

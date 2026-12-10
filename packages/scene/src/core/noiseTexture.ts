@@ -45,7 +45,7 @@ function fbm(x: number, y: number, octaves: number): number {
   let amp = 0.5;
   let total = 0;
   for (let i = 0; i < octaves; i++) {
-    const f = 1 << i; // 1, 2, 4, 8, 16
+    const f = 1 << i;
     v += amp * valueNoise(x * f, y * f, BASE_PERIOD * f, SEED + i * 101);
     total += amp;
     amp *= 0.5;

@@ -3,6 +3,7 @@ import { facingFor } from "@yaw/scene/core/worldFrame";
 import { getFrostAmount } from "@yaw/scene/params/frost";
 import type { Auto } from "@yaw/scene/params/overrides";
 import { WEATHER_PRESETS } from "@yaw/scene/params/scenePresets";
+import { sunAltitudeDeg } from "@yaw/scene/params/sky";
 import { formatClockTime, toCardinal } from "@yaw/weather/format";
 import { DateTime } from "luxon";
 import { useId } from "react";
@@ -41,7 +42,7 @@ export function TimeSection() {
   const { o, set, effective: e } = useDebug();
   const hourId = useId();
   const time = e.time ?? Date.now();
-  const sunAlt = SunCalc.getPosition(new Date(time), e.lat, e.lon).altitude;
+  const sunAlt = sunAltitudeDeg(time, e.lat, e.lon);
   const moon = SunCalc.getMoonIllumination(new Date(time));
   const hourValue = typeof o.hour === "number" ? o.hour : null;
   const pinned = hourValue !== null || (typeof o.date === "string" && o.date !== "auto");

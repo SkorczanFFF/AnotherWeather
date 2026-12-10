@@ -45,11 +45,10 @@ export function Moon() {
     if (!mesh) return;
     // Daytime moon is pale and only shows when enough of it is lit (a thin
     // crescent next to the sun is lost in the glare); clouds and haze hide it.
-    const above = s.moonDisc;
     // Low over the horizon a daytime moon is lost in the haze altogether.
     const dayVisibility =
       0.45 * MathUtils.smoothstep(s.moonFraction, 0.05, 0.35) * MathUtils.smoothstep(s.moonAltDeg, 2, 12);
-    const opacity = above * MathUtils.lerp(dayVisibility, 1, s.night) * (1 - s.overcast) * (1 - s.haze * 0.85);
+    const opacity = s.moonDisc * MathUtils.lerp(dayVisibility, 1, s.night) * (1 - s.overcast) * (1 - s.haze * 0.85);
     mesh.visible = opacity > 0.01;
     if (!mesh.visible) return;
 

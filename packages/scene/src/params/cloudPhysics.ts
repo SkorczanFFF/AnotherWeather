@@ -8,6 +8,7 @@ import { clamp, lerp, smoothstep } from "@yaw/weather/math";
 import type { AtmosphereData, Units } from "@yaw/weather/types";
 import { UNITS } from "@yaw/weather/units";
 import { FOG_VISIBILITY_M } from "./fog";
+import { falls } from "./precip";
 import type { SceneParams } from "./sceneParams";
 
 interface WindVector {
@@ -84,7 +85,7 @@ export function physicsFor(
     surfaceWind: scene.wind,
     thunder: scene.thunder,
     showers: scene.precip.showers,
-    precipitating: scene.precip.rainMmH > 0 || scene.precip.snowCmH > 0,
+    precipitating: falls(scene.precip),
     fog: scene.fog.visibilityM < FOG_VISIBILITY_M || scene.fog.rime,
     measuredSky,
     override,

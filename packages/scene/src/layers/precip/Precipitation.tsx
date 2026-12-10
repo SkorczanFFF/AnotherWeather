@@ -41,10 +41,14 @@ interface LiveSystem {
   material: MeshBasicMaterial;
 }
 
+/** Particles a second that keep `max × intensity` on screen (count = rate × mean life). */
+const rateOf = (spec: { max: number; intensity: number }, meanLife: number, pulse = 1): number =>
+  (spec.max * spec.intensity * pulse) / Math.max(0.2, meanLife);
+
 /**
- * All precipitation kinds on one quarks BatchedRenderer, a ViewVolumeEmitter system each.
- * Systems rebuild only when the set of kinds changes (a rebuild simulates 10 s ahead); the frame,
- * rate, fall speed, colour and sway update live so a resize or a changing rate never pops.
+ * All precipitation kinds on one quarks BatchedRenderer, a ViewVolumeEmitter system each. Systems rebuild when the set
+ * of kinds changes (a rebuild simulates 10 s ahead), in a still scene also when a rate, budget or frame does; otherwise
+ * the frame, rate, fall speed, colour and sway update live, so a resize or a changing rate never pops.
  */
 export function Precipitation({ params, frame, budget, still }: PrecipitationProps) {
   const s = useSceneSignals();
@@ -115,7 +119,7 @@ export function Precipitation({ params, frame, budget, still }: PrecipitationPro
         renderOrder: RENDER_ORDER.precipitation,
       });
       const entry: LiveSystem = { system, emitter, rate, color, sway, material };
-      rate.value = (spec.max * spec.intensity) / emitter.meanLife;
+      rate.value = rateOf(spec, emitter.meanLife);
       renderer.addSystem(system);
       renderer.add(system.emitter);
       live.current.set(spec.kind, entry);
@@ -155,7 +159,7 @@ export function Precipitation({ params, frame, budget, still }: PrecipitationPro
     for (const spec of specsRef.current) {
       const entry = live.current.get(spec.kind);
       if (!entry) continue;
-      entry.rate.value = (spec.max * spec.intensity * pulse) / Math.max(0.2, entry.emitter.meanLife);
+      entry.rate.value = rateOf(spec, entry.emitter.meanLife, pulse);
       entry.emitter.options.fallMin = spec.fallMin;
       entry.emitter.options.fallMax = spec.fallMax;
       entry.color.set(...spec.color);

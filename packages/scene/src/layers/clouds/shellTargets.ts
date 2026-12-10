@@ -3,10 +3,8 @@ import { effectiveVisibilityM } from "../../core/worldFrame";
 import { deckCover, stormDim } from "../../params/cloudPhysics";
 import type { SceneParams } from "../../params/sceneParams";
 
-// Weather → shell parameters, from the cloud physics (params/cloudPhysics.ts):
-// base/top from dew point, boundary layer and CAPE (or the mid band); density
-// from the optical depth (radiation-derived by day); cirrus height from the
-// pressure levels; plus how storms and visibility dim the clouds.
+// Weather → shell parameters, from the cloud physics (params/cloudPhysics.ts), plus how storms and visibility dim
+// the clouds.
 export interface ShellTargets {
   coverage: number;
   /** 0 stratus · 0.3 altocumulus · 0.5 cumulus · 1 cumulonimbus. */

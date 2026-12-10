@@ -20,6 +20,9 @@ export interface PrecipState {
   grains: boolean;
 }
 
+/** Rain or snow falls, at any rate. */
+export const falls = (p: PrecipState): boolean => p.rainMmH > 0 || p.snowCmH > 0;
+
 export const DRY: PrecipState = {
   rainMmH: 0,
   snowCmH: 0,

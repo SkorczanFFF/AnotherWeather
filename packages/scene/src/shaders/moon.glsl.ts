@@ -1,8 +1,5 @@
-// Moon disc. The quad is treated as the visible hemisphere of a sphere:
-// the equirectangular moon.jpg is sampled by the sphere normal, and the
-// terminator comes from the suncalc phase. The light direction is projected
-// from the on-screen sun so the bright limb points at the sun shown in the
-// scene. Additive — only lit surface brightens the sky, like the real thing.
+// Moon disc: the quad is the visible hemisphere, moon.jpg sampled by its normal, the lit limb towards the sun shown on
+// screen. Additive: only lit surface brightens the sky.
 
 export const MOON_FRAG = /* glsl */ `
 #define PI 3.141592653589793

@@ -78,7 +78,7 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
   const light = useMemo(createCloudLight, []);
   const march = useMemo(() => createMarchPass(light), [light]);
   useEffect(() => () => march.dispose(), [march]);
-  const resolve = useMemo(createResolvePass, []);
+  const resolve = useMemo(() => createResolvePass(march), [march]);
   useEffect(() => () => resolve.dispose(), [resolve]);
   const rays = useMemo(createRaysPass, []);
   useEffect(() => () => rays.dispose(), [rays]);
@@ -177,7 +177,6 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
     u.uLightSteps.value = budget.lightSteps;
     u.uMaxDist.value = budget.maxDistance;
 
-    // Low/mid clouds ride the 850 hPa wind, cirrus the 300 hPa wind.
     lowDrift(st.windNoise, u.uWind.value as Vector2, u.uWindDetail.value as Vector2);
     const wh = Math.hypot(s.windVelocityHigh.x, s.windVelocityHigh.z) || 1;
     const highDir = (u.uHighWindDir.value as Vector2).set(s.windVelocityHigh.x / wh, s.windVelocityHigh.z / wh);
@@ -190,22 +189,17 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
     );
     u.uEvolve.value = s.motionTime * 0.002;
 
-    // Writes the lighting uniforms in place (they are `light`'s objects).
     cloudLighting(s, sh, light);
     u.uHazeDist.value = sh.hazeDist;
 
     u.uFlash.value = s.flash;
     (u.uFlashPos.value as Vector3).copy(s.flashPosition).multiplyScalar(METRES_PER_UNIT).add(EYE_OFFSET);
 
-    // Resolve: last frame's history (ping-pong) + this frame's march.
     const r = resolve.material.uniforms;
     r.uMarch.value = targets.march.texture;
     r.uHistory.value = targets.history[st.read].texture;
     r.uHistoryValid.value = st.historyValid ? 1 : 0;
-    r.uFrame.value = st.frame;
     (r.uMarchSize.value as Vector2).set(targets.march.width, targets.march.height);
-    (r.uInvProj.value as Matrix4).copy(camera.projectionMatrixInverse);
-    (r.uCamWorld.value as Matrix4).copy(camera.matrixWorld);
     (r.uPrevViewProj.value as Matrix4).copy(st.prevViewProj);
 
     const previous = gl.getRenderTarget();

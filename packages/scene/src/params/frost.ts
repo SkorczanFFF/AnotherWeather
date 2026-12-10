@@ -1,6 +1,7 @@
 /** Cold-air effects from the scene's weather: frosted-glass strength and diamond dust. */
 
 import { clamp01 } from "@yaw/weather/math";
+import { falls } from "./precip";
 import type { SceneParams } from "./sceneParams";
 
 /** Temperature at which the frosted-glass effect reaches full strength, °C. */
@@ -19,11 +20,5 @@ export function getFrostAmount(params: SceneParams): number {
 
 /** Ice crystals glitter in very cold, clear, humid air (diamond dust). */
 export function hasDiamondDust(params: SceneParams): boolean {
-  return (
-    params.temperatureC <= -10 &&
-    params.clouds.total < 0.5 &&
-    params.humidity >= 0.7 &&
-    params.precip.rainMmH === 0 &&
-    params.precip.snowCmH === 0
-  );
+  return params.temperatureC <= -10 && params.clouds.total < 0.5 && params.humidity >= 0.7 && !falls(params.precip);
 }

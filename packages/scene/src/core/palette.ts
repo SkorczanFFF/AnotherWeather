@@ -4,7 +4,7 @@
  */
 import { Color } from "three";
 
-// Horizon haze and fog → signals.horizonColor (SceneDriver).
+// Horizon haze and fog → signals.horizonColor (skyLight).
 export const DAY_HAZE = new Color("#c8d8e6");
 export const TWILIGHT = new Color("#eda476");
 export const NIGHT_HAZE = new Color("#141c30");
@@ -43,7 +43,7 @@ export const SKY_OVERCAST_NIGHT = new Color("#1f1d21");
 export const SKY_OVERCAST_DUSK = new Color("#6a3a33");
 export const SKY_OVERCAST_DIM = new Color("#474b54");
 
-// Cloud key light (VolumetricClouds). Redder low end than the sun disc, over
+// Cloud key light (cloudLighting). Redder low end than the sun disc, over
 // −3…22°: light reaching a cloud base at dusk has crossed far more air.
 export const CLOUD_SUN_LOW = new Color("#ff5f2e");
 export const CLOUD_SUN_HIGH = new Color("#fff3e4");
@@ -60,6 +60,7 @@ export const SKY_GROUND = new Color(0.012, 0.014, 0.018);
 export const SKY_FLASH = new Color(0.86, 0.9, 1.0);
 
 // Night sky and moon.
+/** The stars' white, a display value as written (StarField). */
 export const STAR = new Color(0.92, 0.95, 1.0);
 /** Moon disc albedo tint (Moon). */
 export const MOON_DISC = new Color("#f4f1ea");

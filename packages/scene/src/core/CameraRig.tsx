@@ -1,11 +1,11 @@
 import { useFrame } from "@react-three/fiber";
-import { lerp } from "@yaw/weather/math";
 import { useRef } from "react";
-import { Vector3 } from "three";
+import { MathUtils, Vector3 } from "three";
 import { useDeviceOrientation } from "./useDeviceOrientation";
 import { CAMERA_PITCH, LOOK_DISTANCE, PARALLAX_RANGE } from "./worldFrame";
 
-const SMOOTH = 0.08;
+/** Per second: 8 % of the way a frame at 60 fps, as fast at any frame rate. */
+const SMOOTH = 5;
 
 /** Fixed look target — the base view is static; parallax only nudges the eye. */
 const LOOK_TARGET = new Vector3(0, Math.tan(CAMERA_PITCH) * LOOK_DISTANCE, -LOOK_DISTANCE);
@@ -20,17 +20,17 @@ interface CameraRigProps {
  * parallaxAmount; view volumes are padded for exactly this range.
  */
 export function CameraRig({ parallaxAmount }: CameraRigProps) {
-  const orientation = useDeviceOrientation();
+  const orientation = useDeviceOrientation(parallaxAmount > 0);
   const smoothX = useRef(0);
   const smoothY = useRef(0);
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     const gyro = orientation.current;
     const inputX = gyro.available ? gyro.x : state.pointer.x;
     const inputY = gyro.available ? gyro.y : state.pointer.y;
 
-    smoothX.current = lerp(smoothX.current, inputX, SMOOTH);
-    smoothY.current = lerp(smoothY.current, inputY, SMOOTH);
+    smoothX.current = MathUtils.damp(smoothX.current, inputX, SMOOTH, delta);
+    smoothY.current = MathUtils.damp(smoothY.current, inputY, SMOOTH, delta);
 
     const range = parallaxAmount * PARALLAX_RANGE;
     const camera = state.camera;

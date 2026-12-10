@@ -15,7 +15,7 @@ export interface CloudLight {
   lightColor: Color;
   /** Light march: display azimuth, real altitude. */
   lightDir: Vector3;
-  /** Phase (silver lining, forward glow): the full display direction. */
+  /** Phase (silver lining, forward glow): the full display direction, so it sits round the visible disc. */
   phaseDir: Vector3;
   ambientTop: Color;
   ambientBottom: Color;
@@ -89,16 +89,13 @@ export function cloudLighting(
   s: SceneSignals,
   shell: Pick<ShellTargets, "coverage" | "opticalDepth" | "gloom">,
   out: CloudLight,
-): CloudLight {
+): void {
   // Key light: the low sun lights the deck's base (red) until Earth's shadow reaches it; light through a deck fades
   // with the daylight (the twilight sky's blue in that shadow), light through mist with the sun.
   const under = s.underLit * s.sunOnDeck;
   const sunVis = under + (1 - s.underDeck) * s.daylight + s.underDeck * (1 - s.air) * s.day;
   const red = (1 - MathUtils.smoothstep(s.sunAltDeg, -3, 22)) * (under / Math.max(sunVis, 1e-4));
   // Sun and moon crossfade: a switch would jump ~6× in brightness at dusk.
-  // The light march uses the real altitude (signals.sunLightDir); the phase
-  // (silver lining, forward glow) the full display direction, so it sits
-  // around the visible disc, not off-frame above it.
   const sunEnergy = 1.3 * sunVis;
   const moonEnergy = 1.4 * s.moonIntensity * (1 - sunVis);
   const lightColor = out.lightColor
@@ -145,5 +142,4 @@ export function cloudLighting(
   // Fully hazed, a cloud shows as the haze band behind it at any light: far clouds and a low deck's far base meet
   // the horizon without an edge.
   hazeRadiance(out.hazeColor, s.horizonColor);
-  return out;
 }

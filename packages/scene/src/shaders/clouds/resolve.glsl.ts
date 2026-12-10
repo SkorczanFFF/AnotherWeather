@@ -1,7 +1,5 @@
-// Temporal resolve: history is reprojected by view direction (the camera only
-// rotates a little) and clipped to the variance of the freshly marched
-// neighbourhood, so moving or morphing clouds don't leave ghosts; the march
-// is upsampled into it.
+// Temporal resolve: history reprojected by view direction and clipped to the freshly marched neighbourhood's
+// variance; the march is upsampled into it.
 
 import { BLOCK_OFFSET, VIEW_RAY } from "./common.glsl";
 

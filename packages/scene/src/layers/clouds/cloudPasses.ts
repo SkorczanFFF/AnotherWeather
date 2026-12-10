@@ -18,9 +18,8 @@ import type { CloudLight } from "./cloudLighting";
 import { type FullscreenPass, fullscreenPass } from "./fullscreenPass";
 import type { ShellTargets } from "./shellTargets";
 
-// Materials and render targets of the cloud passes (shaders/clouds/march.glsl
-// describes what each pass does). Initial uniform values are placeholders:
-// <VolumetricClouds> writes every one before it renders.
+// Materials and render targets of the cloud passes. Initial uniform values are placeholders: <VolumetricClouds>
+// writes every one before it renders.
 
 /**
  * The march covers one pixel per 2×2 block per frame; the resolve keeps the
@@ -116,17 +115,19 @@ export function setShellUniforms(march: FullscreenPass, sh: ShellTargets): void 
   u.uFreezeAlt.value = sh.freezeAlt;
 }
 
-export function createResolvePass(): FullscreenPass {
+/** The view's uniforms are the march's own objects: written once a frame for both. */
+export function createResolvePass(march: FullscreenPass): FullscreenPass {
+  const view = march.material.uniforms;
   return fullscreenPass(
     new ShaderMaterial({
       uniforms: {
         uMarch: { value: null },
         uHistory: { value: null },
         uHistoryValid: { value: 0 },
-        uFrame: { value: 0 },
+        uFrame: view.uFrame,
         uMarchSize: { value: new Vector2() },
-        uInvProj: { value: new Matrix4() },
-        uCamWorld: { value: new Matrix4() },
+        uInvProj: view.uInvProj,
+        uCamWorld: view.uCamWorld,
         uPrevViewProj: { value: new Matrix4() },
       },
       vertexShader: FULLSCREEN_VERT,

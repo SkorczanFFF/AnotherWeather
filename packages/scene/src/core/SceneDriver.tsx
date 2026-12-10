@@ -46,7 +46,6 @@ export function SceneDriver({ params, frame, still }: SceneDriverProps) {
     const time = params.time ?? Date.now();
     const facing = facingFor(params.lat);
 
-    // --- celestial (throttled; a params change forces a recompute) ---
     if (params !== lastParams.current || time - lastCelestial.current > CELESTIAL_INTERVAL) {
       lastParams.current = params;
       lastCelestial.current = time;
@@ -71,7 +70,6 @@ export function SceneDriver({ params, frame, still }: SceneDriverProps) {
     );
     updateSkyLight(s, params, s.dt);
 
-    // --- wind with gusts ---
     const { speedMs, gustMs, fromDeg } = params.wind;
     const speed = Math.max(MIN_DRIFT_MS, speedMs + (gustMs - speedMs) * Math.min(1, gustEnvelope(s.motionTime)));
     windVelocity(fromDeg, speed, facing, s.windVelocity);

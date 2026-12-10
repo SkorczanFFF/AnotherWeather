@@ -70,7 +70,6 @@ const float COVER_EDGE = 0.18;   // half-width of a cell edge, in rank
 const float ISLAND_REACH = 0.12;
 // The share of a convective deck's cover left at the top of its shell is 1 − this.
 const float TOWER_NARROW = 0.85;
-// The shell's cover fades in over 0..COVER_FADE_IN.
 const float COVER_FADE_IN = ${glslFloat(COVER_FADE_IN)};
 
 // A cell's share of cover c from its ranks. Deliberately wide edge: the cover

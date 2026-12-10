@@ -1,7 +1,5 @@
-// Frosted glass: ice creeping in from the corners and edges of the "window".
-// uAmount (0..1) drives both reach and opacity; even at 1 it is a translucent
-// frame around a clear centre. All shapes come from the shared FBM texture,
-// mip-biased for a soft, blurred look.
+// Frosted glass creeping in from the edges: uAmount (0..1) drives reach and opacity, a translucent frame round a clear
+// centre even at 1. Shapes from the shared FBM texture, mip-biased for a soft look.
 
 export const FROST_FRAG = /* glsl */ `
 uniform sampler2D uNoise;

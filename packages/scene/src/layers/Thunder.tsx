@@ -78,7 +78,8 @@ function makeBolt(frame: ViewFrame, topY: number): Bolt {
 }
 
 /**
- * Strikes every 4–12 s: a branching bolt inside the frame, `signals.flash` (sharp attack,
+ * Strikes at random intervals (MIN_INTERVAL_S…MAX_INTERVAL_S):
+ * a branching bolt inside the frame, `signals.flash` (sharp attack,
  * exponential decay, optional second pulse) and `signals.flashPosition` for the clouds.
  * Time only from the R3F clock — mixing in performance.now() offsets by the page's age.
  */

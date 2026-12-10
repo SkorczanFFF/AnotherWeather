@@ -2,12 +2,9 @@ import { MathUtils, type Vector2, type Vector4 } from "three";
 import { COVER_OCTAVES, COVER_TILE_M, DETAIL_TILE_M, SHAPE_TILE_M } from "../../shaders/clouds/density.glsl";
 import { CIRRUS_TILES_M, MID_CELL_SCALE, MID_CELLS_TILE_M } from "../../shaders/clouds/layers.glsl";
 
-// The cloud drifts grow without bound. In JS doubles that's exact for ages,
-// but a float32 uniform isn't: within a day of drift the 520 m detail noise
-// moved in visible steps. The 3D noise repeats every tile, so a drift shifted
-// by whole tiles of every lookup that reads it draws exactly the same — each
-// drift goes to the GPU wrapped by that common period or, for the cirrus (read
-// in the wind's rotated frame), as fractions of its tiles.
+// Drifts grow without bound, and in a float32 uniform a day's drift moves the 520 m detail noise in visible steps. The
+// noise repeats every tile, so each drift goes to the GPU wrapped by its lookups' common period (the cirrus, read in
+// the wind's frame, as fractions of its tiles).
 
 /** The cover (`COVER_TILE_M` × each of `COVER_OCTAVES`) and shape (`SHAPE_TILE_M`) lookups all repeat after this, m. */
 const LOW_PERIOD = 2_000_000;
