@@ -19,7 +19,7 @@ export const ACCENT_HUES = {
   violet: "295",
   pink: "350",
 } as const;
-/** none: black and white. */
+/** none: black and white, the default. */
 export type Accent = "none" | keyof typeof ACCENT_HUES;
 
 /** The scene's frame rate (`@yaw/scene`'s FrameRate) for each choice. */
@@ -100,7 +100,7 @@ const defaults = (location: SavedPlace | null, lang: Settings["lang"]): Settings
   timeFormat: localeTimeFormat(pageLang(lang)),
   clock: true,
   googleLinks: true,
-  accent: "amber",
+  accent: "none",
   sky: "live",
   quality: "auto",
   frameRate: matchMedia("(prefers-reduced-motion: reduce)").matches ? "still" : "auto",
