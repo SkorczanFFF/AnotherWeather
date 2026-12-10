@@ -1,10 +1,7 @@
-import { fetchWeather, REFRESH_MS } from "@yaw/weather/services/weatherService";
+import { fetchWeather, REFRESH_MS, WEATHER_SHAPE } from "@yaw/weather/services/weatherService";
 import type { Place, Units, WeatherData } from "@yaw/weather/types";
 import { useEffect, useRef, useState } from "react";
 import { read, subscribe, write } from "../platform/storage";
-
-/** Hash of WeatherData's source (packages/weather/shape.ts): same sources, same tag, so builds stay reproducible. */
-declare const __WEATHER_SHAPE__: string;
 
 /** With nothing fetched for this place yet (just picked), the scene shows another place's sky: retry sooner. */
 const RETRY_MS = 60_000;
@@ -73,7 +70,7 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
     // Own fetches always win: a clock set back would otherwise leave a "future" entry in charge.
     const take = (value: unknown, own = false) => {
       const entry = value as CachedWeather | undefined;
-      if (cancelled || entry?.shape !== __WEATHER_SHAPE__ || entry.target !== target) return;
+      if (cancelled || entry?.shape !== WEATHER_SHAPE || entry.target !== target) return;
       if (!own && entry.fetchedAt <= fetchedAt) return;
       fetchedAt = entry.fetchedAt;
       setShown({ data: entry.data, units, fetchedAt: entry.fetchedAt, lat, lon });
@@ -94,7 +91,7 @@ export function useWeatherCache(place: Place | null, units: Units | null): Weath
       try {
         const data = await fetchWeather({ name, lat, lon, countryCode }, units);
         if (cancelled) return;
-        const entry: CachedWeather = { shape: __WEATHER_SHAPE__, target, fetchedAt: Date.now(), data };
+        const entry: CachedWeather = { shape: WEATHER_SHAPE, target, fetchedAt: Date.now(), data };
         take(entry, true);
         setFailed(false);
         write("local", { [CACHE_KEY]: entry }).catch((err) => console.warn("Weather cache not saved:", err));

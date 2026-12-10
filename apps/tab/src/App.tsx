@@ -142,7 +142,6 @@ const App = (): React.ReactElement => {
                   </Isolated>
                 )
               ) : (
-                // Until a place is chosen the scene shows DEFAULT_LOCATION's live weather behind it.
                 <LocationPrompt onPick={(place) => savePlace(place, lang)} />
               ))}
             {/* Waits for nothing: the page is for searching first. */}
@@ -169,7 +168,6 @@ const App = (): React.ReactElement => {
               </Isolated>
             )}
           </footer>
-          {/* Out to the page's right edge, under the corner's icons. */}
           <p className="page-credits" data-backdrop="credits" data-tone={startTone("credits")}>
             <a href={FORECAST_SOURCE.href}>{t.credits.weather}</a>
             <a href={PLACE_NAMES_SOURCE.href}>{t.credits.places}</a>

@@ -67,7 +67,7 @@ html::before {
   background: var(--last-sky, none);
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: page-in 0.8s ease-out backwards;
+    animation: page-in 0.8s $ease-out backwards;
   }
 }
 

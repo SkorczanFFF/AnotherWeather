@@ -1,5 +1,3 @@
-/** The page's own words in every language. */
-
 import { useLang } from "@yaw/ui/text";
 import type { Lang } from "@yaw/weather/lang";
 import { cs } from "./locales/cs";

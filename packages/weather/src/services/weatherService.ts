@@ -5,6 +5,11 @@ import { CURRENT_FIELDS, DAILY_FIELDS, getForecast, HOURLY_FIELDS, QUARTER_FIELD
 
 /** Current conditions and the hourly chart's "now" go stale without a refetch. */
 export const REFRESH_MS = 15 * 60_000;
+
+declare const __WEATHER_SHAPE__: string;
+/** Tags a stored forecast, so a changed WeatherData drops it: each app's vite `define` (packages/weather/shape.ts: same sources, same
+ * tag, so builds stay reproducible). */
+export const WEATHER_SHAPE = __WEATHER_SHAPE__;
 /** Hours ahead the hourly forecast shows (the tab's strip, the web app's chart, the outlook). */
 export const FORECAST_HOURS = 12;
 /** Days after today. */

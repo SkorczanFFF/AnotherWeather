@@ -28,29 +28,16 @@ $sun-halo: 5px;
     background: var(--fill);
   }
 
-  button {
-    @include glass-on-hover;
+  > button {
+    @include plain-control;
     padding: 6px 12px;
     border: 1px solid transparent;
-    border-radius: 999px;
-    background: transparent;
     color: var(--fg-mute);
     font: 500 13px var(--font-sans);
-    cursor: pointer;
-    transition:
-      color 0.2s,
-      $glass-glow-transition,
-      $press-transition;
-    @include press;
 
     // The chosen view keeps a plain mark (the thumb): always-on glass would blur the scene every frame.
-    &:hover:not(:disabled),
     &[aria-pressed="true"] {
       color: var(--fg);
-    }
-
-    &:focus-visible {
-      @include focus-ring;
     }
   }
 }
@@ -259,7 +246,7 @@ $sun-halo: 5px;
 
 @media (prefers-reduced-motion: no-preference) {
   .strip-columns li {
-    animation: strip-in 0.3s $ease-out backwards;
+    animation: page-in 0.3s $ease-out backwards;
     animation-delay: calc(var(--i) * #{$step});
   }
 
@@ -271,12 +258,6 @@ $sun-halo: 5px;
   .strip-bar {
     animation: strip-grow 0.45s $ease-out backwards;
     animation-delay: calc(var(--i) * #{$step} + 0.1s);
-  }
-}
-
-@keyframes strip-in {
-  from {
-    opacity: 0;
   }
 }
 

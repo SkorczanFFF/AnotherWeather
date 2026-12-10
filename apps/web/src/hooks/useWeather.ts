@@ -1,13 +1,10 @@
 import type { Lang } from "@yaw/weather/lang";
 import { WeatherError } from "@yaw/weather/services/errors";
-import { fetchWeather, REFRESH_MS } from "@yaw/weather/services/weatherService";
+import { fetchWeather, REFRESH_MS, WEATHER_SHAPE } from "@yaw/weather/services/weatherService";
 import type { Place, Units, WeatherData } from "@yaw/weather/types";
 import { useEffect, useRef, useState } from "react";
 import type { WebText } from "../locales/en";
 import { resolvePlace, type WeatherQuery } from "../services/place";
-
-/** Hash of WeatherData's source (packages/weather/shape.ts): a stored forecast of another shape is dropped. */
-declare const __WEATHER_SHAPE__: string;
 
 /** Loaders stay up at least this long, so a fast fetch doesn't flash them. */
 const MIN_LOADING_MS = 500;
@@ -49,7 +46,7 @@ const readEntry = (): Partial<Cached> | null => {
 };
 const readCache = (view: WeatherView): Cached | null => {
   const entry = readEntry();
-  return entry?.shape === __WEATHER_SHAPE__ && JSON.stringify(entry.view) === JSON.stringify(view)
+  return entry?.shape === WEATHER_SHAPE && JSON.stringify(entry.view) === JSON.stringify(view)
     ? (entry as Cached)
     : null;
 };
@@ -130,7 +127,7 @@ export function useWeather(query: WeatherQuery, units: Units, lang: Lang): Weath
       const place = await resolvePlace(view.query, view.lang);
       const data = await fetchWeather(place, view.units);
       const at = Date.now();
-      if (!cancelled) writeCache({ shape: __WEATHER_SHAPE__, view, fetchedAt: at, place, data });
+      if (!cancelled) writeCache({ shape: WEATHER_SHAPE, view, fetchedAt: at, place, data });
       return { place, data, at };
     };
 

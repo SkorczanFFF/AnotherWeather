@@ -1,3 +1,4 @@
+import type { Tone } from "@yaw/scene/core/backdrop";
 import type { QualityTier } from "@yaw/scene/core/quality";
 
 /**
@@ -5,8 +6,6 @@ import type { QualityTier } from "@yaw/scene/core/quality";
  * loads (it reads the same key and shape). localStorage, as that script must read it before the first paint.
  */
 const KEY = "lastSky";
-
-type Tone = "light" | "dark";
 
 /** `tier`: the one the next tab's scene starts at (pinned or remembered), so its glass starts as the scene will have it. */
 export const rememberSky = (colors: string[], tier?: QualityTier): void => {

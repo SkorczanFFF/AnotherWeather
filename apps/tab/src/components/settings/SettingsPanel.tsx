@@ -37,7 +37,7 @@ const ACCENT_COLORS = {
 /** How long the suggestion engine's select rests on a choice before the browser asks for it, ms. */
 const PICK_MS = 500;
 
-/** Thematic, in this order; every panel stays laid out, so the dialog keeps the tallest one's height. */
+/** Every panel stays laid out, so the dialog keeps the tallest one's height. */
 const TABS = ["general", "page", "scene", "about"] as const;
 
 type Tab = (typeof TABS)[number];
@@ -79,7 +79,6 @@ export function SettingsPanel({
     inert: tab !== name,
     style: { "--i": TABS.indexOf(name) } as React.CSSProperties,
   });
-  // A unit symbol, then the speed unit as the language writes it.
   const unitsLabel = (u: Settings["units"]) => `${tempSymbol(u)}, ${WEATHER_TEXT[lang].speed[u]}`;
   const unitsLabels: Record<Settings["units"], string> = {
     metric: unitsLabel("metric"),
