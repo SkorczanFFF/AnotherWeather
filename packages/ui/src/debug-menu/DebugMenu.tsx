@@ -33,7 +33,7 @@ interface DebugMenuProps {
 /** Keys a preset owns — "Auto" preset clears exactly these. */
 const PRESET_KEYS = Object.keys(WEATHER_PRESETS[0].overrides) as (keyof SceneOverrides)[];
 
-export const DebugMenu: React.FC<DebugMenuProps> = ({
+export const DebugMenu = ({
   open,
   onClose,
   overrides,
@@ -43,7 +43,7 @@ export const DebugMenu: React.FC<DebugMenuProps> = ({
   showPerf,
   onShowPerfChange,
   onForceLightning,
-}) => {
+}: DebugMenuProps): React.ReactElement | null => {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   useDialogFocus(open, panelRef, onClose, closeRef);

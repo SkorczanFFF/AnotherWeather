@@ -1,7 +1,5 @@
 @use "../styles/tokens" as *;
 
-// Text whose changed characters rise into place (Ticker).
-
 // Every character is an inline block, and a line may break between any two.
 .ticker {
   white-space: nowrap;

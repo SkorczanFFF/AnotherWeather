@@ -2,9 +2,9 @@ import { useEffect } from "react";
 
 /** Set to 1 (non-inherited, see _base.scss) by the glass-reveal mixin. */
 const SPOT_VAR = "--glass-spot";
-const MAP_PANE = ".leaflet-map-pane";
-/** Every element except the scene canvas and Leaflet's tiles and markers. */
-const SCAN = `body *:not(canvas, ${MAP_PANE} *)`;
+/** A subtree with no glass that changes all the time (the web app's map tiles): never scanned, its changes ignored. */
+const SKIP = "[data-glass-skip]";
+const SCAN = `body *:not(canvas, ${SKIP} *)`;
 const OFF = "-999px";
 
 const isGlassCache = new WeakMap<Element, boolean>();
@@ -44,7 +44,7 @@ export function useGlassSpotlight(): void {
     // Cards, the map drawer and the debug menu come and go; rescan lazily
     // after a DOM change. Leaflet's tile/marker churn never holds any.
     const observer = new MutationObserver((records) => {
-      if (records.some((r) => !(r.target as Element).closest?.(MAP_PANE))) dirty = true;
+      if (records.some((r) => !(r.target as Element).closest?.(SKIP))) dirty = true;
     });
     observer.observe(document.body, { childList: true, subtree: true });
 

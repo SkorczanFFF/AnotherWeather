@@ -47,9 +47,6 @@ export const RefreshIcon = ({ className }: { className?: string }): React.ReactE
   </LineIcon>
 );
 
-// ---------------------------------------------------------------------------
-// Weather icons: one line-art set for every WMO code Open-Meteo returns.
-
 /** Cloud outline, flat base at y = 18, spanning x 3–21. */
 export const CLOUD_PATH = "M7 18a4 4 0 1 1 0-8 5 5 0 0 1 9.7 1A4 4 0 1 1 17 18H7Z";
 /** Crescent moon, roughly centred on (12, 12). */
@@ -145,7 +142,7 @@ interface WeatherIconProps {
   /** Night swaps the sun for the moon. */
   isDay?: boolean;
   className?: string;
-  /** Sun, moon and lightning in the warm accent; the rest in `currentColor`. */
+  /** Sun, moon and lightning in the sun's amber (`--sun`); the rest in `currentColor`. */
   tinted?: boolean;
 }
 

@@ -1,8 +1,6 @@
 @use "../styles/glass" as *;
 @use "../styles/tokens" as *;
 
-// A glass panel over the page (GlassDialog).
-
 // Under the top corner, or over an anchor box; the app sets --dialog-top and --dialog-side to clear its corners.
 // The overlay scrolls, not the glass: a scrolling glass box would carry its edge ring away.
 .glass-dialog {

@@ -132,6 +132,7 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
               <LeavingWith target={drawerRef}>
                 <div key={opening} className="map-picker-map-container">
                   <MapContainer
+                    ref={(map) => map?.getPane("mapPane")?.setAttribute("data-glass-skip", "")}
                     center={center}
                     zoom={DEFAULT_ZOOM}
                     style={{ height: "100%", width: "100%" }}

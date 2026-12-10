@@ -202,7 +202,7 @@ body {
 
 .is-spinning {
   @media (prefers-reduced-motion: no-preference) {
-    animation: spin 0.9s linear infinite;
+    animation: $spin;
   }
   @media (prefers-reduced-motion: reduce) {
     opacity: 0.5;
@@ -232,7 +232,6 @@ body {
   }
 }
 
-// Read out, not shown.
 .sr-only {
   position: absolute;
   width: 1px;

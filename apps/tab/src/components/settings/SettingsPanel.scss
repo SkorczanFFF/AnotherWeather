@@ -109,30 +109,10 @@
 }
 
 .settings-text-button {
-  @include glass-reveal;
+  @include pill-button(auto, 13px);
   flex: none;
   padding: 6px 12px;
-  border: 1px solid var(--stroke);
-  border-radius: 999px;
   background: var(--fill);
-  color: var(--fg);
-  font: 500 13px var(--font-sans);
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    border-color 0.2s,
-    $glass-glow-transition,
-    $press-transition;
-  @include press;
-
-  &:hover {
-    background: var(--fill-hover);
-    border-color: var(--stroke-strong);
-  }
-
-  &:focus-visible {
-    @include focus-ring;
-  }
 }
 
 .settings-links {

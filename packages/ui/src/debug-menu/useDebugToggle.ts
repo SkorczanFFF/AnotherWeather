@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-/** Phones have no F7: this many quick taps on the footer status toggle the debug menu. */
+/** Phones have no F7: this many quick taps (`onTap`) toggle the debug menu. */
 const DEBUG_TAPS = 5;
 const DEBUG_TAP_GAP_MS = 600;
 

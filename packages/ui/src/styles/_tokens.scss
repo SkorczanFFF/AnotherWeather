@@ -1,5 +1,5 @@
-// Breakpoints and text recipes shared by both apps (colours are CSS custom properties in _base.scss).
-// Each app's styles/_tokens.scss forwards this and adds its own.
+// Breakpoints, text recipes, motion, the focus mark and the shared $z-* for both apps (colours are CSS custom
+// properties in _base.scss). Each app's styles/_tokens.scss forwards this and adds its own.
 $bp-tablet: 720px;
 $bp-phone: 440px;
 
@@ -43,6 +43,8 @@ $ease-in: cubic-bezier(0.4, 0, 1, 1);
 
 // A press gives under the pointer and springs back; a component's own `transition` list adds $press-transition.
 $press-transition: scale 0.4s $ease-spring;
+// A loader's turn (the `spin` keyframes are in _base.scss).
+$spin: spin 0.9s linear infinite;
 @mixin press($scale: 0.94) {
   @media (prefers-reduced-motion: no-preference) {
     &:active:not(:disabled) {

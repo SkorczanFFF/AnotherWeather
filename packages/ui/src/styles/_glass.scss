@@ -123,6 +123,50 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
   }
 }
 
+// Pills: a button (a component overrides its colours or size) and a field's box (an input, or a box round one).
+@mixin pill-button($height: 46px, $font: 14px) {
+  @include glass-reveal;
+  height: $height;
+  padding: 0 18px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--fill-strong);
+  color: var(--fg);
+  font: 500 $font var(--font-sans);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    $glass-glow-transition,
+    $press-transition;
+  @include press(0.97);
+
+  &:hover:not(:disabled) {
+    background: var(--fill-hover);
+    border-color: var(--stroke-strong);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+@mixin pill-field {
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--fill);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+
+  &:focus-within {
+    border-color: var(--stroke-strong);
+    background: var(--fill-strong);
+  }
+}
+
 // The reveal ring only while lit: a ring round a control with no box would show a box that isn't there.
 @mixin glass-reveal-lit {
   @include glass-reveal;

@@ -162,22 +162,13 @@
   @include unfold;
 
   button {
-    height: 36px;
+    @include pill-button(36px);
     padding: 0 16px;
-    border: 1px solid var(--stroke);
-    border-radius: 999px;
     background: transparent;
-    color: var(--fg);
-    font: 500 14px var(--font-sans);
     text-shadow: none;
-    cursor: pointer;
-    transition:
-      background 0.2s,
-      border-color 0.2s;
 
-    &:hover {
+    &:hover:not(:disabled) {
       background: var(--fill);
-      border-color: var(--stroke-strong);
     }
 
     &:focus-visible {
@@ -186,12 +177,13 @@
   }
 
   .search-offer-decline {
+    @include glass-reveal-lit;
     border-color: transparent;
     color: var(--fg-dim);
   }
 }
 
-// Voice and Lens: plain icons at the box's end, as on Chrome's.
+// Voice, Lens and AI Mode at the box's end, as on Chrome's.
 .search-tool,
 .search-ai {
   flex: none;
@@ -236,6 +228,8 @@
 
 // AI Mode: Chrome's chip at the end of the box.
 .search-ai {
+  @include glass-reveal;
+  @include press(0.97);
   gap: 6px;
   margin-left: 4px;
   padding: 0 16px 0 12px;
@@ -243,6 +237,11 @@
   color: var(--fg-dim);
   font: 500 14px var(--font-sans);
   text-shadow: none;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    $glass-glow-transition,
+    $press-transition;
 
   svg {
     width: 16px;
@@ -323,48 +322,21 @@
   gap: 8px;
 
   input {
+    @include pill-field;
     flex: 1;
     min-width: 0;
-    height: 44px;
-    padding: 0 16px;
-    border: 1px solid var(--stroke);
-    border-radius: 999px;
     outline: 0;
-    background: var(--fill);
     color: var(--fg);
-    font: 15px var(--font-sans);
+    font: 14px var(--font-sans);
 
     &::placeholder {
       color: var(--fg-mute);
     }
-    &:focus {
-      border-color: var(--stroke-strong);
-      background: var(--fill-strong);
-    }
   }
 
   button {
+    @include pill-button;
     flex: none;
-    height: 44px;
-    padding: 0 18px;
-    border: 1px solid var(--stroke);
-    border-radius: 999px;
-    background: var(--fill-strong);
-    color: var(--fg);
-    font: 500 14px var(--font-sans);
-    cursor: pointer;
-    transition:
-      background 0.2s,
-      border-color 0.2s;
-
-    &:hover {
-      background: var(--fill-hover);
-      border-color: var(--stroke-strong);
-    }
-
-    &:focus-visible {
-      @include focus-ring;
-    }
   }
 }
 

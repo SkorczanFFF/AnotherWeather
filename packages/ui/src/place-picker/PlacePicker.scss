@@ -1,8 +1,6 @@
 @use "../styles/glass" as *;
 @use "../styles/tokens" as *;
 
-// Choosing a place: the device's location, or a city search with up to 5 matches.
-
 .place-picker {
   display: flex;
   flex-direction: column;
@@ -10,25 +8,11 @@
 }
 
 .place-picker-gps {
-  @include glass-reveal;
+  @include pill-button;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  height: 46px;
-  padding: 0 18px;
-  border: 1px solid var(--stroke);
-  border-radius: 999px;
-  background: var(--fill-strong);
-  color: var(--fg);
-  font: 500 15px var(--font-sans);
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    border-color 0.2s,
-    $glass-glow-transition,
-    $press-transition;
-  @include press(0.97);
 
   svg {
     width: 17px;
@@ -39,11 +23,6 @@
 
   .loader-spinner {
     --spinner-size: 17px;
-  }
-
-  &:hover:not(:disabled) {
-    background: var(--fill-hover);
-    border-color: var(--stroke-strong);
   }
 
   &:disabled {
@@ -60,23 +39,14 @@
 
 .place-picker-search {
   @include glass-reveal;
+  @include pill-field;
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 46px;
-  padding: 0 16px;
-  border: 1px solid var(--stroke);
-  border-radius: 999px;
-  background: var(--fill);
   transition:
     border-color 0.2s,
     background 0.2s,
     $glass-glow-transition;
-
-  &:focus-within {
-    border-color: var(--stroke-strong);
-    background: var(--fill-strong);
-  }
 
   input {
     flex: 1;
@@ -87,7 +57,7 @@
     outline: 0;
     background: transparent;
     color: var(--fg);
-    font: 15px var(--font-sans);
+    font: 14px var(--font-sans);
 
     &::placeholder {
       color: var(--fg-mute);

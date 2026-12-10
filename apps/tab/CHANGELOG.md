@@ -2,6 +2,11 @@
 
 Notable changes to the extension, newest first. Versions follow the Chrome Web Store (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@yaw/scene`.
 
+## Unreleased
+
+- One pill for every button and field of that shape (the place picker, Lens, the suggestion offer, the settings): 46 px tall with 14 px text, where Lens was 44 and the place picker's text 15; Lens, the offer and the AI Mode chip now light up round the cursor and give under a press like the page's other controls.
+- Percentages are written as the page's language writes them ("45 %" in French, "%45" in Turkish).
+
 ## 1.0.0 — 2026-12-09
 
 The first release for the Chrome Web Store.

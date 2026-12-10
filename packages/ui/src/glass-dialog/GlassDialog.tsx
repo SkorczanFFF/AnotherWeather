@@ -1,4 +1,5 @@
-import React, { type ReactNode, useId, useRef } from "react";
+import type React from "react";
+import { type ReactNode, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useDialogFocus } from "../hooks/useDialogFocus";
 import { CloseIcon } from "../icons";
