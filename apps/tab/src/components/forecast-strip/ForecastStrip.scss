@@ -217,6 +217,12 @@ $column-pad: 4px;
   @include mono-label(10px, 0.02em, false);
   line-height: 12px;
   color: var(--sun);
+  // The sun's colour over any sky, light as the light ink: its own dark halo keeps it readable over a bright one.
+  text-shadow:
+    0 0 1px var(--panel),
+    0 0 1px var(--panel),
+    0 0 2px var(--panel),
+    0 0 5px color-mix(in oklch, var(--panel) 60%, transparent);
   white-space: nowrap;
 
   &::before {

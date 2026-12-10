@@ -10,6 +10,9 @@
   --scene-light: 0.4;
   // The sun's hue (OKLCH), and the accent's unless the tab's setting writes another inline.
   --sun-h: 62;
+  // The sun's warm (sunrise and sunset), one colour over any sky: what is drawn in it brings its own halo.
+  --sun-l: 0.82;
+  --sun: oklch(var(--sun-l) 0.14 var(--sun-h));
   --accent-h: var(--sun-h);
   --accent-c: 0.12;
   // The glass's tint (_glass.scss): a faint cool grey, unless the page tints it with its accent.
@@ -56,14 +59,13 @@
   --fill-strong: oklch(var(--ink-l) 0 0 / 0.1);
   --fill-hover: oklch(var(--ink-l) 0 0 / 0.14);
 
-  // The warm colours' lightness: the accent's and the sun's, dark under dark ink.
-  --warm-l: calc(0.82 - var(--ink) * 0.5);
+  // The accent's lightness: the sun's under light ink, dark under dark ink.
+  --accent-l: calc(var(--sun-l) - var(--ink) * 0.5);
   // The accent marks what the page does (a switch on, a pin, loading); the sun's warm keeps its own colour.
-  --accent: oklch(var(--warm-l) var(--accent-c) var(--accent-h));
+  --accent: oklch(var(--accent-l) var(--accent-c) var(--accent-h));
   --accent-hover: oklch(calc(0.86 - var(--ink) * 0.48) 0.14 var(--accent-h));
   // What is drawn on the accent (a switch's knob).
   --on-accent: var(--fg);
-  --sun: oklch(var(--warm-l) 0.14 var(--sun-h));
   --danger: oklch(calc(0.78 - var(--ink) * 0.46) 0.14 30);
 }
 

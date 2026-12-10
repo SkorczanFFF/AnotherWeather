@@ -66,13 +66,12 @@ const SKY_STEPS = 4;
 const DAY_S = 86_400;
 
 /** Lighter by day than at night (in light ink the day is tinted, in dark ink the night: `--ink`), warm while the sun is
- * near the horizon, less so in dark ink, whose sun colour is dark: the sun times are written over it. Mixed in oklab:
- * in oklch the warm hue would swing through red to dark ink's blue. */
+ * near the horizon. Mixed in oklab: in oklch the warm hue would swing through red to dark ink's blue. */
 const skyTint = (altitude: number): string => {
   const day = smoothstep(altitude, -6, 6);
   const glow = clamp(1 - Math.abs(altitude + 1) / 7, 0, 1);
   const tint = `calc(5% + (${day.toFixed(2)} + var(--ink) * ${(1 - 2 * day).toFixed(2)}) * 20%)`;
-  const warm = `calc(${Math.round(glow * 75)}% * (1 - var(--ink) * 0.6))`;
+  const warm = `${Math.round(glow * 75)}%`;
   return `color-mix(in oklab, var(--sun) ${warm}, color-mix(in oklab, var(--fg) ${tint}, transparent))`;
 };
 

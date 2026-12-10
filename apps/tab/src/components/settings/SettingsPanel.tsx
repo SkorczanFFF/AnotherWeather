@@ -29,7 +29,7 @@ import "./SettingsPanel.scss";
 const ACCENT_COLORS = {
   none: "linear-gradient(135deg, white 50%, black 50%)",
   ...Object.fromEntries(
-    Object.entries(ACCENT_HUES).map(([accent, hue]) => [accent, `oklch(var(--warm-l) var(--accent-c) ${hue})`]),
+    Object.entries(ACCENT_HUES).map(([accent, hue]) => [accent, `oklch(var(--accent-l) var(--accent-c) ${hue})`]),
   ),
 } as Record<Accent, string>;
 
