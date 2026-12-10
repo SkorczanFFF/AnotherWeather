@@ -262,7 +262,7 @@ const HourPlot = ({ column, ys, i, text }: { column: Column; ys: number[]; i: nu
         {formatDegrees(column.temp)}
       </span>
       {column.sun && (
-        <span className={`strip-sun is-${column.sun.kind}`} style={{ left: `${column.sun.x * 100}%` }}>
+        <span className={`strip-sun is-${column.sun.kind}`} style={{ "--x": column.sun.x } as React.CSSProperties}>
           <span className="sr-only">{text[column.sun.kind]} </span>
           {column.sun.time}
         </span>

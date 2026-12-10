@@ -17,6 +17,7 @@ The first release for the Chrome Web Store.
 
 ### Readable over any sky
 - Each region of the page (the weather and search, the strip, the credits, Google's corner, the gear) reads the sky drawn behind it and turns its text dark and its glass light over a bright sky, with a halo where neither ink reads well. The frame is copied small right after a render and read in a worker, once a second, so the page never waits for the GPU. Over 25 scenes, 14 of 425 text checks fall under 4.5:1, down from 238.
+- A sunrise or sunset at either end of the strip keeps inside it, with its halo (the list clipped it: "↓12:34 PM" read ":34 PM").
 - Sunrise and sunset keep the sun's amber over any sky, with a dark halo of their own: darkened with the ink, the colour fell out of gamut into maroon. Their times read at least 6.7:1 over six skies (clear and overcast, at noon, sunset and night) (4.2:1 over an overcast sunset before).
 - A new tab opens in the sky the last one drew (sampled every few seconds, painted by `sky.js` before anything loads, if under 2 hours old), in the tone each region last had, and in the scene tier and accent it will have. Else it opens in the browser's light or dark. The scene fades in over it once it has drawn.
 

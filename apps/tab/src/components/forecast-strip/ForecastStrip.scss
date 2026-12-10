@@ -8,6 +8,8 @@ $text-row: 14px;
 $icon-size: 24px;
 $row-gap: 8px;
 $column-pad: 4px;
+// How far the sun times' halo reaches past their letters.
+$sun-halo: 5px;
 
 // No card: the forecast sits on the scene's horizon, in the page's text halo.
 .strip {
@@ -135,6 +137,8 @@ $column-pad: 4px;
   align-self: stretch;
   height: var(--plot-h);
   flex: none;
+  // Its width (cqi) for the sun times at the strip's ends.
+  container-type: inline-size;
 }
 
 .strip-trace,
@@ -213,6 +217,7 @@ $column-pad: 4px;
 .strip-sun {
   position: absolute;
   bottom: 0;
+  left: calc(var(--x) * 100%);
   translate: -50% 0;
   @include mono-label(10px, 0.02em, false);
   line-height: 12px;
@@ -222,7 +227,7 @@ $column-pad: 4px;
     0 0 1px var(--panel),
     0 0 1px var(--panel),
     0 0 2px var(--panel),
-    0 0 5px color-mix(in oklch, var(--panel) 60%, transparent);
+    0 0 $sun-halo color-mix(in oklch, var(--panel) 60%, transparent);
   white-space: nowrap;
 
   &::before {
@@ -233,6 +238,18 @@ $column-pad: 4px;
   }
   &.is-sunset::before {
     content: "↓" / "";
+  }
+
+  // The list clips at the strip's two ends (it scrolls): there the time keeps inside it, with its halo.
+  li:first-child & {
+    translate: max(-50%, calc(#{$sun-halo} - var(--x) * 100cqi)) 0;
+  }
+  li:last-child & {
+    translate: min(-50%, calc((1 - var(--x)) * 100cqi - 100% - #{$sun-halo})) 0;
+  }
+  li:first-child:last-child & {
+    translate: clamp(calc(#{$sun-halo} - var(--x) * 100cqi), -50%, calc((1 - var(--x)) * 100cqi - 100% - #{$sun-halo}))
+      0;
   }
 }
 
