@@ -64,6 +64,9 @@
   // The accent marks what the page does (a switch on, a pin, loading); the sun's warm keeps its own colour.
   --accent: oklch(var(--accent-l) var(--accent-c) var(--accent-h));
   --accent-hover: oklch(calc(0.86 - var(--ink) * 0.48) 0.14 var(--accent-h));
+  // The sun's warm as a mark in the ink (the tab's sunrise and sunset arrows): darker under dark ink, with less chroma
+  // there, or it turns maroon.
+  --sun-ink: oklch(calc(var(--sun-l) - var(--ink) * 0.37) calc(0.14 - var(--ink) * 0.03) var(--sun-h));
   // What is drawn on the accent (a switch's knob).
   --on-accent: var(--fg);
   --danger: oklch(calc(0.78 - var(--ink) * 0.46) 0.14 30);

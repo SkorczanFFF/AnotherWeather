@@ -8,7 +8,7 @@ $text-row: 14px;
 $icon-size: 24px;
 $row-gap: 8px;
 $column-pad: 4px;
-// How far the sun times' halo reaches past their letters.
+// How far the sun times keep inside the list's clipped ends: the page's halo round their letters, all but its faint glow.
 $sun-halo: 5px;
 
 // No card: the forecast sits on the scene's horizon, in the page's text halo.
@@ -206,19 +206,15 @@ $sun-halo: 5px;
   bottom: 0;
   left: calc(var(--x) * 100%);
   translate: -50% 0;
-  @include mono-label(10px, 0.02em, false);
+  @include mono-label(11px, 0.02em, false);
   line-height: 12px;
-  color: var(--sun);
-  // The sun's colour over any sky, light as the light ink: its own dark halo keeps it readable over a bright one.
-  text-shadow:
-    0 0 1px var(--panel),
-    0 0 1px var(--panel),
-    0 0 2px var(--panel),
-    0 0 $sun-halo color-mix(in oklch, var(--panel) 60%, transparent);
+  // The time in the ink, as the strip's other labels: amber reads 1.1–1.5 : 1 against a bright sky, whatever its halo.
+  color: var(--fg-dim);
   white-space: nowrap;
 
   &::before {
     margin-right: 2px;
+    color: var(--sun-ink);
   }
   &.is-sunrise::before {
     content: "↑" / "";

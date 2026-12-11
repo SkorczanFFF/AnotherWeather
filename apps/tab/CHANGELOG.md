@@ -6,6 +6,7 @@ Notable changes to the extension, newest first. Versions follow the Chrome Web S
 
 - One pill for every button and field of that shape (the place picker, Lens, the suggestion offer, the settings): 46 px tall with 14 px text, where Lens was 44 and the place picker's text 15; Lens, the offer and the AI Mode chip now light up round the cursor and give under a press like the page's other controls.
 - Percentages are written as the page's language writes them ("45 %" in French, "%45" in Turkish).
+- Sunrise and sunset times in the ink, as the strip's other labels, only their arrow in the sun's amber (darker under dark ink): amber with its dark halo read 1.1–1.5:1 against a bright sky (the 6.7:1 was the letters against their own halo); in the ink 5.7–7.4:1 over a clear noon, an overcast noon, sunset and night.
 
 ## 1.0.0 — 2026-12-09
 
