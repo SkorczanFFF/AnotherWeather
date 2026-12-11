@@ -3,6 +3,7 @@ import { luminance } from "../../core/backdrop";
 import { TONE_EXPOSURE } from "../../core/constants";
 import { CLOUD_MOON, CLOUD_NIGHT_GLOW, CLOUD_SUN_HIGH, CLOUD_SUN_LOW, CLOUD_TWILIGHT } from "../../core/palette";
 import type { SceneSignals } from "../../core/sceneSignals";
+import { inSunlight } from "../../core/skyLight";
 import { deckClosing, TWO_STREAM_K } from "../../params/cloudPhysics";
 import type { ShellTargets } from "./shellTargets";
 
@@ -42,6 +43,7 @@ export function createCloudLight(): CloudLight {
 const ADAPT_POWER = 0.35;
 const ADAPT_MAX = 2.2;
 const moonColor = new Color();
+const sunColor = new Color();
 const UP = new Vector3(0, 1, 0);
 
 // three's ACES filmic tone mapping (the renderer's; tonemapping_pars_fragment), as row-major matrices.
@@ -93,15 +95,14 @@ export function cloudLighting(
   // Key light: the low sun lights the deck's base (red) until Earth's shadow reaches it; light through a deck fades
   // with the daylight (the twilight sky's blue in that shadow), light through mist with the sun.
   const under = s.underLit * s.sunOnDeck;
-  const sunVis = under + (1 - s.underDeck) * s.daylight + s.underDeck * (1 - s.air) * s.day;
-  const red = (1 - MathUtils.smoothstep(s.sunAltDeg, -3, 22)) * (under / Math.max(sunVis, 1e-4));
+  const sunVis = under + (1 - s.underDeck) * s.daylight + s.underDeck * (1 - s.air) * s.sunDisc;
   // Sun and moon crossfade: a switch would jump ~6× in brightness at dusk.
   const sunEnergy = 1.3 * sunVis;
   const moonEnergy = 1.4 * s.moonIntensity * (1 - sunVis);
   const lightColor = out.lightColor
     .copy(CLOUD_TWILIGHT)
     .lerp(CLOUD_SUN_HIGH, s.sunOnDeck)
-    .lerp(CLOUD_SUN_LOW, red)
+    .lerp(inSunlight(sunColor, CLOUD_SUN_HIGH, CLOUD_SUN_LOW, s.sunlight), under / Math.max(sunVis, 1e-4))
     .multiplyScalar(sunEnergy);
   lightColor.add(moonColor.copy(CLOUD_MOON).multiplyScalar(moonEnergy));
   // A low sun that can't get under the deck lights it through the top: from above,

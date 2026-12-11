@@ -36,8 +36,8 @@ export function SkyGrade() {
   useFrame((state) => {
     ref.current?.position.copy(state.camera.position);
     const u = material.uniforms;
-    // Blue hour: the gradient comes in from sunset (≤ 75 % by −6°), blue while the daylight lasts, then the night's;
-    // Preetham alone turns a dull dark grey in late twilight.
+    // Blue hour: the gradient comes in from sunset (75 % by −6°, all with night), blue while the daylight lasts, then
+    // the night's; Preetham alone turns a dull dark grey in late twilight.
     const blueHour = 1 - MathUtils.smoothstep(s.sunAltDeg, -6, -0.5);
     u.uNight.value = Math.max(s.night, 0.75 * blueHour);
     u.uTwilight.value = MathUtils.smoothstep(s.daylight, 0, 0.5);

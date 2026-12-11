@@ -1,6 +1,6 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { AdditiveBlending, BufferAttribute, BufferGeometry, type Points, ShaderMaterial } from "three";
+import { AdditiveBlending, BufferAttribute, BufferGeometry, MathUtils, type Points, ShaderMaterial } from "three";
 import { RENDER_ORDER } from "../core/constants";
 import { useSceneSignals } from "../core/sceneSignals";
 import { skyPatch, type ViewFrame } from "../core/viewVolume";
@@ -28,6 +28,10 @@ function seededRandom(seed: number) {
  * Stars only inside the frame's patch of sky, with continuous opacity — drei <Stars>
  * fills a whole sphere and can't fade.
  */
+/** Stars come out as the twilight sky darkens, by the sun's altitude: the first past civil dusk, all by nautical dusk. */
+const STARS_FROM_DEG = -5;
+const STARS_ALL_DEG = -12;
+
 export function StarField({ frame, count }: StarFieldProps) {
   const s = useSceneSignals();
   const ref = useRef<Points>(null);
@@ -81,7 +85,8 @@ export function StarField({ frame, count }: StarFieldProps) {
   useEffect(() => () => material.dispose(), [material]);
 
   useFrame(() => {
-    const opacity = s.night * (1 - s.overcast) * (1 - s.haze * 0.9) * (1 - s.flash);
+    const dark = 1 - MathUtils.smoothstep(s.sunAltDeg, STARS_ALL_DEG, STARS_FROM_DEG);
+    const opacity = s.night * dark * (1 - s.overcast) * (1 - s.haze * 0.9) * (1 - s.flash);
     if (ref.current) ref.current.visible = opacity > 0.01;
     material.uniforms.uOpacity.value = opacity;
     material.uniforms.uTime.value = s.motionTime;

@@ -19,7 +19,7 @@ export const HAZE_OVERCAST_DIM = new Color("#4b4f58");
 export const RIME_FOG = new Color("#e2e8ef");
 export const HEAT_HAZE = new Color("#dccdb0");
 
-// Sun disc and glow → signals.sunColorDisplay, over the real altitude 0…20°.
+// The sun's colour high up and the deepest it gets → signals.sunColorDisplay (glow, flare, rays).
 export const SUN_LOW = new Color("#ff8f4d");
 export const SUN_HIGH = new Color("#fff3df");
 
@@ -43,8 +43,8 @@ export const SKY_OVERCAST_NIGHT = new Color("#1f1d21");
 export const SKY_OVERCAST_DUSK = new Color("#6a3a33");
 export const SKY_OVERCAST_DIM = new Color("#474b54");
 
-// Cloud key light (cloudLighting). Redder low end than the sun disc, over
-// −3…22°: light reaching a cloud base at dusk has crossed far more air.
+// Cloud key light (cloudLighting), by signals.sunlight. Redder low end than the sun disc:
+// light reaching a cloud base at dusk has crossed far more air.
 export const CLOUD_SUN_LOW = new Color("#ff5f2e");
 export const CLOUD_SUN_HIGH = new Color("#fff3e4");
 /** Light through a deck in Earth's shadow: the twilight sky's blue, about as bright to an adapted eye. */

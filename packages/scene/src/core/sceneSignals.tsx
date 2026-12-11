@@ -21,21 +21,23 @@ export interface SceneSignals {
   /** suncalc: 0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter. */
   moonPhase: number;
   moonFraction: number;
-  /** 0..1 direct sunlight. */
+  /** 0..1 how light a clear sky looks to an eye adapted to the day: 1 until sunset, 0 just after civil dusk (~2 lx). */
   day: number;
   /**
    * 0..1 how light the world looks to an eye adapted through the day: 1 while there is daylight, falling through
    * twilight after sunset (sooner under a thick deck), 0 at night. Eased (−1 before the first frame).
    */
   daylight: number;
-  /** 0..1, 1 = full night. */
+  /** 0..1, 1 = full night: from the clear sky's light, all of it just after civil dusk. */
   night: number;
-  /** 0..1, peaks with the sun near the horizon. */
+  /** 0..1 sunset's colours: none with the sun 2° up, all just after sunset, fading with the light (`day`). */
   warmth: number;
   /** 0..1 how much the cloud deck hides the sky. */
   overcast: number;
-  /** 0 with the sun ≥ 10° … 1 at or below the horizon. */
+  /** 0 with the sun ≥ 10° … 1 at or below the horizon: a low sun behind a deck lights it from above. */
   lowSun: number;
+  /** The sun's light through the air (linear, red 1): white high up, golden, then orange at the horizon. */
+  sunlight: Color;
   /**
    * 0..1 how much of a low sun's light reaches the clouds: the red base at dusk.
    * underDeck × air.
@@ -48,7 +50,7 @@ export interface SceneSignals {
   underDeck: number;
   /** 0..1 the air's share: mist swallows the low sun's long path to the clouds. Eased (−1 before the first frame). */
   air: number;
-  /** 0..1 a low sun, before night, that can't get under the deck: the dusk glow beside an overcast is hidden too. */
+  /** 0..1 sunset's glow, before night, from a sun that can't get under the deck: beside an overcast it's hidden too. */
   hiddenDusk: number;
   /** Solar depression, degrees, from which Earth's shadow covers the main cloud deck (low decks go dark first). Eased (−1 before the first frame). */
   cloudShadowDeg: number;
@@ -117,6 +119,7 @@ export function createSceneSignals(): SceneSignals {
     warmth: 0,
     overcast: 0,
     lowSun: 0,
+    sunlight: new Color(1, 1, 1),
     underLit: 1,
     underDeck: -1,
     air: -1,

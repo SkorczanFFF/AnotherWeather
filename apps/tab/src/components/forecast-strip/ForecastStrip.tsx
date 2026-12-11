@@ -1,4 +1,4 @@
-import { sunAltitudeDeg } from "@aw/scene/params/sky";
+import { HORIZON_DEG, sunAltitudeDeg } from "@aw/scene/params/sky";
 import { useMinute } from "@aw/ui/hooks/useMinute";
 import { useThumb } from "@aw/ui/hooks/useThumb";
 import { RefreshIcon, WeatherIcon } from "@aw/ui/icons";
@@ -60,8 +60,6 @@ const TEMP_ABOVE = 21;
 const BAR_MIN = 6;
 /** The plot spans at least this many degrees: a 2° evening drift stays a gentle slope. */
 const MIN_SPAN = 8;
-/** The sun's altitude at suncalc's own sunrise and sunset, degrees: its altitude already counts refraction. */
-const HORIZON_DEG = -0.35;
 /** Samples of the sky per hour column: its edges and every quarter hour. */
 const SKY_STEPS = 4;
 /** The last day's length, with no next day to end it (one with a clock change has its own), s. */
