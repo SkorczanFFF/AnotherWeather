@@ -44,6 +44,8 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
     const texels: number[] = [];
     const area: Area = { left: 0, top: 0, right: 1, bottom: 1 };
     let lum: Float32Array = new Float32Array(0);
+    let width = 0;
+    let height = 0;
     let busy = false;
     // A still scene's settled frame came while the worker was busy: another settle is asked for once it answers.
     let missed = false;
@@ -67,7 +69,33 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
       area.right = (r.right - frame.left) / frame.width;
       area.top = (r.top - frame.top) / frame.height;
       area.bottom = (r.bottom - frame.top) / frame.height;
-      return r.width > 0 && r.height > 0;
+      // Wholly off the frame (below the fold): the clamped texels would be the frame's edge, not what is behind it.
+      return r.width > 0 && r.height > 0 && area.right > 0 && area.left < 1 && area.bottom > 0 && area.top < 1;
+    };
+
+    /** The last frame read, measured where the page's column and regions are now. */
+    const apply = (dt: number) => {
+      const frame = canvas.getBoundingClientRect();
+      const column = document.querySelector(COVER_SELECTOR);
+      if (!column || !areaOf(column, frame)) Object.assign(area, { left: 0, top: 0, right: 1, bottom: 1 });
+      const target = sceneLight(texelsIn(lum, width, height, area, texels));
+      light = light < 0 || s.still ? target : MathUtils.damp(light, target, EASE, dt);
+      s.measuredLight = light;
+      if (Math.abs(light - written) >= LIGHT_STEP) {
+        written = light;
+        root.style.setProperty(VAR, light.toFixed(2));
+      }
+
+      for (const el of document.querySelectorAll<HTMLElement>("[data-backdrop]")) {
+        if (!areaOf(el, frame)) continue;
+        const { tone, halo } = backdropFor(texelsIn(lum, width, height, area, texels), el.dataset.tone as Tone);
+        if (el.dataset.tone !== tone) {
+          el.dataset.tone = tone;
+          root.setAttribute(`data-tone-${el.dataset.backdrop}`, tone);
+        }
+        const shown = Number.parseFloat(el.style.getPropertyValue("--halo"));
+        if (!(Math.abs(halo - shown) < HALO_STEP)) el.style.setProperty("--halo", halo.toFixed(2));
+      }
     };
 
     // No 2D canvas in a worker here: the page keeps what it started with.
@@ -86,38 +114,18 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
       const now = performance.now();
       const dt = last < 0 ? 0 : Math.min((now - last) / 1000, 1);
       last = now;
-      const { data, width, height } = sample;
-      lum = luminances(data, lum);
-      const frame = canvas.getBoundingClientRect();
-
-      const column = document.querySelector(COVER_SELECTOR);
-      if (!column || !areaOf(column, frame)) Object.assign(area, { left: 0, top: 0, right: 1, bottom: 1 });
-      const target = sceneLight(texelsIn(lum, width, height, area, texels));
-      light = light < 0 || s.still ? target : MathUtils.damp(light, target, EASE, dt);
-      s.measuredLight = light;
+      width = sample.width;
+      height = sample.height;
+      lum = luminances(sample.data, lum);
+      apply(dt);
       // A still scene draws nothing more: what was drawn with the old light (the rain's colour) gets one more settle.
       relit = s.still && !relit && Math.abs(light - drawnWith) >= LIGHT_STEP;
       if (relit) invalidate();
-      if (Math.abs(light - written) >= LIGHT_STEP) {
-        written = light;
-        root.style.setProperty(VAR, light.toFixed(2));
-      }
-
-      for (const el of document.querySelectorAll<HTMLElement>("[data-backdrop]")) {
-        if (!areaOf(el, frame)) continue;
-        const { tone, halo } = backdropFor(texelsIn(lum, width, height, area, texels), el.dataset.tone as Tone);
-        if (el.dataset.tone !== tone) {
-          el.dataset.tone = tone;
-          root.setAttribute(`data-tone-${el.dataset.backdrop}`, tone);
-        }
-        const shown = Number.parseFloat(el.style.getPropertyValue("--halo"));
-        if (!(Math.abs(halo - shown) < HALO_STEP)) el.style.setProperty("--halo", halo.toFixed(2));
-      }
 
       if (skyNext < 0) skyNext = now + SKY_FIRST_MS;
       if (skySample.current && (now >= skyNext || s.still)) {
         skyNext = now + SKY_EVERY_MS;
-        skySample.current(skyColors(data, width, height));
+        skySample.current(skyColors(sample.data, width, height));
       }
     };
 
@@ -141,10 +149,28 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
       );
     });
 
+    // The page scrolls and adds regions while a still scene reads no new frame: the last one is measured again, at most
+    // once a frame. Never a new settle, or each scroll would draw 48 frames; the rain's colour follows at the next.
+    let queued = 0;
+    const remeasure = () => {
+      if (queued || stopped || !lum.length) return;
+      queued = requestAnimationFrame(() => {
+        queued = 0;
+        if (!stopped) apply(0);
+      });
+    };
+    window.addEventListener("scroll", remeasure, { passive: true });
+    const resized = new ResizeObserver(remeasure);
+    const column = document.querySelector(COVER_SELECTOR);
+    if (column) resized.observe(column);
+
     // The page keeps the last measure: the sky it remembers is this scene's.
     return () => {
       remove();
       stop();
+      cancelAnimationFrame(queued);
+      window.removeEventListener("scroll", remeasure);
+      resized.disconnect();
     };
   }, [gl, s, invalidate]);
 
