@@ -3,7 +3,7 @@
 A live 3D sky computed from the weather forecast, and the two things built on it:
 
 - **[Yet Another Weather App](apps/web)**: the weather web app, with the sky behind liquid-glass cards, city search and a map. [Live demo](https://www.yet-another-weather-app.skoftware.pl).
-- **[Yet Another Weather Tab](apps/tab)**: Chrome's new tab page with the same sky, the weather now and a search box that comes first. The Chrome Web Store listing is on its way.
+- **[Not Another Weather Tab](apps/tab)**: Chrome's new tab page with the same sky, the weather now and a search box that comes first. The Chrome Web Store listing is on its way.
 
 Don't get wet — check the weather first!
 
@@ -26,7 +26,7 @@ A pnpm workspace: two apps on three packages, the packages TypeScript source imp
 ```
 apps/
 ├── web/        # Yet Another Weather App (Vercel)
-└── tab/        # Yet Another Weather Tab (Manifest V3 extension)
+└── tab/        # Not Another Weather Tab (Manifest V3 extension)
 packages/
 ├── weather/    # @yaw/weather: the weather data, Open-Meteo and Nominatim, 20 languages, display formatting; no 3D
 ├── scene/      # @yaw/scene: weather → scene parameters, the 3D sky and its textures

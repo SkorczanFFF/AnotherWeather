@@ -1,4 +1,4 @@
-# Yet Another Weather Tab
+# Not Another Weather Tab
 
 A new tab page for Chrome with the sky outside on it: a live 3D scene drawn from the forecast for your place (volumetric clouds, the real sun and moon, rain, snow, lightning and frost on the glass) under a search box that always comes first.
 
@@ -30,7 +30,7 @@ No other host permissions: Open-Meteo and Nominatim answer the page directly.
 
 ## Privacy
 
-No account, analytics, ads or servers of its own. Your place stays in the browser and goes only to Open-Meteo (the forecast, the city search) and Nominatim (its name). With suggestions on, what you type in the search box goes to the engine you picked for them. The full policy: [skoftware.pl/en/privacy/yet-another-weather-tab](https://skoftware.pl/en/privacy/yet-another-weather-tab).
+No account, analytics, ads or servers of its own. Your place stays in the browser and goes only to Open-Meteo (the forecast, the city search) and Nominatim (its name). With suggestions on, what you type in the search box goes to the engine you picked for them. The full policy: [skoftware.pl/en/privacy/not-another-weather-tab](https://skoftware.pl/en/privacy/not-another-weather-tab).
 
 ## Development
 
@@ -38,7 +38,7 @@ No account, analytics, ads or servers of its own. Your place stays in the browse
 |---|---|
 | `pnpm dev:tab` | The page at [localhost:3000](http://localhost:3000): `localStorage` instead of `chrome.storage`, a Google link instead of `chrome.search`, no suggestions |
 | `pnpm build:tab` | The unpacked extension in `apps/tab/build/` |
-| `pnpm zip:tab` | Builds and packs `apps/tab/yet-another-weather-tab-<version>.zip` for the store, without source maps |
+| `pnpm zip:tab` | Builds and packs `apps/tab/not-another-weather-tab-<version>.zip` for the store, without source maps |
 | `pnpm --filter @yaw/tab suggest-engines` | Reads Chromium's search engine data again: each country's engines with suggestions and their addresses (`src/platform/suggestEngines.ts`, the manifest's optional host permissions); then `pnpm fix` |
 
 F7 opens the scene's debug menu (after a click on the page: a new tab starts with focus in the address bar). The version lives only in `public/manifest.json`.

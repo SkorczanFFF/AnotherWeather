@@ -1,4 +1,4 @@
-// The store's package: build/ without its source maps, as yet-another-weather-tab-<version>.zip beside it.
+// The store's package: build/ without its source maps, as not-another-weather-tab-<version>.zip beside it.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -50,7 +50,7 @@ end.writeUInt16LE(files.length, 10);
 end.writeUInt32LE(directory.length, 12);
 end.writeUInt32LE(offset, 16);
 
-const out = join(app, `yet-another-weather-tab-${version}.zip`);
+const out = join(app, `not-another-weather-tab-${version}.zip`);
 const zip = Buffer.concat([...local, directory, end]);
 writeFileSync(out, zip);
 console.log(`${relative(process.cwd(), out)}: ${files.length} files, ${Math.round(zip.length / 1024)} kB`);

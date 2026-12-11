@@ -9,7 +9,7 @@ Notable changes to the extension, newest first. Versions follow the Chrome Web S
 
 ## 1.0.0 — 2026-12-09
 
-The first release for the Chrome Web Store.
+The first release for the Chrome Web Store, as Not Another Weather Tab: Yet Another Weather Tab while it was made, but weather apps are many and new tabs like this one few.
 
 ### The page
 - The search comes first: rendered before the settings are read, the first thing to come in, and kept whatever else fails. The weather and the strip each fail on their own, and a failing page falls back to the search alone in its usual place (tried with a broken forecast, a failing page and no WebGL). It searches through `chrome.search` (the browser's own engine, as the Web Store asks of new tab pages), with voice search (typing while it listens takes the box back; its failures show in the box; nothing heard leaves the box as it was), Google Lens (only the first checked image is posted) and AI Mode beside it; typing anywhere outside a field goes into it.
