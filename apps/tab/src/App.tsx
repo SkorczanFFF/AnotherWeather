@@ -2,6 +2,7 @@ import { DEFAULT_PARALLAX } from "@aw/scene/core/quality";
 import type { WeatherSceneContainer } from "@aw/scene/WeatherSceneContainer";
 import { useSceneDebug } from "@aw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
+import { rememberLook, rememberSky, startTone } from "@aw/ui/last-sky";
 import { LangProvider } from "@aw/ui/text";
 import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
 import type React from "react";
@@ -27,7 +28,6 @@ import {
 } from "./hooks/useSettings";
 import { useSkyTime } from "./hooks/useSkyTime";
 import { useWeatherCache } from "./hooks/useWeatherCache";
-import { rememberLook, rememberSky, startTone } from "./platform/lastSky";
 import { FORECAST_SOURCE, PLACE_NAMES_SOURCE } from "./sources";
 import { TAB_TEXT } from "./text";
 

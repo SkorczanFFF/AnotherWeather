@@ -16,7 +16,8 @@
     "./presence": "./src/presence.tsx",
     "./ticker": "./src/ticker/Ticker.tsx",
     "./text": "./src/text.tsx",
-    "./source": "./src/source.ts"
+    "./source": "./src/source.ts",
+    "./last-sky": "./src/last-sky.ts"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "5.3.1",

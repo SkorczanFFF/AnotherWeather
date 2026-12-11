@@ -1,9 +1,10 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { skyScript } from "../../packages/ui/skyScript.ts";
 import { weatherShape } from "../../packages/weather/shape.ts";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), skyScript()],
   define: { __WEATHER_SHAPE__: weatherShape() },
   server: {
     port: 3000,

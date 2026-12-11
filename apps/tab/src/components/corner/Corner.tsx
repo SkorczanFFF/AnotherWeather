@@ -1,11 +1,11 @@
 import type { QualityTier } from "@aw/scene/core/quality";
 import { GlassDialog } from "@aw/ui/glass-dialog";
+import { startTone } from "@aw/ui/last-sky";
 import { Presence } from "@aw/ui/presence";
 import type React from "react";
 import { useState } from "react";
 import type { Settings } from "../../hooks/useSettings";
 import { ACCOUNT_URL, GMAIL_URL, GOOGLE_APPS, IMAGES_URL } from "../../platform/google";
-import { startTone } from "../../platform/lastSky";
 import { useText } from "../../text";
 import { AccountIcon, AppsIcon, SettingsIcon } from "../icons";
 import { SettingsPanel } from "../settings/SettingsPanel";

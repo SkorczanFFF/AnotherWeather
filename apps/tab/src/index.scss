@@ -2,7 +2,7 @@
 @use "@aw/ui/styles/glass" as *;
 @use "./styles/tokens" as *;
 
-// With no recent sky to start from (public/sky.js): the browser's light or dark, as its own new tab.
+// With no recent sky to start from (@aw/ui's sky.js): the browser's light or dark, as its own new tab.
 @media (prefers-color-scheme: light) {
   html {
     background: var(--start-light);
@@ -59,7 +59,7 @@
   --on-accent: oklch(var(--ink-other-l) 0 0);
 }
 
-// The sky the last tab drew (public/sky.js) comes up out of the browser's own background, under everything.
+// The sky the last tab drew (@aw/ui's sky.js) comes up out of the browser's own background, under everything.
 html::before {
   content: "";
   position: fixed;

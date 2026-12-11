@@ -2,7 +2,7 @@ import type { Tone } from "@aw/scene/core/backdrop";
 import type { QualityTier } from "@aw/scene/core/quality";
 
 /**
- * The sky the page last drew, kept for public/sky.js, which paints it behind the next tab before anything else
+ * The sky the page last drew, kept for sky.js (skyScript.ts), which paints it behind the next page before anything else
  * loads (it reads the same key and shape). localStorage, as that script must read it before the first paint.
  */
 const KEY = "lastSky";
@@ -32,7 +32,7 @@ export const rememberSky = (colors: string[], tier?: QualityTier): void => {
 };
 
 /**
- * The accent (its hue, or none: black and white) and the glass, so public/sky.js starts the page in them before the
+ * The accent (its hue, or none: black and white) and the glass, so sky.js starts the page in them before the
  * settings are read. Kept by this computer's tabs: after a change on another computer the first tab here starts in the
  * one before.
  */
@@ -44,6 +44,6 @@ export const rememberLook = (key: "accent" | "glass", value: string): void => {
   }
 };
 
-/** A region's latest tone, on <html>: the remembered sky's (public/sky.js), then the scene's as it measures. */
+/** A region's latest tone, on <html>: the remembered sky's (sky.js), then the scene's as it measures. */
 export const startTone = (region: string): Tone | undefined =>
   (document.documentElement.getAttribute(`data-tone-${region}`) as Tone | null) ?? undefined;

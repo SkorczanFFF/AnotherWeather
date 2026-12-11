@@ -1,5 +1,5 @@
-// Before anything else loads, what src/platform/lastSky.ts keeps: the accent and the glass, and the last tab's sky (left out once
-// hours old), its light and each region's ink, so a new tab comes up as it is about to look. A file, not inline: the CSP.
+// Before anything else loads, what src/last-sky.ts keeps: the accent and the glass, and the last page's sky (left out once
+// hours old), its light and each region's ink, so a new page comes up as it is about to look. A file, not inline: the CSP.
 try {
   // The page starts black and white (index.html), the default; a remembered hue takes its place.
   const accent = localStorage.getItem("accent");

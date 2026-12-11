@@ -45,13 +45,13 @@ F7 opens the scene's debug menu (after a click on the page: a new tab starts wit
 
 ```
 apps/tab/
-├── public/             # manifest.json, _locales/ (the store description), icons/, sky.js (the last sky, before anything loads)
+├── public/             # manifest.json, _locales/ (the store description), icons/
 ├── scripts/            # The store's zip, the suggestion engines from Chromium's data
 └── src/
     ├── App.tsx         # The page: the scene, the weather and the search, the strip, the corners
     ├── components/     # weather-now, search (+ Lens), forecast-strip, corner, settings, location-prompt
     ├── hooks/          # Settings, the shared forecast cache, the remembered tier, the held sky, the place's name
-    ├── platform/       # chrome.storage, chrome.search, suggestions, speech, Google's links, the last sky, the version
+    ├── platform/       # chrome.storage, chrome.search, suggestions, speech, Google's links, the version
     └── locales/        # The page's words in 20 languages
 ```
 
