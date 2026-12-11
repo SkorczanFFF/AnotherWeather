@@ -26,11 +26,6 @@ export const de: WebText = {
   },
   toasts: {
     invalidCity: "Geben Sie einen gültigen Städtenamen ein.",
-    noGeolocation: "Ihr Browser unterstützt keine Standortermittlung.",
-    denied: "Standortzugriff verweigert. Aktivieren Sie ihn in den Browsereinstellungen.",
-    unavailable: "Standort nicht verfügbar. Versuchen Sie es noch einmal.",
-    timedOut: "Zeitüberschreitung bei der Standortabfrage. Versuchen Sie es noch einmal.",
-    failed: "Standort konnte nicht ermittelt werden.",
   },
   hero: {
     high: "Max.",

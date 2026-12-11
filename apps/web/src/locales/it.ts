@@ -26,11 +26,6 @@ export const it: WebText = {
   },
   toasts: {
     invalidCity: "Inserisci un nome di città valido.",
-    noGeolocation: "Il browser non supporta la geolocalizzazione.",
-    denied: "Autorizzazione alla posizione negata. Attivala nelle impostazioni del browser.",
-    unavailable: "Posizione non disponibile. Riprova.",
-    timedOut: "La richiesta della posizione è scaduta. Riprova.",
-    failed: "Impossibile ottenere la posizione.",
   },
   hero: {
     high: "Max",

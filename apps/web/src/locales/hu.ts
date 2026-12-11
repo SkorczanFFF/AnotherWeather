@@ -25,11 +25,6 @@ export const hu: WebText = {
   },
   toasts: {
     invalidCity: "Adjon meg egy érvényes városnevet.",
-    noGeolocation: "A böngésző nem támogatja a helymeghatározást.",
-    denied: "A helyhozzáférés megtagadva. Engedélyezze a böngésző beállításaiban.",
-    unavailable: "A hely nem érhető el. Próbálja újra.",
-    timedOut: "A hely meghatározása túl sokáig tartott. Próbálja újra.",
-    failed: "Nem sikerült meghatározni a helyet.",
   },
   hero: {
     high: "Max.",

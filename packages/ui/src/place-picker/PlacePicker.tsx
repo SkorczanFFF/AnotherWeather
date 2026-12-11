@@ -13,7 +13,7 @@ import "./PlacePicker.scss";
 /** Quiet time after the last keystroke before a search goes out. */
 const SEARCH_DELAY_MS = 300;
 
-const locateError = (err: unknown, t: UiText["place"]): string => {
+export const locateError = (err: unknown, t: UiText["place"]): string => {
   const code = (err as GeolocationPositionError | null)?.code;
   if (code === 1) return t.blocked;
   if (code === 3) return t.timedOut;

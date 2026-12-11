@@ -42,12 +42,14 @@
 
   // Refetch: blur the cards' contents, never the cards or their ancestors — a
   // filter or opacity there would cut the glass's own backdrop blur.
-  .hero > *,
-  .hourly > *,
-  .forecast .day > * {
-    transition:
-      filter 0.35s ease,
-      opacity 0.35s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > *,
+    .hourly > *,
+    .forecast .day > * {
+      transition:
+        filter 0.35s ease,
+        opacity 0.35s ease;
+    }
   }
 
   &.is-refreshing {
@@ -71,157 +73,29 @@
 
 .error {
   @include glass-reveal;
-  font-family: var(--font-mono);
-  font-size: 13px;
+  @include mono-label(13px, 0.02em, false);
   color: var(--danger);
   background: color-mix(in oklch, var(--danger) 8%, transparent);
   border: 1px solid color-mix(in oklch, var(--danger) 30%, transparent);
   padding: 14px 18px;
   border-radius: var(--radius-sm);
-  letter-spacing: 0.02em;
   text-align: center;
 }
 
-.footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  @include mono-label(10.5px, 0.08em);
-  color: var(--fg-faint);
-
-  .footer-row {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .footer-status {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .refresh-button {
-    display: grid;
-    place-items: center;
-    padding: 5px;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--fg-mute);
-    cursor: pointer;
-    transition:
-      color 0.2s,
-      $press-transition;
-    @include press(0.85);
-
-    svg {
-      width: 15px;
-      height: 15px;
-    }
-
-    &:hover {
-      color: var(--fg);
-    }
-
-    &:focus-visible {
-      @include focus-ring;
-    }
-  }
-
-  .status {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    // Hidden debug entry (5 taps): no double-tap zoom, selection or tap flash.
-    touch-action: manipulation;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-good);
-    }
-  }
-
-  .git-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 14px;
-    @include liquid-glass;
-    border-radius: 999px;
-    color: var(--fg-dim);
-    text-decoration: none;
-    letter-spacing: 0.06em;
-    transition:
-      color 0.2s,
-      --glass-lift 0.2s,
-      $glass-glow-transition;
-
-    svg {
-      width: 14px;
-      height: 14px;
-    }
-
-    &:hover {
-      color: var(--fg);
-      --glass-lift: 0.06;
-    }
-  }
-
-  .attrib {
-    display: flex;
-    gap: 14px;
-    span {
-      color: var(--fg-mute);
-    }
-  }
-}
-
-.stack > * {
-  animation: rise-in 0.6s $ease-out backwards;
-}
-.stack > *:nth-child(1) {
-  animation-delay: 0.05s;
-}
-.stack > *:nth-child(2) {
-  animation-delay: 0.15s;
-}
-.stack > *:nth-child(3) {
-  animation-delay: 0.22s;
-}
-.stack > *:nth-child(4) {
-  animation-delay: 0.3s;
-}
-
-@include below($bp-tablet) {
-  .footer {
-    .footer-row {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-    }
-    .attrib {
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   .stack > * {
-    animation: none;
+    animation: rise-in 0.6s $ease-out backwards;
   }
-  .stack .hero > *,
-  .stack .hourly > *,
-  .stack .forecast .day > * {
-    transition: none;
+  .stack > *:nth-child(1) {
+    animation-delay: 0.05s;
+  }
+  .stack > *:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .stack > *:nth-child(3) {
+    animation-delay: 0.22s;
+  }
+  .stack > *:nth-child(4) {
+    animation-delay: 0.3s;
   }
 }

@@ -26,11 +26,6 @@ export const esMX: WebText = {
   },
   toasts: {
     invalidCity: "Ingresa un nombre de ciudad válido.",
-    noGeolocation: "Tu navegador no admite la geolocalización.",
-    denied: "Permiso de ubicación denegado. Actívalo en la configuración del navegador.",
-    unavailable: "Ubicación no disponible. Vuelve a intentarlo.",
-    timedOut: "Se agotó el tiempo de espera de la ubicación. Vuelve a intentarlo.",
-    failed: "No se pudo obtener la ubicación.",
   },
   hero: {
     high: "Máx.",

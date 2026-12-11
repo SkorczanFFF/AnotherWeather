@@ -26,7 +26,7 @@ export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ items, timezone,
       {items.map((d, i) => {
         const windText = formatWind(d.wind_max, d.wind_dir, units, lang);
         return (
-          <article key={i} className={`day${i === 0 ? " active" : ""}`}>
+          <article key={d.time} className="day" aria-current={i === 0 ? "date" : undefined}>
             <div className="day-head">
               <span className="day-name">{formatLocalDate(d.time, timezone, lang, { weekday: "short" })}</span>
               <span className="day-date">

@@ -1,0 +1,73 @@
+@use "@aw/ui/styles/glass" as *;
+@use "../../../styles/tokens" as *;
+
+.hero {
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 22px;
+    align-content: end;
+    min-width: 260px;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-top: 1px solid var(--stroke);
+
+    &:first-child,
+    &:nth-child(2) {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      color: var(--fg-mute);
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      min-width: 0;
+    }
+
+    .label {
+      @include mono-label(10px, 0.08em);
+      color: var(--fg-faint);
+    }
+
+    .value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--fg);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+
+      .u {
+        color: var(--fg-mute);
+        font-weight: 400;
+        margin-left: 2px;
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+@include below($bp-tablet) {
+  .hero {
+    .stats {
+      border-top: 1px solid var(--stroke);
+      padding-top: 14px;
+      margin-top: 6px;
+    }
+    .stat:nth-child(n + 3) {
+      padding-top: 7px;
+    }
+  }
+}

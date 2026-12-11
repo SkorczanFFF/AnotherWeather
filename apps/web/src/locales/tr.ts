@@ -25,11 +25,6 @@ export const tr: WebText = {
   },
   toasts: {
     invalidCity: "Geçerli bir şehir adı girin.",
-    noGeolocation: "Tarayıcınız coğrafi konumu desteklemiyor.",
-    denied: "Konum izni reddedildi. Tarayıcı ayarlarından izin verin.",
-    unavailable: "Konum kullanılamıyor. Tekrar deneyin.",
-    timedOut: "Konum isteği zaman aşımına uğradı. Tekrar deneyin.",
-    failed: "Konum alınamadı.",
   },
   hero: {
     high: "Maks.",

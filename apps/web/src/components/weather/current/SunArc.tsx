@@ -5,6 +5,7 @@ import type { WeatherData } from "@aw/weather/types";
 import type React from "react";
 import { useId } from "react";
 import { useText } from "../../../text";
+import "./SunArc.scss";
 
 const DAY_SECONDS = 24 * 60 * 60;
 

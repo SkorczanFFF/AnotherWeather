@@ -26,11 +26,6 @@ export const ptBR: WebText = {
   },
   toasts: {
     invalidCity: "Digite um nome de cidade válido.",
-    noGeolocation: "Seu navegador não é compatível com geolocalização.",
-    denied: "Permissão de localização negada. Ative-a nas configurações do navegador.",
-    unavailable: "Localização indisponível. Tente de novo.",
-    timedOut: "A solicitação de localização expirou. Tente de novo.",
-    failed: "Não foi possível obter a localização.",
   },
   hero: {
     high: "Máx.",

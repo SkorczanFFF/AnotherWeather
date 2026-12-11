@@ -26,7 +26,10 @@
   }
   cursor: pointer;
   opacity: 0;
-  transition: opacity 0.25s ease-out;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.25s ease-out;
+  }
 
   .map-picker-backdrop--open & {
     opacity: 1;
@@ -52,10 +55,14 @@
   box-shadow: -16px 0 40px oklch(0 0 0 / 0.4);
   display: flex;
   flex-direction: column;
-  transition:
-    transform 0.28s $ease-out,
-    $glass-glow-transition;
+  transition: $glass-glow-transition;
   transform: translateX(100%);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 0.28s $ease-out,
+      $glass-glow-transition;
+  }
 
   &--open {
     transform: translateX(0);
@@ -383,13 +390,6 @@
   }
   .map-picker-drawer__resize-handle {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .map-picker-backdrop__overlay,
-  .map-picker-drawer {
-    transition: none;
   }
 }
 

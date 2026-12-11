@@ -26,11 +26,6 @@ export const nb: WebText = {
   },
   toasts: {
     invalidCity: "Skriv inn et gyldig bynavn.",
-    noGeolocation: "Nettleseren støtter ikke geolokalisering.",
-    denied: "Tilgang til posisjon ble avslått. Slå den på i nettleserinnstillingene.",
-    unavailable: "Posisjonen er ikke tilgjengelig. Prøv igjen.",
-    timedOut: "Det tok for lang tid å hente posisjonen. Prøv igjen.",
-    failed: "Kunne ikke hente posisjonen.",
   },
   hero: {
     high: "Maks",

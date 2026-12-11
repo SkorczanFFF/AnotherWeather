@@ -1,9 +1,11 @@
 import { useThumb } from "@aw/ui/hooks/useThumb";
 import { LineIcon, PinIcon } from "@aw/ui/icons";
 import { Spinner } from "@aw/ui/loader";
+import { locateError } from "@aw/ui/place-picker";
 import { useUiText } from "@aw/ui/text";
 import { tempSymbol } from "@aw/weather/format";
 import { LANG_NAMES, LANGS, type Lang } from "@aw/weather/lang";
+import { locateCoords } from "@aw/weather/services/locate";
 import type { Units } from "@aw/weather/types";
 import type React from "react";
 import { useRef, useState } from "react";
@@ -62,28 +64,16 @@ export const Navbar: React.FC<NavbarProps> = ({
     setQuery({ q: trimmedCity }, "search");
   };
 
-  const handleLocation = (): void => {
-    if (!navigator.geolocation) {
-      toast.error(text.toasts.noGeolocation);
-      return;
-    }
+  const handleLocation = async (): Promise<void> => {
     setLocating(true);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setLocating(false);
-        setQuery({ lat: pos.coords.latitude, lon: pos.coords.longitude }, "location");
-      },
-      (err) => {
-        setLocating(false);
-        const messages: Record<number, string> = {
-          1: text.toasts.denied,
-          2: text.toasts.unavailable,
-          3: text.toasts.timedOut,
-        };
-        toast.error(messages[err.code] || text.toasts.failed);
-      },
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
-    );
+    try {
+      // A phone on the move asks where it is now, not where it was an hour ago.
+      setQuery(await locateCoords(5 * 60_000), "location");
+    } catch (err) {
+      toast.error(locateError(err, ui.place));
+    } finally {
+      setLocating(false);
+    }
   };
 
   return (

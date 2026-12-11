@@ -70,8 +70,7 @@
       left: 0;
       top: -16px;
       transform: translateX(-50%);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+      @include mono-label(10.5px, inherit, false);
       color: var(--fg-dim);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;

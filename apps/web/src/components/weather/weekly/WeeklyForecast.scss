@@ -15,7 +15,6 @@
     gap: 10px;
     overflow: hidden;
     transition:
-      transform 0.25s $ease-out,
       --glass-lift 0.25s,
       $glass-glow-transition,
       border-color 0.25s;
@@ -23,9 +22,20 @@
     &:hover {
       --glass-lift: 0.06;
       border-color: var(--stroke-strong);
-      transform: translateY(-2px);
     }
-    &.active {
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 0.25s $ease-out,
+        --glass-lift 0.25s,
+        $glass-glow-transition,
+        border-color 0.25s;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+    &[aria-current="date"] {
       --glass-lift: 0.04;
       border-color: var(--stroke-strong);
     }
@@ -83,8 +93,7 @@
   }
 
   .day-extra {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
+    @include mono-label(10.5px, inherit, false);
     color: var(--fg-dim);
     display: flex;
     flex-direction: column;
@@ -122,14 +131,5 @@
 @include below($bp-phone) {
   .forecast {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .forecast .day {
-    transition: none;
-    &:hover {
-      transform: none;
-    }
   }
 }

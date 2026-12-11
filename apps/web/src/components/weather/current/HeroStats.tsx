@@ -1,12 +1,20 @@
 import { CLOUD_PATH, LineIcon } from "@aw/ui/icons";
 import { useLang } from "@aw/ui/text";
-import { formatDecimal, formatPrecip, formatSpeed, formatTemperature, formatUv, toCardinal } from "@aw/weather/format";
+import {
+  formatPrecip,
+  formatSpeed,
+  formatTemperature,
+  formatUv,
+  formatVisibility,
+  toCardinal,
+} from "@aw/weather/format";
 import type { Lang } from "@aw/weather/lang";
 import { WEATHER_TEXT } from "@aw/weather/text";
 import type { Units, WeatherData } from "@aw/weather/types";
 import type React from "react";
 import type { WebText } from "../../../locales/en";
 import { useText } from "../../../text";
+import "./HeroStats.scss";
 
 const uvLevel = (uv: number): keyof WebText["stats"]["uvLevels"] => {
   if (uv < 3) return "low";
@@ -14,11 +22,6 @@ const uvLevel = (uv: number): keyof WebText["stats"]["uvLevels"] => {
   if (uv < 8) return "high";
   if (uv < 11) return "veryHigh";
   return "extreme";
-};
-
-const visibilityKm = (m: number | undefined, lang: Lang) => {
-  if (m == null) return "—";
-  return formatDecimal(m / 1000, m >= 1000 ? 0 : 1, lang);
 };
 
 interface Stat {
@@ -81,7 +84,7 @@ function stats(weather: WeatherData, units: Units, lang: Lang, text: WebText): S
           <circle cx="12" cy="12" r="3" />
         </>
       ),
-      value: visibilityKm(weather.visibility, lang),
+      value: formatVisibility(weather.visibility, lang),
       unit: ` ${text.units.km}`,
     },
     {
@@ -117,7 +120,6 @@ function stats(weather: WeatherData, units: Units, lang: Lang, text: WebText): S
   ];
 }
 
-/** The hero's grid of current readings. */
 export const HeroStats: React.FC<{ weather: WeatherData; units: Units }> = ({ weather, units }) => (
   <div className="stats">
     {stats(weather, units, useLang(), useText()).map((s) => (

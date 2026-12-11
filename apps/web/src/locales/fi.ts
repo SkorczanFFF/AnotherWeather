@@ -26,11 +26,6 @@ export const fi: WebText = {
   },
   toasts: {
     invalidCity: "Anna kelvollinen kaupungin nimi.",
-    noGeolocation: "Selain ei tue paikannusta.",
-    denied: "Sijaintilupa evättiin. Salli se selaimen asetuksissa.",
-    unavailable: "Sijainti ei ole käytettävissä. Yritä uudelleen.",
-    timedOut: "Sijainnin hakeminen kesti liian kauan. Yritä uudelleen.",
-    failed: "Sijaintia ei saatu.",
   },
   hero: {
     high: "Ylin",

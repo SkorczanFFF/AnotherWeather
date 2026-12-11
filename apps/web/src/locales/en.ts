@@ -24,11 +24,6 @@ export const en = {
   },
   toasts: {
     invalidCity: "Please enter a valid city name.",
-    noGeolocation: "Geolocation is not supported by your browser.",
-    denied: "Location permission denied. Please enable it in browser settings.",
-    unavailable: "Location unavailable. Please try again.",
-    timedOut: "Location request timed out. Please try again.",
-    failed: "Unable to get location.",
   },
   hero: {
     high: "High",

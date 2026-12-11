@@ -3,6 +3,7 @@ import { Choice, Select, Swatches, Toggle } from "@aw/ui/controls";
 import { GlassDialog } from "@aw/ui/glass-dialog";
 import { useThumb } from "@aw/ui/hooks/useThumb";
 import { PlacePicker } from "@aw/ui/place-picker";
+import { SOURCE_URL } from "@aw/ui/source";
 import { useLang } from "@aw/ui/text";
 import { formatCountry, tempSymbol } from "@aw/weather/format";
 import { LANG_NAMES } from "@aw/weather/lang";
@@ -41,8 +42,6 @@ const PICK_MS = 500;
 const TABS = ["general", "page", "scene", "about"] as const;
 
 type Tab = (typeof TABS)[number];
-
-const SOURCE_CODE = "https://github.com/SkorczanFFF/AnotherWeather";
 
 export function SettingsPanel({
   settings,
@@ -321,7 +320,7 @@ export function SettingsPanel({
           <div className="control-row">
             <span className="control-label">{t.source}</span>
             <span className="settings-links">
-              <a href={SOURCE_CODE}>GitHub</a>
+              <a href={SOURCE_URL}>GitHub</a>
             </span>
           </div>
           {SOURCES.map((source) => (

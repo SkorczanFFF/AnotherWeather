@@ -26,11 +26,6 @@ export const fr: WebText = {
   },
   toasts: {
     invalidCity: "Saisissez un nom de ville valide.",
-    noGeolocation: "Votre navigateur ne prend pas en charge la géolocalisation.",
-    denied: "Autorisation de localisation refusée. Activez-la dans les paramètres du navigateur.",
-    unavailable: "Position indisponible. Réessayez.",
-    timedOut: "La demande de localisation a expiré. Réessayez.",
-    failed: "Impossible d’obtenir la position.",
   },
   hero: {
     high: "Max.",

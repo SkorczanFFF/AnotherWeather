@@ -25,11 +25,6 @@ export const zhCN: WebText = {
   },
   toasts: {
     invalidCity: "请输入有效的城市名称。",
-    noGeolocation: "您的浏览器不支持地理定位。",
-    denied: "位置权限被拒绝。请在浏览器设置中开启。",
-    unavailable: "无法获取位置信息。请重试。",
-    timedOut: "位置请求超时。请重试。",
-    failed: "无法获取位置。",
   },
   hero: {
     high: "最高",

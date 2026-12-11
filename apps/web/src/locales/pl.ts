@@ -26,11 +26,6 @@ export const pl: WebText = {
   },
   toasts: {
     invalidCity: "Wpisz poprawną nazwę miasta.",
-    noGeolocation: "Ta przeglądarka nie obsługuje geolokalizacji.",
-    denied: "Brak zgody na lokalizację. Włącz ją w ustawieniach przeglądarki.",
-    unavailable: "Lokalizacja jest niedostępna. Spróbuj ponownie.",
-    timedOut: "Ustalanie lokalizacji trwało zbyt długo. Spróbuj ponownie.",
-    failed: "Nie udało się ustalić lokalizacji.",
   },
   hero: {
     high: "Maks.",

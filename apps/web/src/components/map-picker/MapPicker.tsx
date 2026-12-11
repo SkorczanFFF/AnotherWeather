@@ -47,7 +47,6 @@ function MapClickHandler({ onPick }: { onPick: (lat: number, lon: number) => voi
   return null;
 }
 
-/** Calls map.invalidateSize() when drawer width changes so the map fills the resized container. */
 function MapInvalidateSize({ drawerWidth }: { drawerWidth: number }) {
   const map = useMap();
   useEffect(() => {

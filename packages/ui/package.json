@@ -15,7 +15,8 @@
     "./place-picker": "./src/place-picker/PlacePicker.tsx",
     "./presence": "./src/presence.tsx",
     "./ticker": "./src/ticker/Ticker.tsx",
-    "./text": "./src/text.tsx"
+    "./text": "./src/text.tsx",
+    "./source": "./src/source.ts"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "5.3.1",

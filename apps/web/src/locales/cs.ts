@@ -26,11 +26,6 @@ export const cs: WebText = {
   },
   toasts: {
     invalidCity: "Zadejte platný název města.",
-    noGeolocation: "Tento prohlížeč nepodporuje geolokaci.",
-    denied: "Přístup k poloze byl zamítnut. Povolte ho v nastavení prohlížeče.",
-    unavailable: "Poloha není k dispozici. Zkuste to znovu.",
-    timedOut: "Zjišťování polohy trvalo příliš dlouho. Zkuste to znovu.",
-    failed: "Polohu se nepodařilo zjistit.",
   },
   hero: {
     high: "Max.",

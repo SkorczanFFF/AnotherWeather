@@ -26,11 +26,6 @@ export const sv: WebText = {
   },
   toasts: {
     invalidCity: "Ange ett giltigt stadsnamn.",
-    noGeolocation: "Webbläsaren har inte stöd för geolokalisering.",
-    denied: "Platsåtkomst nekades. Tillåt den i webbläsarens inställningar.",
-    unavailable: "Platsen är inte tillgänglig. Försök igen.",
-    timedOut: "Det tog för lång tid att hämta platsen. Försök igen.",
-    failed: "Det gick inte att hämta platsen.",
   },
   hero: {
     high: "Max",

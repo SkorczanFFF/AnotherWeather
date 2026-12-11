@@ -122,6 +122,10 @@ export const formatCountry = (code: string, lang: Lang): string => {
 export const formatDecimal = (value: number, digits: number, lang: Lang): string =>
   value.toLocaleString(intlLocale(lang), { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
+/** Visibility in km, a decimal under one; "—" when the forecast has none. */
+export const formatVisibility = (meters: number | undefined, lang: Lang): string =>
+  meters == null ? "—" : formatDecimal(meters / 1000, meters >= 1000 ? 0 : 1, lang);
+
 export const formatSpeed = (value: number, units: Units, lang: Lang): string =>
   `${value.toFixed()} ${WEATHER_TEXT[lang].speed[units]}`;
 
