@@ -1,5 +1,5 @@
-import type { Lang } from "@yaw/weather/lang";
-import { placeNameIn } from "@yaw/weather/services/geocoder";
+import type { Lang } from "@aw/weather/lang";
+import { placeNameIn } from "@aw/weather/services/geocoder";
 import { useEffect } from "react";
 import { namePlace, placeName, type SavedPlace } from "./useSettings";
 

@@ -1,7 +1,7 @@
 /** The app's own words in every language. */
 
-import { useLang } from "@yaw/ui/text";
-import type { Lang } from "@yaw/weather/lang";
+import { useLang } from "@aw/ui/text";
+import type { Lang } from "@aw/weather/lang";
 import { cs } from "./locales/cs";
 import { de } from "./locales/de";
 import { en, type WebText } from "./locales/en";

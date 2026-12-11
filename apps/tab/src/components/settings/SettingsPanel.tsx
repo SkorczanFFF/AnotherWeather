@@ -1,13 +1,13 @@
-import type { QualityTier } from "@yaw/scene/core/quality";
-import { Choice, Select, Swatches, Toggle } from "@yaw/ui/controls";
-import { GlassDialog } from "@yaw/ui/glass-dialog";
-import { useThumb } from "@yaw/ui/hooks/useThumb";
-import { PlacePicker } from "@yaw/ui/place-picker";
-import { useLang } from "@yaw/ui/text";
-import { formatCountry, tempSymbol } from "@yaw/weather/format";
-import { LANG_NAMES } from "@yaw/weather/lang";
-import { WEATHER_TEXT } from "@yaw/weather/text";
-import type { Place } from "@yaw/weather/types";
+import type { QualityTier } from "@aw/scene/core/quality";
+import { Choice, Select, Swatches, Toggle } from "@aw/ui/controls";
+import { GlassDialog } from "@aw/ui/glass-dialog";
+import { useThumb } from "@aw/ui/hooks/useThumb";
+import { PlacePicker } from "@aw/ui/place-picker";
+import { useLang } from "@aw/ui/text";
+import { formatCountry, tempSymbol } from "@aw/weather/format";
+import { LANG_NAMES } from "@aw/weather/lang";
+import { WEATHER_TEXT } from "@aw/weather/text";
+import type { Place } from "@aw/weather/types";
 import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import {
@@ -42,7 +42,7 @@ const TABS = ["general", "page", "scene", "about"] as const;
 
 type Tab = (typeof TABS)[number];
 
-const SOURCE_CODE = "https://github.com/SkorczanFFF/YetAnotherWeatherApp";
+const SOURCE_CODE = "https://github.com/SkorczanFFF/AnotherWeather";
 
 export function SettingsPanel({
   settings,

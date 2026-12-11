@@ -1,4 +1,4 @@
-import { clamp } from "@yaw/weather/math";
+import { clamp } from "@aw/weather/math";
 
 /**
  * What the page reads from the drawn frame (a small copy of it, RGBA rows top first): the luminance (WCAG) its text is
@@ -6,7 +6,7 @@ import { clamp } from "@yaw/weather/math";
  * `UiBacklight` reads the frame and writes the results.
  */
 
-/** The tone of the scene behind a region: `light` takes the page's dark ink (`@yaw/ui`'s `_base.scss`, `--ink`). */
+/** The tone of the scene behind a region: `light` takes the page's dark ink (`@aw/ui`'s `_base.scss`, `--ink`). */
 export type Tone = "light" | "dark";
 
 /** Relative luminance of the two inks: oklch(0.985 …) and oklch(0.25 …), as `_base.scss` draws them. */

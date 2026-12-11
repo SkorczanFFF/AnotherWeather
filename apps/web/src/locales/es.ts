@@ -1,4 +1,4 @@
-import { plural } from "@yaw/weather/lang";
+import { plural } from "@aw/weather/lang";
 import type { WebText } from "./en";
 
 export const es: WebText = {

@@ -1,7 +1,7 @@
-import type { Lang } from "@yaw/weather/lang";
-import { WeatherError } from "@yaw/weather/services/errors";
-import { fetchWeather, REFRESH_MS, WEATHER_SHAPE } from "@yaw/weather/services/weatherService";
-import type { Place, Units, WeatherData } from "@yaw/weather/types";
+import type { Lang } from "@aw/weather/lang";
+import { WeatherError } from "@aw/weather/services/errors";
+import { fetchWeather, REFRESH_MS, WEATHER_SHAPE } from "@aw/weather/services/weatherService";
+import type { Place, Units, WeatherData } from "@aw/weather/types";
 import { useEffect, useRef, useState } from "react";
 import type { WebText } from "../locales/en";
 import { resolvePlace, type WeatherQuery } from "../services/place";

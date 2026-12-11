@@ -1,7 +1,7 @@
-import { useLang } from "@yaw/ui/text";
-import { formatClockHour, formatDegrees, localeTimeFormat, tempSymbol } from "@yaw/weather/format";
-import { FORECAST_HOURS } from "@yaw/weather/services/weatherService";
-import type { HourlyForecast, Units } from "@yaw/weather/types";
+import { useLang } from "@aw/ui/text";
+import { formatClockHour, formatDegrees, localeTimeFormat, tempSymbol } from "@aw/weather/format";
+import { FORECAST_HOURS } from "@aw/weather/services/weatherService";
+import type { HourlyForecast, Units } from "@aw/weather/types";
 import type React from "react";
 import { useId, useMemo } from "react";
 import { useText } from "../../../text";

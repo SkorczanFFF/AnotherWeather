@@ -4,9 +4,9 @@
  * estimate has a fallback for missing model fields.
  */
 
-import { clamp, lerp, smoothstep } from "@yaw/weather/math";
-import type { AtmosphereData, Units } from "@yaw/weather/types";
-import { UNITS } from "@yaw/weather/units";
+import { clamp, lerp, smoothstep } from "@aw/weather/math";
+import type { AtmosphereData, Units } from "@aw/weather/types";
+import { UNITS } from "@aw/weather/units";
 import { FOG_VISIBILITY_M } from "./fog";
 import { falls } from "./precip";
 import type { SceneParams } from "./sceneParams";

@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "@yaw/ui/fonts";
+import "@aw/ui/fonts";
 import "./index.scss";
 import App from "./App";
 

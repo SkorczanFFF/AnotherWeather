@@ -1,4 +1,4 @@
-import { clamp, lerp, smoothstep } from "@yaw/weather/math";
+import { clamp, lerp, smoothstep } from "@aw/weather/math";
 import { type Camera, MathUtils, type Object3D, type Vector3, Vector4 } from "three";
 import { CELESTIAL_DISTANCE } from "./constants";
 import type { ViewFrame } from "./viewVolume";

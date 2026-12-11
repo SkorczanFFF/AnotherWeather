@@ -1,6 +1,6 @@
 /** The page's language for everything under it, and this package's own words in it. */
 
-import type { Lang } from "@yaw/weather/lang";
+import type { Lang } from "@aw/weather/lang";
 import { createContext, useContext } from "react";
 import { cs } from "./locales/cs";
 import { de } from "./locales/de";

@@ -39,7 +39,7 @@ No account, analytics, ads or servers of its own. Your place stays in the browse
 | `pnpm dev:tab` | The page at [localhost:3000](http://localhost:3000): `localStorage` instead of `chrome.storage`, a Google link instead of `chrome.search`, no suggestions |
 | `pnpm build:tab` | The unpacked extension in `apps/tab/build/` |
 | `pnpm zip:tab` | Builds and packs `apps/tab/not-another-weather-tab-<version>.zip` for the store, without source maps |
-| `pnpm --filter @yaw/tab suggest-engines` | Reads Chromium's search engine data again: each country's engines with suggestions and their addresses (`src/platform/suggestEngines.ts`, the manifest's optional host permissions); then `pnpm fix` |
+| `pnpm --filter @aw/tab suggest-engines` | Reads Chromium's search engine data again: each country's engines with suggestions and their addresses (`src/platform/suggestEngines.ts`, the manifest's optional host permissions); then `pnpm fix` |
 
 F7 opens the scene's debug menu (after a click on the page: a new tab starts with focus in the address bar). The version lives only in `public/manifest.json`.
 
@@ -55,7 +55,7 @@ apps/tab/
     └── locales/        # The page's words in 20 languages
 ```
 
-The data, the scene and the design system are the workspace's packages (`@yaw/weather`, `@yaw/scene`, `@yaw/ui`). The history is in [CHANGELOG.md](CHANGELOG.md).
+The data, the scene and the design system are the workspace's packages (`@aw/weather`, `@aw/scene`, `@aw/ui`). The history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
 

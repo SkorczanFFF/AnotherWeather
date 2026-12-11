@@ -1,6 +1,6 @@
-import type { QualityTier } from "@yaw/scene/core/quality";
-import { GlassDialog } from "@yaw/ui/glass-dialog";
-import { Presence } from "@yaw/ui/presence";
+import type { QualityTier } from "@aw/scene/core/quality";
+import { GlassDialog } from "@aw/ui/glass-dialog";
+import { Presence } from "@aw/ui/presence";
 import type React from "react";
 import { useState } from "react";
 import type { Settings } from "../../hooks/useSettings";

@@ -1,4 +1,4 @@
-import { LineIcon } from "@yaw/ui/icons";
+import { LineIcon } from "@aw/ui/icons";
 import type React from "react";
 
 export const SearchIcon = (): React.ReactElement => (

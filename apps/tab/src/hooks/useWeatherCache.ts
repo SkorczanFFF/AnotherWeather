@@ -1,5 +1,5 @@
-import { fetchWeather, REFRESH_MS, WEATHER_SHAPE } from "@yaw/weather/services/weatherService";
-import type { Place, Units, WeatherData } from "@yaw/weather/types";
+import { fetchWeather, REFRESH_MS, WEATHER_SHAPE } from "@aw/weather/services/weatherService";
+import type { Place, Units, WeatherData } from "@aw/weather/types";
 import { useEffect, useRef, useState } from "react";
 import { read, subscribe, write } from "../platform/storage";
 

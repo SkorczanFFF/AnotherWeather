@@ -1,8 +1,8 @@
-import { QUALITY_TIERS, type QualityTier } from "@yaw/scene/core/quality";
-import { SKIES, type Sky } from "@yaw/scene/params/sky";
-import { localeTimeFormat, type TimeFormat } from "@yaw/weather/format";
-import { browserLang, LANGS, type Lang } from "@yaw/weather/lang";
-import type { Place, Units } from "@yaw/weather/types";
+import { QUALITY_TIERS, type QualityTier } from "@aw/scene/core/quality";
+import { SKIES, type Sky } from "@aw/scene/params/sky";
+import { localeTimeFormat, type TimeFormat } from "@aw/weather/format";
+import { browserLang, LANGS, type Lang } from "@aw/weather/lang";
+import type { Place, Units } from "@aw/weather/types";
 import { useEffect, useState } from "react";
 import { type Area, read, subscribe, write } from "../platform/storage";
 import { isSuggestEngine } from "../platform/suggest";
@@ -12,7 +12,7 @@ import type { SuggestEngine } from "../platform/suggestEngines";
 export type SavedPlace = Place & { names?: Partial<Record<Lang, string>> };
 
 /** The accent's hue (OKLCH) for each choice: a few, each as legible as the next (equal OKLCH lightness), none red,
- * which means an error. Amber is the sun's (`--sun-h`, `@yaw/ui`'s _base.scss). */
+ * which means an error. Amber is the sun's (`--sun-h`, `@aw/ui`'s _base.scss). */
 export const ACCENT_HUES = {
   amber: "var(--sun-h)",
   green: "150",
@@ -32,7 +32,7 @@ export type Layout = (typeof LAYOUTS)[number];
 const GLASSES = ["clear", "default", "frosted"] as const;
 export type Glass = (typeof GLASSES)[number];
 
-/** The scene's frame rate (`@yaw/scene`'s FrameRate) for each choice. */
+/** The scene's frame rate (`@aw/scene`'s FrameRate) for each choice. */
 export const FRAME_RATES = {
   auto: "auto",
   "30fps": 30,

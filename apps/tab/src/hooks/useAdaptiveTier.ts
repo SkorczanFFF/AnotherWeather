@@ -1,4 +1,4 @@
-import { initialTier, QUALITY_TIERS, type QualityTier } from "@yaw/scene/core/quality";
+import { initialTier, QUALITY_TIERS, type QualityTier } from "@aw/scene/core/quality";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { read, write } from "../platform/storage";
 

@@ -1,4 +1,4 @@
-import type { Lang } from "@yaw/weather/lang";
+import type { Lang } from "@aw/weather/lang";
 import { useEffect, useRef, useState } from "react";
 import { fetchSuggestions, onSuggestPermissions, suggestAllowed } from "../../platform/suggest";
 import type { SuggestEngine } from "../../platform/suggestEngines";

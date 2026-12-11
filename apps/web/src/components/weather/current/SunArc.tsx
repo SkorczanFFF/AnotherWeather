@@ -1,7 +1,7 @@
-import { useLang } from "@yaw/ui/text";
-import { formatClockTime, localeTimeFormat } from "@yaw/weather/format";
-import { clamp01 } from "@yaw/weather/math";
-import type { WeatherData } from "@yaw/weather/types";
+import { useLang } from "@aw/ui/text";
+import { formatClockTime, localeTimeFormat } from "@aw/weather/format";
+import { clamp01 } from "@aw/weather/math";
+import type { WeatherData } from "@aw/weather/types";
 import type React from "react";
 import { useId } from "react";
 import { useText } from "../../../text";

@@ -33,7 +33,7 @@ Notable changes, newest first. Dates are commit dates; history before 2026-10 is
 - The 2D noise texture is baked only when frost or the potato deck first shows; the star field no longer reshuffles on resize.
 
 ### Changed (UI)
-- Percentages and the weekly wind are written as the page's language writes them, from `@yaw/weather` (`formatPercent`, `formatWind`): "45 %" in French, "%45" in Turkish. The hero's humidity and cloud stats still put a bare "%" after the number.
+- Percentages and the weekly wind are written as the page's language writes them, from `@aw/weather` (`formatPercent`, `formatWind`): "45 %" in French, "%45" in Turkish. The hero's humidity and cloud stats still put a bare "%" after the number.
 - The language list opens in the glass, with a check by the chosen language and a spring as it opens, where the browser lets a page draw it (Chrome 135+); elsewhere the browser's own list.
 - The navbar keeps its `YET ANOTHER` / `WEATHER APP` logo while debug pins are set; it used to turn into `DEBUG` / `MODE`. `isOverridesDirty()` and the override key list, used only for that, are gone.
 

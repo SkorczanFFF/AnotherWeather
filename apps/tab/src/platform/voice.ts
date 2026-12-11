@@ -3,7 +3,7 @@
  * speech service, as its own new tab's voice search does). The first use asks for the microphone.
  */
 
-import { intlLocale, type Lang } from "@yaw/weather/lang";
+import { intlLocale, type Lang } from "@aw/weather/lang";
 
 /** The part of SpeechRecognition used here (lib.dom has its events, not the class). */
 interface Recognizer {

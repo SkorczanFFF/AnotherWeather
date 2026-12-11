@@ -1,5 +1,5 @@
-@use "@yaw/ui/styles/base";
-@use "@yaw/ui/styles/glass" as *;
+@use "@aw/ui/styles/base";
+@use "@aw/ui/styles/glass" as *;
 @use "./styles/tokens" as *;
 
 // With no recent sky to start from (public/sky.js): the browser's light or dark, as its own new tab.
@@ -17,7 +17,7 @@
   --start-light: oklch(0.66 0.02 250);
 }
 
-// Chance of precipitation in the forecast strip, darker under dark ink (`--ink`, @yaw/ui's _base).
+// Chance of precipitation in the forecast strip, darker under dark ink (`--ink`, @aw/ui's _base).
 :root,
 [data-backdrop] {
   --rain: oklch(calc(0.84 - var(--ink) * 0.56) calc(0.08 + var(--ink) * 0.04) 230);
@@ -51,7 +51,7 @@
 }
 
 // Black and white (the accent setting's none): the accent is the ink, a switch's knob the other ink, the glass
-// @yaw/ui's grey.
+// @aw/ui's grey.
 :root[data-accent="none"],
 :root[data-accent="none"] [data-backdrop] {
   --accent: var(--fg);

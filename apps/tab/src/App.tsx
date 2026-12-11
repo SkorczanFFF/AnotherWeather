@@ -1,9 +1,9 @@
-import { DEFAULT_PARALLAX } from "@yaw/scene/core/quality";
-import type { WeatherSceneContainer } from "@yaw/scene/WeatherSceneContainer";
-import { useSceneDebug } from "@yaw/ui/debug-menu/useSceneDebug";
-import { useGlassSpotlight } from "@yaw/ui/hooks/useGlassSpotlight";
-import { LangProvider } from "@yaw/ui/text";
-import { browserTimezone, DEFAULT_LOCATION } from "@yaw/weather/place";
+import { DEFAULT_PARALLAX } from "@aw/scene/core/quality";
+import type { WeatherSceneContainer } from "@aw/scene/WeatherSceneContainer";
+import { useSceneDebug } from "@aw/ui/debug-menu/useSceneDebug";
+import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
+import { LangProvider } from "@aw/ui/text";
+import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
 import type React from "react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Corner } from "./components/corner/Corner";
@@ -32,7 +32,7 @@ import { FORECAST_SOURCE, PLACE_NAMES_SOURCE } from "./sources";
 import { TAB_TEXT } from "./text";
 
 // The debug menu (F7) in its own chunk: it draws the wind with three.js, which the page loads only with the scene.
-const DebugMenu = lazy(() => import("@yaw/ui/debug-menu").then((m) => ({ default: m.DebugMenu })));
+const DebugMenu = lazy(() => import("@aw/ui/debug-menu").then((m) => ({ default: m.DebugMenu })));
 
 /** A tab hidden this long lets its scene go (its WebGL context and GPU memory), and starts it again when shown. */
 const PARK_AFTER_MS = 5 * 60_000;
@@ -44,7 +44,7 @@ const App = (): React.ReactElement => {
   // page comes in. Not React.lazy: a Suspense boundary shows what it held back 300 ms late at the soonest.
   const [WeatherScene, setWeatherScene] = useState<typeof WeatherSceneContainer>();
   useEffect(() => {
-    import("@yaw/scene/WeatherSceneContainer").then(
+    import("@aw/scene/WeatherSceneContainer").then(
       (m) => setWeatherScene(() => m.WeatherSceneContainer),
       (err) => console.warn("Scene not loaded:", err),
     );

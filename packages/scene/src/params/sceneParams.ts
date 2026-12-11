@@ -1,10 +1,10 @@
 /** WeatherData + units → SceneParams (continuous values, SI units, no React); debug overrides in overrides.ts. */
 
-import { codeInfo, fallsLiquid } from "@yaw/weather/codes";
-import { clamp01 } from "@yaw/weather/math";
-import { browserTimezone, DEFAULT_LOCATION } from "@yaw/weather/place";
-import type { Units, WeatherData } from "@yaw/weather/types";
-import { UNITS } from "@yaw/weather/units";
+import { codeInfo, fallsLiquid } from "@aw/weather/codes";
+import { clamp01 } from "@aw/weather/math";
+import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
+import type { Units, WeatherData } from "@aw/weather/types";
+import { UNITS } from "@aw/weather/units";
 import { type AtmosphereSI, type CloudPhysics, dewPointFromHumidity, physicsFor, toAtmosphereSI } from "./cloudPhysics";
 import { CLEAR_VISIBILITY_M, FOG_MAX_VISIBILITY_M } from "./fog";
 import { applyOverrides, type SceneOverrides } from "./overrides";

@@ -1,11 +1,11 @@
 {
-  "name": "@yaw/tab",
+  "name": "@aw/tab",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@yaw/scene": "workspace:*",
-    "@yaw/weather": "workspace:*",
-    "@yaw/ui": "workspace:*",
+    "@aw/scene": "workspace:*",
+    "@aw/weather": "workspace:*",
+    "@aw/ui": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

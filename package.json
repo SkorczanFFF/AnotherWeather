@@ -1,5 +1,5 @@
 {
-  "name": "yet-another-weather",
+  "name": "another-weather",
   "private": true,
   "packageManager": "pnpm@12.11.2",
   "devEngines": {
@@ -15,13 +15,13 @@
     }
   },
   "scripts": {
-    "start": "pnpm --filter @yaw/web start",
-    "dev": "pnpm --filter @yaw/web dev",
+    "start": "pnpm --filter @aw/web start",
+    "dev": "pnpm --filter @aw/web dev",
     "build": "pnpm --recursive build",
-    "preview": "pnpm --filter @yaw/web preview",
-    "dev:tab": "pnpm --filter @yaw/tab dev",
-    "build:tab": "pnpm --filter @yaw/tab build",
-    "zip:tab": "pnpm --filter @yaw/tab zip",
+    "preview": "pnpm --filter @aw/web preview",
+    "dev:tab": "pnpm --filter @aw/tab dev",
+    "build:tab": "pnpm --filter @aw/tab build",
+    "zip:tab": "pnpm --filter @aw/tab zip",
     "check": "biome check",
     "fix": "biome check --write"
   },

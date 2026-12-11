@@ -1,8 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "@yaw/ui/fonts";
+import "@aw/ui/fonts";
 import "./index.scss";
-import { LangProvider } from "@yaw/ui/text";
+import { LangProvider } from "@aw/ui/text";
 import App from "./App";
 import { Isolated } from "./components/Isolated";
 import { SearchBox } from "./components/search/SearchBox";

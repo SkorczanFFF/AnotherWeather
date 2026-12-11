@@ -36,7 +36,7 @@ Don't get wet — check the weather first!
 | 3D Scene | Three.js, React Three Fiber, @react-three/drei, three.quarks (particles), suncalc; own GLSL shaders (volumetric clouds, sky, frost) |
 | Maps | React Leaflet + OpenStreetMap |
 | Date/Time | Luxon |
-| Icons | Own line-art SVG (`@yaw/ui/icons`) |
+| Icons | Own line-art SVG (`@aw/ui/icons`) |
 | Notifications | react-toastify (invalid city name, geolocation errors) |
 | Analytics | Vercel Analytics |
 | Deployment | Vercel |
@@ -66,7 +66,7 @@ apps/web/
     └── styles/             # The app's own tokens
 ```
 
-The weather data, the scene and the design system are the workspace's packages (`@yaw/weather`, `@yaw/scene`, `@yaw/ui`). The history is in [CHANGELOG.md](CHANGELOG.md).
+The weather data, the scene and the design system are the workspace's packages (`@aw/weather`, `@aw/scene`, `@aw/ui`). The history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## API
 

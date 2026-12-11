@@ -1,5 +1,5 @@
-import { PlacePicker } from "@yaw/ui/place-picker";
-import type { Place } from "@yaw/weather/types";
+import { PlacePicker } from "@aw/ui/place-picker";
+import type { Place } from "@aw/weather/types";
 import type React from "react";
 import { useId } from "react";
 import { useText } from "../../text";

@@ -1,5 +1,5 @@
-import type { Tone } from "@yaw/scene/core/backdrop";
-import type { QualityTier } from "@yaw/scene/core/quality";
+import type { Tone } from "@aw/scene/core/backdrop";
+import type { QualityTier } from "@aw/scene/core/quality";
 
 /**
  * The sky the page last drew, kept for public/sky.js, which paints it behind the next tab before anything else

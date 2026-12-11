@@ -1,5 +1,5 @@
-import { Presence, useLeaving } from "@yaw/ui/presence";
-import { useLang } from "@yaw/ui/text";
+import { Presence, useLeaving } from "@aw/ui/presence";
+import { useLang } from "@aw/ui/text";
 import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { TabText } from "../../locales/en";

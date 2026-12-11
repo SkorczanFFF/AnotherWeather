@@ -1,5 +1,5 @@
 {
-  "name": "@yaw/scene",
+  "name": "@aw/scene",
   "private": true,
   "type": "module",
   "exports": {
@@ -7,7 +7,7 @@
     "./*": "./src/*.ts"
   },
   "dependencies": {
-    "@yaw/weather": "workspace:*",
+    "@aw/weather": "workspace:*",
     "@react-three/drei": "catalog:",
     "@react-three/fiber": "catalog:",
     "luxon": "catalog:",

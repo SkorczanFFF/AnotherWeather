@@ -1,6 +1,6 @@
 /** Cold-air effects from the scene's weather: frosted-glass strength and diamond dust. */
 
-import { clamp01 } from "@yaw/weather/math";
+import { clamp01 } from "@aw/weather/math";
 import { falls } from "./precip";
 import type { SceneParams } from "./sceneParams";
 

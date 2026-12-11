@@ -1,6 +1,6 @@
 # Changelog
 
-Notable changes to the extension, newest first. Versions follow the Chrome Web Store (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@yaw/scene`.
+Notable changes to the extension, newest first. Versions follow the Chrome Web Store (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@aw/scene`.
 
 ## 1.0.0 — 2026-12-09
 

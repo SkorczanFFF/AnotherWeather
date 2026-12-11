@@ -1,5 +1,5 @@
 {
-  "name": "@yaw/ui",
+  "name": "@aw/ui",
   "private": true,
   "type": "module",
   "exports": {
@@ -21,8 +21,8 @@
     "@fontsource/chakra-petch": "5.3.1",
     "@fontsource/exo-2": "5.3.1",
     "@fontsource/geist-mono": "5.3.1",
-    "@yaw/scene": "workspace:*",
-    "@yaw/weather": "workspace:*",
+    "@aw/scene": "workspace:*",
+    "@aw/weather": "workspace:*",
     "luxon": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

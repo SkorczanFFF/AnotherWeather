@@ -1,7 +1,7 @@
-import { formatPlaceDetail } from "@yaw/weather/format";
-import { type CityMatch, MIN_QUERY, placeOf, searchCities } from "@yaw/weather/services/geocoder";
-import { locate } from "@yaw/weather/services/locate";
-import type { Place } from "@yaw/weather/types";
+import { formatPlaceDetail } from "@aw/weather/format";
+import { type CityMatch, MIN_QUERY, placeOf, searchCities } from "@aw/weather/services/geocoder";
+import { locate } from "@aw/weather/services/locate";
+import type { Place } from "@aw/weather/types";
 import type React from "react";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import { PinIcon } from "../icons";

@@ -1,6 +1,6 @@
-import { type Facing, windVelocity } from "@yaw/scene/core/worldFrame";
-import type { SceneOverrides } from "@yaw/scene/params/overrides";
-import type { SceneParams } from "@yaw/scene/params/sceneParams";
+import { type Facing, windVelocity } from "@aw/scene/core/worldFrame";
+import type { SceneOverrides } from "@aw/scene/params/overrides";
+import type { SceneParams } from "@aw/scene/params/sceneParams";
 import { createContext, useContext } from "react";
 
 /** Which way a wind from `fromDeg` drifts the clouds on screen, e.g. "leftwards + away to the horizon". */

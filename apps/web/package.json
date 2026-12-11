@@ -1,5 +1,5 @@
 {
-  "name": "@yaw/web",
+  "name": "@aw/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -8,9 +8,9 @@
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
-    "@yaw/scene": "workspace:*",
-    "@yaw/weather": "workspace:*",
-    "@yaw/ui": "workspace:*",
+    "@aw/scene": "workspace:*",
+    "@aw/weather": "workspace:*",
+    "@aw/ui": "workspace:*",
     "leaflet": "1.9.4",
     "react": "catalog:",
     "react-dom": "catalog:",

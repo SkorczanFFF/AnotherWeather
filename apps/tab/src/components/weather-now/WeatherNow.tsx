@@ -1,7 +1,7 @@
-import { useMinute } from "@yaw/ui/hooks/useMinute";
-import { WeatherIcon } from "@yaw/ui/icons";
-import { useLang } from "@yaw/ui/text";
-import { Ticker } from "@yaw/ui/ticker";
+import { useMinute } from "@aw/ui/hooks/useMinute";
+import { WeatherIcon } from "@aw/ui/icons";
+import { useLang } from "@aw/ui/text";
+import { Ticker } from "@aw/ui/ticker";
 import {
   formatClockDate,
   formatClockTime,
@@ -12,11 +12,11 @@ import {
   formatWind,
   type TimeFormat,
   tempSymbol,
-} from "@yaw/weather/format";
-import { readingAt } from "@yaw/weather/now";
-import { outlook } from "@yaw/weather/outlook";
-import { codeLabel, WEATHER_TEXT } from "@yaw/weather/text";
-import type { Units, WeatherData } from "@yaw/weather/types";
+} from "@aw/weather/format";
+import { readingAt } from "@aw/weather/now";
+import { outlook } from "@aw/weather/outlook";
+import { codeLabel, WEATHER_TEXT } from "@aw/weather/text";
+import type { Units, WeatherData } from "@aw/weather/types";
 import type React from "react";
 import { useSyncExternalStore } from "react";
 import { useText } from "../../text";

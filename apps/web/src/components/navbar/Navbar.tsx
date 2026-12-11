@@ -1,10 +1,10 @@
-import { useThumb } from "@yaw/ui/hooks/useThumb";
-import { LineIcon, PinIcon } from "@yaw/ui/icons";
-import { Spinner } from "@yaw/ui/loader";
-import { useUiText } from "@yaw/ui/text";
-import { tempSymbol } from "@yaw/weather/format";
-import { LANG_NAMES, LANGS, type Lang } from "@yaw/weather/lang";
-import type { Units } from "@yaw/weather/types";
+import { useThumb } from "@aw/ui/hooks/useThumb";
+import { LineIcon, PinIcon } from "@aw/ui/icons";
+import { Spinner } from "@aw/ui/loader";
+import { useUiText } from "@aw/ui/text";
+import { tempSymbol } from "@aw/weather/format";
+import { LANG_NAMES, LANGS, type Lang } from "@aw/weather/lang";
+import type { Units } from "@aw/weather/types";
 import type React from "react";
 import { useRef, useState } from "react";
 import { toast } from "react-toastify";

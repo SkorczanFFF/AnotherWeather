@@ -1,7 +1,7 @@
 // Precipitation kinds: what each particle system is built from (fixed) and
 // what the weather sets on it (rates, fall speeds, colour, sway). Pure.
 
-import { clamp01 } from "@yaw/weather/math";
+import { clamp01 } from "@aw/weather/math";
 import type { Color, Texture } from "three";
 import { RenderMode } from "three.quarks";
 import { FREEZING_RAIN, HAIL, RAIN, RAIN_DAY, SNOW, SNOW_GRAINS } from "../../core/palette";

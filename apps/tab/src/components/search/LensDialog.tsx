@@ -1,5 +1,5 @@
-import { GlassDialog } from "@yaw/ui/glass-dialog";
-import { useUiText } from "@yaw/ui/text";
+import { GlassDialog } from "@aw/ui/glass-dialog";
+import { useUiText } from "@aw/ui/text";
 import type React from "react";
 import { useRef, useState } from "react";
 import { LENS_IMAGE_FIELD, LENS_UPLOAD_URL, lensByUrl } from "../../platform/google";

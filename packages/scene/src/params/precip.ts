@@ -1,7 +1,7 @@
 /** Precipitation in the scene: rates from the gauge (code-typical ones when it reads 0) and the code's flags. */
 
-import { type CodeInfo, fallsLiquid, type Intensity } from "@yaw/weather/codes";
-import type { WeatherData } from "@yaw/weather/types";
+import { type CodeInfo, fallsLiquid, type Intensity } from "@aw/weather/codes";
+import type { WeatherData } from "@aw/weather/types";
 
 export interface PrecipState {
   /** Liquid precipitation (rain + showers), mm/h. */

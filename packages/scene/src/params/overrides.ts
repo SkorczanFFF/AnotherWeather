@@ -1,6 +1,6 @@
 /** Debug-menu overrides: the keys and applying them to measured SceneParams. */
 
-import { clamp, clamp01 } from "@yaw/weather/math";
+import { clamp, clamp01 } from "@aw/weather/math";
 import { DateTime } from "luxon";
 import type { QualityTier } from "../core/quality";
 import { dewPointFromHumidity, physicsFor } from "./cloudPhysics";

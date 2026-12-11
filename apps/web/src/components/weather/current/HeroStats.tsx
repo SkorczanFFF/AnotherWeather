@@ -1,9 +1,9 @@
-import { CLOUD_PATH, LineIcon } from "@yaw/ui/icons";
-import { useLang } from "@yaw/ui/text";
-import { formatDecimal, formatPrecip, formatSpeed, formatTemperature, formatUv, toCardinal } from "@yaw/weather/format";
-import type { Lang } from "@yaw/weather/lang";
-import { WEATHER_TEXT } from "@yaw/weather/text";
-import type { Units, WeatherData } from "@yaw/weather/types";
+import { CLOUD_PATH, LineIcon } from "@aw/ui/icons";
+import { useLang } from "@aw/ui/text";
+import { formatDecimal, formatPrecip, formatSpeed, formatTemperature, formatUv, toCardinal } from "@aw/weather/format";
+import type { Lang } from "@aw/weather/lang";
+import { WEATHER_TEXT } from "@aw/weather/text";
+import type { Units, WeatherData } from "@aw/weather/types";
 import type React from "react";
 import type { WebText } from "../../../locales/en";
 import { useText } from "../../../text";

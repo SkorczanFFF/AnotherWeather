@@ -1,8 +1,8 @@
-import { WeatherIcon } from "@yaw/ui/icons";
-import { useLang } from "@yaw/ui/text";
-import { formatDegrees, formatLocalDate, formatPercent, formatUv, formatWind } from "@yaw/weather/format";
-import { codeLabel, WEATHER_TEXT } from "@yaw/weather/text";
-import type { DailyWeather, Units } from "@yaw/weather/types";
+import { WeatherIcon } from "@aw/ui/icons";
+import { useLang } from "@aw/ui/text";
+import { formatDegrees, formatLocalDate, formatPercent, formatUv, formatWind } from "@aw/weather/format";
+import { codeLabel, WEATHER_TEXT } from "@aw/weather/text";
+import type { DailyWeather, Units } from "@aw/weather/types";
 import type React from "react";
 import { useText } from "../../../text";
 import "./WeeklyForecast.scss";

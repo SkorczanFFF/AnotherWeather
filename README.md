@@ -1,4 +1,4 @@
-# Yet Another Weather
+# Another Weather
 
 A live 3D sky computed from the weather forecast, and the two things built on it:
 
@@ -28,9 +28,9 @@ apps/
 ├── web/        # Yet Another Weather App (Vercel)
 └── tab/        # Not Another Weather Tab (Manifest V3 extension)
 packages/
-├── weather/    # @yaw/weather: the weather data, Open-Meteo and Nominatim, 20 languages, display formatting; no 3D
-├── scene/      # @yaw/scene: weather → scene parameters, the 3D sky and its textures
-└── ui/         # @yaw/ui: the design system (liquid glass, tokens, dialogs, controls, the debug menu), the apps' icon
+├── weather/    # @aw/weather: the weather data, Open-Meteo and Nominatim, 20 languages, display formatting; no 3D
+├── scene/      # @aw/scene: weather → scene parameters, the 3D sky and its textures
+└── ui/         # @aw/ui: the design system (liquid glass, tokens, dialogs, controls, the debug menu), the apps' icon
 ```
 
 Each app has its own README and CHANGELOG.
@@ -52,8 +52,8 @@ Each app has its own README and CHANGELOG.
 You need **pnpm** (any recent one: the repo pins pnpm 12 and Node.js 24 in `devEngines`, and pnpm downloads both for it; npm and yarn refuse to install it) and a WebGL-capable browser.
 
 ```bash
-git clone https://github.com/SkorczanFFF/YetAnotherWeatherApp.git
-cd YetAnotherWeatherApp
+git clone https://github.com/SkorczanFFF/AnotherWeather.git
+cd AnotherWeather
 pnpm install
 pnpm dev        # the web app
 pnpm dev:tab    # the new tab page

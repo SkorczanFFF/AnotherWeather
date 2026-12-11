@@ -1,9 +1,9 @@
-import { sunAltitudeDeg } from "@yaw/scene/params/sky";
-import { useMinute } from "@yaw/ui/hooks/useMinute";
-import { useThumb } from "@yaw/ui/hooks/useThumb";
-import { RefreshIcon, WeatherIcon } from "@yaw/ui/icons";
-import { useLang } from "@yaw/ui/text";
-import { Ticker } from "@yaw/ui/ticker";
+import { sunAltitudeDeg } from "@aw/scene/params/sky";
+import { useMinute } from "@aw/ui/hooks/useMinute";
+import { useThumb } from "@aw/ui/hooks/useThumb";
+import { RefreshIcon, WeatherIcon } from "@aw/ui/icons";
+import { useLang } from "@aw/ui/text";
+import { Ticker } from "@aw/ui/ticker";
 import {
   formatClockTime,
   formatDegrees,
@@ -12,13 +12,13 @@ import {
   formatPercent,
   formatPrecip,
   type TimeFormat,
-} from "@yaw/weather/format";
-import type { Lang } from "@yaw/weather/lang";
-import { clamp, smoothstep } from "@yaw/weather/math";
-import { HALF_HOUR_S, hourFrom, type Reading, readingAt } from "@yaw/weather/now";
-import { FORECAST_HOURS } from "@yaw/weather/services/weatherService";
-import { codeLabel } from "@yaw/weather/text";
-import type { Units, WeatherData } from "@yaw/weather/types";
+} from "@aw/weather/format";
+import type { Lang } from "@aw/weather/lang";
+import { clamp, smoothstep } from "@aw/weather/math";
+import { HALF_HOUR_S, hourFrom, type Reading, readingAt } from "@aw/weather/now";
+import { FORECAST_HOURS } from "@aw/weather/services/weatherService";
+import { codeLabel } from "@aw/weather/text";
+import type { Units, WeatherData } from "@aw/weather/types";
 import type React from "react";
 import { useRef, useState } from "react";
 import type { TabText } from "../../locales/en";
@@ -86,7 +86,7 @@ const hourColumns = (
   lang: Lang,
   t: TabText["strip"],
 ): Column[] => {
-  // From the hour now (@yaw/weather's, as the weather now reads it); none once the hours have run out.
+  // From the hour now (@aw/weather's, as the weather now reads it); none once the hours have run out.
   const from = hourFrom(weather.hourly, nowSeconds);
   return (from < 0 ? [] : weather.hourly.slice(from, from + FORECAST_HOURS)).map((h, i) => {
     // A column is the hour around its point.

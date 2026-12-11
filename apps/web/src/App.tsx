@@ -1,15 +1,14 @@
-import { Analytics } from "@vercel/analytics/react";
-import { DEFAULT_PARALLAX } from "@yaw/scene/core/quality";
-import { WeatherSceneContainer } from "@yaw/scene/WeatherSceneContainer";
-import { DebugMenu } from "@yaw/ui/debug-menu";
-import { useSceneDebug } from "@yaw/ui/debug-menu/useSceneDebug";
-import { useGlassSpotlight } from "@yaw/ui/hooks/useGlassSpotlight";
-import { useMinute } from "@yaw/ui/hooks/useMinute";
-import { useReducedMotion } from "@yaw/ui/hooks/useReducedMotion";
-import { RefreshIcon } from "@yaw/ui/icons";
-import { LoaderPanel, LoaderPill } from "@yaw/ui/loader";
-import { LangProvider, useLang } from "@yaw/ui/text";
-import { Ticker } from "@yaw/ui/ticker";
+import { DEFAULT_PARALLAX } from "@aw/scene/core/quality";
+import { WeatherSceneContainer } from "@aw/scene/WeatherSceneContainer";
+import { DebugMenu } from "@aw/ui/debug-menu";
+import { useSceneDebug } from "@aw/ui/debug-menu/useSceneDebug";
+import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
+import { useMinute } from "@aw/ui/hooks/useMinute";
+import { useReducedMotion } from "@aw/ui/hooks/useReducedMotion";
+import { RefreshIcon } from "@aw/ui/icons";
+import { LoaderPanel, LoaderPill } from "@aw/ui/loader";
+import { LangProvider, useLang } from "@aw/ui/text";
+import { Ticker } from "@aw/ui/ticker";
 import {
   formatCoords,
   formatDecimal,
@@ -17,10 +16,11 @@ import {
   formatGmtOffset,
   localeTimeFormat,
   tempSymbol,
-} from "@yaw/weather/format";
-import { browserLang, LANGS, type Lang } from "@yaw/weather/lang";
-import { DEFAULT_LOCATION } from "@yaw/weather/place";
-import type { Units } from "@yaw/weather/types";
+} from "@aw/weather/format";
+import { browserLang, LANGS, type Lang } from "@aw/weather/lang";
+import { DEFAULT_LOCATION } from "@aw/weather/place";
+import type { Units } from "@aw/weather/types";
+import { Analytics } from "@vercel/analytics/react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
@@ -172,7 +172,7 @@ const App = (): React.ReactElement => {
                     </div>
                     <a
                       className="git-link"
-                      href="https://github.com/SkorczanFFF/YetAnotherWeatherApp"
+                      href="https://github.com/SkorczanFFF/AnotherWeather"
                       target="_blank"
                       rel="noreferrer"
                       aria-label={t.footer.source}
