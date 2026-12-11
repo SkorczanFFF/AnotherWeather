@@ -47,8 +47,9 @@ const rateOf = (spec: { max: number; intensity: number }, meanLife: number, puls
 
 /**
  * All precipitation kinds on one quarks BatchedRenderer, a ViewVolumeEmitter system each. Systems rebuild when the set
- * of kinds changes (a rebuild simulates 10 s ahead), in a still scene also when a rate, budget or frame does; otherwise
- * the frame, rate, fall speed, colour and sway update live, so a resize or a changing rate never pops.
+ * of kinds changes (a rebuild simulates 10 s ahead), in a still scene also when a rate, budget, frame or the wind does
+ * (its particles keep their velocities); otherwise the frame, rate, fall speed, colour and sway update live, so a
+ * resize or a changing rate never pops.
  */
 export function Precipitation({ params, frame, budget, still }: PrecipitationProps) {
   const s = useSceneSignals();
@@ -59,8 +60,9 @@ export function Precipitation({ params, frame, budget, still }: PrecipitationPro
   const frameRef = useRef(frame);
   frameRef.current = frame;
 
+  const { speedMs, gustMs, fromDeg } = params.wind;
   const kinds = still
-    ? specs.map((sp) => `${sp.kind}:${sp.intensity}:${sp.max}`).join("|")
+    ? `${specs.map((sp) => `${sp.kind}:${sp.intensity}:${sp.max}`).join("|")}@${speedMs}:${gustMs}:${fromDeg}`
     : specs.map((sp) => sp.kind).join("|");
   const stillFrame = still ? frame : null;
   // A fresh renderer per rebuild: quarks never drops a batch whose systems are
@@ -91,7 +93,7 @@ export function Precipitation({ params, frame, budget, still }: PrecipitationPro
           volume: def.volume,
           fallMin: spec.fallMin,
           fallMax: spec.fallMax,
-          wind: s.windVelocity,
+          signals: s,
           windFactor: def.windFactor,
           tiles: def.tiles,
         },
