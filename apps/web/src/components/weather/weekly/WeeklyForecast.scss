@@ -56,7 +56,7 @@
 
   .day-date {
     @include mono-label(10px, 0.04em, false);
-    color: var(--fg-faint);
+    color: var(--fg-info-faint);
   }
 
   .day-body {
@@ -89,7 +89,7 @@
 
   .day-lo {
     font-size: 13px;
-    color: var(--fg-mute);
+    color: var(--fg-info-mute);
   }
 
   .day-extra {
@@ -114,7 +114,7 @@
     }
     .k {
       @include mono-label(9.5px, 0.06em);
-      color: var(--fg-faint);
+      color: var(--fg-info-faint);
     }
     .v {
       color: var(--fg-dim);

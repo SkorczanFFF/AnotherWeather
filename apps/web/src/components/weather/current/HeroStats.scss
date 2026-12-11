@@ -39,7 +39,7 @@
 
     .label {
       @include mono-label(10px, 0.08em);
-      color: var(--fg-faint);
+      color: var(--fg-info-faint);
     }
 
     .value {

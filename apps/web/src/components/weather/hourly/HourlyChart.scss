@@ -97,7 +97,7 @@
       bottom: 0;
       transform: translateX(-50%);
       @include mono-label(10px, 0.06em, false);
-      color: var(--fg-faint);
+      color: var(--fg-info-faint);
       white-space: nowrap;
     }
   }

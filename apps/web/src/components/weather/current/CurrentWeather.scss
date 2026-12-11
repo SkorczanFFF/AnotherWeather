@@ -34,7 +34,7 @@
     margin-bottom: calc(var(--pad) * 0.5);
     gap: 10px;
     @include mono-label;
-    color: var(--fg-mute);
+    color: var(--fg-info-mute);
 
     .pin {
       display: inline-flex;
@@ -77,7 +77,7 @@
     line-height: 1.1;
 
     .country {
-      color: var(--fg-mute);
+      color: var(--fg-info-mute);
       font-weight: 400;
     }
   }
@@ -130,7 +130,7 @@
     }
     .kv .k {
       @include mono-label(10.5px, 0.04em);
-      color: var(--fg-faint);
+      color: var(--fg-info-faint);
     }
     .kv .v {
       color: var(--fg-dim);

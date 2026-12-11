@@ -10,6 +10,14 @@
   --blur: 6px;
 }
 
+// Small text that carries information (a reading's name, an hour, a date): --fg-dim under light ink, where --fg-faint
+// and --fg-mute read 1.9–4.3:1 over the night sky; as they were under dark ink, which passes.
+:root,
+[data-backdrop] {
+  --fg-info-faint: color-mix(in oklch, var(--fg-dim) calc((1 - var(--ink)) * 100%), var(--fg-faint));
+  --fg-info-mute: color-mix(in oklch, var(--fg-dim) calc((1 - var(--ink)) * 100%), var(--fg-mute));
+}
+
 .shell {
   position: relative;
   z-index: 1;
