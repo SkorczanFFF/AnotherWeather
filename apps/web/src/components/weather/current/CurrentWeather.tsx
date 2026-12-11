@@ -1,5 +1,6 @@
 import { useMinute } from "@aw/ui/hooks/useMinute";
 import { PinIcon, WeatherIcon } from "@aw/ui/icons";
+import { startTone } from "@aw/ui/last-sky";
 import { useLang } from "@aw/ui/text";
 import { Ticker } from "@aw/ui/ticker";
 import {
@@ -33,7 +34,7 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units, 
   const nowSeconds = now.getTime() / 1000;
 
   return (
-    <section className="hero">
+    <section className="hero" data-backdrop="hero" data-tone={startTone("hero")}>
       <div className="meta-row">
         <span className="pin">
           <PinIcon strokeWidth={2} />

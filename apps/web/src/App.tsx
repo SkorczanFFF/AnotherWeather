@@ -4,6 +4,7 @@ import { DebugMenu } from "@aw/ui/debug-menu";
 import { useSceneDebug } from "@aw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
 import { useReducedMotion } from "@aw/ui/hooks/useReducedMotion";
+import { rememberSky, startTone } from "@aw/ui/last-sky";
 import { LoaderPanel, LoaderPill } from "@aw/ui/loader";
 import { LangProvider } from "@aw/ui/text";
 import { formatCoords, tempSymbol } from "@aw/weather/format";
@@ -100,7 +101,11 @@ const App = (): React.ReactElement => {
   return (
     <LangProvider value={lang}>
       <div className="App">
-        <WeatherSceneContainer {...debug.scene} frameRate={reducedMotion ? "still" : "auto"} />
+        <WeatherSceneContainer
+          {...debug.scene}
+          frameRate={reducedMotion ? "still" : "auto"}
+          onSkySample={(colors) => rememberSky(colors)}
+        />
         <div className="shell">
           <Navbar
             setQuery={requestQuery}
@@ -118,8 +123,16 @@ const App = (): React.ReactElement => {
               // The scene keeps the sun and moon out from behind this column.
               data-scene-cover
             >
-              {initialLoading && <LoaderPanel label={t.loading.first} detail={describeQuery(query)} />}
-              {error && <p className="error">{t.errors[error]}</p>}
+              {initialLoading && (
+                <div className="loading" data-backdrop="loading" data-tone={startTone("loading")}>
+                  <LoaderPanel label={t.loading.first} detail={describeQuery(query)} />
+                </div>
+              )}
+              {error && (
+                <p className="error" data-backdrop="error" data-tone={startTone("error")}>
+                  {t.errors[error]}
+                </p>
+              )}
               {weather && (
                 <>
                   <CurrentWeather weather={weather} units={weatherUnits} countryCode={place?.countryCode} />
@@ -137,7 +150,7 @@ const App = (): React.ReactElement => {
             </div>
           </main>
         </div>
-        <div className="refresh-indicator">
+        <div className="refresh-indicator" data-backdrop="refresh" data-tone={startTone("refresh")}>
           <LoaderPill label={label} visible={refreshing} large />
         </div>
         <MapPicker

@@ -1,5 +1,6 @@
 import { useThumb } from "@aw/ui/hooks/useThumb";
 import { LineIcon, PinIcon } from "@aw/ui/icons";
+import { startTone } from "@aw/ui/last-sky";
 import { Spinner } from "@aw/ui/loader";
 import { locateError } from "@aw/ui/place-picker";
 import { useUiText } from "@aw/ui/text";
@@ -77,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="topbar">
+    <header className="topbar" data-backdrop="top" data-tone={startTone("top")}>
       <a className="brand" href="https://skoftware.pl/" aria-label="Yet Another Weather App">
         <span className="logo-mark" aria-hidden="true">
           <LineIcon strokeWidth={1.6}>

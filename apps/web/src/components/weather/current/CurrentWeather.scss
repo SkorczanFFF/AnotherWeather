@@ -8,6 +8,10 @@
   overflow: hidden;
   isolation: isolate;
 
+  @media (prefers-reduced-motion: no-preference) {
+    transition: $glass-glow-transition, $ink-transition;
+  }
+
   &::before {
     content: "";
     position: absolute;

@@ -43,6 +43,10 @@ $ease-in: cubic-bezier(0.4, 0, 1, 1);
 
 // A press gives under the pointer and springs back; a component's own `transition` list adds $press-transition.
 $press-transition: scale 0.4s $ease-spring;
+// A region's ink turning with the sky behind it (`[data-backdrop]`); a region with its own `transition` list adds it.
+$ink-transition:
+  --ink 0.6s ease,
+  --halo 0.4s ease;
 // A loader's turn (the `spin` keyframes are in _base.scss).
 $spin: spin 0.9s linear infinite;
 @mixin press($scale: 0.94) {

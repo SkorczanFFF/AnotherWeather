@@ -6,6 +6,10 @@
   border-radius: var(--radius);
   @include liquid-glass;
 
+  @media (prefers-reduced-motion: no-preference) {
+    transition: $glass-glow-transition, $ink-transition;
+  }
+
   .section-head {
     display: flex;
     align-items: baseline;

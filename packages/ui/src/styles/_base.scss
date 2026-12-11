@@ -97,9 +97,7 @@
     0 0 12px oklch(calc(0.2 + var(--ink) * 0.78) 0.02 250 / calc(var(--halo) * 0.4));
 
   @media (prefers-reduced-motion: no-preference) {
-    transition:
-      --ink 0.6s ease,
-      --halo 0.4s ease;
+    transition: $ink-transition;
   }
 }
 

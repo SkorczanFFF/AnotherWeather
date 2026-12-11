@@ -1,4 +1,5 @@
 import { WeatherIcon } from "@aw/ui/icons";
+import { startTone } from "@aw/ui/last-sky";
 import { useLang } from "@aw/ui/text";
 import { formatDegrees, formatLocalDate, formatPercent, formatUv, formatWind } from "@aw/weather/format";
 import { codeLabel, WEATHER_TEXT } from "@aw/weather/text";
@@ -20,6 +21,8 @@ export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ items, timezone,
   return (
     <section
       className="forecast"
+      data-backdrop="days"
+      data-tone={startTone("days")}
       aria-label={t.label(items.length)}
       style={{ "--days": items.length } as React.CSSProperties}
     >

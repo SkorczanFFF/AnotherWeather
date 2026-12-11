@@ -19,7 +19,7 @@ Don't get wet — check the weather first!
 - **Unit toggle** — Metric (°C, km/h) or Imperial (°F, mph); pressure (hPa), visibility (km) and precipitation (mm) stay metric
 - **Weather-driven 3D scene** — see [how the weather scene works](../../README.md#how-the-weather-scene-works)
 - **Parallax** — the camera shifts slightly with device tilt on phones (iOS asks for permission on the first tap) and with the mouse elsewhere
-- **Adaptive liquid glass** — cards darken and firm up their text as the sky behind them brightens; edges light up near the cursor
+- **Adaptive liquid glass** — each card, the navbar and the footer take their ink from the sky behind them: dark text on light glass over a bright day, light text at night, a halo where neither reads well; the next visit starts in the last one's ink. Edges light up near the cursor
 - **Silent refresh** — data reloads every 15 minutes without a loader; a failed refresh keeps the data on screen
 - **Quality tiers** — phones start on `low`, desktops on `high`; the scene steps down (high → medium → low → lite → potato) when the frame rate can't keep up. Every tier draws the same sky; the two lowest render it below the screen's pixel size
 - **Debug menu** — F7 (or 5 quick taps on the footer status on phones): weather presets, time and date, every scene input, cloud physics pins and readout, quality tier and parallax pins, perf readout, forced lightning

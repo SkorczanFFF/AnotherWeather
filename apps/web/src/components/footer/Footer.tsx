@@ -1,5 +1,6 @@
 import { useMinute } from "@aw/ui/hooks/useMinute";
 import { RefreshIcon } from "@aw/ui/icons";
+import { startTone } from "@aw/ui/last-sky";
 import { SOURCE_URL } from "@aw/ui/source";
 import { useLang } from "@aw/ui/text";
 import { Ticker } from "@aw/ui/ticker";
@@ -31,7 +32,7 @@ export const Footer = ({ weather, fetchedAt, updating, onRefresh, onStatusTap }:
   const t = useText().footer;
   const gmtOffset = formatGmtOffset(weather.timezone);
   return (
-    <div className="footer">
+    <div className="footer" data-backdrop="footer" data-tone={startTone("footer")}>
       <div className="footer-row">
         <div className="footer-status">
           {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: a hidden gesture for phones; keyboards have F7 */}

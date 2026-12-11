@@ -1,3 +1,4 @@
+import { startTone } from "@aw/ui/last-sky";
 import { useLang } from "@aw/ui/text";
 import { formatClockHour, formatDegrees, localeTimeFormat, tempSymbol } from "@aw/weather/format";
 import { FORECAST_HOURS } from "@aw/weather/services/weatherService";
@@ -67,7 +68,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, unit
   if (!chart) return null;
 
   return (
-    <section className="hourly">
+    <section className="hourly" data-backdrop="hourly" data-tone={startTone("hourly")}>
       <div className="section-head">
         <span className="section-title">{t.title(FORECAST_HOURS)}</span>
         <span className="section-hint">
