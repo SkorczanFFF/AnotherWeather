@@ -2,12 +2,6 @@
 
 Notable changes to the extension, newest first. Versions follow the Chrome Web Store (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@yaw/scene`.
 
-## Unreleased
-
-- One pill for every button and field of that shape (the place picker, Lens, the suggestion offer, the settings): 46 px tall with 14 px text, where Lens was 44 and the place picker's text 15; Lens, the offer and the AI Mode chip now light up round the cursor and give under a press like the page's other controls.
-- Percentages are written as the page's language writes them ("45 %" in French, "%45" in Turkish).
-- Sunrise and sunset times in the ink, as the strip's other labels, only their arrow in the sun's amber (darker under dark ink): amber with its dark halo read 1.1–1.5:1 against a bright sky (the 6.7:1 was the letters against their own halo); in the ink 5.7–7.4:1 over a clear noon, an overcast noon, sunset and night.
-
 ## 1.0.0 — 2026-12-09
 
 The first release for the Chrome Web Store, as Not Another Weather Tab: Yet Another Weather Tab while it was made, but weather apps are many and new tabs like this one few.
@@ -19,18 +13,19 @@ The first release for the Chrome Web Store, as Not Another Weather Tab: Yet Anot
 - Suggestions as you type, as on Chrome's new tab, from one of the engines Chrome offers in the place's country (30 engines, from Chromium's own data). Offered once, under the first words typed; Chrome then asks for that engine's address alone, and the engine, or none, is in the settings. ↑ and ↓ put a suggestion in the box, Escape brings back what was typed. Words from a voice search never reach the engine, a key more or less, an undo included, until the box is emptied or its text typed over. The search itself still goes to the browser's engine.
 - Chrome's corners: Gmail, Images, the Google apps launcher and the account on the right, the settings gear alone on the top-left, the data credits in the bottom-right corner. Plain at rest, glass only while hovered, focused or open, so the search box is the one glass box on the page.
 - No bookmarks bar of its own: one was built and then removed with the `bookmarks` and `favicon` permissions. Chrome shows its own bar on this page with "Always show bookmarks bar" (Ctrl+Shift+B), and no API can turn it on.
+- One pill for every button and field of that shape (the place picker, Lens, the suggestion offer, the settings): 46 px tall with 14 px text, lit round the cursor and giving under a press like the page's other controls.
 - Chrome's monochrome new tab logo as the tab's icon; the extension's own icon is a sun behind a glass tile with a lit cumulus.
 
 ### Readable over any sky
 - Each region of the page (the weather and search, the strip, the credits, Google's corner, the gear) reads the sky drawn behind it and turns its text dark and its glass light over a bright sky, with a halo where neither ink reads well. The frame is copied small right after a render and read in a worker, once a second, so the page never waits for the GPU. Over 25 scenes, 14 of 425 text checks fall under 4.5:1, down from 238.
 - A sunrise or sunset at either end of the strip keeps inside it, with its halo (the list clipped it: "↓12:34 PM" read ":34 PM").
-- Sunrise and sunset keep the sun's amber over any sky, with a dark halo of their own: darkened with the ink, the colour fell out of gamut into maroon. Their times read at least 6.7:1 over six skies (clear and overcast, at noon, sunset and night) (4.2:1 over an overcast sunset before).
+- Sunrise and sunset times in the ink, as the strip's other labels, only their arrow in the sun's amber (darker under dark ink, with less chroma there, or it turns maroon): 5.7–7.4:1 over a clear noon, an overcast noon, sunset and night, where amber with its own dark halo read 1.1–1.5:1 against a bright sky.
 - A new tab opens in the sky the last one drew (sampled every few seconds, painted by `sky.js` before anything loads, if under 2 hours old), in the tone each region last had, and in the scene tier and accent it will have. Else it opens in the browser's light or dark. The scene fades in over it once it has drawn.
 
 ### Settings
 - In four tabs under a sliding mark (General, Page, Scene, About), each as wide as its word, the dialog as tall as the tallest so a switch never moves it. The accent and the glass had a Style tab of their own; two rows didn't need one, and General with them stays lower than Scene. Every tab follows a change at once; quality, smoothness and parallax stay on this computer, the rest follows the browser profile.
 - The place: the device's location (asked once on opening, rounded to 0.01° and named once via Nominatim) or a city search with region and country, shared with the first-run card. The first pick wins in every tab, and the units follow the place's country until changed.
-- 20 languages for every text, date and place name (the browser's unless chosen), with the store description in each. The list opens in the page's glass, as do the other lists in the settings (Chrome 135+). A saved place is named again in a new language by its GeoNames id.
+- 20 languages for every text, date, percentage ("45 %" in French, "%45" in Turkish) and place name (the browser's unless chosen), with the store description in each. The list opens in the page's glass, as do the other lists in the settings (Chrome 135+). A saved place is named again in a new language by its GeoNames id.
 - The layout: the weather over the search, a large clock over both, or the search alone; the forecast strip on or off, whatever the layout. A switch the layout leaves nothing to do stays in its place, greyed.
 - On request, off by default: the weather's details (feels like, wind and humidity, while the reading is fresh). Seconds in the clock were tried and taken out: they didn't fit the page.
 - The glass: clear, default or frosted (less blur and a thinner tint, or more of both, never thinner than the text needs), from the first paint.
