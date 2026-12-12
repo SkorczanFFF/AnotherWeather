@@ -342,6 +342,8 @@
   gap: 8px;
   @include mono-label(11px, 0.12em);
   font-weight: 500;
+  // The other ink: every accent is as light as the ink (black and white is the ink itself).
+  color: oklch(var(--ink-other-l) 0 0);
   background: var(--accent);
   border-color: var(--accent);
 
