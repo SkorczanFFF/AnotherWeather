@@ -33,32 +33,6 @@
   --glass-c: calc(0.035 + var(--ink) * 0.015);
 }
 
-// The glass setting (`data-glass`): less blur and a thinner tint, or more of both.
-:root[data-glass="clear"] {
-  --glass-blur-scale: 0.35;
-  --glass-density: 0.35;
-}
-
-:root[data-glass="frosted"] {
-  --glass-blur-scale: 2;
-  --glass-density: 1.8;
-}
-
-// A dialog over the page's text is never clearer than the default: the text under it would read through.
-:root[data-glass="clear"] .glass-dialog-panel {
-  --glass-blur-scale: 1;
-  --glass-density: 1;
-}
-
-// Black and white (the accent setting's none): the accent is the ink, a switch's knob the other ink, the glass
-// @aw/ui's grey.
-:root[data-accent="none"],
-:root[data-accent="none"] [data-backdrop] {
-  --accent: var(--fg);
-  --accent-hover: var(--fg);
-  --on-accent: oklch(var(--ink-other-l) 0 0);
-}
-
 // The sky the last tab drew (@aw/ui's sky.js) comes up out of the browser's own background, under everything.
 html::before {
   content: "";

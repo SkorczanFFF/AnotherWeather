@@ -18,7 +18,8 @@
     "./text": "./src/text.tsx",
     "./source": "./src/source.ts",
     "./last-sky": "./src/last-sky.ts",
-    "./assets/*": "./assets/*"
+    "./assets/*": "./assets/*",
+    "./settings/model": "./src/settings/model.ts"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "5.3.1",

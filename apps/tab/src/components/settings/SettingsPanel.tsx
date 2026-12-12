@@ -3,6 +3,7 @@ import { Choice, Select, Swatches, Toggle } from "@aw/ui/controls";
 import { GlassDialog } from "@aw/ui/glass-dialog";
 import { useThumb } from "@aw/ui/hooks/useThumb";
 import { PlacePicker } from "@aw/ui/place-picker";
+import { ACCENT_HUES, type Accent } from "@aw/ui/settings/model";
 import { SOURCE_URL } from "@aw/ui/source";
 import { useLang } from "@aw/ui/text";
 import { formatCountry, tempSymbol } from "@aw/weather/format";
@@ -11,15 +12,7 @@ import { WEATHER_TEXT } from "@aw/weather/text";
 import type { Place } from "@aw/weather/types";
 import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
-import {
-  ACCENT_HUES,
-  type Accent,
-  pageRegion,
-  placeName,
-  type Settings,
-  savePlace,
-  saveSettings,
-} from "../../hooks/useSettings";
+import { pageRegion, placeName, type Settings, savePlace, saveSettings } from "../../hooks/useSettings";
 import { extension } from "../../platform/manifest";
 import { allowSuggest, canSuggest, enginesFor, isSuggestEngine } from "../../platform/suggest";
 import { SUGGEST_ENGINES, type SuggestEngine } from "../../platform/suggestEngines";

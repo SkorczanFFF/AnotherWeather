@@ -2,7 +2,9 @@ import { DEFAULT_PARALLAX } from "@aw/scene/core/quality";
 import type { WeatherSceneContainer } from "@aw/scene/WeatherSceneContainer";
 import { useSceneDebug } from "@aw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
-import { rememberLook, rememberSky, startTone } from "@aw/ui/last-sky";
+import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
+import { rememberSky, startTone } from "@aw/ui/last-sky";
+import { applyLook, FRAME_RATES } from "@aw/ui/settings/model";
 import { LangProvider } from "@aw/ui/text";
 import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
 import type React from "react";
@@ -17,16 +19,7 @@ import { useAdaptiveTier } from "./hooks/useAdaptiveTier";
 import { useAfterEntrance } from "./hooks/useAfterEntrance";
 import { useHiddenFor } from "./hooks/useHiddenFor";
 import { usePlaceName } from "./hooks/usePlaceName";
-import {
-  ACCENT_HUES,
-  FRAME_RATES,
-  pageLang,
-  pageRegion,
-  savePlace,
-  saveSettings,
-  useSettings,
-} from "./hooks/useSettings";
-import { useSkyTime } from "./hooks/useSkyTime";
+import { pageLang, pageRegion, savePlace, saveSettings, useSettings } from "./hooks/useSettings";
 import { useWeatherCache } from "./hooks/useWeatherCache";
 import { FORECAST_SOURCE, PLACE_NAMES_SOURCE } from "./sources";
 import { TAB_TEXT } from "./text";
@@ -57,25 +50,10 @@ const App = (): React.ReactElement => {
     document.title = t.title;
   }, [lang, t]);
   const accent = settings?.accent;
-  useEffect(() => {
-    if (!accent) return;
-    const root = document.documentElement;
-    if (accent === "none") {
-      root.dataset.accent = "none";
-      root.style.removeProperty("--accent-h");
-    } else {
-      delete root.dataset.accent;
-      root.style.setProperty("--accent-h", ACCENT_HUES[accent]);
-    }
-    rememberLook("accent", accent === "none" ? "none" : ACCENT_HUES[accent]);
-  }, [accent]);
   const glass = settings?.glass;
   useEffect(() => {
-    if (!glass) return;
-    if (glass === "default") delete document.documentElement.dataset.glass;
-    else document.documentElement.dataset.glass = glass;
-    rememberLook("glass", glass);
-  }, [glass]);
+    if (accent && glass) applyLook({ accent, glass });
+  }, [accent, glass]);
   const placeName = usePlaceName(settings?.location ?? null, lang);
   const place = settings?.location ?? DEFAULT_LOCATION;
   const { weather, sceneWeather, weatherUnits, fetchedAt, ready, failed, refreshing, refresh } = useWeatherCache(

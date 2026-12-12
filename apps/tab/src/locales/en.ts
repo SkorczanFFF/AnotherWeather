@@ -1,7 +1,8 @@
 import type { QualityTier } from "@aw/scene/core/quality";
 import type { Sky } from "@aw/scene/params/sky";
+import type { Accent, FrameRateChoice, Glass } from "@aw/ui/settings/model";
 import type { TimeFormat } from "@aw/weather/format";
-import type { Accent, FrameRateChoice, Glass, Layout } from "../hooks/useSettings";
+import type { Layout } from "../hooks/useSettings";
 
 /** The source: every other language has the same keys, or the build fails. */
 export const en = {

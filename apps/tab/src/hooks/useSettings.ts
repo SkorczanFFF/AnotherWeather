@@ -1,5 +1,4 @@
-import { QUALITY_TIERS, type QualityTier } from "@aw/scene/core/quality";
-import { SKIES, type Sky } from "@aw/scene/params/sky";
+import { type LookSettings, type SceneSettings, VALID_LOOK, VALID_SCENE, validTimeFormat } from "@aw/ui/settings/model";
 import { localeTimeFormat, type TimeFormat } from "@aw/weather/format";
 import { browserLang, LANGS, type Lang } from "@aw/weather/lang";
 import type { Place, Units } from "@aw/weather/types";
@@ -11,36 +10,9 @@ import type { SuggestEngine } from "../platform/suggestEngines";
 /** A chosen place, with its name in each language the page has shown it in. */
 export type SavedPlace = Place & { names?: Partial<Record<Lang, string>> };
 
-/** The accent's hue (OKLCH) for each choice: a few, each as legible as the next (equal OKLCH lightness), none red,
- * which means an error. Amber is the sun's (`--sun-h`, `@aw/ui`'s _base.scss). */
-export const ACCENT_HUES = {
-  amber: "var(--sun-h)",
-  green: "150",
-  teal: "190",
-  blue: "255",
-  violet: "295",
-  pink: "350",
-} as const;
-/** none: black and white, the default. */
-export type Accent = "none" | keyof typeof ACCENT_HUES;
-
 /** What the page's column holds: the weather over the search, a large clock over both, or the search alone. */
 const LAYOUTS = ["center", "clock", "minimum"] as const;
 export type Layout = (typeof LAYOUTS)[number];
-
-/** How much of the sky shows through the glass: its blur and tint (`data-glass` on <html>, index.scss). */
-const GLASSES = ["clear", "default", "frosted"] as const;
-export type Glass = (typeof GLASSES)[number];
-
-/** The scene's frame rate (`@aw/scene`'s FrameRate) for each choice. */
-export const FRAME_RATES = {
-  auto: "auto",
-  "30fps": 30,
-  "60fps": 60,
-  max: Number.POSITIVE_INFINITY,
-  still: "still",
-} as const;
-export type FrameRateChoice = keyof typeof FRAME_RATES;
 
 /** The place's name in `lang`, until it is looked up the one it was chosen with. */
 export const placeName = (place: SavedPlace, lang: Lang): string => place.names?.[lang] ?? place.name;
@@ -49,7 +21,7 @@ export const placeName = (place: SavedPlace, lang: Lang): string => place.names?
  * A setting joins when code reads it. A missing or invalid stored value falls back to
  * its default, so adding one needs no migration.
  */
-export interface Settings {
+export interface Settings extends LookSettings, SceneSettings {
   /** null until a place is chosen; the page shows DEFAULT_LOCATION meanwhile. */
   location: SavedPlace | null;
   /** Unless chosen: from the place's country, or the browser's region before there is a place. */
@@ -69,16 +41,6 @@ export interface Settings {
   googleLinks: boolean;
   /** Where the search box's suggestions come from; null until the user takes or turns down its offer. */
   suggest: SuggestEngine | "off" | null;
-  /** The colour of what the page does: a switch on, the place pin, the listening mic. */
-  accent: Accent;
-  glass: Glass;
-  /** The moment the scene shows, with the live weather. */
-  sky: Sky;
-  /** "auto": the device and the PerformanceMonitor decide. */
-  quality: QualityTier | "auto";
-  /** Unless chosen: still when the system asks for less motion. */
-  frameRate: FrameRateChoice;
-  parallax: boolean;
 }
 
 /** sync follows the user to every computer; local stays on this one (a desktop's tier would stall a laptop). */
@@ -159,19 +121,15 @@ const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
   location: (v) => v === null || isPlace(v),
   units: (v) => v === "metric" || v === "imperial",
   lang: (v) => v === "auto" || LANGS.includes(v as Lang),
-  timeFormat: (v) => v === "24h" || v === "12h",
+  timeFormat: validTimeFormat,
   layout: (v) => LAYOUTS.includes(v as Layout),
   strip: (v) => typeof v === "boolean",
   clock: (v) => typeof v === "boolean",
   details: (v) => typeof v === "boolean",
   googleLinks: (v) => typeof v === "boolean",
   suggest: (v) => v === "off" || isSuggestEngine(v),
-  accent: (v) => v === "none" || (typeof v === "string" && Object.hasOwn(ACCENT_HUES, v)),
-  glass: (v) => GLASSES.includes(v as Glass),
-  sky: (v) => SKIES.includes(v as Sky),
-  quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),
-  frameRate: (v) => typeof v === "string" && Object.hasOwn(FRAME_RATES, v),
-  parallax: (v) => typeof v === "boolean",
+  ...VALID_LOOK,
+  ...VALID_SCENE,
 };
 
 async function load(): Promise<Settings> {
