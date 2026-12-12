@@ -151,6 +151,7 @@ interface OpenMeteoQueryParams {
   hourly: string;
   minutely_15: string;
   daily: string;
+  past_hours: number;
   forecast_hours: number;
   forecast_minutely_15: number;
   forecast_days: number;

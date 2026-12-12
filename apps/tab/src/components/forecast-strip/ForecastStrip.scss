@@ -16,6 +16,8 @@ $sun-halo: 5px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  // Its width (cqi) for the hours' faded ends.
+  container-type: inline-size;
 }
 
 .strip-views {
@@ -88,6 +90,32 @@ $sun-halo: 5px;
 
   .is-now {
     color: var(--fg);
+  }
+}
+
+// Hours: the hour before and the one after those shown, out beside the strip as far as the page has room (a column at
+// most), so the line runs on past its ends and fades out.
+.strip-columns:has(> .strip-edge) {
+  --edge: min(100cqi / var(--columns), (100vw - 100cqi) / 2);
+  grid-template-columns: var(--edge) repeat(var(--columns), minmax(56px, 1fr)) var(--edge);
+  margin-inline: calc(-1 * var(--edge));
+
+  // A forecast stored before the strip asked for the hour before.
+  > li:first-child:not(.strip-edge) {
+    grid-column-start: 2;
+  }
+}
+
+.strip-edge {
+  mask-image: linear-gradient(to right, transparent, #000);
+
+  &:last-child {
+    mask-image: linear-gradient(to left, transparent, #000);
+  }
+
+  // Level with the other columns' plots, under their label and icon.
+  .strip-plot {
+    margin-top: $text-row + $icon-size + 2 * $row-gap;
   }
 }
 

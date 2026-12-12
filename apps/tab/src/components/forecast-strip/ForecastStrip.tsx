@@ -43,6 +43,8 @@ interface Column {
   now?: number;
   /** The hour now, or today: written in full. */
   current: boolean;
+  /** Hours: the one before or after those shown, its line and sky only, fading out beside the strip. */
+  edge?: boolean;
 }
 
 /** Chances below this stay unshown: the strip only flags what may fall, %. */
@@ -86,14 +88,19 @@ const hourColumns = (
 ): Column[] => {
   // From the hour now (@aw/weather's, as the weather now reads it); none once the hours have run out.
   const from = hourFrom(weather.hourly, nowSeconds);
-  return (from < 0 ? [] : weather.hourly.slice(from, from + FORECAST_HOURS)).map((h, i) => {
+  if (from < 0) return [];
+  // With the hour before and the one after, where the forecast has them.
+  const first = Math.max(from - 1, 0);
+  return weather.hourly.slice(first, from + FORECAST_HOURS + 1).map((h, n) => {
+    const i = first + n - from;
+    const edge = i < 0 || i >= FORECAST_HOURS;
     // A column is the hour around its point.
     const start = h.time - HALF_HOUR_S;
     const times = Array.from({ length: SKY_STEPS + 1 }, (_, k) => start + (k * 3600) / SKY_STEPS);
     const altitudes = times.map((s) => sunAltitudeDeg(s * 1000, weather.lat, weather.lon));
     const k = altitudes.findIndex((a, j) => j < SKY_STEPS && a < HORIZON_DEG !== altitudes[j + 1] < HORIZON_DEG);
     let sun: Column["sun"];
-    if (k >= 0) {
+    if (k >= 0 && !edge) {
       const at = (HORIZON_DEG - altitudes[k]) / (altitudes[k + 1] - altitudes[k]);
       const seconds = times[k] + (at * 3600) / SKY_STEPS;
       sun = {
@@ -112,6 +119,7 @@ const hourColumns = (
       precip: (h.precip_prob ?? 0) >= SHOW_PRECIP ? formatPercent(h.precip_prob ?? 0, lang) : "",
       sky: altitudes.map(skyTint),
       sun,
+      edge,
     };
   });
 };
@@ -215,12 +223,25 @@ export const ForecastStrip = ({
       <ol
         key={weather ? `${weather.lat} ${weather.lon}` : ""}
         className="strip-columns"
-        style={{ "--columns": columns.length, "--plot-h": `${PLOT_H}px` } as React.CSSProperties}
+        style={{ "--columns": columns.filter((c) => !c.edge).length, "--plot-h": `${PLOT_H}px` } as React.CSSProperties}
       >
         {columns.map((c, i) => {
+          if (c.edge)
+            return (
+              <li
+                key={`${view}${i}`}
+                className="strip-edge"
+                aria-hidden="true"
+                style={{ "--i": i } as React.CSSProperties}
+              >
+                <span className="strip-plot">
+                  <HourPlot column={c} ys={ys} i={i} text={text} />
+                </span>
+              </li>
+            );
           const prev = columns[i - 1];
           // An hour like the one before is dimmed; each day is a forecast of its own.
-          const same = view === "hours" && prev?.code === c.code && prev.isDay === c.isDay;
+          const same = view === "hours" && !prev?.edge && prev?.code === c.code && prev.isDay === c.isDay;
           return (
             <li
               key={`${view}${i}`}
@@ -252,21 +273,25 @@ const HourPlot = ({ column, ys, i, text }: { column: Column; ys: number[]; i: nu
   const fadeTop = Math.min(...ys);
   const left = (ys[Math.max(i - 1, 0)] + ys[i]) / 2;
   const right = (ys[Math.min(i + 1, ys.length - 1)] + ys[i]) / 2;
+  const trace = (
+    <span className="strip-trace">
+      <span
+        className="strip-sky"
+        style={{
+          clipPath: `polygon(0 ${left}px, 50% ${ys[i]}px, 100% ${right}px, 100% 100%, 0 100%)`,
+          maskImage: `linear-gradient(#000 ${fadeTop}px, transparent)`,
+          background: `linear-gradient(to right, ${column.sky?.join(", ")})`,
+        }}
+      />
+      <svg viewBox={`0 0 100 ${PLOT_H}`} preserveAspectRatio="none" aria-hidden="true">
+        <path d={`M0 ${left} L50 ${ys[i]} L100 ${right}`} vectorEffect="non-scaling-stroke" />
+      </svg>
+    </span>
+  );
+  if (column.edge) return trace;
   return (
     <>
-      <span className="strip-trace">
-        <span
-          className="strip-sky"
-          style={{
-            clipPath: `polygon(0 ${left}px, 50% ${ys[i]}px, 100% ${right}px, 100% 100%, 0 100%)`,
-            maskImage: `linear-gradient(#000 ${fadeTop}px, transparent)`,
-            background: `linear-gradient(to right, ${column.sky?.join(", ")})`,
-          }}
-        />
-        <svg viewBox={`0 0 100 ${PLOT_H}`} preserveAspectRatio="none" aria-hidden="true">
-          <path d={`M0 ${left} L50 ${ys[i]} L100 ${right}`} vectorEffect="non-scaling-stroke" />
-        </svg>
-      </span>
+      {trace}
       <span className="strip-dot" style={{ top: ys[i] }} />
       <span className="strip-temp" style={{ top: ys[i] - TEMP_ABOVE }}>
         {formatDegrees(column.temp)}

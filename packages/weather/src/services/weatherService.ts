@@ -27,8 +27,10 @@ export const fetchWeather = async (place: Place, units: Units): Promise<WeatherD
     hourly: HOURLY_FIELDS.join(","),
     minutely_15: QUARTER_FIELDS.join(","),
     daily: DAILY_FIELDS.join(","),
-    // From the current hour: the hours shown + slack until the next refresh.
-    forecast_hours: FORECAST_HOURS + 2,
+    // The hour before the hours shown: the tab's strip fades it in at its start.
+    past_hours: 1,
+    // From the current hour: the hours shown, the one the strip fades out after them + slack until the next refresh.
+    forecast_hours: FORECAST_HOURS + 3,
     // From the current quarter hour: the outlook's two hours + slack until the next refresh.
     forecast_minutely_15: 10,
     forecast_days: FORECAST_DAYS + 1,
