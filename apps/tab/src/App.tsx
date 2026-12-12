@@ -3,8 +3,10 @@ import type { WeatherSceneContainer } from "@aw/scene/WeatherSceneContainer";
 import { useSceneDebug } from "@aw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
 import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
+import { GitHubIcon } from "@aw/ui/icons";
 import { rememberSky, startTone } from "@aw/ui/last-sky";
 import { applyLang, applyLook, FRAME_RATES } from "@aw/ui/settings/model";
+import { SOURCE_URL } from "@aw/ui/source";
 import { LangProvider } from "@aw/ui/text";
 import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
 import type React from "react";
@@ -150,6 +152,13 @@ const App = (): React.ReactElement => {
               </Isolated>
             )}
           </footer>
+          <p className="page-source" data-backdrop="source" data-tone={startTone("source")}>
+            <a href={SOURCE_URL}>
+              <GitHubIcon />
+              <span className="sr-only">GitHub: </span>
+              SkorczanFFF
+            </a>
+          </p>
           <p className="page-credits" data-backdrop="credits" data-tone={startTone("credits")}>
             <a href={FORECAST_SOURCE.href}>{t.credits.weather}</a>
             <a href={PLACE_NAMES_SOURCE.href}>{t.credits.places}</a>

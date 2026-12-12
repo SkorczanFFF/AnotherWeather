@@ -58,6 +58,7 @@ html::before {
   .now,
   .corner,
   .corner-settings,
+  .page-source,
   .page-credits {
     animation: page-in 0.5s $ease-out backwards;
   }
@@ -65,6 +66,7 @@ html::before {
   .now,
   .corner,
   .corner-settings,
+  .page-source,
   .page-credits {
     animation-delay: 0.15s;
   }
@@ -98,23 +100,22 @@ html::before {
   gap: 16px;
 }
 
-// In the bottom corner on the side of Google's links (right, unless right to left); under the strip at
-// that edge once the centred strip leaves no room (~200 px and a gap) beside it.
+// The bottom corners beside the strip: the source on the gear's side, the data credits on the side of Google's links
+// (right, unless right to left); under the strip at those edges, in one row, once the centred strip leaves no room
+// (~200 px and a gap) beside it.
+.page-source,
 .page-credits {
   position: absolute;
-  inset-inline-end: $page-pad;
   bottom: 16px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
   gap: 4px;
   margin: 0;
   @include mono-label(10.5px, 0.02em, false);
 
   @include below($strip-width + 2 * ($page-pad-max + 224px)) {
     position: static;
-    justify-self: end;
-    flex-direction: row;
+    // One cell for both, at its two ends: a second item in the row would open a column of its own.
+    grid-area: 3 / 1;
     gap: 16px;
     margin-top: 16px;
   }
@@ -130,5 +131,35 @@ html::before {
       outline: 1px solid var(--fg-dim);
       outline-offset: 2px;
     }
+  }
+}
+
+.page-source {
+  inset-inline-start: $page-pad;
+
+  @include below($strip-width + 2 * ($page-pad-max + 224px)) {
+    justify-self: start;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.page-credits {
+  inset-inline-end: $page-pad;
+  flex-direction: column;
+  align-items: flex-end;
+
+  @include below($strip-width + 2 * ($page-pad-max + 224px)) {
+    justify-self: end;
+    flex-direction: row;
   }
 }
