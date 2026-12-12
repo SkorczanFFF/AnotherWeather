@@ -72,4 +72,8 @@ export const sk: WebText = {
     hint: "Miesto vyberiete kliknutím na mapu",
     confirm: "Použiť toto miesto",
   },
+  settings: {
+    glassHint: "Koľko oblohy presvitá cez karty a panely.",
+    qualityHint: "Auto ju zníži, keď klesne plynulosť.",
+  },
 };

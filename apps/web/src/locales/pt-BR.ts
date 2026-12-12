@@ -65,4 +65,8 @@ export const ptBR: WebText = {
     hint: "Clique no mapa para escolher",
     confirm: "Usar este local",
   },
+  settings: {
+    glassHint: "Quanto do céu aparece através dos cartões e dos painéis.",
+    qualityHint: "Auto reduz a qualidade quando a fluidez cai.",
+  },
 };

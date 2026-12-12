@@ -65,4 +65,8 @@ export const sv: WebText = {
     hint: "Klicka på kartan för att välja",
     confirm: "Använd den här platsen",
   },
+  settings: {
+    glassHint: "Hur mycket himmel som syns genom korten och panelerna.",
+    qualityHint: "Auto sänker kvaliteten när bildfrekvensen sjunker.",
+  },
 };

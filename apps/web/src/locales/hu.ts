@@ -64,4 +64,8 @@ export const hu: WebText = {
     hint: "Kattintson a térképre a kiválasztáshoz",
     confirm: "Kiválasztott hely használata",
   },
+  settings: {
+    glassHint: "Mennyi égbolt látszik át a kártyákon és a paneleken.",
+    qualityHint: "Az Auto lejjebb lép, ha akadozik a kép.",
+  },
 };

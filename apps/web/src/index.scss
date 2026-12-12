@@ -5,6 +5,9 @@
 :root {
   // A see-through panel blurs this hard, or the cards under it read through.
   --panel-blur: 32px;
+  // Dialogs open under the navbar's right corner: the shell's padding, the navbar's height and a gap.
+  --dialog-top: 68px;
+  --dialog-side: 16px;
 }
 
 // Small text that carries information (a reading's name, an hour, a date): --fg-dim under light ink, where --fg-faint

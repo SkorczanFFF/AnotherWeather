@@ -64,4 +64,8 @@ export const ja: WebText = {
     hint: "地図をクリックして選択",
     confirm: "この場所を使用",
   },
+  settings: {
+    glassHint: "カードとパネル越しに見える空の量。",
+    qualityHint: "「自動」はフレームレートが下がると画質を下げます。",
+  },
 };

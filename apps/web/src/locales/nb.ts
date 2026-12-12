@@ -65,4 +65,8 @@ export const nb: WebText = {
     hint: "Klikk på kartet for å velge",
     confirm: "Bruk dette stedet",
   },
+  settings: {
+    glassHint: "Hvor mye himmel som synes gjennom kortene og panelene.",
+    qualityHint: "Auto senker kvaliteten når bildefrekvensen faller.",
+  },
 };

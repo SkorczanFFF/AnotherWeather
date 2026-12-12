@@ -4,18 +4,18 @@ import { startTone } from "@aw/ui/last-sky";
 import { SOURCE_URL } from "@aw/ui/source";
 import { useLang } from "@aw/ui/text";
 import { Ticker } from "@aw/ui/ticker";
-import { formatDecimal, formatFetchTime, formatGmtOffset, localeTimeFormat } from "@aw/weather/format";
+import { formatDecimal, formatFetchTime, formatGmtOffset, type TimeFormat } from "@aw/weather/format";
 import type { WeatherData } from "@aw/weather/types";
 import type React from "react";
 import { useText } from "../../text";
 import "./Footer.scss";
 
 /** On its own minute, so a forecast left from yesterday gets its date after midnight without redrawing the page. */
-const FetchTime = ({ at }: { at: number }): React.ReactElement => {
+const FetchTime = ({ at, timeFormat }: { at: number; timeFormat: TimeFormat }): React.ReactElement => {
   const now = useMinute();
   const lang = useLang();
   const t = useText().footer;
-  return <Ticker text={t.updated(formatFetchTime(new Date(at), now, localeTimeFormat(lang), lang))} />;
+  return <Ticker text={t.updated(formatFetchTime(new Date(at), now, timeFormat, lang))} />;
 };
 
 interface FooterProps {
@@ -25,9 +25,17 @@ interface FooterProps {
   onRefresh: () => void;
   /** The phones' hidden way into the debug menu (5 taps). */
   onStatusTap: () => void;
+  timeFormat: TimeFormat;
 }
 
-export const Footer = ({ weather, fetchedAt, updating, onRefresh, onStatusTap }: FooterProps): React.ReactElement => {
+export const Footer = ({
+  weather,
+  fetchedAt,
+  updating,
+  onRefresh,
+  onStatusTap,
+  timeFormat,
+}: FooterProps): React.ReactElement => {
   const lang = useLang();
   const t = useText().footer;
   const gmtOffset = formatGmtOffset(weather.timezone);
@@ -39,7 +47,7 @@ export const Footer = ({ weather, fetchedAt, updating, onRefresh, onStatusTap }:
           <div className="status" onClick={onStatusTap}>
             <span className="dot" aria-hidden="true" />
             <span>
-              <FetchTime at={fetchedAt} />
+              <FetchTime at={fetchedAt} timeFormat={timeFormat} />
             </span>
           </div>
           <button type="button" className="refresh-button" aria-label={t.refresh} onClick={onRefresh}>

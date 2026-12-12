@@ -1,7 +1,7 @@
 import { useMinute } from "@aw/ui/hooks/useMinute";
 import { startTone } from "@aw/ui/last-sky";
 import { useLang } from "@aw/ui/text";
-import { formatClockHour, formatDegrees, localeTimeFormat, tempSymbol } from "@aw/weather/format";
+import { formatClockHour, formatDegrees, type TimeFormat, tempSymbol } from "@aw/weather/format";
 import { hourFrom } from "@aw/weather/now";
 import { FORECAST_HOURS } from "@aw/weather/services/weatherService";
 import type { HourlyForecast, Units } from "@aw/weather/types";
@@ -14,6 +14,7 @@ interface HourlyChartProps {
   hourly: HourlyForecast[];
   timezone: string;
   units: Units;
+  timeFormat: TimeFormat;
 }
 
 const W = 600;
@@ -23,9 +24,8 @@ const PAD_R = 12;
 const PAD_T = 26;
 const PAD_B = 28;
 
-export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, units }) => {
+export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, units, timeFormat }) => {
   const lang = useLang();
-  const timeFormat = localeTimeFormat(lang);
   // "11 PM" is twice as wide as "23": a 12-hour clock labels every other hour, or a phone overlaps them.
   const hourStep = timeFormat === "24h" ? 1 : 2;
   const t = useText().hourly;

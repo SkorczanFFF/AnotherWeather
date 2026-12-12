@@ -28,6 +28,8 @@ interface NavbarProps {
   setLang: (lang: Lang) => void;
   /** Source of the weather fetch in flight, if any. */
   pending: LoadSource | null;
+  onOpenSettings: () => void;
+  settingsOpen: boolean;
 }
 
 const UNIT_OPTIONS: Units[] = ["metric", "imperial"];
@@ -44,6 +46,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   lang,
   setLang,
   pending,
+  onOpenSettings,
+  settingsOpen,
 }) => {
   const text = useText();
   const t = text.navbar;
@@ -144,6 +148,19 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          className="settings-btn"
+          aria-label={ui.settings.title}
+          aria-haspopup="dialog"
+          aria-expanded={settingsOpen}
+          onClick={onOpenSettings}
+        >
+          <LineIcon strokeWidth={1.6}>
+            <path d="M10.38 4.98L10.5 2.52L13.5 2.52L13.62 4.98A7.2 7.2 0 0 1 15.82 5.89L17.64 4.23L19.77 6.36L18.11 8.18A7.2 7.2 0 0 1 19.02 10.38L21.48 10.5L21.48 13.5L19.02 13.62A7.2 7.2 0 0 1 18.11 15.82L19.77 17.64L17.64 19.77L15.82 18.11A7.2 7.2 0 0 1 13.62 19.02L13.5 21.48L10.5 21.48L10.38 19.02A7.2 7.2 0 0 1 8.18 18.11L6.36 19.77L4.23 17.64L5.89 15.82A7.2 7.2 0 0 1 4.98 13.62L2.52 13.5L2.52 10.5L4.98 10.38A7.2 7.2 0 0 1 5.89 8.18L4.23 6.36L6.36 4.23L8.18 5.89A7.2 7.2 0 0 1 10.38 4.98Z" />
+            <circle cx="12" cy="12" r="2.8" />
+          </LineIcon>
+        </button>
       </div>
     </header>
   );

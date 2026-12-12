@@ -64,6 +64,11 @@ export const en = {
     hint: "Click on the map to pick",
     confirm: "Use this location",
   },
+  settings: {
+    glassHint: "How much of the sky shows through the cards and the panels.",
+    /** Unlike the tab's, auto quality here steps down only. */
+    qualityHint: "Auto steps down when frames drop.",
+  },
 };
 
 export type WebText = typeof en;

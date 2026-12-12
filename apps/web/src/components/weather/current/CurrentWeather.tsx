@@ -9,7 +9,7 @@ import {
   formatLocalDate,
   formatTemperature,
   formatTempValue,
-  localeTimeFormat,
+  type TimeFormat,
   tempSymbol,
 } from "@aw/weather/format";
 import { codeLabel, WEATHER_TEXT } from "@aw/weather/text";
@@ -25,9 +25,10 @@ interface CurrentWeatherProps {
   units: Units;
   /** The shown place's; without one the place stands alone. */
   countryCode?: string;
+  timeFormat: TimeFormat;
 }
 
-export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units, countryCode }) => {
+export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units, countryCode, timeFormat }) => {
   const lang = useLang();
   const t = useText().hero;
   const now = useMinute();
@@ -48,7 +49,7 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units, 
           })}
         </span>
         <span className="sep" aria-hidden="true" />
-        <Ticker text={formatClockTime(now, localeTimeFormat(lang), lang, weather.timezone)} clock />
+        <Ticker text={formatClockTime(now, timeFormat, lang, weather.timezone)} clock />
       </div>
 
       <div className="hero-core">
@@ -84,7 +85,7 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units, 
         <HeroStats weather={weather} units={units} />
       </div>
 
-      <SunArc weather={weather} nowSeconds={nowSeconds} />
+      <SunArc weather={weather} nowSeconds={nowSeconds} timeFormat={timeFormat} />
     </section>
   );
 };

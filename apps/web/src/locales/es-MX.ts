@@ -65,4 +65,8 @@ export const esMX: WebText = {
     hint: "Haz clic en el mapa para elegir",
     confirm: "Usar esta ubicación",
   },
+  settings: {
+    glassHint: "Cuánto cielo se ve a través de las tarjetas y los paneles.",
+    qualityHint: "Auto la reduce cuando bajan los fotogramas.",
+  },
 };

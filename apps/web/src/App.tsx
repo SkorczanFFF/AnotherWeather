@@ -3,13 +3,15 @@ import { WeatherSceneContainer } from "@aw/scene/WeatherSceneContainer";
 import { DebugMenu } from "@aw/ui/debug-menu";
 import { useSceneDebug } from "@aw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
-import { useReducedMotion } from "@aw/ui/hooks/useReducedMotion";
+import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
 import { rememberSky, startTone } from "@aw/ui/last-sky";
 import { LoaderPanel, LoaderPill } from "@aw/ui/loader";
+import { Presence } from "@aw/ui/presence";
+import { applyLook, FRAME_RATES } from "@aw/ui/settings/model";
 import { LangProvider } from "@aw/ui/text";
 import { formatCoords, tempSymbol } from "@aw/weather/format";
 import { browserLang, LANGS, type Lang } from "@aw/weather/lang";
-import { DEFAULT_LOCATION } from "@aw/weather/place";
+import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
 import type { Units } from "@aw/weather/types";
 import { Analytics } from "@vercel/analytics/react";
 import type React from "react";
@@ -18,9 +20,11 @@ import { ToastContainer } from "react-toastify";
 import { Footer } from "./components/footer/Footer";
 import { MapPicker } from "./components/map-picker/MapPicker";
 import { type LoadSource, Navbar } from "./components/navbar/Navbar";
+import { SettingsPanel } from "./components/settings/SettingsPanel";
 import { CurrentWeather } from "./components/weather/current/CurrentWeather";
 import { HourlyChart } from "./components/weather/hourly/HourlyChart";
 import { WeeklyForecast } from "./components/weather/weekly/WeeklyForecast";
+import { useSettings } from "./hooks/useSettings";
 import { lastView, useWeather } from "./hooks/useWeather";
 import type { WebText } from "./locales/en";
 import type { WeatherQuery } from "./services/place";
@@ -63,6 +67,10 @@ const App = (): React.ReactElement => {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+  const { settings, save } = useSettings(lang);
+  const { accent, glass } = settings;
+  useEffect(() => applyLook({ accent, glass }), [accent, glass]);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const {
     weather,
     place,
@@ -74,8 +82,21 @@ const App = (): React.ReactElement => {
     refresh,
   } = useWeather(query, units, lang);
   const [loadSource, setLoadSource] = useState<LoadSource>("initial");
-  const debug = useSceneDebug(weather, weatherUnits, { quality: null, parallax: DEFAULT_PARALLAX });
-  const reducedMotion = useReducedMotion();
+  const heldTime = useSkyTime(
+    settings.sky,
+    weather?.lat ?? DEFAULT_LOCATION.lat,
+    weather?.lon ?? DEFAULT_LOCATION.lon,
+    weather?.timezone || browserTimezone(),
+  );
+  const debug = useSceneDebug(
+    weather,
+    weatherUnits,
+    {
+      quality: settings.quality === "auto" ? null : settings.quality,
+      parallax: settings.parallax ? DEFAULT_PARALLAX : 0,
+    },
+    heldTime,
+  );
   const [mapPanelOpen, setMapPanelOpen] = useState(false);
 
   const requestQuery = (next: WeatherQuery, source: LoadSource): void => {
@@ -103,7 +124,7 @@ const App = (): React.ReactElement => {
       <div className="App">
         <WeatherSceneContainer
           {...debug.scene}
-          frameRate={reducedMotion ? "still" : "auto"}
+          frameRate={FRAME_RATES[settings.frameRate]}
           onSkySample={(colors) => rememberSky(colors)}
         />
         <div className="shell">
@@ -115,6 +136,8 @@ const App = (): React.ReactElement => {
             lang={lang}
             setLang={changeLang}
             pending={loading ? loadSource : null}
+            onOpenSettings={() => setSettingsOpen(true)}
+            settingsOpen={settingsOpen}
           />
           <main className="main">
             <div
@@ -135,8 +158,18 @@ const App = (): React.ReactElement => {
               )}
               {weather && (
                 <>
-                  <CurrentWeather weather={weather} units={weatherUnits} countryCode={place?.countryCode} />
-                  <HourlyChart hourly={weather.hourly} timezone={weather.timezone} units={weatherUnits} />
+                  <CurrentWeather
+                    weather={weather}
+                    units={weatherUnits}
+                    countryCode={place?.countryCode}
+                    timeFormat={settings.timeFormat}
+                  />
+                  <HourlyChart
+                    hourly={weather.hourly}
+                    timezone={weather.timezone}
+                    units={weatherUnits}
+                    timeFormat={settings.timeFormat}
+                  />
                   <WeeklyForecast items={weather.daily} timezone={weather.timezone} units={weatherUnits} />
                   <Footer
                     weather={weather}
@@ -144,6 +177,7 @@ const App = (): React.ReactElement => {
                     updating={updating}
                     onRefresh={refresh}
                     onStatusTap={debug.onTap}
+                    timeFormat={settings.timeFormat}
                   />
                 </>
               )}
@@ -159,6 +193,9 @@ const App = (): React.ReactElement => {
           onPickLocation={(lat, lon) => requestQuery({ lat, lon }, "map")}
           initialCenter={weather ? [weather.lat, weather.lon] : undefined}
         />
+        <Presence>
+          {settingsOpen && <SettingsPanel settings={settings} onChange={save} onClose={() => setSettingsOpen(false)} />}
+        </Presence>
         <DebugMenu {...debug.menu} />
         <Analytics />
         <ToastContainer

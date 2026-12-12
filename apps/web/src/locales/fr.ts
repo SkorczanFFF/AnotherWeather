@@ -65,4 +65,8 @@ export const fr: WebText = {
     hint: "Cliquez sur la carte pour choisir",
     confirm: "Utiliser ce lieu",
   },
+  settings: {
+    glassHint: "La part du ciel visible à travers les cartes et les panneaux.",
+    qualityHint: "Auto la réduit quand la fluidité baisse.",
+  },
 };

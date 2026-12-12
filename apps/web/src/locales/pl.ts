@@ -66,4 +66,8 @@ export const pl: WebText = {
     hint: "Kliknij na mapie, żeby wybrać",
     confirm: "Użyj tego miejsca",
   },
+  settings: {
+    glassHint: "Ile nieba prześwituje przez karty i panele.",
+    qualityHint: "Auto obniża ją, gdy spada płynność.",
+  },
 };

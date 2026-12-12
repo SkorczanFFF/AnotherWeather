@@ -65,4 +65,8 @@ export const de: WebText = {
     hint: "Zum Auswählen auf die Karte klicken",
     confirm: "Diesen Ort verwenden",
   },
+  settings: {
+    glassHint: "Wie viel Himmel durch die Karten und die Fenster scheint.",
+    qualityHint: "Auto senkt sie, wenn die Bildrate einbricht.",
+  },
 };

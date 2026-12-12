@@ -65,4 +65,8 @@ export const it: WebText = {
     hint: "Fai clic sulla mappa per scegliere",
     confirm: "Usa questo luogo",
   },
+  settings: {
+    glassHint: "Quanto cielo si vede attraverso le schede e i pannelli.",
+    qualityHint: "Auto la riduce quando la fluidità cala.",
+  },
 };

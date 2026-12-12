@@ -64,4 +64,8 @@ export const ko: WebText = {
     hint: "지도를 클릭하여 선택",
     confirm: "이 위치 사용",
   },
+  settings: {
+    glassHint: "카드와 패널 너머로 보이는 하늘의 양입니다.",
+    qualityHint: "‘자동’은 프레임이 떨어지면 품질을 낮춥니다.",
+  },
 };

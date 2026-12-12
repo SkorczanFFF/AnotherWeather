@@ -64,4 +64,8 @@ export const zhCN: WebText = {
     hint: "点击地图进行选择",
     confirm: "使用此位置",
   },
+  settings: {
+    glassHint: "透过卡片和面板能看到多少天空。",
+    qualityHint: "“自动”会在帧率下降时降低画质。",
+  },
 };

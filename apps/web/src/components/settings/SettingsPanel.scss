@@ -1,0 +1,11 @@
+// The settings dialog (a GlassDialog under the navbar's right corner).
+.settings-panel {
+  width: min(380px, 100%);
+  padding: 6px 20px 18px;
+
+  // Two tabs side by side, not spread to the edges.
+  .settings-tabs {
+    justify-content: flex-start;
+    gap: 24px;
+  }
+}

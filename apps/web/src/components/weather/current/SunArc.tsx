@@ -1,6 +1,6 @@
 import { MOON_PATH } from "@aw/ui/icons";
 import { useLang } from "@aw/ui/text";
-import { formatClockTime, localeTimeFormat } from "@aw/weather/format";
+import { formatClockTime, type TimeFormat } from "@aw/weather/format";
 import { clamp01 } from "@aw/weather/math";
 import type { WeatherData } from "@aw/weather/types";
 import type React from "react";
@@ -64,14 +64,14 @@ function arcWindow(now: number, sunrise: number, sunset: number, nextSunrise?: n
 interface SunArcProps {
   weather: WeatherData;
   nowSeconds: number;
+  timeFormat: TimeFormat;
 }
 
 /** The day's (or night's) arc with the sun or moon on it and the times at both ends. */
-export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds }) => {
+export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds, timeFormat }) => {
   const lang = useLang();
   const t = useText().sun;
-  const clock = (secs: number) =>
-    formatClockTime(new Date(secs * 1000), localeTimeFormat(lang), lang, weather.timezone);
+  const clock = (secs: number) => formatClockTime(new Date(secs * 1000), timeFormat, lang, weather.timezone);
   const clipId = `arc-clip${useId()}`;
   const arc = arcWindow(nowSeconds, weather.sunrise, weather.sunset, weather.next_sunrise);
   const point = arcAt(arc.progress);

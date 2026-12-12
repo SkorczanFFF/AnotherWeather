@@ -64,4 +64,8 @@ export const tr: WebText = {
     hint: "Seçmek için haritaya tıklayın",
     confirm: "Bu konumu kullan",
   },
+  settings: {
+    glassHint: "Kartlar ve paneller arkasından ne kadar gökyüzü göründüğü.",
+    qualityHint: "Otomatik, kare hızı düştüğünde kaliteyi düşürür.",
+  },
 };

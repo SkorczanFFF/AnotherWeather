@@ -71,4 +71,8 @@ export const fi: WebText = {
     hint: "Valitse napsauttamalla karttaa",
     confirm: "Käytä tätä sijaintia",
   },
+  settings: {
+    glassHint: "Kuinka paljon taivasta näkyy korttien ja paneelien läpi.",
+    qualityHint: "Automaattinen tila heikentää laatua, kun kuvataajuus laskee.",
+  },
 };

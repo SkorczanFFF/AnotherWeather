@@ -22,6 +22,7 @@ Don't get wet — check the weather first!
 - **Adaptive liquid glass** — each card, the navbar and the footer take their ink from the sky behind them: dark text on light glass over a bright day, light text at night, a halo where neither reads well; the next visit starts in the last one's ink. Edges light up near the cursor
 - **Silent refresh** — data reloads every 15 minutes without a loader; a failed refresh keeps the data on screen
 - **Quality tiers** — phones start on `low`, desktops on `high`; the scene steps down (high → medium → low → lite → potato) when the frame rate can't keep up. Every tier draws the same sky; the two lowest render it below the screen's pixel size
+- **Settings** — behind the gear in the navbar, as the new-tab extension's: the time format (24 or 12 hours), the accent colour and the glass (clear, default or frosted), the sky (live, or held at noon, sunset or night), the scene's quality, smoothness (auto, 30, 60 fps, the display's rate, or still: the default when the system reduces motion) and parallax. Kept in this browser; every open tab follows
 - **Debug menu** — F7 (or 5 quick taps on the footer status on phones): weather presets, time and date, every scene input, cloud physics pins and readout, quality tier and parallax pins, perf readout, forced lightning
 
 ## Tech Stack
@@ -59,9 +60,9 @@ apps/web/
 ├── index.html, public/     # The page, favicon and manifest
 └── src/
     ├── App.tsx             # Top-level state and layout
-    ├── hooks/useWeather.ts # Fetch + refresh
+    ├── hooks/              # useWeather (fetch + refresh), useSettings (kept in this browser)
     ├── services/place.ts   # A searched name or a map point → a named place
-    ├── components/         # UI: navbar, current/hourly/weekly cards, map picker
+    ├── components/         # UI: navbar, current/hourly/weekly cards, map picker, settings
     ├── locales/            # The app's words in 20 languages
     └── styles/             # The app's own tokens
 ```

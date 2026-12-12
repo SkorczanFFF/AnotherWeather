@@ -188,6 +188,20 @@
     gap: 10px;
   }
 
+  .settings-btn {
+    @include plain-control;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    svg {
+      width: 19px;
+      height: 19px;
+    }
+  }
+
   .unit-toggle {
     display: flex;
     padding: 3px;
