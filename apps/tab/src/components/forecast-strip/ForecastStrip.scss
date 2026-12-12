@@ -283,24 +283,12 @@ $sun-halo: 5px;
   }
 
   .strip-trace {
-    animation: strip-draw $step linear backwards;
+    animation: draw-in $step linear backwards;
     animation-delay: calc(var(--i) * #{$step});
   }
 
   .strip-bar {
-    animation: strip-grow 0.45s $ease-out backwards;
+    animation: grow-in 0.45s $ease-out backwards;
     animation-delay: calc(var(--i) * #{$step} + 0.1s);
-  }
-}
-
-@keyframes strip-draw {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-}
-
-@keyframes strip-grow {
-  from {
-    scale: 1 0;
   }
 }

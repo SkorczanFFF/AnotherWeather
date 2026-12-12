@@ -22,7 +22,7 @@ import { codeLabel, WEATHER_TEXT } from "@aw/weather/text";
 import type { Units, WeatherData } from "@aw/weather/types";
 import { type WindUnit, windSpeed } from "@aw/weather/units";
 import type React from "react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useText } from "../../../text";
 import { Scroller } from "../../scroller/Scroller";
 import "./HourlyChart.scss";
@@ -80,13 +80,21 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ weather, picked, units
   );
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
-  // A day picked in the week below brings its hours into sight, where the page has scrolled them off.
-  const shownDay = useRef(day);
+  // A day picked in the week below draws its hours in and brings them into sight where the page has scrolled them off.
+  // Only a pick: midnight or another place may change the day shown, never `picked`.
+  const [view, setView] = useState({ picked, drawIn: false });
+  if (view.picked !== picked) setView({ picked, drawIn: true });
   useEffect(() => {
-    if (shownDay.current === day) return;
-    shownDay.current = day;
+    if (!view.drawIn) return;
     ref.current?.scrollIntoView({ block: "nearest", behavior: reducedMotion ? "auto" : "smooth" });
-  }, [day, reducedMotion]);
+    // Then hours that come later (the next one, a new place) arrive as on the first load, not drawn in.
+    let live = true;
+    const drawing = ref.current?.querySelector(".hours")?.getAnimations({ subtree: true }) ?? [];
+    Promise.allSettled(drawing.map((a) => a.finished)).then(() => live && setView((v) => ({ ...v, drawIn: false })));
+    return () => {
+      live = false;
+    };
+  }, [view]);
 
   const { hourly, timezone } = weather;
   const from = hourFrom(hourly, nowSeconds);
@@ -155,9 +163,10 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ weather, picked, units
         </span>
       </div>
       {/* Another day starts at its first hour. */}
-      <Scroller key={day} fade="row">
+      <Scroller key={picked ?? 0} fade="row">
         <div
           className="hours"
+          data-draw-in={view.drawIn || undefined}
           style={{ "--columns": columns.length, "--plot-h": `${PLOT_H}px` } as React.CSSProperties}
         >
           <div className="hours-art" aria-hidden="true">
@@ -187,6 +196,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ weather, picked, units
                     day === 0 && i === 0 ? "is-now" : "",
                     prev && dayOf(prev.time) !== dayOf(c.time) ? "is-new-day" : "",
                   ].join(" ")}
+                  style={{ "--i": i } as React.CSSProperties}
                 >
                   <span className="hour-label">
                     {day === 0 && i === 0

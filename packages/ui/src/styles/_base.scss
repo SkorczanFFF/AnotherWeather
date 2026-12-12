@@ -252,6 +252,24 @@ textarea {
   }
 }
 
+// A forecast drawing itself along its time axis (right to left, the axis is mirrored with `scale`). The end is spelled
+// out: from an inset to no clip-path the shape can't interpolate, it would jump.
+@keyframes draw-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+// A forecast's bar growing out of its base (the caller's `transform-origin`).
+@keyframes grow-in {
+  from {
+    scale: 1 0;
+  }
+}
+
 .is-spinning {
   @media (prefers-reduced-motion: no-preference) {
     animation: $spin;

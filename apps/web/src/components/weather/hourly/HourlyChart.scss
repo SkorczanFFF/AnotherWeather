@@ -3,6 +3,8 @@
 
 $label-h: 16px;
 $icon-size: 22px;
+// A picked day draws in an hour at a time, at the tab's strip's pace.
+$step: 35ms;
 // The plot's top in a column, under the hour and its icon.
 $plot-at: $label-h + 4px + $icon-size + 6px;
 
@@ -166,6 +168,7 @@ $plot-at: $label-h + 4px + $icon-size + 6px;
   max-width: 12px;
   border-radius: 3px 3px 0 0;
   background: var(--rain);
+  transform-origin: bottom;
 }
 
 .hour-chance {
@@ -218,5 +221,35 @@ $plot-at: $label-h + 4px + $icon-size + 6px;
   }
   &.is-sunset::before {
     content: "↓" / "";
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hours[data-draw-in] {
+    .hours-art {
+      animation: draw-in calc(var(--columns) * #{$step}) linear backwards;
+    }
+
+    .hours-columns li {
+      animation: rise-in 0.4s $ease-spring backwards;
+      animation-delay: calc(var(--i) * #{$step});
+    }
+
+    .hour-bar {
+      animation: grow-in 0.45s $ease-out backwards;
+      animation-delay: calc(var(--i) * #{$step} + 0.1s);
+    }
+
+    // Faded in as the line reaches it: its `translate` keeps it in place.
+    .hours-sun {
+      animation: sun-time-in 0.3s $ease-out backwards;
+      animation-delay: calc(var(--x) * var(--columns) * #{$step});
+    }
+  }
+}
+
+@keyframes sun-time-in {
+  from {
+    opacity: 0;
   }
 }
