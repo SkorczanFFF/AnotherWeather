@@ -70,7 +70,7 @@ An app does six things:
 | `last-sky` | `rememberSky`, `rememberLook`, `startTone`: what a page keeps for the next one's start |
 | `debug-menu`, `debug-menu/useSceneDebug` | the scene's debug menu (F7): weather presets, the time and date, every scene input, the cloud physics' pins and readout, the quality tier, the frame time, a forced lightning strike |
 | `source` | the repository's address, which both apps link to |
-| `assets/icon.svg` | the apps' icon: a sun behind a glass tile with a lit cumulus |
+| `assets/icon.svg` | the apps' icon: the weather icons' partly cloudy sky on a dark glass tile |
 
 **The start script.** `sky.js` runs in `<head>` before anything else loads. It paints the page in what the last visit drew:
 
