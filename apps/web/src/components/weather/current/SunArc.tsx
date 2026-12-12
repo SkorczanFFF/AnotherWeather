@@ -1,3 +1,4 @@
+import { MOON_PATH } from "@aw/ui/icons";
 import { useLang } from "@aw/ui/text";
 import { formatClockTime, localeTimeFormat } from "@aw/weather/format";
 import { clamp01 } from "@aw/weather/math";
@@ -105,8 +106,7 @@ export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds }) => {
             </svg>
           ) : (
             <svg className="moon-glyph" aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="7" className="moon-body" />
-              <circle cx="15" cy="10.5" r="6" className="moon-shadow" />
+              <path d={MOON_PATH} className="moon-body" />
             </svg>
           )}
         </div>

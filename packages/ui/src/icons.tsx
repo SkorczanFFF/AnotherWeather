@@ -50,7 +50,7 @@ export const RefreshIcon = ({ className }: { className?: string }): React.ReactE
 /** Cloud outline, flat base at y = 18, spanning x 3–21. */
 export const CLOUD_PATH = "M7 18a4 4 0 1 1 0-8 5 5 0 0 1 9.7 1A4 4 0 1 1 17 18H7Z";
 /** Crescent moon, roughly centred on (12, 12). */
-const MOON = "M21 13.5A8.5 8.5 0 1 1 10.5 3a6.5 6.5 0 0 0 10.5 10.5Z";
+export const MOON_PATH = "M21 13.5A8.5 8.5 0 1 1 10.5 3a6.5 6.5 0 0 0 10.5 10.5Z";
 
 /** A cloud placed by the centre of its base and a scale. */
 interface CloudPlace {
@@ -86,7 +86,7 @@ const Sun = ({ cx, cy, r }: { cx: number; cy: number; r: number }) => {
 
 const Moon = ({ cx, cy, k, sw, flip = false }: { cx: number; cy: number; k: number; sw: number; flip?: boolean }) => (
   <path
-    d={MOON}
+    d={MOON_PATH}
     transform={`translate(${r2(cx - 12 * k)} ${r2(cy - 12 * k)}) scale(${k})${flip ? " rotate(180 12 12)" : ""}`}
     strokeWidth={r2(sw / k)}
   />
@@ -142,7 +142,8 @@ interface WeatherIconProps {
   /** Night swaps the sun for the moon. */
   isDay?: boolean;
   className?: string;
-  /** Sun, moon and lightning in the sun's amber (`--sun`); the rest in `currentColor`. */
+  /** Sun, moon and lightning in the sun as a mark in the ink (`--sun-ink`: `--sun` under light ink); the rest in
+   * `currentColor`. */
   tinted?: boolean;
 }
 
@@ -156,7 +157,7 @@ export const WeatherIcon = ({
 }: WeatherIconProps): React.ReactElement => {
   const strokeWidth = 1.5;
   const maskId = `wi${useId()}`;
-  const warm = tinted ? { stroke: "var(--sun)" } : undefined;
+  const warm = tinted ? { stroke: "var(--sun-ink)" } : undefined;
   const c = Math.floor(code);
   const info = codeInfo(c);
 

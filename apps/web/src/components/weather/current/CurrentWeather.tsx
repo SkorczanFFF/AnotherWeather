@@ -58,7 +58,7 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units, 
             {countryCode && <span className="country">, {formatCountry(countryCode, lang)}</span>}
           </div>
           <div className="condition">
-            <WeatherIcon className="cond-icon" code={weather.weather_code} isDay={weather.is_day !== 0} />
+            <WeatherIcon className="cond-icon" code={weather.weather_code} isDay={weather.is_day !== 0} tinted />
             <span>{codeLabel(weather.weather_code, lang)}</span>
           </div>
           <div className="temp">

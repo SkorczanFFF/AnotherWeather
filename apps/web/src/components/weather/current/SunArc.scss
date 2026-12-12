@@ -68,29 +68,26 @@
     .sun-glyph {
       width: 100%;
       height: 100%;
-      color: var(--sun);
-      filter: drop-shadow(0 0 8px var(--sun));
+      color: var(--sun-ink);
+      filter: drop-shadow(0 0 8px var(--sun-glow));
     }
 
     .moon-glyph {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 0 8px oklch(0.92 0.02 230 / 0.8));
+      filter: drop-shadow(0 0 8px var(--moon-glow));
 
       .moon-body {
-        fill: oklch(0.95 0.02 230);
-      }
-      .moon-shadow {
-        fill: oklch(0.32 0.04 240);
+        fill: var(--moon-body);
       }
     }
   }
 
   .sun-bar.is-day .arc-done {
-    stroke: var(--sun);
+    stroke: var(--sun-ink);
   }
   .sun-bar.is-night .arc-done {
-    stroke: oklch(0.78 0.06 230);
+    stroke: var(--moon-arc);
   }
 }
 

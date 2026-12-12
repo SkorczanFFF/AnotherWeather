@@ -3,7 +3,6 @@
 @use "./styles/tokens" as *;
 
 :root {
-  --accent-good: oklch(0.80 0.14 145);
   // A see-through panel blurs this hard, or the cards under it read through.
   --panel-blur: 32px;
 
@@ -16,6 +15,15 @@
 [data-backdrop] {
   --fg-info-faint: color-mix(in oklch, var(--fg-dim) calc((1 - var(--ink)) * 100%), var(--fg-faint));
   --fg-info-mute: color-mix(in oklch, var(--fg-dim) calc((1 - var(--ink)) * 100%), var(--fg-mute));
+
+  // Under dark ink, 3:1 over the light glass of fog, overcast, snow, a storm and sunset: the accent stays orange at
+  // 0.50 (0.52 read 2.7:1 in a storm), the tab's 0.32 is brown; the glows fade, dark ones smudge light glass.
+  --accent-l: calc(var(--sun-l) - var(--ink) * 0.32);
+  --sun-glow: color-mix(in oklch, var(--sun-ink) calc((1 - var(--ink)) * 100%), transparent);
+  --accent-good: oklch(calc(0.8 - var(--ink) * 0.3) 0.14 145);
+  --moon-arc: oklch(calc(0.78 - var(--ink) * 0.4) 0.06 230);
+  --moon-body: oklch(calc(0.95 - var(--ink) * 0.55) 0.02 230);
+  --moon-glow: oklch(0.92 0.02 230 / calc(0.8 - var(--ink) * 0.8));
 }
 
 .shell {
