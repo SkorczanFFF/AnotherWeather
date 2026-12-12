@@ -3,8 +3,8 @@
 
 @mixin loader-glass {
   @include liquid-glass;
-  // Loaders float over the (blurred) cards, so they must never read as the same grey: a deeper tint, a rim and a slowly
-  // breathing glow in the accent.
+  // Loaders float over the (blurred) cards, so they must never read as the same grey: a deeper tint (light under dark
+  // ink, as the region's text is dark), a rim and a slowly breathing glow in the accent.
   background:
     linear-gradient(
       135deg,
@@ -14,7 +14,7 @@
     ),
     var(--glass-grain, none),
     oklch(
-      0.2 calc(var(--glass-c) * 1.2)
+      calc(0.2 + var(--ink) * 0.72) calc(var(--glass-c) * 1.2)
         var(--glass-h) / calc(0.42 + var(--scene-light) * 0.2 + var(--glass-flat, 0) * 0.45)
     );
   border-color: color-mix(in oklch, var(--accent) 50%, transparent);
