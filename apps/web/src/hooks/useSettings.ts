@@ -76,7 +76,7 @@ export function useSettings(): { settings: WebSettings; save: (patch: Partial<We
       units: browserUnits(browserTimezone()),
       wind: chosen.units ? windOfUnits(chosen.units) : browserWindUnit(browserTimezone()),
       lang: "auto",
-      accent: "amber",
+      accent: "none",
       glass: "default",
       sky: "live",
       quality: "auto",

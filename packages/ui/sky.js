@@ -2,7 +2,7 @@
 // page's sky (left out once hours old), its light and each region's ink, so a new page comes up as it is about to look.
 // A file, not inline: the CSP.
 try {
-  // A remembered accent takes the place of the page's own (the tab's black and white, index.html; the web app's amber).
+  // A remembered accent takes the place of the page's own (black and white, both apps' index.html).
   const accent = localStorage.getItem("accent");
   if (accent === "none") document.documentElement.dataset.accent = "none";
   else if (accent) {

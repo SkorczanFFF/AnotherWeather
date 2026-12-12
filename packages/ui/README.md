@@ -34,7 +34,7 @@ An app does six things:
 **Colours** are OKLCH tokens on `:root`, declared again per region from its ink: `--fg`, `--fg-dim`, `--fg-mute`, `--stroke`, `--fill`, `--accent`, `--danger`, `--panel`.
 
 - **The accent** marks what the page does: a switch that is on, the place pin, the listening mic, the loaders.
-  - Its hue is a setting: amber, the sun's own (the web app's default), green, teal, blue, violet, pink, or black and white (the tab's default).
+  - Its hue is a setting: black and white (both apps' default), amber (the sun's own), green, teal, blue, violet or pink.
   - Every hue has the same lightness and chroma, so each reads as well as amber, and none is red.
 - **`--sun`** is the sun's amber, the same whatever the accent.
 
