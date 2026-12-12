@@ -20,6 +20,7 @@ export const nb: WebText = {
     searchLabel: "Søk etter by",
     searching: "Søker…",
     submit: "Søk",
+    clear: "Tøm",
     map: "Velg sted på kartet",
   },
   toasts: {

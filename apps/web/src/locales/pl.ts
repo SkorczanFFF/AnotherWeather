@@ -20,6 +20,7 @@ export const pl: WebText = {
     searchLabel: "Szukaj miasta",
     searching: "Wyszukiwanie…",
     submit: "Szukaj",
+    clear: "Wyczyść",
     map: "Wybierz miejsce na mapie",
   },
   toasts: {

@@ -19,6 +19,7 @@ export const tr: WebText = {
     searchLabel: "Şehir arayın",
     searching: "Aranıyor…",
     submit: "Ara",
+    clear: "Temizle",
     map: "Haritadan konum seç",
   },
   toasts: {

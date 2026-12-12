@@ -19,6 +19,7 @@ export const zhCN: WebText = {
     searchLabel: "搜索城市",
     searching: "正在搜索…",
     submit: "搜索",
+    clear: "清除",
     map: "在地图上选择位置",
   },
   toasts: {

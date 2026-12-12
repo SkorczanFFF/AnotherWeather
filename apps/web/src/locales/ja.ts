@@ -19,6 +19,7 @@ export const ja: WebText = {
     searchLabel: "都市を検索",
     searching: "検索中…",
     submit: "検索",
+    clear: "クリア",
     map: "地図から場所を選択",
   },
   toasts: {

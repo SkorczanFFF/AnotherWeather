@@ -20,6 +20,7 @@ export const cs: WebText = {
     searchLabel: "Hledat město",
     searching: "Hledání…",
     submit: "Hledat",
+    clear: "Vymazat",
     map: "Vybrat místo na mapě",
   },
   toasts: {

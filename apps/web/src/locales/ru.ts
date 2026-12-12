@@ -20,6 +20,7 @@ export const ru: WebText = {
     searchLabel: "Найти город",
     searching: "Поиск…",
     submit: "Найти",
+    clear: "Очистить",
     map: "Выбрать место на карте",
   },
   toasts: {

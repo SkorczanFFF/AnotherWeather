@@ -20,6 +20,7 @@ export const sv: WebText = {
     searchLabel: "Sök stad",
     searching: "Söker…",
     submit: "Sök",
+    clear: "Rensa",
     map: "Välj plats på kartan",
   },
   toasts: {

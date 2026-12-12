@@ -18,6 +18,7 @@ export const en = {
     searchLabel: "Search city",
     searching: "Searching…",
     submit: "Search",
+    clear: "Clear",
     map: "Pick location from map",
   },
   toasts: {

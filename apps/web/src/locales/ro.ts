@@ -20,6 +20,7 @@ export const ro: WebText = {
     searchLabel: "Caută un oraș",
     searching: "Se caută…",
     submit: "Caută",
+    clear: "Șterge",
     map: "Alege locul pe hartă",
   },
   toasts: {

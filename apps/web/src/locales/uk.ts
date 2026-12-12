@@ -20,6 +20,7 @@ export const uk: WebText = {
     searchLabel: "Знайти місто",
     searching: "Пошук…",
     submit: "Знайти",
+    clear: "Очистити",
     map: "Вибрати місце на карті",
   },
   toasts: {

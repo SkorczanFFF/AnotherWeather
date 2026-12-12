@@ -19,6 +19,7 @@ export const hu: WebText = {
     searchLabel: "Város keresése",
     searching: "Keresés…",
     submit: "Keresés",
+    clear: "Törlés",
     map: "Hely kiválasztása a térképen",
   },
   toasts: {

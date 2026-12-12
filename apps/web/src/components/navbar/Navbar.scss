@@ -103,7 +103,8 @@
       }
     }
 
-    .search-submit {
+    .search-submit,
+    .search-clear {
       @include glass-reveal;
       flex: none;
       display: inline-flex;

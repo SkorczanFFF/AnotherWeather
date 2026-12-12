@@ -19,6 +19,7 @@ export const th: WebText = {
     searchLabel: "ค้นหาเมือง",
     searching: "กำลังค้นหา…",
     submit: "ค้นหา",
+    clear: "ล้าง",
     map: "เลือกตำแหน่งจากแผนที่",
   },
   toasts: {

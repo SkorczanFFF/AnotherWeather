@@ -20,6 +20,7 @@ export const hi: WebText = {
     searchLabel: "शहर खोजें",
     searching: "खोजा जा रहा है…",
     submit: "खोजें",
+    clear: "साफ़ करें",
     map: "मैप से जगह चुनें",
   },
   toasts: {

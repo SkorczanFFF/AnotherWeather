@@ -19,6 +19,7 @@ export const ko: WebText = {
     searchLabel: "도시 검색",
     searching: "검색 중…",
     submit: "검색",
+    clear: "지우기",
     map: "지도에서 위치 선택",
   },
   toasts: {

@@ -20,6 +20,7 @@ export const he: WebText = {
     searchLabel: "חיפוש עיר",
     searching: "מחפש…",
     submit: "חיפוש",
+    clear: "ניקוי",
     map: "בחירת מיקום מהמפה",
   },
   toasts: {

@@ -19,6 +19,7 @@ export const zhTW: WebText = {
     searchLabel: "搜尋城市",
     searching: "搜尋中…",
     submit: "搜尋",
+    clear: "清除",
     map: "從地圖選擇位置",
   },
   toasts: {

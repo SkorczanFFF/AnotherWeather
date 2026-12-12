@@ -20,6 +20,7 @@ export const ptPT: WebText = {
     searchLabel: "Pesquisar cidade",
     searching: "A pesquisar…",
     submit: "Pesquisar",
+    clear: "Limpar",
     map: "Escolher local no mapa",
   },
   toasts: {

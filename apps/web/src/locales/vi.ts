@@ -19,6 +19,7 @@ export const vi: WebText = {
     searchLabel: "Tìm thành phố",
     searching: "Đang tìm…",
     submit: "Tìm kiếm",
+    clear: "Xóa",
     map: "Chọn vị trí trên bản đồ",
   },
   toasts: {

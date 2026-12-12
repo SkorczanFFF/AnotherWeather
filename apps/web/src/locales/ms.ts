@@ -19,6 +19,7 @@ export const ms: WebText = {
     searchLabel: "Cari bandar",
     searching: "Mencari…",
     submit: "Cari",
+    clear: "Kosongkan",
     map: "Pilih lokasi daripada peta",
   },
   toasts: {

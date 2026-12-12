@@ -20,6 +20,7 @@ export const sk: WebText = {
     searchLabel: "Hľadať mesto",
     searching: "Hľadá sa…",
     submit: "Hľadať",
+    clear: "Vymazať",
     map: "Vybrať miesto na mape",
   },
   toasts: {

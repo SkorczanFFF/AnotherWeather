@@ -20,6 +20,7 @@ export const ar: WebText = {
     searchLabel: "البحث عن مدينة",
     searching: "جارٍ البحث…",
     submit: "بحث",
+    clear: "مسح",
     map: "اختيار موقع من الخريطة",
   },
   toasts: {

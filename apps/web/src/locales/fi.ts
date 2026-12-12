@@ -20,6 +20,7 @@ export const fi: WebText = {
     searchLabel: "Hae kaupunkia",
     searching: "Haetaan…",
     submit: "Hae",
+    clear: "Tyhjennä",
     map: "Valitse sijainti kartalta",
   },
   toasts: {

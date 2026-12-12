@@ -20,6 +20,7 @@ export const nl: WebText = {
     searchLabel: "Stad zoeken",
     searching: "Zoeken…",
     submit: "Zoeken",
+    clear: "Wissen",
     map: "Locatie kiezen op de kaart",
   },
   toasts: {

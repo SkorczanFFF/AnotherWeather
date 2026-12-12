@@ -1,5 +1,5 @@
 import appIcon from "@aw/ui/assets/icon.svg";
-import { LineIcon, PinIcon, SearchIcon } from "@aw/ui/icons";
+import { CloseIcon, LineIcon, PinIcon, SearchIcon } from "@aw/ui/icons";
 import { startTone } from "@aw/ui/last-sky";
 import { Spinner } from "@aw/ui/loader";
 import { locateError } from "@aw/ui/place-picker";
@@ -10,7 +10,7 @@ import { useLang, useUiText } from "@aw/ui/text";
 import { type CityMatch, MIN_QUERY, placeOf } from "@aw/weather/services/geocoder";
 import { locateCoords } from "@aw/weather/services/locate";
 import type React from "react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import type { WeatherQuery } from "../../services/place";
 import { useText } from "../../text";
@@ -59,17 +59,25 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
   /** Put away by Escape, a pick or the focus leaving; brought back by the field's focus or a key. */
   const [listOpen, setListOpen] = useState(false);
   const field = useRef<HTMLInputElement>(null);
+  /** The match whose name the field shows: searched again by name, Enter could find another place of that name. */
+  const picked = useRef<CityMatch | null>(null);
   const matches = useRef<HTMLDivElement>(null);
   const showMatches = listOpen && city.trim().length >= MIN_QUERY && (search.matches !== null || search.failed);
   const [locating, setLocating] = useState(false);
   const locBusy = locating || pending === "location";
   const searchBusy = pending === "search";
+  // A point from the map is no city the field could name.
+  useEffect(() => {
+    if (pending === "map") setCity("");
+  }, [pending]);
 
   const pick = (match: CityMatch, byKey = false): void => {
     // A key's pick goes back to the field as the list goes; a press's leaves it, closing a phone's keyboard.
     if (byKey) field.current?.focus();
     else field.current?.blur();
     setListOpen(false);
+    picked.current = match;
+    setCity(match.name);
     setQuery({ place: placeOf(match) }, "search");
   };
 
@@ -77,6 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
     e.preventDefault();
     const trimmedCity = city.trim();
     if (!trimmedCity) return;
+    if (picked.current?.name === trimmedCity) return pick(picked.current, true);
     if (!isValidCityName(trimmedCity)) {
       toast.error(text.toasts.invalidCity);
       return;
@@ -90,6 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
     try {
       // A phone on the move asks where it is now, not where it was an hour ago.
       setQuery(await locateCoords(5 * 60_000), "location");
+      setCity("");
     } catch (err) {
       toast.error(locateError(err, ui.place));
     } finally {
@@ -134,6 +144,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
               ref={field}
               value={city}
               onChange={(e) => {
+                picked.current = null;
                 setCity(e.currentTarget.value);
                 setListOpen(true);
               }}
@@ -145,6 +156,21 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
               autoComplete="off"
               spellCheck={false}
             />
+            {city && (
+              <button
+                type="button"
+                className="search-clear"
+                aria-label={t.clear}
+                onClick={() => {
+                  picked.current = null;
+                  setCity("");
+                  setListOpen(false);
+                  field.current?.focus();
+                }}
+              >
+                <CloseIcon />
+              </button>
+            )}
             <button
               type="submit"
               className="search-submit"

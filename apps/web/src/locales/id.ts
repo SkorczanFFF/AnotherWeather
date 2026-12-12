@@ -19,6 +19,7 @@ export const id: WebText = {
     searchLabel: "Cari kota",
     searching: "Mencari…",
     submit: "Cari",
+    clear: "Hapus",
     map: "Pilih lokasi dari peta",
   },
   toasts: {

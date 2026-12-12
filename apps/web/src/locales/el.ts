@@ -20,6 +20,7 @@ export const el: WebText = {
     searchLabel: "Αναζήτηση πόλης",
     searching: "Αναζήτηση…",
     submit: "Αναζήτηση",
+    clear: "Εκκαθάριση",
     map: "Επιλογή τοποθεσίας στον χάρτη",
   },
   toasts: {

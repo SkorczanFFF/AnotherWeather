@@ -20,6 +20,7 @@ export const da: WebText = {
     searchLabel: "Søg efter by",
     searching: "Søger…",
     submit: "Søg",
+    clear: "Ryd",
     map: "Vælg sted på kortet",
   },
   toasts: {
