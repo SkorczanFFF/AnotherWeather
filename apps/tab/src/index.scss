@@ -164,5 +164,10 @@ $corner-room: 330px;
   @include below($strip-width + 2 * ($page-pad-max + $corner-room)) {
     justify-self: end;
     flex-direction: row;
+    // Clear of the source link at the cell's other end (the author's name and GitHub's mark), wrapping when narrow.
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 4px;
+    max-width: calc(100% - 140px);
   }
 }
