@@ -25,6 +25,11 @@
 :root:not([data-accent="none"]),
 :root:not([data-accent="none"]) [data-backdrop] {
   --glass-c: calc(0.035 + var(--ink) * 0.015);
+  // Dark glass takes the night sky's colour whatever its tint (chroma ~0.01 for every hue, measured 13.12): there the
+  // accent is in the edge, at its own lightness and chroma.
+  --glass-edge-l: calc(1 - (1 - var(--ink)) * (1 - var(--accent-l)));
+  --glass-edge-c: calc((1 - var(--ink)) * var(--accent-c));
+  --glass-edge-a: calc((1 - var(--ink)) * 0.22);
 }
 
 // The sky the last tab drew (@aw/ui's sky.js) comes up out of the browser's own background, under everything.
