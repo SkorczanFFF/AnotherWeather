@@ -67,6 +67,9 @@ export const lastQuery = (): WeatherQuery | null => {
   return query && place ? query : null;
 };
 
+/** °F in the stored forecast, picked before the units were a setting: the page started in °C for everyone. */
+export const pickedFahrenheit = (): boolean => readEntry()?.view?.units === "imperial";
+
 interface WeatherState {
   weather: WeatherData | null;
   /** The place the shown data is for. */

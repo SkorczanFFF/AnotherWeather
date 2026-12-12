@@ -13,6 +13,7 @@ import { chosenLang } from "@aw/weather/lang";
 import { browserTimezone } from "@aw/weather/place";
 import { browserUnits } from "@aw/weather/units";
 import { useEffect, useState } from "react";
+import { pickedFahrenheit } from "./useWeather";
 
 export type WebSettings = LocaleSettings & LookSettings & SceneSettings & { timeFormat: TimeFormat };
 
@@ -31,6 +32,7 @@ function readChosen(): Partial<WebSettings> {
   try {
     const stored: Record<string, unknown> = {
       lang: localStorage.getItem(OLD_LANG_KEY),
+      units: pickedFahrenheit() ? "imperial" : undefined,
       ...JSON.parse(localStorage.getItem(KEY) ?? "{}"),
     };
     return Object.fromEntries(
