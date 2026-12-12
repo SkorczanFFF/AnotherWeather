@@ -78,7 +78,14 @@
     }
   }
 
+  // "−3°C" is one token, left to right in any script; right to left it still keeps to the column's start.
   .temp {
+    direction: ltr;
+
+    &:dir(rtl) {
+      justify-content: flex-end;
+    }
+
     font-size: clamp(88px, 14vw, 168px);
     font-weight: 300;
     line-height: 0.88;

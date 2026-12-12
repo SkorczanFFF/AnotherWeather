@@ -21,7 +21,7 @@ export function SettingsPanel({
   const t = useText().settings;
   const [tab, setTab] = useState<"general" | "scene">("general");
   return (
-    <GlassDialog label={ui.title} heading side="right" onClose={onClose} className="settings-panel">
+    <GlassDialog label={ui.title} heading onClose={onClose} className="settings-panel">
       <SettingsTabs
         label={ui.title}
         value={tab}

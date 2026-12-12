@@ -20,6 +20,8 @@ export const zhCN: UiText = {
     scene: "场景",
     units: "单位",
     language: "语言",
+    browserLanguages: "浏览器语言",
+    allLanguages: "所有语言",
     time: "时间",
     timeFormats: { "24h": "24 小时制", "12h": "12 小时制" },
     accent: "强调色",

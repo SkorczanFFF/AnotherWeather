@@ -76,7 +76,14 @@ export const DebugMenu = ({
   return (
     // On press: a drag out of the panel (selecting text, the slider) mustn't close it.
     <div className="debug-menu-backdrop" onPointerDown={(ev) => ev.target === ev.currentTarget && onClose()}>
-      <div ref={panelRef} className="debug-menu-panel" role="dialog" aria-modal="true" aria-label="Debug menu">
+      <div
+        ref={panelRef}
+        className="debug-menu-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Debug menu"
+        dir="ltr"
+      >
         <div className="debug-menu-header">
           <h2>Debug panel</h2>
           <div className="debug-menu-header-actions">

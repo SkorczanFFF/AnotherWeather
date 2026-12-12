@@ -54,7 +54,7 @@
   > [inert] {
     visibility: hidden;
     opacity: 0;
-    translate: clamp(-18px, (var(--i) - var(--tab)) * 100px, 18px) 0;
+    translate: calc(var(--dir) * clamp(-18px, (var(--i) - var(--tab)) * 100px, 18px)) 0;
   }
 }
 

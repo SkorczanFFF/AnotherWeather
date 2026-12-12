@@ -4,7 +4,7 @@
 .corner {
   position: absolute;
   top: $corner-top;
-  right: $page-pad;
+  inset-inline-end: $page-pad;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -56,11 +56,11 @@
   }
 }
 
-// Chrome's gear, alone in the top-left corner, coloured as the links on the right.
+// Chrome's gear, alone in the top-left corner (right to left, the top-right), coloured as the links on the other side.
 .corner-settings {
   position: absolute;
   top: $corner-top;
-  left: $page-pad;
+  inset-inline-start: $page-pad;
 }
 
 // The launcher: Google's product icons, three across, as in Chrome's.

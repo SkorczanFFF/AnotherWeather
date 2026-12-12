@@ -1,7 +1,7 @@
 import type { WeatherText } from "./en";
 import { es } from "./es";
 
-export const esMX: WeatherText = {
+export const es419: WeatherText = {
   ...es,
   codes: {
     0: "Despejado",

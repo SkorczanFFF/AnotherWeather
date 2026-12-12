@@ -111,7 +111,7 @@ $z-debug-stats: 9998;
 @mixin mono-label($size: 11px, $spacing: 0.06em, $upper: true) {
   font-family: var(--font-mono);
   font-size: $size;
-  letter-spacing: $spacing;
+  letter-spacing: calc(#{$spacing} * var(--tracking, 1));
   @if $upper {
     text-transform: uppercase;
   }

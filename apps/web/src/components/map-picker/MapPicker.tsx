@@ -130,7 +130,8 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
           <Presence>
             {open && (
               <LeavingWith target={drawerRef}>
-                <div key={opening} className="map-picker-map-container">
+                {/* A map has no direction: Leaflet's controls and attribution stay where it puts them. */}
+                <div key={opening} className="map-picker-map-container" dir="ltr">
                   <MapContainer
                     ref={(map) => map?.getPane("mapPane")?.setAttribute("data-glass-skip", "")}
                     center={center}

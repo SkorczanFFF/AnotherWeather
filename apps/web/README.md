@@ -16,13 +16,13 @@ Don't get wet — check the weather first!
 - **Current conditions** — condition and icon, temperature, feels like, today's high/low, wind (speed and direction), humidity, pressure, UV index, visibility, cloud cover, precipitation and dew point; a live clock and the sun's arc from sunrise to sunset (the moon's from sunset to sunrise at night), all in the location's time zone
 - **Next 12 hours** — temperature chart
 - **6-day forecast** — the next six days as tiles with icon, condition, high/low, precipitation chance, max wind with its direction and max UV
-- **Units** — Metric (°C, km/h) or Imperial (°F, mph), in the settings; pressure (hPa), visibility (km) and precipitation (mm) stay metric. The first visit takes the units of where the computer is, by its time zone (°F in the US, its territories and the few countries reporting in it), and a searched place never changes them: New York looked up from Poland stays in °C
+- **Units** — Metric (°C, mm) or Imperial (°F, in), and the wind in km/h, m/s or mph, in the settings; pressure (hPa) and visibility (km) stay metric. The first visit takes the units of where the computer is, by its time zone (°F in the US, its territories and the few countries reporting in it), and a searched place never changes them: New York looked up from Poland stays in °C. The wind's comes the same way: m/s in the Nordic and Baltic countries, the former Soviet Union, Mongolia, Japan and Korea, mph with °F and in the UK, km/h elsewhere.
 - **Weather-driven 3D scene** — see [how the weather scene works](../../README.md#how-the-weather-scene-works)
 - **Parallax** — the camera shifts slightly with device tilt on phones (iOS asks for permission on the first tap) and with the mouse elsewhere
 - **Adaptive liquid glass** — each card, the navbar and the footer take their ink from the sky behind them: dark text on light glass over a bright day, light text at night, a halo where neither reads well; the next visit starts in the last one's ink. Edges light up near the cursor
 - **Silent refresh** — data reloads every 15 minutes without a loader; a failed refresh keeps the data on screen
 - **Quality tiers** — phones start on `low`, desktops on `high`; the scene steps down (high → medium → low → lite → potato) when the frame rate can't keep up. Every tier draws the same sky; the two lowest render it below the screen's pixel size
-- **Settings** — behind the gear in the navbar, as the new-tab extension's: the units, the language (the browser's, or one of 20), the time format (24 or 12 hours), the accent colour and the glass (clear, default or frosted), the sky (live, or held at noon, sunset or night), the scene's quality, smoothness (auto, 30, 60 fps, the display's rate, or still: the default when the system reduces motion) and parallax. Kept in this browser; every open tab follows
+- **Settings** — behind the gear in the navbar, as the new-tab extension's: the units, the wind's unit, the language (the browser's, or one of 33; Arabic and Hebrew mirror the page), the time format (24 or 12 hours), the accent colour and the glass (clear, default or frosted), the sky (live, or held at noon, sunset or night), the scene's quality, smoothness (auto, 30, 60 fps, the display's rate, or still: the default when the system reduces motion) and parallax. Kept in this browser; every open tab follows
 - **Debug menu** — F7 (or 5 quick taps on the footer status on phones): weather presets, time and date, every scene input, cloud physics pins and readout, quality tier and parallax pins, perf readout, forced lightning
 
 ## Tech Stack
@@ -63,7 +63,7 @@ apps/web/
     ├── hooks/              # useWeather (fetch + refresh), useSettings (kept in this browser)
     ├── services/place.ts   # A searched name, a picked match or a map point → a named place
     ├── components/         # UI: navbar, current/hourly/weekly cards, footer, map picker, settings
-    ├── locales/            # The app's words in 20 languages
+    ├── locales/            # The app's words in 33 languages
     └── styles/             # The app's own tokens
 ```
 

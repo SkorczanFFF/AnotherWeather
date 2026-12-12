@@ -1,7 +1,7 @@
 import { plural } from "@aw/weather/lang";
 import type { WebText } from "./en";
 
-export const esMX: WebText = {
+export const es419: WebText = {
   loading: {
     first: "Cargando el clima",
     place: (place) => `Cargando ${place}`,
@@ -41,11 +41,11 @@ export const esMX: WebText = {
   units: { hPa: "hPa", km: "km" },
   sun: { sunrise: "Amanecer", sunset: "Atardecer" },
   hourly: {
-    title: (hours) => plural("es-MX", hours, { one: "Próxima hora", other: `Próximas ${hours} horas` }),
+    title: (hours) => plural("es-419", hours, { one: "Próxima hora", other: `Próximas ${hours} horas` }),
     temperature: "Temperatura",
   },
   weekly: {
-    label: (days) => `Pronóstico de ${days} ${plural("es-MX", days, { one: "día", other: "días" })}`,
+    label: (days) => `Pronóstico de ${days} ${plural("es-419", days, { one: "día", other: "días" })}`,
     precip: "Precip.",
     uvMax: "UV máx.",
   },

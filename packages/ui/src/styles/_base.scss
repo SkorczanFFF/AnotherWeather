@@ -28,6 +28,22 @@
   --glass-blur: 16px;
   // Reach of the cursor reveal: the lit ring's radius, and how far useGlassSpotlight feeds the cursor.
   --glass-reveal: 160px;
+  // -1 right to left: what slides or is drawn along a line (a switch's knob, a time axis) goes the other way.
+  --dir: 1;
+}
+
+:root:dir(rtl) {
+  --dir: -1;
+}
+
+// Geist Mono writes none of these scripts: their letters come from the page's sans, not a system monospace.
+:root:is(:lang(ar), :lang(el), :lang(he), :lang(hi), :lang(th)) {
+  --font-mono: "Geist Mono", var(--font-sans);
+}
+
+// Spaced out, Arabic letters lose their joins and Hindi's their headline; Thai's marks drift (`mono-label`).
+:root:is(:lang(ar), :lang(hi), :lang(th)) {
+  --tracking: 0;
 }
 
 // The ink, again on each region of the page over the scene (`[data-backdrop]`): light over a dark scene, dark over a

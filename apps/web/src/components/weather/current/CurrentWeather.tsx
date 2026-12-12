@@ -14,6 +14,7 @@ import {
 } from "@aw/weather/format";
 import { codeLabel, WEATHER_TEXT } from "@aw/weather/text";
 import type { Units, WeatherData } from "@aw/weather/types";
+import type { WindUnit } from "@aw/weather/units";
 import type React from "react";
 import { useText } from "../../../text";
 import { HeroStats } from "./HeroStats";
@@ -23,12 +24,13 @@ import "./CurrentWeather.scss";
 interface CurrentWeatherProps {
   weather: WeatherData;
   units: Units;
+  wind: WindUnit;
   /** The shown place's; without one the place stands alone. */
   countryCode?: string;
   timeFormat: TimeFormat;
 }
 
-export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units, countryCode, timeFormat }) => {
+export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units, wind, countryCode, timeFormat }) => {
   const lang = useLang();
   const t = useText().hero;
   const now = useMinute();
@@ -82,7 +84,7 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units, 
           </div>
         </div>
 
-        <HeroStats weather={weather} units={units} />
+        <HeroStats weather={weather} units={units} wind={wind} />
       </div>
 
       <SunArc weather={weather} nowSeconds={nowSeconds} timeFormat={timeFormat} />

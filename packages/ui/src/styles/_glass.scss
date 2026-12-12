@@ -291,7 +291,7 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
 
       &::checkmark {
         order: 1;
-        margin-left: auto;
+        margin-inline-start: auto;
         color: var(--accent);
       }
 

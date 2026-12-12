@@ -49,6 +49,6 @@ export const ru: WeatherText = {
   },
   cardinals: ["С", "ССВ", "СВ", "ВСВ", "В", "ВЮВ", "ЮВ", "ЮЮВ", "Ю", "ЮЮЗ", "ЮЗ", "ЗЮЗ", "З", "ЗСЗ", "СЗ", "ССЗ"],
   measures: { feels: "Ощущается", wind: "Ветер", humidity: "Влажность" },
-  speed: { metric: "км/ч", imperial: "миль/ч" },
+  speed: { kmh: "км/ч", ms: "м/с", mph: "миль/ч" },
   precip: { metric: "мм", imperial: "дюйм" },
 };

@@ -25,6 +25,8 @@ export const en = {
     scene: "Scene",
     units: "Units",
     language: "Language",
+    browserLanguages: "Your browser's languages",
+    allLanguages: "All languages",
     time: "Time",
     timeFormats: { "24h": "24-hour", "12h": "12-hour" } satisfies Record<TimeFormat, string>,
     accent: "Accent color",

@@ -4,6 +4,7 @@ import { useLang } from "@aw/ui/text";
 import { formatDegrees, formatLocalDate, formatPercent, formatUv, formatWind } from "@aw/weather/format";
 import { codeLabel, WEATHER_TEXT } from "@aw/weather/text";
 import type { DailyWeather, Units } from "@aw/weather/types";
+import type { WindUnit } from "@aw/weather/units";
 import type React from "react";
 import { useText } from "../../../text";
 import "./WeeklyForecast.scss";
@@ -13,9 +14,10 @@ interface WeeklyForecastProps {
   /** The place's: its days start at its midnight. */
   timezone: string;
   units: Units;
+  wind: WindUnit;
 }
 
-export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ items, timezone, units }) => {
+export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ items, timezone, units, wind }) => {
   const lang = useLang();
   const t = useText().weekly;
   return (
@@ -27,7 +29,7 @@ export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ items, timezone,
       style={{ "--days": items.length } as React.CSSProperties}
     >
       {items.map((d, i) => {
-        const windText = formatWind(d.wind_max, d.wind_dir, units, lang);
+        const windText = formatWind(d.wind_max, d.wind_dir, units, wind, lang);
         return (
           <article key={d.time} className="day" aria-current={i === 0 ? "date" : undefined}>
             <div className="day-head">

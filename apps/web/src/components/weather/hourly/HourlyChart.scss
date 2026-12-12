@@ -39,6 +39,11 @@
       height: 100%;
       display: block;
       overflow: visible;
+
+      // Drawn left to right; right to left the hours run the other way, as the labels (`inset-inline-start`).
+      &:dir(rtl) {
+        scale: -1 1;
+      }
     }
     .grid-line,
     .line {
@@ -95,7 +100,7 @@
     .chart-hr {
       position: absolute;
       bottom: 0;
-      transform: translateX(-50%);
+      transform: translateX(calc(-50% * var(--dir)));
       @include mono-label(10px, 0.06em, false);
       color: var(--fg-info-faint);
       white-space: nowrap;

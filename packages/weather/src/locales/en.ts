@@ -1,6 +1,7 @@
 import type { WmoCode } from "../codes";
 import type { Outlook, WetKind } from "../outlook";
 import type { Units } from "../types";
+import type { WindUnit } from "../units";
 
 const WET: Record<WetKind, string> = { drizzle: "Drizzle", rain: "Rain", snow: "Snow", thunder: "Storms" };
 
@@ -66,7 +67,7 @@ export const en = {
   ] as readonly string[],
   /** Labels before a value: "Feels 2°", "Wind 12 km/h SW". */
   measures: { feels: "Feels", wind: "Wind", humidity: "Humidity" },
-  speed: { metric: "km/h", imperial: "mph" } as Record<Units, string>,
+  speed: { kmh: "km/h", ms: "m/s", mph: "mph" } satisfies Record<WindUnit, string>,
   precip: { metric: "mm", imperial: "in" } as Record<Units, string>,
 };
 

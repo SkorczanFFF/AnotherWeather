@@ -27,7 +27,9 @@ export function SettingsTabs<T extends string>({
   useThumb(list, '[aria-selected="true"]', value);
   const onKey = (e: React.KeyboardEvent) => {
     const at = names.indexOf(value);
-    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: names.length - 1 }[e.key];
+    // Right to left, the next tab is on the left.
+    const step = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
+    const to = { ArrowRight: at + step, ArrowLeft: at - step, Home: 0, End: names.length - 1 }[e.key];
     if (to === undefined) return;
     e.preventDefault();
     const next = (to + names.length) % names.length;

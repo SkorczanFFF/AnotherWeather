@@ -48,7 +48,8 @@ $sun-halo: 5px;
   display: flex;
   align-items: center;
   gap: 4px;
-  margin: 0 0 0 auto;
+  margin-block: 0;
+  margin-inline-start: auto;
   @include mono-label(11px, 0.02em, false);
   color: var(--fg-mute);
 
@@ -107,10 +108,11 @@ $sun-halo: 5px;
 }
 
 .strip-edge {
-  mask-image: linear-gradient(to right, transparent, #000);
+  // Transparent at its outer end: 90deg is "to right", turned the other way right to left.
+  mask-image: linear-gradient(calc(90deg * var(--dir)), transparent, #000);
 
   &:last-child {
-    mask-image: linear-gradient(to left, transparent, #000);
+    mask-image: linear-gradient(calc(-90deg * var(--dir)), transparent, #000);
   }
 
   // Level with the other columns' plots, under their label and icon.
@@ -160,6 +162,11 @@ $sun-halo: 5px;
 .strip-sky {
   position: absolute;
   inset: 0;
+}
+
+// Drawn left to right (HourPlot); right to left the hours run the other way.
+.strip-trace:dir(rtl) {
+  scale: -1 1;
 }
 
 .strip-trace svg {
@@ -232,8 +239,9 @@ $sun-halo: 5px;
 .strip-sun {
   position: absolute;
   bottom: 0;
-  left: calc(var(--x) * 100%);
-  translate: -50% 0;
+  inset-inline-start: calc(var(--x) * 100%);
+  // Centred on its moment, or kept inside the strip at its ends (below); turned the other way right to left.
+  translate: calc(var(--shift, -50%) * var(--dir)) 0;
   @include mono-label(11px, 0.02em, false);
   line-height: 12px;
   // The time in the ink, as the strip's other labels: amber reads 1.1–1.5 : 1 against a bright sky, whatever its halo.
@@ -241,7 +249,7 @@ $sun-halo: 5px;
   white-space: nowrap;
 
   &::before {
-    margin-right: 2px;
+    margin-inline-end: 2px;
     color: var(--sun-ink);
   }
   &.is-sunrise::before {
@@ -254,14 +262,13 @@ $sun-halo: 5px;
   // The list clips at the strip's two ends (it scrolls), its faded hours there narrower where the page has less room:
   // in the first and last hour shown the time keeps inside the column, with its halo.
   :is(li:first-child, .strip-edge + li) & {
-    translate: max(-50%, calc(#{$sun-halo} - var(--x) * 100cqi)) 0;
+    --shift: max(-50%, calc(#{$sun-halo} - var(--x) * 100cqi));
   }
   :is(li:last-child, li:has(+ .strip-edge)) & {
-    translate: min(-50%, calc((1 - var(--x)) * 100cqi - 100% - #{$sun-halo})) 0;
+    --shift: min(-50%, calc((1 - var(--x)) * 100cqi - 100% - #{$sun-halo}));
   }
   :is(li:first-child, .strip-edge + li):is(li:last-child, li:has(+ .strip-edge)) & {
-    translate: clamp(calc(#{$sun-halo} - var(--x) * 100cqi), -50%, calc((1 - var(--x)) * 100cqi - 100% - #{$sun-halo}))
-      0;
+    --shift: clamp(calc(#{$sun-halo} - var(--x) * 100cqi), -50%, calc((1 - var(--x)) * 100cqi - 100% - #{$sun-halo}));
   }
 }
 

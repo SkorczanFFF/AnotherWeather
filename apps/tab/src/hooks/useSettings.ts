@@ -2,6 +2,7 @@ import {
   type LocaleSettings,
   type LookSettings,
   type SceneSettings,
+  storedLang,
   VALID_LOCALE,
   VALID_LOOK,
   VALID_SCENE,
@@ -10,7 +11,7 @@ import {
 import { localeTimeFormat, type TimeFormat } from "@aw/weather/format";
 import { chosenLang, type Lang } from "@aw/weather/lang";
 import type { Place } from "@aw/weather/types";
-import { unitsOf } from "@aw/weather/units";
+import { unitsOf, windOfUnits, windUnitOf } from "@aw/weather/units";
 import { useEffect, useState } from "react";
 import { type Area, read, subscribe, write } from "../platform/storage";
 import { isSuggestEngine } from "../platform/suggest";
@@ -53,6 +54,7 @@ export interface Settings extends LocaleSettings, LookSettings, SceneSettings {
 const AREA: Record<keyof Settings, Area> = {
   location: "sync",
   units: "sync",
+  wind: "sync",
   lang: "sync",
   timeFormat: "sync",
   layout: "sync",
@@ -87,6 +89,7 @@ export const pageRegion = (location: SavedPlace | null): string | undefined => l
 const defaults = (location: SavedPlace | null, lang: Settings["lang"]): Settings => ({
   location,
   units: unitsOf(pageRegion(location)),
+  wind: windUnitOf(pageRegion(location)),
   lang,
   timeFormat: localeTimeFormat(pageLang(lang)),
   layout: "center",
@@ -137,11 +140,12 @@ const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
 async function load(): Promise<Settings> {
   const keysIn = (area: Area) => KEYS.filter((key) => AREA[key] === area);
   const [sync, local] = await Promise.all([read("sync", keysIn("sync")), read("local", keysIn("local"))]);
-  const stored: Record<string, unknown> = { ...sync, ...local };
+  const stored: Record<string, unknown> = { ...sync, ...local, lang: storedLang(sync.lang) };
   const valid = Object.fromEntries(
     KEYS.filter((key) => VALID[key](stored[key])).map((key) => [key, stored[key]]),
   ) as Partial<Settings>;
-  return { ...defaults(valid.location ?? null, valid.lang ?? "auto"), ...valid };
+  const wind = valid.units && { wind: windOfUnits(valid.units) };
+  return { ...defaults(valid.location ?? null, valid.lang ?? "auto"), ...wind, ...valid };
 }
 
 /** Stores each setting in its area; every open tab picks the change up through useSettings. */

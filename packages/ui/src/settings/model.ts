@@ -1,8 +1,9 @@
 import { QUALITY_TIERS, type QualityTier } from "@aw/scene/core/quality";
 import { SKIES, type Sky } from "@aw/scene/params/sky";
 import type { TimeFormat } from "@aw/weather/format";
-import { LANGS, type Lang, type LangChoice } from "@aw/weather/lang";
+import { LANGS, type Lang, type LangChoice, langDir } from "@aw/weather/lang";
 import type { Units } from "@aw/weather/types";
+import { WIND_UNITS, type WindUnit } from "@aw/weather/units";
 import { rememberLook } from "../last-sky";
 
 /** The accent's hue (OKLCH) for each choice: a few, each as legible as the next (equal OKLCH lightness), none red,
@@ -61,18 +62,31 @@ export const VALID_SCENE: Record<keyof SceneSettings, (value: unknown) => boolea
   parallax: (v) => typeof v === "boolean",
 };
 
-/** The units and the language. */
+/** The units, the wind's own and the language. */
 export interface LocaleSettings {
   units: Units;
+  wind: WindUnit;
   lang: LangChoice;
 }
 
 export const VALID_LOCALE: Record<keyof LocaleSettings, (value: unknown) => boolean> = {
   units: (v) => v === "metric" || v === "imperial",
+  wind: (v) => WIND_UNITS.includes(v as WindUnit),
   lang: (v) => v === "auto" || LANGS.includes(v as Lang),
 };
 
+/** A stored language under the tag it had before (Latin American Spanish was es-MX). */
+export const storedLang = (v: unknown): unknown => (v === "es-MX" ? "es-419" : v);
+
 export const validTimeFormat = (v: unknown): v is TimeFormat => v === "24h" || v === "12h";
+
+/** The language and its direction on <html>, the direction remembered for the next page's start (sky.js). */
+export function applyLang(lang: Lang): void {
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dir = langDir(lang);
+  rememberLook("dir", root.dir);
+}
 
 /** The look on <html> (`--accent-h` or `data-accent="none"`, `data-glass`), remembered for the next page's start. */
 export function applyLook({ accent, glass }: LookSettings): void {

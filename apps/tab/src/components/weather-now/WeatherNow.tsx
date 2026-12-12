@@ -17,6 +17,7 @@ import { readingAt } from "@aw/weather/now";
 import { outlook } from "@aw/weather/outlook";
 import { codeLabel, WEATHER_TEXT } from "@aw/weather/text";
 import type { Units, WeatherData } from "@aw/weather/types";
+import type { WindUnit } from "@aw/weather/units";
 import type React from "react";
 import { useSyncExternalStore } from "react";
 import { useText } from "../../text";
@@ -45,6 +46,7 @@ interface WeatherNowProps {
   /** Its country, ISO 3166-1; a place saved without one stands alone. */
   countryCode?: string;
   units: Units;
+  wind: WindUnit;
   timeFormat: TimeFormat;
   /** Beside the weather, or "large": over it, the page's centrepiece (the clock layout). */
   clock: boolean | "large";
@@ -61,6 +63,7 @@ export const WeatherNow = ({
   place,
   countryCode,
   units,
+  wind,
   timeFormat,
   clock,
   details,
@@ -103,7 +106,7 @@ export const WeatherNow = ({
               <p className="now-details">
                 {[
                   `${measures.feels} ${formatDegrees(weather.feels_like)}`,
-                  `${measures.wind} ${formatWind(weather.speed, weather.wind_direction, units, lang)}`,
+                  `${measures.wind} ${formatWind(weather.speed, weather.wind_direction, units, wind, lang)}`,
                   `${measures.humidity} ${formatPercent(weather.humidity, lang)}`,
                 ].join(" · ")}
               </p>

@@ -7,7 +7,7 @@ import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
 import { rememberSky, startTone } from "@aw/ui/last-sky";
 import { LoaderPanel, LoaderPill } from "@aw/ui/loader";
 import { Presence } from "@aw/ui/presence";
-import { applyLook, FRAME_RATES } from "@aw/ui/settings/model";
+import { applyLang, applyLook, FRAME_RATES } from "@aw/ui/settings/model";
 import { LangProvider } from "@aw/ui/text";
 import { formatCoords, tempSymbol } from "@aw/weather/format";
 import { chosenLang } from "@aw/weather/lang";
@@ -55,9 +55,7 @@ const App = (): React.ReactElement => {
   const { units } = settings;
   const lang = chosenLang(settings.lang);
   const t = WEB_TEXT[lang];
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
+  useEffect(() => applyLang(lang), [lang]);
   const { accent, glass } = settings;
   useEffect(() => applyLook({ accent, glass }), [accent, glass]);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -141,6 +139,7 @@ const App = (): React.ReactElement => {
                   <CurrentWeather
                     weather={weather}
                     units={weatherUnits}
+                    wind={settings.wind}
                     countryCode={place?.countryCode}
                     timeFormat={settings.timeFormat}
                   />
@@ -150,7 +149,12 @@ const App = (): React.ReactElement => {
                     units={weatherUnits}
                     timeFormat={settings.timeFormat}
                   />
-                  <WeeklyForecast items={weather.daily} timezone={weather.timezone} units={weatherUnits} />
+                  <WeeklyForecast
+                    items={weather.daily}
+                    timezone={weather.timezone}
+                    units={weatherUnits}
+                    wind={settings.wind}
+                  />
                   <Footer
                     weather={weather}
                     fetchedAt={fetchedAt}

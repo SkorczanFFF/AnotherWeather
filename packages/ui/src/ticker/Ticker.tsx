@@ -4,6 +4,10 @@ import "./Ticker.scss";
 
 // The hour–minute separator: "8:30", "20.30" (Finnish), "8:30 PM".
 const CLOCK_SEPARATOR = /(?<=\d)[:.](?=\d\d)/;
+// A run of numbers and Latin words ("14:05", "Open-Meteo", "2:05 PM"), read left to right in every script, its
+// characters rising one by one (in a right-to-left line each would be laid out backwards); a word in another script,
+// which changes whole (split, Arabic would lose its joins and Thai or Hindi their marks); any other character.
+const PIECES = /(−?[\p{Script=Latin}\d](?:[\p{Script=Latin}\p{M}\d:.,'’\- ]*[\p{Script=Latin}\d])?)|[\p{L}\p{M}]+|./gsu;
 
 /**
  * Text whose changed characters rise into place: a clock turning over, a temperature, the update time.
@@ -23,21 +27,30 @@ export const Ticker = ({ text, clock = false }: { text: string; clock?: boolean 
     }
   });
   const separator = clock ? text.search(CLOCK_SEPARATOR) : -1;
+  const cell = (piece: string, at: number) => (
+    <span
+      // A changed piece is a new element, so it comes in.
+      key={`${at}:${piece}`}
+      ref={at === separator ? pulse : undefined}
+      className={at === separator ? "ticker-char ticker-pulse" : "ticker-char"}
+    >
+      {piece}
+    </span>
+  );
 
   return (
     <span ref={root} className="ticker">
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
-        {[...text].map((char, i) => (
-          <span
-            // A changed character is a new element, so it comes in.
-            key={`${i}:${char}`}
-            ref={i === separator ? pulse : undefined}
-            className={i === separator ? "ticker-char ticker-pulse" : "ticker-char"}
-          >
-            {char}
-          </span>
-        ))}
+        {[...text.matchAll(PIECES)].map(({ 0: piece, 1: number, index: at }) =>
+          number ? (
+            <span key={at} dir="ltr">
+              {[...number].map((char, i) => cell(char, at + i))}
+            </span>
+          ) : (
+            cell(piece, at)
+          ),
+        )}
       </span>
     </span>
   );

@@ -82,21 +82,32 @@ export function Swatches<T extends string>({
   );
 }
 
+/** In a select's `order`: an option, or options under a heading (one may be under two). */
+export type SelectItem<T extends string> = T | { group: string; options: readonly T[] };
+
 /** One of many, as a native select. */
 export function Select<T extends string>({
   label,
   hint,
   value,
   labels,
+  order = Object.keys(labels) as T[],
   onChange,
 }: {
   label: string;
   hint?: string;
   value: T;
   labels: Record<T, string>;
+  /** The options as listed: the labels' order unless given. */
+  order?: readonly SelectItem<T>[];
   onChange: (value: T) => void;
 }): React.ReactElement {
   const id = useId();
+  const option = (value: T) => (
+    <option key={value} value={value}>
+      {labels[value]}
+    </option>
+  );
   return (
     <div className="control-row">
       <label className="control-label" htmlFor={id}>
@@ -104,11 +115,15 @@ export function Select<T extends string>({
         {hint && <span className="control-hint">{hint}</span>}
       </label>
       <select id={id} className="control-select" value={value} onChange={(e) => onChange(e.target.value as T)}>
-        {(Object.keys(labels) as T[]).map((option) => (
-          <option key={option} value={option}>
-            {labels[option]}
-          </option>
-        ))}
+        {order.map((item) =>
+          typeof item === "string" ? (
+            option(item)
+          ) : (
+            <optgroup key={item.group} label={item.group}>
+              {item.options.map(option)}
+            </optgroup>
+          ),
+        )}
       </select>
     </div>
   );

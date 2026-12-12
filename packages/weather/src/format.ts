@@ -2,13 +2,16 @@ import { intlLocale, type Lang } from "./lang";
 import type { Outlook } from "./outlook";
 import { WEATHER_TEXT } from "./text";
 import type { Units } from "./types";
-import { UNITS } from "./units";
+import { UNITS, type WindUnit, windSpeed } from "./units";
 
 /** "Missouri, United States": the parts of a place under its name that are known. */
 export const formatPlaceDetail = (place: { region?: string; country?: string }): string =>
   [place.region, place.country].filter(Boolean).join(", ");
 
-export const tempSymbol = (units: Units): string => UNITS[units].tempSymbol;
+// Isolated left to right: in a right-to-left line "−3°C" would read "C°3−".
+const ltr = (text: string): string => `\u2066${text}\u2069`;
+
+export const tempSymbol = (units: Units): string => ltr(UNITS[units].tempSymbol);
 
 /** Rounded, with a true minus sign; `|| 0` turns −0 into 0. */
 export const formatTempValue = (value: number): string => {
@@ -17,10 +20,10 @@ export const formatTempValue = (value: number): string => {
 };
 
 /** Rounded degrees without a unit. */
-export const formatDegrees = (value: number): string => `${formatTempValue(value)}°`;
+export const formatDegrees = (value: number): string => ltr(`${formatTempValue(value)}°`);
 
 export const formatTemperature = (value: number, units: Units): string =>
-  `${formatTempValue(value)}${tempSymbol(units)}`;
+  ltr(`${formatTempValue(value)}${UNITS[units].tempSymbol}`);
 
 // Intl builds a formatter slowly: one per locale and options, kept.
 const formatters = new Map<string, Intl.DateTimeFormat>();
@@ -126,13 +129,20 @@ export const formatDecimal = (value: number, digits: number, lang: Lang): string
 export const formatVisibility = (meters: number | undefined, lang: Lang): string =>
   meters == null ? "—" : formatDecimal(meters / 1000, meters >= 1000 ? 0 : 1, lang);
 
-export const formatSpeed = (value: number, units: Units, lang: Lang): string =>
-  `${value.toFixed()} ${WEATHER_TEXT[lang].speed[units]}`;
+/** A speed fetched in `units`, shown in the wind's unit. */
+export const formatSpeed = (value: number, units: Units, wind: WindUnit, lang: Lang): string =>
+  `${windSpeed(value, units, wind).toFixed()} ${WEATHER_TEXT[lang].speed[wind]}`;
 
 /** The speed and, when known, the compass point the wind blows from. */
-export const formatWind = (speed: number, fromDeg: number | undefined, units: Units, lang: Lang): string => {
+export const formatWind = (
+  speed: number,
+  fromDeg: number | undefined,
+  units: Units,
+  wind: WindUnit,
+  lang: Lang,
+): string => {
   const point = toCardinal(fromDeg, lang);
-  return point ? `${formatSpeed(speed, units, lang)} ${point}` : formatSpeed(speed, units, lang);
+  return point ? `${formatSpeed(speed, units, wind, lang)} ${point}` : formatSpeed(speed, units, wind, lang);
 };
 
 /** n of 100 as the language writes a percentage: "45 %" in French, "%45" in Turkish. */

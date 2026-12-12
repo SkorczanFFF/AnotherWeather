@@ -49,6 +49,6 @@ export const ptBR: WeatherText = {
   // Brazil writes L (leste) for east.
   cardinals: ["N", "NNE", "NE", "ENE", "L", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
   measures: { feels: "Sensação", wind: "Vento", humidity: "Umidade" },
-  speed: { metric: "km/h", imperial: "mph" },
+  speed: { kmh: "km/h", ms: "m/s", mph: "mph" },
   precip: { metric: "mm", imperial: "pol" },
 };

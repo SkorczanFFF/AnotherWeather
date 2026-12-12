@@ -46,6 +46,6 @@ export const nb: WeatherText = {
   },
   cardinals: ["N", "NNØ", "NØ", "ØNØ", "Ø", "ØSØ", "SØ", "SSØ", "S", "SSV", "SV", "VSV", "V", "VNV", "NV", "NNV"],
   measures: { feels: "Føles", wind: "Vind", humidity: "Luftfuktighet" },
-  speed: { metric: "km/t", imperial: "mph" },
+  speed: { kmh: "km/t", ms: "m/s", mph: "mph" },
   precip: { metric: "mm", imperial: "in" },
 };

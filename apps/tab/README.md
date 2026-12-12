@@ -15,7 +15,7 @@ A new tab page for Chrome with the sky outside on it: a live 3D scene drawn from
 - **The sky.** The scene of the web app (see the [root README](../../README.md#how-the-weather-scene-works)): clouds built from the forecast's layers, the real sun and moon, precipitation, lightning, fog and frost. The Sky setting holds it at today's noon, sunset or night with the live weather.
 - **Readable over any sky.** Each part of the page measures the sky drawn behind it and turns its text dark and its glass light over a bright sky, with a halo where neither ink reads well. A new tab opens in the colours the last one drew, so a daytime tab doesn't open black.
 - **Chrome's corners.** Gmail, Images, the Google apps and the account on the right, as on Chrome's own new tab (a setting turns them off); the settings under the gear on the left.
-- **Settings.** The place (the device's location or a city search), units, 20 languages, 24- or 12-hour time, the layout (the weather over the search, a large clock, or the search alone), the forecast strip, the clock, the weather's details, Google's links, the search suggestions' engine (and a way to Chrome's own), an accent colour, the glass (clear, default or frosted, tinted by the accent), the sky, the scene's quality, smoothness and parallax. Everything but the last three follows your browser profile to your other computers.
+- **Settings.** The place (the device's location or a city search), units, the wind's unit (km/h, m/s or mph), 33 languages (Arabic and Hebrew right to left, the page mirrored), 24- or 12-hour time, the layout (the weather over the search, a large clock, or the search alone), the forecast strip, the clock, the weather's details, Google's links, the search suggestions' engine (and a way to Chrome's own), an accent colour, the glass (clear, default or frosted, tinted by the accent), the sky, the scene's quality, smoothness and parallax. Everything but the last three follows your browser profile to your other computers.
 - **Light on the computer.** The scene measures which quality tier the graphics card keeps up with and starts every tab at it, trying a step up once a day. Smoothness can cap the frame rate or keep the sky still (redrawn once a minute; the default when the system reduces motion). A tab left in the background lets its scene go after 5 minutes; three.js loads in its own chunk after the search.
 
 ## Permissions
@@ -52,7 +52,7 @@ apps/tab/
     ├── components/     # weather-now, search (+ Lens), forecast-strip, corner, settings, location-prompt
     ├── hooks/          # Settings, the shared forecast cache, the remembered tier, the place's name, when the scene starts and when a hidden tab lets it go
     ├── platform/       # chrome.storage, chrome.search, suggestions, speech, Google's links, the version
-    └── locales/        # The page's words in 20 languages
+    └── locales/        # The page's words in 33 languages
 ```
 
 The data, the scene and the design system are the workspace's packages (`@aw/weather`, `@aw/scene`, `@aw/ui`). The history is in [CHANGELOG.md](CHANGELOG.md).

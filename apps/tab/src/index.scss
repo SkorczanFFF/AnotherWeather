@@ -104,11 +104,11 @@ html::before {
   gap: 16px;
 }
 
-// In the bottom-right corner, as Google's links sit in the top-right one; under the strip at
-// the page's right edge once the centred strip leaves no room (~200 px and a gap) beside it.
+// In the bottom corner on the side of Google's links (right, unless right to left); under the strip at
+// that edge once the centred strip leaves no room (~200 px and a gap) beside it.
 .page-credits {
   position: absolute;
-  right: $page-pad;
+  inset-inline-end: $page-pad;
   bottom: 16px;
   display: flex;
   flex-direction: column;

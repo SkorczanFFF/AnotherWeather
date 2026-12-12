@@ -21,7 +21,9 @@
   }
 }
 
+// "−3°C" is one token, left to right in any script.
 .now-temp {
+  direction: ltr;
   font-weight: 300;
   font-size: clamp(72px, 10vw, 120px);
   line-height: 0.78;

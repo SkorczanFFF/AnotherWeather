@@ -4,7 +4,7 @@ import { useSceneDebug } from "@aw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
 import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
 import { rememberSky, startTone } from "@aw/ui/last-sky";
-import { applyLook, FRAME_RATES } from "@aw/ui/settings/model";
+import { applyLang, applyLook, FRAME_RATES } from "@aw/ui/settings/model";
 import { LangProvider } from "@aw/ui/text";
 import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
 import type React from "react";
@@ -45,10 +45,12 @@ const App = (): React.ReactElement => {
   const settings = useSettings();
   const lang = pageLang(settings?.lang ?? "auto");
   const t = TAB_TEXT[lang];
+  const known = settings !== null;
   useEffect(() => {
-    document.documentElement.lang = lang;
+    // Not auto's before the settings are read: it would turn a chosen right-to-left page (sky.js) back, then again.
+    if (known) applyLang(lang);
     document.title = t.title;
-  }, [lang, t]);
+  }, [known, lang, t]);
   const accent = settings?.accent;
   const glass = settings?.glass;
   useEffect(() => {
@@ -114,6 +116,7 @@ const App = (): React.ReactElement => {
                       place={placeName ?? ""}
                       countryCode={settings.location.countryCode}
                       units={weatherUnits}
+                      wind={settings.wind}
                       timeFormat={settings.timeFormat}
                       clock={settings.layout === "clock" ? "large" : settings.clock}
                       details={settings.details}

@@ -20,6 +20,8 @@ export const ja: UiText = {
     scene: "シーン",
     units: "単位",
     language: "言語",
+    browserLanguages: "ブラウザの言語",
+    allLanguages: "すべての言語",
     time: "時刻",
     timeFormats: { "24h": "24 時間表示", "12h": "12 時間表示" },
     accent: "アクセントカラー",

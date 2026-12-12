@@ -109,7 +109,7 @@ export function SettingsPanel({
 
   const place = settings.location;
   return (
-    <GlassDialog label={ui.title} heading side="left" onClose={onClose} className="settings-panel">
+    <GlassDialog label={ui.title} heading side="start" onClose={onClose} className="settings-panel">
       <SettingsTabs
         label={ui.title}
         value={tab}

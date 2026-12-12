@@ -30,7 +30,7 @@ apps/
 ├── web/        # Yet Another Weather App (Vercel)
 └── tab/        # Not Another Weather Tab (Manifest V3 extension)
 packages/
-├── weather/    # @aw/weather: the weather data, Open-Meteo and Nominatim, 20 languages, display formatting; no 3D
+├── weather/    # @aw/weather: the weather data, Open-Meteo and Nominatim, 33 languages, display formatting; no 3D
 ├── scene/      # @aw/scene: weather → scene parameters, the 3D sky and its textures
 └── ui/         # @aw/ui: the design system (liquid glass, tokens, dialogs, controls, the debug menu), the apps' icon
 ```

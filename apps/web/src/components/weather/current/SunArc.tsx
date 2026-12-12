@@ -96,7 +96,7 @@ export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds, timeFormat 
         <div
           className="sun-marker"
           style={{
-            left: `${(point.x / ARC_VB_W) * 100}%`,
+            insetInlineStart: `${(point.x / ARC_VB_W) * 100}%`,
             top: `${(point.y / ARC_VB_H) * 100}%`,
           }}
         >

@@ -60,13 +60,13 @@ An app does six things:
 | `icons` | line icons and `WeatherIcon`, the one mapping from a weather code to an icon (day and night, the sun or moon behind clouds, marks for what falls by type and intensity) |
 | `glass-dialog` | `GlassDialog`, the modal glass panel: under a top corner or over a box; Escape, a press outside or ✕ closes it; Tab stays inside; it leaves with motion |
 | `controls` | `Choice` (one of a few), `Select` (one of many, its open list in the glass where the browser lets CSS draw it), `Toggle`, `Swatches` (one colour of a few), all native inputs |
-| `settings/model`, `settings/tabs`, `settings/rows` | the settings both apps offer (the accent, the glass, the time format, the sky, the scene's quality, smoothness and parallax), their stored values' checks, `applyLook` (the look on `<html>`); the settings dialog's tabs and its rows, with their words |
+| `settings/model`, `settings/tabs`, `settings/rows` | the settings both apps offer (the units, the wind's unit, the language, the accent, the glass, the time format, the sky, the scene's quality, smoothness and parallax), their stored values' checks, `applyLook` (the look on `<html>`), `applyLang` (the language and its direction); the settings dialog's tabs and its rows, with their words |
 | `place-picker`, `place-picker/city-search`, `place-picker/city-matches` | the device's location or a city search, for a first run or a settings panel; on their own, the search as the user types (`useCitySearch`: its matches, Enter's first) and its list (`CityMatches`: each match with region and country, ↑ ↓ through them), for a search field elsewhere |
 | `loader` | `Spinner`, `LoaderPill`, `LoaderPanel` |
 | `ticker` | `Ticker` |
 | `presence` | `Presence`, `useLeaving`, `LeavingWith` |
 | `hooks/*` | `useDialogFocus` (focus into a modal, Tab trapped, Escape, focus back), `useGlassSpotlight`, `useMinute` (the clock), `useThumb`, `useReducedMotion`, `useSkyTime` (the held noon, sunset or night for the sky setting) |
-| `text` | `LangProvider`, `useLang`, `useUiText`: this package's words in 20 languages |
+| `text` | `LangProvider`, `useLang`, `useUiText`: this package's words in 33 languages |
 | `last-sky` | `rememberSky`, `rememberLook`, `startTone`: what a page keeps for the next one's start |
 | `debug-menu`, `debug-menu/useSceneDebug` | the scene's debug menu (F7): weather presets, the time and date, every scene input, the cloud physics' pins and readout, the quality tier, the frame time, a forced lightning strike |
 | `source` | the repository's address, which both apps link to |

@@ -20,6 +20,8 @@ export const ptBR: UiText = {
     scene: "Cena",
     units: "Unidades",
     language: "Idioma",
+    browserLanguages: "Idiomas do navegador",
+    allLanguages: "Todos os idiomas",
     time: "Horário",
     timeFormats: { "24h": "24 horas", "12h": "12 horas" },
     accent: "Cor de destaque",

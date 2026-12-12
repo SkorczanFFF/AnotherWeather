@@ -32,11 +32,11 @@ export const rememberSky = (colors: string[], tier?: QualityTier): void => {
 };
 
 /**
- * The accent (its hue, or none: black and white) and the glass, so sky.js starts the page in them before the
- * settings are read. Kept by this computer's tabs: after a change on another computer the first tab here starts in the
+ * The accent (its hue, or none: black and white), the glass and the text's direction, so sky.js starts the page in them
+ * before the settings are read. Kept by this computer's tabs: after a change on another computer the first tab here starts in the
  * one before.
  */
-export const rememberLook = (key: "accent" | "glass", value: string): void => {
+export const rememberLook = (key: "accent" | "glass" | "dir", value: string): void => {
   try {
     localStorage.setItem(key, value);
   } catch {

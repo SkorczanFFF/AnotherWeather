@@ -1,6 +1,6 @@
 import type { TabText } from "./en";
 
-export const esMX: TabText = {
+export const es419: TabText = {
   title: "Nueva pestaña",
   now: {
     label: "El clima ahora",

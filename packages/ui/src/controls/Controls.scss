@@ -125,7 +125,8 @@
   appearance: none;
   flex: none;
   max-width: 60%;
-  padding: 6px 30px 6px 12px;
+  padding-block: 6px;
+  padding-inline: 12px 30px;
   border: 1px solid var(--stroke);
   border-radius: 999px;
   // A chevron of two half-filled squares: no icon to load, and it takes the token colour.
@@ -140,6 +141,12 @@
   cursor: pointer;
   text-overflow: ellipsis;
   @include select-picker;
+
+  &:dir(rtl) {
+    background-position:
+      left 10px center,
+      left 15px center;
+  }
 
   &:hover {
     background-color: var(--fill-hover);
@@ -178,7 +185,7 @@
     content: "";
     position: absolute;
     top: 3px;
-    left: 3px;
+    inset-inline-start: 3px;
     width: 16px;
     height: 16px;
     border-radius: 50%;
@@ -195,7 +202,7 @@
     background: color-mix(in oklch, var(--accent) 75%, transparent);
 
     &::before {
-      transform: translateX(18px);
+      transform: translateX(calc(18px * var(--dir)));
       background: var(--on-accent);
     }
   }
@@ -207,7 +214,7 @@
     }
 
     &:checked:active::before {
-      transform: translateX(13px);
+      transform: translateX(calc(13px * var(--dir)));
     }
   }
 

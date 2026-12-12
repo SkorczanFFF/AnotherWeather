@@ -3,6 +3,7 @@ import {
   type LocaleSettings,
   type LookSettings,
   type SceneSettings,
+  storedLang,
   VALID_LOCALE,
   VALID_LOOK,
   VALID_SCENE,
@@ -11,7 +12,7 @@ import {
 import { localeTimeFormat, type TimeFormat } from "@aw/weather/format";
 import { chosenLang } from "@aw/weather/lang";
 import { browserTimezone } from "@aw/weather/place";
-import { browserUnits } from "@aw/weather/units";
+import { browserUnits, browserWindUnit, windOfUnits } from "@aw/weather/units";
 import { useEffect, useState } from "react";
 import { pickedFahrenheit } from "./useWeather";
 
@@ -35,6 +36,7 @@ function readChosen(): Partial<WebSettings> {
       units: pickedFahrenheit() ? "imperial" : undefined,
       ...JSON.parse(localStorage.getItem(KEY) ?? "{}"),
     };
+    stored.lang = storedLang(stored.lang);
     return Object.fromEntries(
       Object.entries(VALID)
         .filter(([key, valid]) => valid(stored[key]))
@@ -72,6 +74,7 @@ export function useSettings(): { settings: WebSettings; save: (patch: Partial<We
   return {
     settings: {
       units: browserUnits(browserTimezone()),
+      wind: chosen.units ? windOfUnits(chosen.units) : browserWindUnit(browserTimezone()),
       lang: "auto",
       accent: "amber",
       glass: "default",

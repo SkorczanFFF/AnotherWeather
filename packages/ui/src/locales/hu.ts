@@ -20,6 +20,8 @@ export const hu: UiText = {
     scene: "Jelenet",
     units: "Mértékegységek",
     language: "Nyelv",
+    browserLanguages: "A böngésző nyelvei",
+    allLanguages: "Összes nyelv",
     time: "Idő",
     timeFormats: { "24h": "24 órás", "12h": "12 órás" },
     accent: "Kiemelőszín",

@@ -51,12 +51,14 @@
 }
 
 // Under the top-left corner (the settings).
-.glass-dialog--left {
+.glass-dialog--start {
   justify-content: flex-start;
+}
 
-  .glass-dialog-panel {
-    transform-origin: top left;
-  }
+// It unfolds from the corner it is under, left or right: the start's or the end's, in the page's direction.
+.glass-dialog--start .glass-dialog-panel:dir(ltr),
+.glass-dialog:not(.glass-dialog--start) .glass-dialog-panel:not(.glass-dialog-panel--anchored):dir(rtl) {
+  transform-origin: top left;
 }
 
 // Over its anchor, at the anchor's place and width (inline style).
@@ -84,7 +86,7 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  margin-right: -8px;
+  margin-inline-end: -8px;
   padding: 0;
   border: 0;
   border-radius: 50%;

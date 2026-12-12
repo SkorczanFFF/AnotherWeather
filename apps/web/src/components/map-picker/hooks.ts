@@ -7,7 +7,7 @@ const DRAWER_WIDTH_MAX = 800;
 /** Leaflet fires "loading" on every pan and zoom: only a load longer than this shows the pill, ms. */
 const SLOW_TILES_MS = 250;
 
-/** Drawer width, dragged from its left edge, px. */
+/** Drawer width, dragged from its inner edge (the left, unless right to left), px. */
 export function useDrawerResize() {
   const [width, setWidth] = useState(DRAWER_WIDTH_MIN);
 
@@ -16,9 +16,10 @@ export function useDrawerResize() {
     e.preventDefault();
     const startX = e.clientX;
     const startWidth = width;
+    const dir = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
 
     const onMove = (moveEvent: MouseEvent) => {
-      setWidth(clamp(startWidth + startX - moveEvent.clientX, DRAWER_WIDTH_MIN, DRAWER_WIDTH_MAX));
+      setWidth(clamp(startWidth + (startX - moveEvent.clientX) * dir, DRAWER_WIDTH_MIN, DRAWER_WIDTH_MAX));
     };
     const onUp = () => {
       document.removeEventListener("mousemove", onMove);

@@ -11,9 +11,9 @@ interface GlassDialogProps {
   /** Its name; with `heading`, also shown as its title next to a close button. */
   label: string;
   heading?: boolean;
-  /** Opens over this box (the search box); otherwise under the top corner on this side. */
+  /** Opens over this box (the search box); otherwise under the top corner on this side of the line. */
   anchor?: DOMRect;
-  side?: "left" | "right";
+  side?: "start" | "end";
   onClose: () => void;
   /** The panel's own class (width, padding). */
   className: string;
@@ -29,7 +29,7 @@ export const GlassDialog = ({
   label,
   heading = false,
   anchor,
-  side = "right",
+  side = "end",
   onClose,
   className,
   children,
@@ -43,11 +43,16 @@ export const GlassDialog = ({
   return createPortal(
     // biome-ignore lint/a11y/noStaticElementInteractions: Escape closes it too (useDialogFocus)
     <div
-      className={`glass-dialog${!anchor && side === "left" ? " glass-dialog--left" : ""}`}
+      className={`glass-dialog${!anchor && side === "start" ? " glass-dialog--start" : ""}`}
       data-leaving={leaving || undefined}
       inert={leaving}
       // Pressed outside the panel, not on the overlay's scrollbar; a drag that ends outside (selecting text) doesn't count.
-      onPointerDown={(e) => e.target === e.currentTarget && e.clientX < e.currentTarget.clientWidth && onClose()}
+      // The scrollbar is on the left right to left: the content box is measured from the overlay's own edge.
+      onPointerDown={(e) => {
+        const overlay = e.currentTarget;
+        const x = e.clientX - overlay.getBoundingClientRect().left - overlay.clientLeft;
+        if (e.target === overlay && x >= 0 && x < overlay.clientWidth) onClose();
+      }}
       // A file dropped anywhere under a dialog mustn't replace the page with itself.
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => e.preventDefault()}

@@ -1,5 +1,6 @@
-// Before anything else loads, what src/last-sky.ts keeps: the accent and the glass, and the last page's sky (left out once
-// hours old), its light and each region's ink, so a new page comes up as it is about to look. A file, not inline: the CSP.
+// Before anything else loads, what src/last-sky.ts keeps: the accent, the glass and the text's direction, and the last
+// page's sky (left out once hours old), its light and each region's ink, so a new page comes up as it is about to look.
+// A file, not inline: the CSP.
 try {
   // A remembered accent takes the place of the page's own (the tab's black and white, index.html; the web app's amber).
   const accent = localStorage.getItem("accent");
@@ -8,6 +9,7 @@ try {
     delete document.documentElement.dataset.accent;
     document.documentElement.style.setProperty("--accent-h", accent);
   }
+  if (localStorage.getItem("dir") === "rtl") document.documentElement.dir = "rtl";
   const glass = localStorage.getItem("glass");
   if (glass === "clear" || glass === "frosted") document.documentElement.dataset.glass = glass;
   const sky = JSON.parse(localStorage.getItem("lastSky") ?? "null");

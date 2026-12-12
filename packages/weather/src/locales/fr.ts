@@ -48,6 +48,6 @@ export const fr: WeatherText = {
   },
   cardinals: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
   measures: { feels: "Ressenti", wind: "Vent", humidity: "Humidité" },
-  speed: { metric: "km/h", imperial: "mi/h" },
+  speed: { kmh: "km/h", ms: "m/s", mph: "mi/h" },
   precip: { metric: "mm", imperial: "po" },
 };

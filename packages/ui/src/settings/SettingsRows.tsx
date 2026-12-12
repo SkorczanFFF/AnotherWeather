@@ -1,10 +1,11 @@
 import type { QualityTier } from "@aw/scene/core/quality";
 import { type TimeFormat, tempSymbol } from "@aw/weather/format";
-import { LANG_NAMES } from "@aw/weather/lang";
+import { browserLang, browserLangs, LANG_NAMES, LANGS, type LangChoice } from "@aw/weather/lang";
 import { WEATHER_TEXT } from "@aw/weather/text";
 import type { Units } from "@aw/weather/types";
+import type { WindUnit } from "@aw/weather/units";
 import type React from "react";
-import { Choice, Select, Swatches, Toggle } from "../controls/Controls";
+import { Choice, Select, type SelectItem, Swatches, Toggle } from "../controls/Controls";
 import { useLang, useUiText } from "../text";
 import { ACCENT_HUES, type Accent, type LocaleSettings, type LookSettings, type SceneSettings } from "./model";
 
@@ -16,7 +17,15 @@ const ACCENT_COLORS = {
   ),
 } as Record<Accent, string>;
 
-/** The units (each named by its temperature and wind speed) and the language. */
+const ROOT_ORDER = new Intl.Collator("und");
+
+/**
+ * Every language by its own name, in one order whatever the page's language: Latin script first, then each other script
+ * (Unicode's root collation), so a page switched by mistake into an unread script still has the way back where it was.
+ */
+const BY_NAME = [...LANGS].sort((a, b) => ROOT_ORDER.compare(LANG_NAMES[a], LANG_NAMES[b]));
+
+/** The units (each named by its temperature and precipitation), the wind's unit and the language. */
 export function LocaleRows({
   value,
   onChange,
@@ -28,8 +37,15 @@ export function LocaleRows({
   autoLabel: string;
 }): React.ReactElement {
   const t = useUiText().settings;
-  const speed = WEATHER_TEXT[useLang()].speed;
-  const units = (u: Units) => `${tempSymbol(u)}, ${speed[u]}`;
+  const { precip, speed, measures } = WEATHER_TEXT[useLang()];
+  const units = (u: Units) => `${tempSymbol(u)}, ${precip[u]}`;
+  // A bilingual browser's languages first; its first is auto's anyway.
+  const suggested = browserLangs();
+  const order: SelectItem<LangChoice>[] = [
+    "auto",
+    ...(suggested.length > 1 ? [{ group: t.browserLanguages, options: suggested }] : []),
+    { group: t.allLanguages, options: BY_NAME },
+  ];
   return (
     <>
       <Choice
@@ -38,10 +54,17 @@ export function LocaleRows({
         labels={{ metric: units("metric"), imperial: units("imperial") }}
         onChange={(units) => onChange({ units })}
       />
+      <Choice<WindUnit>
+        label={measures.wind}
+        value={value.wind}
+        labels={speed}
+        onChange={(wind) => onChange({ wind })}
+      />
       <Select
         label={t.language}
         value={value.lang}
-        labels={{ auto: autoLabel, ...LANG_NAMES }}
+        labels={{ auto: `${autoLabel} (${LANG_NAMES[browserLang()]})`, ...LANG_NAMES }}
+        order={order}
         onChange={(lang) => onChange({ lang })}
       />
     </>

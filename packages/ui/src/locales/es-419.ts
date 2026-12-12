@@ -1,6 +1,6 @@
 import type { UiText } from "./en";
 
-export const esMX: UiText = {
+export const es419: UiText = {
   close: "Cerrar",
   or: "o",
   place: {
@@ -20,6 +20,8 @@ export const esMX: UiText = {
     scene: "Escena",
     units: "Unidades",
     language: "Idioma",
+    browserLanguages: "Idiomas del navegador",
+    allLanguages: "Todos los idiomas",
     time: "Hora",
     timeFormats: { "24h": "24 horas", "12h": "12 horas" },
     accent: "Color de acento",

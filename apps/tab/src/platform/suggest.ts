@@ -64,7 +64,9 @@ export function onSuggestPermissions(onChange: () => void): () => void {
 /** The language's likeliest locale, as Qwant takes it: "pl" → "pl_PL", "pt-BR" → "pt_BR". */
 const localeOf = (lang: string): string => {
   const { language, region } = new Intl.Locale(lang).maximize();
-  return region ? `${language}_${region}` : language;
+  // A region of countries (Latin America, es-419) isn't a locale Qwant takes: the language's own country instead.
+  const country = region && /^\d+$/.test(region) ? new Intl.Locale(language).maximize().region : region;
+  return country ? `${language}_${country}` : language;
 };
 
 /** The suggestions in an engine's answer, in its order, with Google's addresses (NAVIGATION) left out: a search box. */

@@ -62,6 +62,6 @@ export const tr: WeatherText = {
   },
   cardinals: ["K", "KKD", "KD", "DKD", "D", "DGD", "GD", "GGD", "G", "GGB", "GB", "BGB", "B", "BKB", "KB", "KKB"],
   measures: { feels: "Hissedilen", wind: "Rüzgar", humidity: "Nem" },
-  speed: { metric: "km/sa", imperial: "mil/sa" },
+  speed: { kmh: "km/sa", ms: "m/sn", mph: "mil/sa" },
   precip: { metric: "mm", imperial: "inç" },
 };

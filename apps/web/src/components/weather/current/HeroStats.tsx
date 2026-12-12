@@ -13,6 +13,7 @@ import {
 import type { Lang } from "@aw/weather/lang";
 import { WEATHER_TEXT } from "@aw/weather/text";
 import type { Units, WeatherData } from "@aw/weather/types";
+import type { WindUnit } from "@aw/weather/units";
 import type React from "react";
 import type { WebText } from "../../../locales/en";
 import { useText } from "../../../text";
@@ -44,7 +45,7 @@ const percent = (n: number, lang: Lang): Pick<Stat, "value" | "unit" | "lead"> =
   return { lead: whole.slice(0, at) || undefined, value, unit: whole.slice(at + value.length) };
 };
 
-function stats(weather: WeatherData, units: Units, lang: Lang, text: WebText): Stat[] {
+function stats(weather: WeatherData, units: Units, wind: WindUnit, lang: Lang, text: WebText): Stat[] {
   const t = text.stats;
   const { measures } = WEATHER_TEXT[lang];
   return [
@@ -57,7 +58,7 @@ function stats(weather: WeatherData, units: Units, lang: Lang, text: WebText): S
           <path d="M3 16h8" />
         </>
       ),
-      value: formatSpeed(weather.speed, units, lang),
+      value: formatSpeed(weather.speed, units, wind, lang),
       unit: ` ${toCardinal(weather.wind_direction, lang) || "—"}`,
     },
     {
@@ -130,9 +131,13 @@ function stats(weather: WeatherData, units: Units, lang: Lang, text: WebText): S
   ];
 }
 
-export const HeroStats: React.FC<{ weather: WeatherData; units: Units }> = ({ weather, units }) => (
+export const HeroStats: React.FC<{ weather: WeatherData; units: Units; wind: WindUnit }> = ({
+  weather,
+  units,
+  wind,
+}) => (
   <div className="stats">
-    {stats(weather, units, useLang(), useText()).map((s) => (
+    {stats(weather, units, wind, useLang(), useText()).map((s) => (
       <div className="stat" key={s.label}>
         <LineIcon className="icon">{s.icon}</LineIcon>
         <div className="info">

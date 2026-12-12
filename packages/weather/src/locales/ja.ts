@@ -60,6 +60,6 @@ export const ja: WeatherText = {
     "北北西",
   ],
   measures: { feels: "体感", wind: "風", humidity: "湿度" },
-  speed: { metric: "km/h", imperial: "mph" },
+  speed: { kmh: "km/h", ms: "m/s", mph: "mph" },
   precip: { metric: "mm", imperial: "インチ" },
 };

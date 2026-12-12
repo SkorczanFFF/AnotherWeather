@@ -71,7 +71,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 0 6px 0 16px;
+    padding-inline: 16px 6px;
     @include liquid-glass;
     border-radius: 999px;
     transition:

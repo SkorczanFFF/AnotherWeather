@@ -91,7 +91,11 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, unit
         <div className="chart-overlay">
           {chart.points.map((p) =>
             p.key % 2 === 0 ? (
-              <div key={`pt-${p.key}`} className="chart-pt" style={{ left: `${p.xPct}%`, top: `${p.yPct}%` }}>
+              <div
+                key={`pt-${p.key}`}
+                className="chart-pt"
+                style={{ insetInlineStart: `${p.xPct}%`, top: `${p.yPct}%` }}
+              >
                 <span className="chart-pt-label">{formatDegrees(p.temp)}</span>
                 <span className="chart-dot" />
               </div>
@@ -101,7 +105,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, unit
             if (i % hourStep) return null;
             const previous = points[i - hourStep];
             return (
-              <span key={`hr-${p.key}`} className="chart-hr" style={{ left: `${p.xPct}%` }}>
+              <span key={`hr-${p.key}`} className="chart-hr" style={{ insetInlineStart: `${p.xPct}%` }}>
                 {formatClockHour(
                   new Date(p.time * 1000),
                   timeFormat,

@@ -4,7 +4,7 @@ The weather both apps show and the scene draws, with no React and no 3D. It does
 
 - fetches the forecast from [Open-Meteo](https://open-meteo.com/);
 - finds and names places through Open-Meteo's geocoding and [Nominatim](https://nominatim.org/);
-- describes the weather in 20 languages;
+- describes the weather in 33 languages;
 - formats every number the apps display.
 
 [`@aw/scene`](../scene) turns its data into a sky, and [`@aw/ui`](../ui) and both apps use it to show it. It is TypeScript source with no build of its own, imported by path: `@aw/weather/services/weatherService`, `@aw/weather/format`, and so on.
@@ -22,7 +22,7 @@ The weather both apps show and the scene draws, with no React and no 3D. It does
 | `daily` | the next 6 days: high, low, code, precipitation sum and chance, the strongest wind and the day's prevailing direction, the highest UV |
 | `today` | today as a whole, in the same fields (its code the day's worst) |
 
-- **Units.** `units` is `metric` (°C, km/h) or `imperial` (°F, mph). Open-Meteo converts temperatures and speeds itself. Pressure, visibility and precipitation stay metric (`units.ts`).
+- **Units.** `units` is `metric` (°C, km/h) or `imperial` (°F, mph). Open-Meteo converts temperatures and speeds itself. Pressure, visibility and precipitation stay metric (`units.ts`); precipitation is shown in inches under imperial. The wind is shown in a unit of its own, `WindUnit` (km/h, m/s or mph, `windSpeed`), whatever the fetch's: m/s in the Nordic and Baltic countries and the former Soviet Union, Mongolia, Japan and Korea, mph where °F is used and in the UK (`windUnitOf` by a country, `browserWindUnit` by a time zone), km/h elsewhere.
 - **Times.** Open-Meteo gives local times without an offset; they are read in the place's zone, never the browser's.
 - **Refreshing.** Each app keeps the last forecast for `REFRESH_MS` (15 minutes) and refreshes on that interval. A cached forecast carries `__WEATHER_SHAPE__`, a hash of `types.ts` (`shape.ts`, set by each app's Vite config), so a forecast stored before the data's shape changed is dropped instead of misread.
 - **Errors.** A `WeatherError` carries `GEOCODE_FAILED` or `API_ERROR`; anything else thrown is a network failure.
@@ -51,7 +51,7 @@ The weather both apps show and the scene draws, with no React and no 3D. It does
 
 ## Languages
 
-Twenty languages (`LANGS` in `lang.ts`): English, Polish, French, Italian, German, Spanish (Spain and Mexico), Portuguese (Brazil), Russian, Ukrainian, Japanese, Korean, Chinese (simplified), Turkish, Czech, Slovak, Hungarian, Swedish, Norwegian Bokmål and Finnish.
+33 languages (`LANGS` in `lang.ts`): English, Polish, French, Italian, German, Spanish (Spain and Latin America), Portuguese (Brazil and Portugal), Russian, Ukrainian, Japanese, Korean, Chinese (simplified and traditional), Turkish, Czech, Slovak, Hungarian, Swedish, Norwegian Bokmål, Danish, Finnish, Dutch, Romanian, Greek, Indonesian, Malay, Vietnamese, Thai, Hindi, Arabic and Hebrew. Each is named in itself (`LANG_NAMES`); Arabic and Hebrew are written right to left (`langDir`).
 
 - **`text.ts`** and `locales/<lang>.ts` hold this package's words:
   - the WMO labels (`codeLabel(code, lang)`);
@@ -60,7 +60,7 @@ Twenty languages (`LANGS` in `lang.ts`): English, Polish, French, Italian, Germa
   - the unit names;
   - the readings' labels (feels like, wind, humidity).
 - **`en.ts`** is the source and the type. A missing key fails the build.
-- **`langOf`, `browserLang` and `intlLocale`** map browser tags to ours and back. en-GB keeps its own dates and 24-hour clock.
+- **`langOf`, `browserLangs`, `browserLang` and `intlLocale`** map browser tags to ours and back. en-GB keeps its own dates and 24-hour clock; Arabic keeps Latin digits, as the page writes its temperatures and speeds.
 - **`plural(lang, n, forms)`** picks a plural form through `Intl.PluralRules`.
 - No i18n library.
 
@@ -69,7 +69,7 @@ Twenty languages (`LANGS` in `lang.ts`): English, Polish, French, Italian, Germa
 `format.ts` is the only place a number becomes text, always in the page's language:
 
 - **Times:** `formatClockTime(date, "24h" | "12h", lang, timeZone?)`, `formatClockHour`, `formatFetchTime`, `formatLocalDate`, `formatGmtOffset`.
-- **Weather:** `formatTemperature`, `formatDegrees`, `formatSpeed`, `formatWind` (speed and compass point), `formatPrecip`, `formatUv`, `formatVisibility`, `formatPercent` ("89 %" in French, "%89" in Turkish).
+- **Weather:** `formatTemperature`, `formatDegrees`, `formatSpeed`, `formatWind` (speed and compass point), `formatPrecip`, `formatUv`, `formatVisibility`, `formatPercent` ("89 %" in French, "%89" in Turkish). A temperature and its unit are isolated left to right, so a right-to-left line keeps "−3°".
 - **Everything else:** `formatDecimal`, `formatCountry`, `formatCoords`, `formatOutlook`.
 - `localeTimeFormat(lang)` gives the language's usual hour cycle.
 

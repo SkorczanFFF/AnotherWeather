@@ -20,6 +20,8 @@ export const sv: UiText = {
     scene: "Scen",
     units: "Enheter",
     language: "Språk",
+    browserLanguages: "Webbläsarens språk",
+    allLanguages: "Alla språk",
     time: "Tid",
     timeFormats: { "24h": "24-timmars", "12h": "12-timmars" },
     accent: "Accentfärg",
