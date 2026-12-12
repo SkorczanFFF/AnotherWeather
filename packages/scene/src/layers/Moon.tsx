@@ -13,6 +13,8 @@ import { MOON_FRAG } from "../shaders/moon.glsl";
 /** Drawn ~4× the real 0.5° so it reads at phone sizes. */
 const ANGULAR_DIAMETER = MathUtils.degToRad(2.2);
 const SIZE = 2 * CELESTIAL_DISTANCE * Math.tan(ANGULAR_DIAMETER / 2);
+/** A daytime moon's opacity at its fullest (≥ 35 % lit, 12° up), in display space: pale against the blue. */
+const DAY_OPACITY = 0.7;
 
 /** Textured moon with the real phase, its lit limb tilted as outside. */
 export function Moon() {
@@ -46,7 +48,7 @@ export function Moon() {
     // crescent next to the sun is lost in the glare); clouds and haze hide it.
     // Low over the horizon a daytime moon is lost in the haze altogether.
     const dayVisibility =
-      0.45 * MathUtils.smoothstep(s.moonFraction, 0.05, 0.35) * MathUtils.smoothstep(s.moonAltDeg, 2, 12);
+      DAY_OPACITY * MathUtils.smoothstep(s.moonFraction, 0.05, 0.35) * MathUtils.smoothstep(s.moonAltDeg, 2, 12);
     const opacity = s.moonDisc * MathUtils.lerp(dayVisibility, 1, s.night) * (1 - s.overcast) * (1 - s.haze * 0.85);
     mesh.visible = opacity > 0.01;
     if (!mesh.visible) return;

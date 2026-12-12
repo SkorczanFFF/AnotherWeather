@@ -28,8 +28,9 @@ void main() {
   float earthshine = 0.035;
 
   float edge = 1.0 - smoothstep(0.96, 1.0, r2);
-  vec3 color = albedo * uTint * (earthshine + (1.0 - earthshine) * lit);
-  gl_FragColor = vec4(color * edge * uOpacity, 1.0);
+  gl_FragColor = vec4(albedo * uTint * (earthshine + (1.0 - earthshine) * lit), 1.0);
   #include <colorspace_fragment>
+  // Faded after encoding, as the display-space overlays: sRGB's toe would lift a faint moon and its rim far over them.
+  gl_FragColor.rgb *= edge * uOpacity;
 }
 `;
