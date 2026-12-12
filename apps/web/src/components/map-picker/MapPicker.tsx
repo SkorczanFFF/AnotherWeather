@@ -141,8 +141,8 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
                   >
                     <MapInvalidateSize drawerWidth={drawerWidth} />
                     <TileLayer
-                      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                      url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+                      url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
                       eventHandlers={tileEvents}
                     />
                     <MapClickHandler onPick={(lat, lon) => setPicked({ lat, lon })} />
