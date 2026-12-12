@@ -112,6 +112,7 @@ const App = (): React.ReactElement => {
                       ready={ready}
                       failed={failed}
                       place={placeName ?? ""}
+                      countryCode={settings.location.countryCode}
                       units={weatherUnits}
                       timeFormat={settings.timeFormat}
                       clock={settings.layout === "clock" ? "large" : settings.clock}

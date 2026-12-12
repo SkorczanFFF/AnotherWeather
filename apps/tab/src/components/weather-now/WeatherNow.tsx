@@ -42,6 +42,8 @@ interface WeatherNowProps {
   failed: boolean;
   /** The saved place's name in the page's language. */
   place: string;
+  /** Its country, ISO 3166-1; a place saved without one stands alone. */
+  countryCode?: string;
   units: Units;
   timeFormat: TimeFormat;
   /** Beside the weather, or "large": over it, the page's centrepiece (the clock layout). */
@@ -57,6 +59,7 @@ export const WeatherNow = ({
   ready,
   failed,
   place,
+  countryCode,
   units,
   timeFormat,
   clock,
@@ -69,6 +72,8 @@ export const WeatherNow = ({
   const reading = weather && readingAt(weather, fetchedAt, now.getTime());
   const next = reading && outlook(reading.code, weather.hourly, weather.quarters, now.getTime() / 1000);
   const { measures } = WEATHER_TEXT[lang];
+  // The country's code, not its name: beside the clock the name would cut most conditions short.
+  const where = countryCode ? `${place}, ${countryCode}` : place;
   const clockLine = clock && (
     <p className="now-clock">
       <time dateTime={now.toISOString()}>
@@ -90,7 +95,7 @@ export const WeatherNow = ({
           <div className="now-text">
             <p className="now-condition">
               <WeatherIcon className="now-icon" code={reading.code} isDay={reading.isDay} />
-              <span>{t.condition(codeLabel(reading.code, lang), place)}</span>
+              <span>{t.condition(codeLabel(reading.code, lang), where)}</span>
             </p>
             {next && <p className="now-next">{formatOutlook(next, timeFormat, lang)}</p>}
             {/* The fetch's alone: the hours carry no feels like, wind or humidity. */}
