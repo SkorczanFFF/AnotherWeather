@@ -60,10 +60,28 @@
     width: min(560px, 100%);
   }
 
+  // A width of its own (the middle column is as wide as what is in it: the clear button would widen it), wider while
+  // in use, growing as an arriving thing does and going back quicker.
   .search-field {
     position: relative;
-    flex: 1;
+    flex: none;
+    width: 240px;
     min-width: 0;
+
+    // Narrower just above the tablet layout, where the brand and the tools leave it less.
+    &:focus-within,
+    &:has(input:not(:placeholder-shown)) {
+      width: min(360px, 100vw - 420px);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: width 0.25s $ease-in;
+
+      &:focus-within,
+      &:has(input:not(:placeholder-shown)) {
+        transition: width 0.5s $ease-spring;
+      }
+    }
   }
 
   .search {
@@ -252,6 +270,12 @@
       grid-area: search;
       width: 100%;
       justify-self: stretch;
+    }
+    .search-field,
+    .search-field:focus-within,
+    .search-field:has(input:not(:placeholder-shown)) {
+      flex: 1;
+      width: auto;
     }
   }
 }
