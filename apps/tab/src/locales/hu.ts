@@ -31,7 +31,8 @@ export const hu: TabText = {
     noMic: "Nem található mikrofon",
     voiceUnavailable: "A hangalapú keresés nem érhető el",
     suggestions: "Javaslatok",
-    suggestOffer: (engine: string): string => `Keresési javaslatok bekapcsolása: ${engine}`,
+    suggestAsk: "Javaslatok gépelés közben attól a keresőtől, amelyet a Chrome-ban használ:",
+    engineSettings: "Kereső módosítása a Chrome-ban",
     suggestDecline: "Köszönöm, nem",
   },
   lens: {
@@ -79,9 +80,9 @@ export const hu: TabText = {
     detailsHint: "Hőérzet, szél és páratartalom az időjárás alatt.",
     googleLinks: "Google-linkek",
     googleLinksHint: "Gmail, Képek, alkalmazások és fiók, mint a Chrome új lapján.",
+    engine: "A Chrome keresője",
     suggest: "Keresési javaslatok",
-    suggestHint:
-      "Gépelés közben ettől a keresőtől, amely megkapja, amit begépel. A keresés továbbra is a Chrome keresőjével történik.",
+    suggestHint: "Gépelés közben ettől a keresőtől, amely megkapja, amit begépel.",
     suggestOff: "Ki",
     glassHint: "Mennyi égbolt látszik át a keresőn és a paneleken.",
     qualityHint: "Az Auto lejjebb lép, ha akadozik a kép, és naponta egyszer megpróbál egy fokkal feljebb.",

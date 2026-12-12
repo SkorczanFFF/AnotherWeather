@@ -31,7 +31,8 @@ export const ja: TabText = {
     noMic: "マイクが見つかりません",
     voiceUnavailable: "音声検索は利用できません",
     suggestions: "検索候補",
-    suggestOffer: (engine: string): string => `${engine} の検索候補を表示する`,
+    suggestAsk: "入力中の検索候補を、Chrome で使っている検索エンジンから表示します：",
+    engineSettings: "Chrome の検索エンジンを変更",
     suggestDecline: "表示しない",
   },
   lens: {
@@ -79,9 +80,9 @@ export const ja: TabText = {
     detailsHint: "天気の下に体感温度、風、湿度を表示します。",
     googleLinks: "Google のリンク",
     googleLinksHint: "Chrome の新しいタブと同じように、Gmail、画像、アプリ、アカウントを表示します。",
+    engine: "Chrome の検索エンジン",
     suggest: "検索候補",
-    suggestHint:
-      "入力中に、ここで選んだ検索エンジンから表示します（入力内容はその検索エンジンに送信されます）。検索自体は Chrome の検索エンジンで行います。",
+    suggestHint: "入力中に、ここで選んだ検索エンジンから表示します（入力内容はその検索エンジンに送信されます）。",
     suggestOff: "オフ",
     glassHint: "検索ボックスとパネル越しに見える空の量。",
     qualityHint: "「自動」はフレームレートが下がると画質を下げ、1日に1回、1段階上を試します。",

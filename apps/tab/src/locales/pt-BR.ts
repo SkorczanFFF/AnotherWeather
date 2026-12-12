@@ -31,7 +31,8 @@ export const ptBR: TabText = {
     noMic: "Nenhum microfone encontrado",
     voiceUnavailable: "A pesquisa por voz não está disponível",
     suggestions: "Sugestões",
-    suggestOffer: (engine: string): string => `Ativar sugestões de ${engine}`,
+    suggestAsk: "Sugestões enquanto você digita, do mecanismo de pesquisa que você usa no Chrome:",
+    engineSettings: "Alterar o mecanismo de pesquisa no Chrome",
     suggestDecline: "Dispensar",
   },
   lens: {
@@ -79,9 +80,9 @@ export const ptBR: TabText = {
     detailsHint: "Sensação térmica, vento e umidade abaixo do tempo.",
     googleLinks: "Links do Google",
     googleLinksHint: "Gmail, Imagens, apps e sua conta, como na nova guia do Chrome.",
+    engine: "Mecanismo de pesquisa do Chrome",
     suggest: "Sugestões de pesquisa",
-    suggestHint:
-      "Enquanto você digita, deste mecanismo, que recebe o que você digita. As pesquisas continuam indo para o mecanismo do Chrome.",
+    suggestHint: "Enquanto você digita, deste mecanismo, que recebe o que você digita.",
     suggestOff: "Desativadas",
     glassHint: "Quanto do céu aparece através da busca e dos painéis.",
     qualityHint: "Auto reduz a qualidade quando a fluidez cai e tenta um nível acima uma vez por dia.",

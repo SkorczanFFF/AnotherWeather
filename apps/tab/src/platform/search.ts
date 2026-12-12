@@ -8,6 +8,7 @@ import { searchUrl } from "./google";
  */
 
 const extension = typeof chrome !== "undefined" ? chrome.search : undefined;
+const tabs = typeof chrome !== "undefined" ? chrome.tabs : undefined;
 
 export function searchWeb(text: string): void {
   if (extension) {
@@ -15,4 +16,13 @@ export function searchWeb(text: string): void {
     return;
   }
   window.location.assign(searchUrl(text));
+}
+
+/** Under `pnpm dev` a plain page can't open the browser's settings. */
+export const canOpenEngineSettings = tabs !== undefined;
+
+/** Chrome's search engine settings, in this tab: the engine chosen there is the one the box searches with. A link
+ * can't open a chrome:// page. */
+export function openEngineSettings(): void {
+  tabs?.update({ url: "chrome://settings/search" }).catch((err) => console.error("Settings not opened:", err));
 }

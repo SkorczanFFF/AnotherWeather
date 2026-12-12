@@ -31,7 +31,8 @@ export const pl: TabText = {
     noMic: "Nie znaleziono mikrofonu",
     voiceUnavailable: "Wyszukiwanie głosowe jest niedostępne",
     suggestions: "Podpowiedzi",
-    suggestOffer: (engine: string): string => `Włącz podpowiedzi z wyszukiwarki ${engine}`,
+    suggestAsk: "Podpowiedzi przy pisaniu z wyszukiwarki, której używasz w Chrome:",
+    engineSettings: "Zmień wyszukiwarkę w Chrome",
     suggestDecline: "Nie, dziękuję",
   },
   lens: {
@@ -79,9 +80,9 @@ export const pl: TabText = {
     detailsHint: "Temperatura odczuwalna, wiatr i wilgotność pod pogodą.",
     googleLinks: "Linki Google",
     googleLinksHint: "Gmail, Grafika, aplikacje i konto, jak na nowej karcie Chrome.",
+    engine: "Wyszukiwarka Chrome",
     suggest: "Podpowiedzi wyszukiwania",
-    suggestHint:
-      "Podczas pisania, z tej wyszukiwarki: trafia do niej wpisywany tekst. Samo wyszukiwanie idzie dalej do wyszukiwarki Chrome.",
+    suggestHint: "Podczas pisania, z tej wyszukiwarki: trafia do niej wpisywany tekst.",
     suggestOff: "Wyłączone",
     glassHint: "Ile nieba prześwituje przez wyszukiwarkę i panele.",
     qualityHint: "Auto obniża ją, gdy spada płynność, i raz dziennie próbuje wyższej.",

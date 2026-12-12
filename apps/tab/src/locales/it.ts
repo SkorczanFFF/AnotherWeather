@@ -31,7 +31,8 @@ export const it: TabText = {
     noMic: "Nessun microfono trovato",
     voiceUnavailable: "La ricerca vocale non è disponibile",
     suggestions: "Suggerimenti",
-    suggestOffer: (engine: string): string => `Attiva i suggerimenti di ${engine}`,
+    suggestAsk: "Suggerimenti durante la digitazione, dal motore di ricerca che usi in Chrome:",
+    engineSettings: "Cambia motore di ricerca in Chrome",
     suggestDecline: "No, grazie",
   },
   lens: {
@@ -79,9 +80,9 @@ export const it: TabText = {
     detailsHint: "Temperatura percepita, vento e umidità sotto il meteo.",
     googleLinks: "Link Google",
     googleLinksHint: "Gmail, Immagini, app e account, come nella nuova scheda di Chrome.",
+    engine: "Motore di ricerca di Chrome",
     suggest: "Suggerimenti di ricerca",
-    suggestHint:
-      "Durante la digitazione, da questo motore, che riceve il testo digitato. Le ricerche vanno comunque al motore di Chrome.",
+    suggestHint: "Durante la digitazione, da questo motore, che riceve il testo digitato.",
     suggestOff: "Disattivati",
     glassHint: "Quanto cielo si vede attraverso la ricerca e i pannelli.",
     qualityHint: "Auto la riduce quando la fluidità cala e prova un livello più alto una volta al giorno.",

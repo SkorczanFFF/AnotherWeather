@@ -5,7 +5,7 @@ import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { TabText } from "../../locales/en";
 import { aiModeUrl } from "../../platform/google";
-import { searchWeb } from "../../platform/search";
+import { canOpenEngineSettings, openEngineSettings, searchWeb } from "../../platform/search";
 import { allowSuggest, canSuggest, enginesFor, isSuggestEngine, keepOnly } from "../../platform/suggest";
 import { SUGGEST_ENGINES, type SuggestEngine } from "../../platform/suggestEngines";
 import { canListen, listen } from "../../platform/voice";
@@ -75,7 +75,7 @@ export const SearchBox = ({
   /** Where suggestions come from; null until the user takes or turns down the box's offer; none until read (or in the
    * page's fallback). */
   suggest?: SuggestEngine | "off" | null;
-  /** The country whose engines Chrome offers: the first is the one the box offers. */
+  /** The country whose engines Chrome offers: the box offers the same. */
   region?: string;
   onSuggestChange?: (suggest: SuggestEngine | "off") => void;
 }): React.ReactElement => {
@@ -225,10 +225,11 @@ export const SearchBox = ({
       setText(typed);
     }
   }
-  // Offered once: before the user has chosen, or again for a chosen engine whose permission is gone.
+  // Offered once: before the user has chosen, or again (that one first) for a chosen engine whose permission is gone.
+  // Chrome doesn't tell which engine is its default, so the user picks it from the ones Chrome offers.
   const offer =
     canSuggest && asking && !offerClosed && (suggest === null || (engine !== null && allowed === false))
-      ? (engine ?? enginesFor(region)[0])
+      ? [...new Set([...(engine ? [engine] : []), ...enginesFor(region)])]
       : null;
 
   const step = (by: number) => {
@@ -366,12 +367,15 @@ export const SearchBox = ({
           <Presence>
             {offer && (
               <Unfold field={input} className="search-offer">
-                <button type="button" className="search-offer-take" onClick={() => takeOffer(offer)}>
-                  {t.suggestOffer(SUGGEST_ENGINES[offer].name)}
-                </button>
+                <p className="search-offer-ask">{t.suggestAsk}</p>
+                {offer.map((engine) => (
+                  <button key={engine} type="button" className="search-offer-take" onClick={() => takeOffer(engine)}>
+                    {SUGGEST_ENGINES[engine].name}
+                  </button>
+                ))}
                 <button
                   type="button"
-                  className="search-offer-decline"
+                  className="search-offer-quiet"
                   onClick={() => {
                     onSuggestChange?.("off");
                     input.current?.focus();
@@ -379,6 +383,15 @@ export const SearchBox = ({
                 >
                   {t.suggestDecline}
                 </button>
+                {canOpenEngineSettings && (
+                  <button
+                    type="button"
+                    className="search-offer-quiet search-offer-settings"
+                    onClick={openEngineSettings}
+                  >
+                    {t.engineSettings}
+                  </button>
+                )}
               </Unfold>
             )}
           </Presence>

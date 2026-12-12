@@ -5,7 +5,8 @@ import "./SettingsTabs.scss";
 
 /**
  * A dialog's tabs over their panels: arrows, Home and End move between the tabs and open each (the WAI-ARIA tabs
- * pattern). Every panel stays laid out, hidden ones inert, so the dialog keeps the tallest one's height.
+ * pattern). Every panel stays laid out, hidden ones inert, so the dialog keeps the tallest one's height; one that
+ * `scrolls` takes the others' instead.
  */
 export function SettingsTabs<T extends string>({
   tabs,
@@ -13,7 +14,7 @@ export function SettingsTabs<T extends string>({
   value,
   onChange,
 }: {
-  tabs: Record<T, { label: string; panel: React.ReactNode }>;
+  tabs: Record<T, { label: string; panel: React.ReactNode; scrolls?: boolean }>;
   /** The tab list's name. */
   label: string;
   value: T;
@@ -64,6 +65,7 @@ export function SettingsTabs<T extends string>({
             aria-labelledby={`${id}-${name}`}
             className="settings-group"
             inert={value !== name}
+            data-scrolls={tabs[name].scrolls || undefined}
             style={{ "--i": i } as React.CSSProperties}
           >
             {tabs[name].panel}

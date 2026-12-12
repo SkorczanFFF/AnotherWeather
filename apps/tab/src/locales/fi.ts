@@ -31,7 +31,8 @@ export const fi: TabText = {
     noMic: "Mikrofonia ei löytynyt",
     voiceUnavailable: "Puhehaku ei ole käytettävissä",
     suggestions: "Ehdotukset",
-    suggestOffer: (engine: string): string => `Ota käyttöön hakuehdotukset: ${engine}`,
+    suggestAsk: "Ehdotuksia kirjoittaessasi hakukoneelta, jota käytät Chromessa:",
+    engineSettings: "Vaihda Chromen hakukone",
     suggestDecline: "Ei kiitos",
   },
   lens: {
@@ -79,9 +80,9 @@ export const fi: TabText = {
     detailsHint: "Tuntuu kuin -lämpötila, tuuli ja kosteus sään alla.",
     googleLinks: "Google-linkit",
     googleLinksHint: "Gmail, Kuvahaku, sovellukset ja tilisi, kuten Chromen uudella välilehdellä.",
+    engine: "Chromen hakukone",
     suggest: "Hakuehdotukset",
-    suggestHint:
-      "Kirjoittaessasi tältä hakukoneelta, joka saa kirjoittamasi tekstin. Haut menevät edelleen Chromen hakukoneelle.",
+    suggestHint: "Kirjoittaessasi tältä hakukoneelta, joka saa kirjoittamasi tekstin.",
     suggestOff: "Pois",
     glassHint: "Kuinka paljon taivasta näkyy hakukentän ja paneelien läpi.",
     qualityHint:

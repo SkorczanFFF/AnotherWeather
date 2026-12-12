@@ -14,6 +14,7 @@ import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { pageRegion, placeName, type Settings, savePlace, saveSettings } from "../../hooks/useSettings";
 import { extension } from "../../platform/manifest";
+import { canOpenEngineSettings, openEngineSettings } from "../../platform/search";
 import { allowSuggest, canSuggest, enginesFor, isSuggestEngine } from "../../platform/suggest";
 import { SUGGEST_ENGINES, type SuggestEngine } from "../../platform/suggestEngines";
 import { SOURCES } from "../../sources";
@@ -177,6 +178,8 @@ export function SettingsPanel({
           },
           page: {
             label: t.tabs.page,
+            // Chrome's search engine and the suggestions make it the tallest in some languages: it scrolls there.
+            scrolls: true,
             panel: (
               <>
                 <Choice
@@ -206,6 +209,14 @@ export function SettingsPanel({
                   checked={shown.googleLinks}
                   onChange={(googleLinks) => save({ googleLinks })}
                 />
+                {canOpenEngineSettings && (
+                  <div className="control-row">
+                    <span className="control-label">{t.engine}</span>
+                    <button type="button" className="settings-text-button" onClick={openEngineSettings}>
+                      {t.change}
+                    </button>
+                  </div>
+                )}
                 {canSuggest && (
                   <Select
                     label={t.suggest}

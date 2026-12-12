@@ -31,7 +31,8 @@ export const ko: TabText = {
     noMic: "마이크를 찾을 수 없습니다",
     voiceUnavailable: "음성 검색을 사용할 수 없습니다",
     suggestions: "추천 검색어",
-    suggestOffer: (engine: string): string => `${engine} 추천 검색어 사용`,
+    suggestAsk: "입력하는 동안 Chrome에서 사용하는 검색엔진의 추천 검색어 표시:",
+    engineSettings: "Chrome 검색엔진 변경",
     suggestDecline: "사용 안함",
   },
   lens: {
@@ -79,9 +80,9 @@ export const ko: TabText = {
     detailsHint: "날씨 아래에 체감 온도, 바람, 습도를 표시합니다.",
     googleLinks: "Google 링크",
     googleLinksHint: "Chrome 새 탭처럼 Gmail, 이미지, 앱, 계정을 표시합니다.",
+    engine: "Chrome 검색엔진",
     suggest: "추천 검색어",
-    suggestHint:
-      "입력하는 동안 여기서 선택한 검색엔진에서 표시하며, 입력한 내용이 해당 검색엔진으로 전송됩니다. 검색은 계속 Chrome의 검색엔진으로 합니다.",
+    suggestHint: "입력하는 동안 여기서 선택한 검색엔진에서 표시하며, 입력한 내용이 해당 검색엔진으로 전송됩니다.",
     suggestOff: "사용 안함",
     glassHint: "검색창과 패널 너머로 보이는 하늘의 양입니다.",
     qualityHint: "‘자동’은 프레임이 떨어지면 품질을 낮추고, 하루에 한 번 한 단계 위를 시도합니다.",

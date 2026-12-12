@@ -38,8 +38,9 @@ export const en = {
     noMic: "No microphone found",
     voiceUnavailable: "Voice search is unavailable",
     suggestions: "Suggestions",
-    /** Offered once, under what was typed first; the name is the engine's. */
-    suggestOffer: (engine: string): string => `Turn on suggestions from ${engine}`,
+    /** Over the engines offered once, under what was typed first (each under its own name). */
+    suggestAsk: "Suggestions as you type, from the search engine you use in Chrome:",
+    engineSettings: "Change search engine in Chrome",
     suggestDecline: "No thanks",
   },
   lens: {
@@ -89,8 +90,9 @@ export const en = {
     detailsHint: "Feels like, wind and humidity under the weather.",
     googleLinks: "Google links",
     googleLinksHint: "Gmail, Images, apps and your account, as on Chrome's new tab.",
+    engine: "Chrome's search engine",
     suggest: "Search suggestions",
-    suggestHint: "As you type, from this engine, which gets what you type. Searches still go to Chrome's engine.",
+    suggestHint: "As you type, from this engine, which gets what you type.",
     suggestOff: "Off",
     glassHint: "How much of the sky shows through the search box and the panels.",
     qualityHint: "Auto steps down when frames drop and tries a step up once a day.",

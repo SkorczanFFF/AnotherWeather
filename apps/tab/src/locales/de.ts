@@ -31,7 +31,8 @@ export const de: TabText = {
     noMic: "Kein Mikrofon gefunden",
     voiceUnavailable: "Die Sprachsuche ist nicht verfügbar",
     suggestions: "Vorschläge",
-    suggestOffer: (engine: string): string => `Vorschläge von ${engine} aktivieren`,
+    suggestAsk: "Vorschläge beim Tippen von der Suchmaschine, die Sie in Chrome verwenden:",
+    engineSettings: "Suchmaschine in Chrome ändern",
     suggestDecline: "Nein danke",
   },
   lens: {
@@ -79,9 +80,9 @@ export const de: TabText = {
     detailsHint: "Gefühlte Temperatur, Wind und Luftfeuchte unter dem Wetter.",
     googleLinks: "Google-Links",
     googleLinksHint: "Gmail, Bilder, Apps und Ihr Konto, wie im neuen Tab von Chrome.",
+    engine: "Suchmaschine von Chrome",
     suggest: "Suchvorschläge",
-    suggestHint:
-      "Beim Tippen, von dieser Suchmaschine, die Ihre Eingabe erhält. Gesucht wird weiter mit der Suchmaschine von Chrome.",
+    suggestHint: "Beim Tippen, von dieser Suchmaschine, die Ihre Eingabe erhält.",
     suggestOff: "Aus",
     glassHint: "Wie viel Himmel durch das Suchfeld und die Fenster scheint.",
     qualityHint: "Auto senkt sie, wenn die Bildrate einbricht, und versucht einmal am Tag eine Stufe höher.",

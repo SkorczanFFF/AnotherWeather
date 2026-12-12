@@ -31,7 +31,8 @@ export const sv: TabText = {
     noMic: "Ingen mikrofon hittades",
     voiceUnavailable: "Röstsökning är inte tillgänglig",
     suggestions: "Förslag",
-    suggestOffer: (engine: string): string => `Aktivera förslag från ${engine}`,
+    suggestAsk: "Förslag medan du skriver, från sökmotorn du använder i Chrome:",
+    engineSettings: "Byt sökmotor i Chrome",
     suggestDecline: "Nej tack",
   },
   lens: {
@@ -79,9 +80,9 @@ export const sv: TabText = {
     detailsHint: "Känns som, vind och luftfuktighet under vädret.",
     googleLinks: "Google-länkar",
     googleLinksHint: "Gmail, Bilder, appar och ditt konto, som på Chromes nya flik.",
+    engine: "Chromes sökmotor",
     suggest: "Sökförslag",
-    suggestHint:
-      "Medan du skriver, från den här sökmotorn, som får det du skriver. Sökningar går fortfarande till Chromes sökmotor.",
+    suggestHint: "Medan du skriver, från den här sökmotorn, som får det du skriver.",
     suggestOff: "Av",
     glassHint: "Hur mycket himmel som syns genom sökfältet och panelerna.",
     qualityHint: "Auto sänker kvaliteten när bildfrekvensen sjunker och provar en nivå högre en gång om dagen.",

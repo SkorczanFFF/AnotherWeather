@@ -31,7 +31,8 @@ export const sk: TabText = {
     noMic: "Nenašiel sa žiadny mikrofón",
     voiceUnavailable: "Hlasové vyhľadávanie nie je k dispozícii",
     suggestions: "Návrhy",
-    suggestOffer: (engine: string): string => `Zapnúť návrhy z vyhľadávača ${engine}`,
+    suggestAsk: "Návrhy pri písaní z vyhľadávača, ktorý používate v Chrome:",
+    engineSettings: "Zmeniť vyhľadávač v Chrome",
     suggestDecline: "Nie, ďakujem",
   },
   lens: {
@@ -79,9 +80,9 @@ export const sk: TabText = {
     detailsHint: "Pocitová teplota, vietor a vlhkosť pod počasím.",
     googleLinks: "Odkazy Google",
     googleLinksHint: "Gmail, Obrázky, aplikácie a účet, ako na novej karte Chromu.",
+    engine: "Vyhľadávač Chromu",
     suggest: "Návrhy vyhľadávania",
-    suggestHint:
-      "Pri písaní, z tohto vyhľadávača, ktorý dostáva, čo píšete. Vyhľadávanie ďalej ide do vyhľadávača Chromu.",
+    suggestHint: "Pri písaní, z tohto vyhľadávača, ktorý dostáva, čo píšete.",
     suggestOff: "Vypnuté",
     glassHint: "Koľko oblohy presvitá cez vyhľadávanie a panely.",
     qualityHint: "Auto ju zníži, keď klesne plynulosť, a raz denne skúsi vyššiu.",

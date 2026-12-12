@@ -64,6 +64,18 @@
   flex-direction: column;
   gap: 14px;
   padding: 16px 0;
+
+  // Its height is the others', its rows scroll in it; the padding keeps their focus rings inside the scroll box. The
+  // dialog's overlay still scrolls past its end, in a window too short for the dialog.
+  &[data-scrolls] {
+    height: 0;
+    min-height: 100%;
+    margin-inline: -8px;
+    padding-inline: 8px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--stroke) transparent;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

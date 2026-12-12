@@ -31,7 +31,8 @@ export const es: TabText = {
     noMic: "No se ha encontrado ningún micrófono",
     voiceUnavailable: "La búsqueda por voz no está disponible",
     suggestions: "Sugerencias",
-    suggestOffer: (engine: string): string => `Activar sugerencias de ${engine}`,
+    suggestAsk: "Sugerencias mientras escribes, del buscador que usas en Chrome:",
+    engineSettings: "Cambiar el buscador en Chrome",
     suggestDecline: "No, gracias",
   },
   lens: {
@@ -79,9 +80,9 @@ export const es: TabText = {
     detailsHint: "Sensación térmica, viento y humedad bajo el tiempo.",
     googleLinks: "Enlaces de Google",
     googleLinksHint: "Gmail, Imágenes, aplicaciones y tu cuenta, como en la nueva pestaña de Chrome.",
+    engine: "Buscador de Chrome",
     suggest: "Sugerencias de búsqueda",
-    suggestHint:
-      "Mientras escribes, de este buscador, que recibe lo que escribes. Las búsquedas siguen yendo al buscador de Chrome.",
+    suggestHint: "Mientras escribes, de este buscador, que recibe lo que escribes.",
     suggestOff: "Desactivadas",
     glassHint: "Cuánto cielo se ve a través del buscador y los paneles.",
     qualityHint: "Auto la reduce cuando bajan los fotogramas y prueba un nivel más alto una vez al día.",

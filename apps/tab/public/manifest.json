@@ -10,6 +10,7 @@
   "optional_host_permissions": [
     "https://ac.ecosia.org/*",
     "https://ac.search.naver.com/nx/ac*",
+    "https://api.qwant.com/api/suggest/*",
     "https://at.search.yahoo.com/sugg/chrome*",
     "https://de.search.yahoo.com/sugg/chrome*",
     "https://dk.search.yahoo.com/sugg/chrome*",

@@ -151,7 +151,7 @@
   }
 }
 
-// The one offer of suggestions, under what was typed.
+// The one offer of suggestions, under what was typed: the engines Chrome offers, as pills.
 .search-offer {
   display: flex;
   flex-wrap: wrap;
@@ -160,6 +160,14 @@
   padding: 10px 16px 14px 20px;
   border-top: 1px solid var(--stroke);
   @include unfold;
+
+  .search-offer-ask {
+    flex-basis: 100%;
+    margin: 2px 0 4px 4px;
+    color: var(--fg-dim);
+    font-size: 14px;
+    text-shadow: none;
+  }
 
   button {
     @include pill-button(36px);
@@ -176,10 +184,14 @@
     }
   }
 
-  .search-offer-decline {
+  .search-offer-quiet {
     @include glass-reveal-lit;
     border-color: transparent;
     color: var(--fg-dim);
+  }
+
+  .search-offer-settings {
+    margin-left: auto;
   }
 }
 

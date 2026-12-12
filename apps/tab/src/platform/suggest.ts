@@ -1,5 +1,11 @@
 /// <reference types="chrome" />
-import { ENGINES_BY_REGION, FALLBACK_REGION, SUGGEST_ENGINES, type SuggestEngine } from "./suggestEngines";
+import {
+  ENGINES_BY_REGION,
+  FALLBACK_REGION,
+  SUGGEST_ENGINES,
+  type SuggestEngine,
+  type SuggestEngineInfo,
+} from "./suggestEngines";
 
 /**
  * Search suggestions as on Chrome's new tab, from one of the engines Chrome offers in the user's country (the search
@@ -55,6 +61,23 @@ export function onSuggestPermissions(onChange: () => void): () => void {
   };
 }
 
+/** The language's likeliest locale, as Qwant takes it: "pl" → "pl_PL", "pt-BR" → "pt_BR". */
+const localeOf = (lang: string): string => {
+  const { language, region } = new Intl.Locale(lang).maximize();
+  return region ? `${language}_${region}` : language;
+};
+
+/** The suggestions in an engine's answer, in its order, with Google's addresses (NAVIGATION) left out: a search box. */
+const listed = (data: unknown, format: SuggestEngineInfo["format"]): unknown[] => {
+  if (format === "qwant") {
+    const items = (data as { data?: { items?: { value?: unknown }[] } } | null)?.data?.items;
+    return Array.isArray(items) ? items.map((item) => item?.value) : [];
+  }
+  if (!Array.isArray(data) || !Array.isArray(data[1])) return [];
+  const types = (data[4] as { "google:suggesttype"?: string[] } | undefined)?.["google:suggesttype"];
+  return (data[1] as unknown[]).filter((_, i) => types?.[i] !== "NAVIGATION");
+};
+
 /** The engine's suggestions for `text` in `lang`, at most MAX_SUGGESTIONS, the typed text itself left out. */
 export async function fetchSuggestions(
   engine: SuggestEngine,
@@ -62,7 +85,11 @@ export async function fetchSuggestions(
   lang: string,
   signal: AbortSignal,
 ): Promise<string[]> {
-  const url = SUGGEST_ENGINES[engine].url.replace("{q}", encodeURIComponent(text)).replaceAll("{lang}", lang);
+  const info: SuggestEngineInfo = SUGGEST_ENGINES[engine];
+  const url = info.url
+    .replace("{q}", encodeURIComponent(text))
+    .replaceAll("{lang}", lang)
+    .replaceAll("{locale}", localeOf(lang));
   // Without cookies: an engine the user is signed in to doesn't learn who typed it.
   const response = await fetch(url, { signal, credentials: "omit" });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -77,16 +104,12 @@ export async function fetchSuggestions(
   const body = decoder.decode(await response.arrayBuffer());
   // Bing answers a request it takes for a bot's with nothing (204).
   if (!body.trim()) return [];
-  const data: unknown = JSON.parse(body);
-  if (!Array.isArray(data) || !Array.isArray(data[1])) return [];
-  // Google's also lists addresses (NAVIGATION): this is a search box.
-  const types = (data[4] as { "google:suggesttype"?: string[] } | undefined)?.["google:suggesttype"];
   const typed = text.trim().toLowerCase();
   const seen = new Set<string>();
   const found: string[] = [];
-  for (const [i, item] of (data[1] as unknown[]).entries()) {
+  for (const item of listed(JSON.parse(body), info.format)) {
     if (found.length === MAX_SUGGESTIONS) break;
-    if (typeof item !== "string" || types?.[i] === "NAVIGATION") continue;
+    if (typeof item !== "string") continue;
     const key = item.trim().toLowerCase();
     if (!key || key === typed || seen.has(key)) continue;
     seen.add(key);

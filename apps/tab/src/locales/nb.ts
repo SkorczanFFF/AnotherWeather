@@ -31,7 +31,8 @@ export const nb: TabText = {
     noMic: "Fant ingen mikrofon",
     voiceUnavailable: "Talesøk er ikke tilgjengelig",
     suggestions: "Forslag",
-    suggestOffer: (engine: string): string => `Slå på forslag fra ${engine}`,
+    suggestAsk: "Forslag mens du skriver, fra søkemotoren du bruker i Chrome:",
+    engineSettings: "Bytt søkemotor i Chrome",
     suggestDecline: "Nei takk",
   },
   lens: {
@@ -79,9 +80,9 @@ export const nb: TabText = {
     detailsHint: "Føles som, vind og luftfuktighet under været.",
     googleLinks: "Google-lenker",
     googleLinksHint: "Gmail, Bilder, apper og kontoen din, som på den nye fanen i Chrome.",
+    engine: "Chromes søkemotor",
     suggest: "Søkeforslag",
-    suggestHint:
-      "Mens du skriver, fra denne søkemotoren, som får det du skriver. Søk går fortsatt til Chromes søkemotor.",
+    suggestHint: "Mens du skriver, fra denne søkemotoren, som får det du skriver.",
     suggestOff: "Av",
     glassHint: "Hvor mye himmel som synes gjennom søkefeltet og panelene.",
     qualityHint: "Auto senker kvaliteten når bildefrekvensen faller, og prøver ett nivå høyere én gang om dagen.",
