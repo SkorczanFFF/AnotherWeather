@@ -64,13 +64,14 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
 // The glass's tint, edge and depth; the backdrop filter is set beside it.
 @mixin glass-surface {
   // Light glass under dark ink (`--ink`), thicker where neither ink reads well (`--halo`). `--glass-density` thins or
-  // thickens the tint, never below what keeps the text (and, flat, the UI under the glass) from reading through.
+  // thickens the tint, never below what keeps the text (and, flat, the UI under the glass) from reading through. Light
+  // glass is thin, flat too, so the bright sky shows through: its dark text keeps 4.5:1 and more (measured 12.12).
   $tint-l: calc(0.24 + var(--ink) * 0.72);
   $tint-a: calc(
     0.08 * var(--glass-density, 1) +
       (
-        var(--scene-light) * 0.26 * (1 - var(--ink)) + var(--ink) * 0.4 + var(--halo) * 0.2 +
-          var(--glass-flat, 0) * var(--glass-flat-tint)
+        var(--scene-light) * 0.26 * (1 - var(--ink)) + var(--ink) * 0.12 + var(--halo) * 0.2 +
+          var(--glass-flat, 0) * (var(--glass-flat-tint) - var(--ink) * 0.15)
       ) *
         max(1, var(--glass-density, 1))
   );
