@@ -59,6 +59,7 @@ export function SceneDriver({ params, frame, still }: SceneDriverProps) {
       moonAz.current = azimuthFromCompassDeg(moon.azimuth);
       s.moonPhase = illum.phase;
       s.moonFraction = illum.fraction;
+      s.moonLimbDeg = illum.angle - moon.parallacticAngle;
     }
     displayDirections(
       frame,

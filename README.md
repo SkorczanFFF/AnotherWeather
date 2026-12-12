@@ -10,7 +10,7 @@ Don't get wet — check the weather first!
 ## How the Weather Scene Works
 
 - **Clouds**: a raymarched volumetric layer whose base, top, cover, type (stratus → cumulus → cumulonimbus) and density come from the forecast: temperature and dew point, boundary layer height, CAPE and lifted index, cloud cover and height per pressure level, and measured sunlight. A mid-level layer shows as a thin sheet above a low deck, cirrus as a separate high layer; no layer is drawn above the measured total cover. Low and mid clouds drift with the 850 hPa wind, cirrus with the 300 hPa wind (sped up, as a time-lapse).
-- **Sun and moon**: real positions (suncalc), squeezed into the frame so they stay visible: on wide screens they travel in the margins beside the content (morning on the left, afternoon on the right). The moon shows its real phase, lit on the side facing the sun. Cloud undersides glow red at sunset; stars come out at night.
+- **Sun and moon**: real positions (suncalc), squeezed into the frame so they stay visible: on wide screens they travel in the margins beside the content (morning on the left, afternoon on the right). The moon shows its real phase, its lit side tilted as in the sky. Cloud undersides glow red at sunset; stars come out at night.
 - **Light**: god rays through gaps in the cloud when the sun is near the frame, a glow round the sun, and a lens flare (from a bright moon too) that cloud in front puts out.
 - **Precipitation**: rain, drizzle, freezing rain, snow, sleet (rain with wet snow), snow grains and hail, with rates from the forecast; gusty wind slants rain and pushes snow, showers come in pulses.
 - **Thunderstorms**: lightning bolts that light up the cloud they strike from.

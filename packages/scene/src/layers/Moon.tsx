@@ -1,7 +1,7 @@
 import { useTexture } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { AdditiveBlending, MathUtils, type Mesh, ShaderMaterial, SRGBColorSpace, Vector2, Vector3 } from "three";
+import { AdditiveBlending, MathUtils, type Mesh, ShaderMaterial, SRGBColorSpace, Vector2 } from "three";
 import moonMap from "../assets/moon.jpg";
 import { placeBillboard } from "../core/celestial";
 import { CELESTIAL_DISTANCE, RENDER_ORDER } from "../core/constants";
@@ -14,12 +14,11 @@ import { MOON_FRAG } from "../shaders/moon.glsl";
 const ANGULAR_DIAMETER = MathUtils.degToRad(2.2);
 const SIZE = 2 * CELESTIAL_DISTANCE * Math.tan(ANGULAR_DIAMETER / 2);
 
-/** Textured moon with the real phase; the lit limb faces the on-screen sun. */
+/** Textured moon with the real phase, its lit limb tilted as outside. */
 export function Moon() {
   const s = useSceneSignals();
   const ref = useRef<Mesh>(null);
   const map = useTexture(moonMap);
-  const scratch = useMemo(() => ({ sun: new Vector3(), moon: new Vector3(), dir2d: new Vector2() }), []);
 
   const material = useMemo(() => {
     map.colorSpace = SRGBColorSpace;
@@ -55,13 +54,10 @@ export function Moon() {
     const camera = state.camera;
     placeBillboard(mesh, camera, s.moonDir);
 
-    // Sun direction relative to the moon, in camera space.
-    const inv = camera.matrixWorldInverse;
-    scratch.sun.copy(s.sunDir).transformDirection(inv);
-    scratch.moon.copy(s.moonDir).transformDirection(inv);
-    scratch.dir2d.set(scratch.sun.x - scratch.moon.x, scratch.sun.y - scratch.moon.y);
-    if (scratch.dir2d.lengthSq() < 1e-8) scratch.dir2d.set(1, 0);
-    (material.uniforms.uSunDir2D.value as Vector2).copy(scratch.dir2d.normalize());
+    // The real limb from straight up, as seen facing the moon: the sun shown sits where the squeeze puts it, not where
+    // the limb points.
+    const limb = s.moonLimbDeg * MathUtils.DEG2RAD;
+    (material.uniforms.uSunDir2D.value as Vector2).set(-Math.sin(limb), Math.cos(limb));
     material.uniforms.uPhaseAngle.value = s.moonPhase * Math.PI * 2;
     material.uniforms.uOpacity.value = opacity;
   });

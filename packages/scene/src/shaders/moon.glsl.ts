@@ -1,10 +1,10 @@
-// Moon disc: the quad is the visible hemisphere, moon.jpg sampled by its normal, the lit limb towards the sun shown on
-// screen. Additive: only lit surface brightens the sky.
+// Moon disc: the quad is the visible hemisphere, moon.jpg sampled by its normal, the lit limb towards the real sun.
+// Additive: only lit surface brightens the sky.
 
 export const MOON_FRAG = /* glsl */ `
 #define PI 3.141592653589793
 uniform sampler2D uMap;
-/** Screen-space direction from the moon towards the sun. */
+/** The bright limb's direction on the quad, up the zenith: towards the sun as seen facing the moon. */
 uniform vec2 uSunDir2D;
 /** suncalc phase × 2π (0 new, π full). */
 uniform float uPhaseAngle;

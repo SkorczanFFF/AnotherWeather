@@ -21,6 +21,8 @@ export interface SceneSignals {
   /** suncalc: 0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter. */
   moonPhase: number;
   moonFraction: number;
+  /** The real bright limb's direction from the moon's zenith side, degrees counter-clockwise as seen (towards the east). */
+  moonLimbDeg: number;
   /** 0..1 how light a clear sky looks to an eye adapted to the day: 1 until sunset, 0 just after civil dusk (~2 lx). */
   day: number;
   /**
@@ -111,6 +113,7 @@ export function createSceneSignals(): SceneSignals {
     moonAltDeg: 0,
     moonPhase: 0,
     moonFraction: 0,
+    moonLimbDeg: 0,
     day: 0,
     daylight: -1,
     night: 0,
