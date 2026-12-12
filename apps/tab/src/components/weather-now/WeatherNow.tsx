@@ -104,11 +104,11 @@ export const WeatherNow = ({
             {/* The fetch's alone: the hours carry no feels like, wind or humidity. */}
             {details && reading.fresh && (
               <p className="now-details">
-                {[
-                  `${measures.feels} ${formatDegrees(weather.feels_like)}`,
-                  `${measures.wind} ${formatWind(weather.speed, weather.wind_direction, units, wind, lang)}`,
-                  `${measures.humidity} ${formatPercent(weather.humidity, lang)}`,
-                ].join(" · ")}
+                {measures.feels}&nbsp;
+                <Ticker text={formatDegrees(weather.feels_like)} /> · {measures.wind}&nbsp;
+                <Ticker text={formatWind(weather.speed, weather.wind_direction, units, wind, lang)} /> ·{" "}
+                {measures.humidity}&nbsp;
+                <Ticker text={formatPercent(weather.humidity, lang)} />
               </p>
             )}
           </div>

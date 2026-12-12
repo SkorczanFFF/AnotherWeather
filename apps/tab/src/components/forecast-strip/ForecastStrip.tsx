@@ -244,7 +244,7 @@ export const ForecastStrip = ({
                   <DayBar column={c} top={ys[i]} y={y} />
                 )}
               </span>
-              <span className="strip-precip">{c.precip}</span>
+              <span className="strip-precip">{c.precip && <Ticker text={c.precip} />}</span>
             </li>
           );
         })}
@@ -280,7 +280,7 @@ const HourPlot = ({ column, ys, i, text }: { column: Column; ys: number[]; i: nu
       {trace}
       <span className="strip-dot" style={{ top: ys[i] }} />
       <span className="strip-temp" style={{ top: ys[i] - TEMP_ABOVE }}>
-        {formatDegrees(column.temp)}
+        <Ticker text={formatDegrees(column.temp)} />
       </span>
       {column.sun && (
         <span className={`strip-sun is-${column.sun.kind}`} style={{ "--x": column.sun.x } as React.CSSProperties}>
@@ -300,14 +300,14 @@ const DayBar = ({ column, top, y }: { column: Column; top: number; y: (t: number
   return (
     <>
       <span className="strip-temp" style={{ top: top - TEMP_ABOVE }}>
-        {formatDegrees(column.temp)}
+        <Ticker text={formatDegrees(column.temp)} />
       </span>
       <span className="strip-bar" style={{ top, height: bottom - top }} />
       {column.now !== undefined && (
         <span className="strip-now" style={{ top: clamp(y(column.now), top, bottom) }} aria-hidden="true" />
       )}
       <span className="strip-temp strip-low" style={{ top: bottom + 3 }}>
-        {formatDegrees(low)}
+        <Ticker text={formatDegrees(low)} />
       </span>
     </>
   );

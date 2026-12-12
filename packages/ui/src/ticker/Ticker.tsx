@@ -4,10 +4,12 @@ import "./Ticker.scss";
 
 // The hour–minute separator: "8:30", "20.30" (Finnish), "8:30 PM".
 const CLOCK_SEPARATOR = /(?<=\d)[:.](?=\d\d)/;
-// A run of numbers and Latin words ("14:05", "Open-Meteo", "2:05 PM"), read left to right in every script, its
-// characters rising one by one (in a right-to-left line each would be laid out backwards); a word in another script,
-// which changes whole (split, Arabic would lose its joins and Thai or Hindi their marks); any other character.
-const PIECES = /(−?[\p{Script=Latin}\d](?:[\p{Script=Latin}\p{M}\d:.,'’\- ]*[\p{Script=Latin}\d])?)|[\p{L}\p{M}]+|./gsu;
+// What is read left to right in every script, its characters rising one by one (in a right-to-left line each would be
+// laid out backwards): a reading isolated as such (LRI … PDI: "−3°C"), or a run of numbers and Latin words ("14:05",
+// "45%", "Open-Meteo", "2:05 PM"; Arabic marks its % with LRMs). Then a word in another script, which changes whole
+// (split, Arabic would lose its joins and Thai or Hindi their marks); any other character.
+const PIECES =
+  /\u2066([^\u2069]*)\u2069|(−?[\p{Script=Latin}\d](?:[\p{Script=Latin}\p{M}\d:.,'’\- °%\u200e]*[\p{Script=Latin}\d°%])?)|[\p{L}\p{M}]+|./gsu;
 
 /**
  * Text whose changed characters rise into place: a clock turning over, a temperature, the update time.
@@ -42,15 +44,16 @@ export const Ticker = ({ text, clock = false }: { text: string; clock?: boolean 
     <span ref={root} className="ticker">
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
-        {[...text.matchAll(PIECES)].map(({ 0: piece, 1: number, index: at }) =>
-          number ? (
+        {[...text.matchAll(PIECES)].map(({ 0: piece, 1: isolated, 2: run, index: at }) => {
+          const ltr = isolated ?? run;
+          if (ltr === undefined) return cell(piece, at);
+          const start = isolated === undefined ? at : at + 1;
+          return (
             <span key={at} dir="ltr">
-              {[...number].map((char, i) => cell(char, at + i))}
+              {[...ltr].map((char, i) => cell(char, start + i))}
             </span>
-          ) : (
-            cell(piece, at)
-          ),
-        )}
+          );
+        })}
       </span>
     </span>
   );

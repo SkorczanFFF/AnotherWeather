@@ -2,6 +2,7 @@ import { useMinute } from "@aw/ui/hooks/useMinute";
 import { WeatherIcon } from "@aw/ui/icons";
 import { startTone } from "@aw/ui/last-sky";
 import { useLang } from "@aw/ui/text";
+import { Ticker } from "@aw/ui/ticker";
 import { formatDegrees, formatLocalDate, formatPrecip, formatRelative, formatUv } from "@aw/weather/format";
 import { clamp } from "@aw/weather/math";
 import { daysFrom } from "@aw/weather/now";
@@ -81,7 +82,7 @@ export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ weather, units, 
                 <span className="sr-only">{codeLabel(d.code, lang)}</span>
                 <span className="day-plot">
                   <span className="day-temp" style={{ top: top - TEMP_ABOVE }}>
-                    {formatDegrees(d.temp)}
+                    <Ticker text={formatDegrees(d.temp)} />
                   </span>
                   <span className="day-bar" style={{ top, height: bottom - top }} />
                   {/* Only on the day it was fetched. */}
@@ -89,18 +90,22 @@ export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ weather, units, 
                     <span className="day-now" style={{ top: clamp(y(weather.temp), top, bottom) }} aria-hidden="true" />
                   )}
                   <span className="day-temp day-low" style={{ top: bottom + 3 }}>
-                    {formatDegrees(d.temp_min)}
+                    <Ticker text={formatDegrees(d.temp_min)} />
                   </span>
                 </span>
                 <span className="day-extra">
                   <span className="row">
                     <span className="k">{t.precip}</span>
-                    <span className="v is-rain">{formatPrecip(d.precip_sum, units, lang)}</span>
+                    <span className="v is-rain">
+                      <Ticker text={formatPrecip(d.precip_sum, units, lang)} />
+                    </span>
                   </span>
                   {d.uv_max > 0 && (
                     <span className="row">
                       <span className="k">{t.uvMax}</span>
-                      <span className="v">{formatUv(d.uv_max, lang)}</span>
+                      <span className="v">
+                        <Ticker text={formatUv(d.uv_max, lang)} />
+                      </span>
                     </span>
                   )}
                 </span>

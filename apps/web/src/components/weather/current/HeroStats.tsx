@@ -1,5 +1,6 @@
 import { CLOUD_PATH, LineIcon } from "@aw/ui/icons";
 import { useLang } from "@aw/ui/text";
+import { Ticker } from "@aw/ui/ticker";
 import {
   formatDecimal,
   formatPercent,
@@ -144,7 +145,7 @@ export const HeroStats: React.FC<{ weather: WeatherData; units: Units; wind: Win
           <span className="label">{s.label}</span>
           <span className="value">
             {s.lead && <span className="u">{s.lead}</span>}
-            {s.value}
+            <Ticker text={s.value} />
             {s.unit !== undefined && <span className="u">{s.unit}</span>}
           </span>
         </div>

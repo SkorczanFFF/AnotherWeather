@@ -5,6 +5,7 @@ import { WeatherIcon } from "@aw/ui/icons";
 import { startTone } from "@aw/ui/last-sky";
 import { skyTint } from "@aw/ui/sky-tint";
 import { useLang } from "@aw/ui/text";
+import { Ticker } from "@aw/ui/ticker";
 import {
   formatClockHour,
   formatClockTime,
@@ -217,7 +218,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ weather, picked, units
                   <span className="sr-only">{codeLabel(c.code, lang)}</span>
                   <span className="hour-plot">
                     <span className="hour-temp" style={{ top: ys[i] - TEMP_ABOVE }}>
-                      {formatDegrees(c.temp)}
+                      <Ticker text={formatDegrees(c.temp)} />
                     </span>
                     <span className="hour-dot" style={{ top: ys[i] }} />
                   </span>
@@ -231,7 +232,9 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ weather, picked, units
                       </span>
                     )}
                   </span>
-                  <span className="hour-chance">{c.chance >= SHOW_CHANCE && formatPercent(c.chance, lang)}</span>
+                  <span className="hour-chance">
+                    {c.chance >= SHOW_CHANCE && <Ticker text={formatPercent(c.chance, lang)} />}
+                  </span>
                   {c.wind != null && (
                     <span className="hour-wind">
                       <svg
@@ -242,7 +245,9 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ weather, picked, units
                         {/* Where the wind blows: from its bearing, turned half round. */}
                         <path d="M6 10.5V1.5M2.5 5 6 1.5 9.5 5" />
                       </svg>
-                      <span aria-hidden="true">{windSpeed(c.wind, units, wind).toFixed()}</span>
+                      <span aria-hidden="true">
+                        <Ticker text={windSpeed(c.wind, units, wind).toFixed()} />
+                      </span>
                       <span className="sr-only">{formatWind(c.wind, c.windDir, units, wind, lang)}</span>
                     </span>
                   )}

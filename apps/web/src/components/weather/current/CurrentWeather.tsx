@@ -71,15 +71,21 @@ export const CurrentWeather: React.FC<CurrentWeatherProps> = ({ weather, units, 
           <div className="temp-sub">
             <span className="kv">
               <span className="k">{WEATHER_TEXT[lang].measures.feels}</span>
-              <span className="v">{formatTemperature(weather.feels_like, units)}</span>
+              <span className="v">
+                <Ticker text={formatTemperature(weather.feels_like, units)} />
+              </span>
             </span>
             <span className="kv">
               <span className="k">{t.high}</span>
-              <span className="v">{formatTemperature(weather.temp_max, units)}</span>
+              <span className="v">
+                <Ticker text={formatTemperature(weather.temp_max, units)} />
+              </span>
             </span>
             <span className="kv">
               <span className="k">{t.low}</span>
-              <span className="v">{formatTemperature(weather.temp_min, units)}</span>
+              <span className="v">
+                <Ticker text={formatTemperature(weather.temp_min, units)} />
+              </span>
             </span>
           </div>
         </div>
