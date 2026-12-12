@@ -191,12 +191,12 @@ export const ForecastStrip = ({
   const views = useRef<HTMLDivElement>(null);
   useThumb(views, '[aria-pressed="true"]', view);
 
-  // One scale for the whole strip: the days' lows count too.
-  const all = columns.flatMap((c) => (c.low == null ? [c.temp] : [c.temp, c.low]));
+  // One scale for the whole strip: the days' lows count too, the faded hours at its ends don't.
+  const all = columns.flatMap((c) => (c.edge ? [] : c.low == null ? [c.temp] : [c.temp, c.low]));
   const span = Math.max(Math.max(...all) - Math.min(...all), MIN_SPAN);
   const min = (Math.max(...all) + Math.min(...all) - span) / 2;
   const y = (t: number) => PLOT_BOTTOM - ((t - min) / span) * (PLOT_BOTTOM - PLOT_TOP);
-  const ys = columns.map((c) => y(c.temp));
+  const ys = columns.map((c) => (c.edge ? clamp(y(c.temp), PLOT_TOP, PLOT_BOTTOM) : y(c.temp)));
 
   return (
     <section className="strip" aria-label={text.label}>

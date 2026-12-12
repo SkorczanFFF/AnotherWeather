@@ -251,14 +251,15 @@ $sun-halo: 5px;
     content: "↓" / "";
   }
 
-  // The list clips at the strip's two ends (it scrolls): there the time keeps inside it, with its halo.
-  li:first-child & {
+  // The list clips at the strip's two ends (it scrolls), its faded hours there narrower where the page has less room:
+  // in the first and last hour shown the time keeps inside the column, with its halo.
+  :is(li:first-child, .strip-edge + li) & {
     translate: max(-50%, calc(#{$sun-halo} - var(--x) * 100cqi)) 0;
   }
-  li:last-child & {
+  :is(li:last-child, li:has(+ .strip-edge)) & {
     translate: min(-50%, calc((1 - var(--x)) * 100cqi - 100% - #{$sun-halo})) 0;
   }
-  li:first-child:last-child & {
+  :is(li:first-child, .strip-edge + li):is(li:last-child, li:has(+ .strip-edge)) & {
     translate: clamp(calc(#{$sun-halo} - var(--x) * 100cqi), -50%, calc((1 - var(--x)) * 100cqi - 100% - #{$sun-halo}))
       0;
   }
