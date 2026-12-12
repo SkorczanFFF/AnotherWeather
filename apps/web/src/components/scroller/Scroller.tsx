@@ -9,8 +9,28 @@ interface ScrollerProps {
   children: React.ReactNode;
   /** On the view, the element that scrolls. */
   className?: string;
-  /** Fades the edges with more beyond them. Never round glass: a mask cuts its blur. */
-  fade?: boolean;
+  /** Fades the edges with more beyond them: the row through one mask, or each of its items that crosses an edge
+   * through its own (glass: a mask on the row would cut the items' blur). */
+  fade?: "row" | "items";
+}
+
+/** The row's fade drawn on each item where it crosses it, in the item's own coordinates. */
+function fadeItems(view: HTMLElement, start: boolean, end: boolean, width: number) {
+  const rect = view.getBoundingClientRect();
+  const left = rect.left + view.clientLeft;
+  const right = left + view.clientWidth;
+  const rtl = getComputedStyle(view).direction === "rtl";
+  const fadeLeft = (rtl ? end : start) ? 0 : width;
+  const fadeRight = (rtl ? start : end) ? 0 : width;
+  for (const item of view.firstElementChild?.children ?? []) {
+    const box = item.getBoundingClientRect();
+    const shown = box.right > left && box.left < right;
+    const crosses = shown && (box.left < left + fadeLeft || box.right > right - fadeRight);
+    (item as HTMLElement).style.maskImage = crosses
+      ? `linear-gradient(to right, transparent ${left - box.left}px, #000 ${left + fadeLeft - box.left}px, ` +
+        `#000 ${right - fadeRight - box.left}px, transparent ${right - box.left}px)`
+      : "";
+  }
 }
 
 /** Steps an arrow takes, a share of the view. */
@@ -22,7 +42,7 @@ const DRAG_PX = 6;
  * A row too wide for the page, scrolling sideways under a bar of the app's own (the system's is hidden: a phone's
  * fades away, a desktop's is grey): a thumb to drag or tap along, an arrow a page either way. No bar while it fits.
  */
-export const Scroller = ({ children, className, fade = false }: ScrollerProps): React.ReactElement => {
+export const Scroller = ({ children, className, fade }: ScrollerProps): React.ReactElement => {
   const root = useRef<HTMLDivElement>(null);
   const view = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -34,15 +54,19 @@ export const Scroller = ({ children, className, fade = false }: ScrollerProps): 
     const box = root.current;
     const el = view.current;
     if (!box || !el) return;
+    const width = parseFloat(getComputedStyle(box).getPropertyValue("--fade")) || 0;
     const update = () => {
       const max = el.scrollWidth - el.clientWidth;
       // Right to left, scrollLeft runs from 0 down.
       const at = Math.abs(el.scrollLeft);
+      const start = at <= 1;
+      const end = at >= max - 1;
       box.toggleAttribute("data-overflow", max > 1);
-      box.toggleAttribute("data-start", at <= 1);
-      box.toggleAttribute("data-end", at >= max - 1);
+      box.toggleAttribute("data-start", start);
+      box.toggleAttribute("data-end", end);
       box.style.setProperty("--size", String(el.clientWidth / el.scrollWidth));
       box.style.setProperty("--pos", String(max > 0 ? at / max : 0));
+      if (fade === "items") fadeItems(el, start, end, width);
     };
     update();
     el.addEventListener("scroll", update, { passive: true });
@@ -57,7 +81,7 @@ export const Scroller = ({ children, className, fade = false }: ScrollerProps): 
       resize.disconnect();
       content.disconnect();
     };
-  }, []);
+  }, [fade]);
 
   const rtl = () => view.current !== null && getComputedStyle(view.current).direction === "rtl";
   const page = (toEnd: boolean) =>
@@ -77,7 +101,7 @@ export const Scroller = ({ children, className, fade = false }: ScrollerProps): 
   };
 
   return (
-    <div ref={root} className="scroller" data-fade={fade || undefined}>
+    <div ref={root} className="scroller" data-fade={fade}>
       <div
         ref={view}
         className={`scroller-view${className ? ` ${className}` : ""}`}

@@ -99,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
 
   return (
     <header className="topbar" data-backdrop="top" data-tone={startTone("top")}>
-      <a className="brand" href="https://skoftware.pl/" aria-label="Yet Another Weather App">
+      <a className="brand" href="/" aria-label="Yet Another Weather App">
         <img className="logo-mark" src={appIcon} alt="" />
         <span className="brand-text">
           <span className="brand-line brand-line--top">YET ANOTHER</span>

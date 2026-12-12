@@ -51,7 +51,7 @@ export const WeeklyForecast: React.FC<WeeklyForecastProps> = ({ weather, units, 
       aria-label={t.label(days.length)}
       style={{ "--days": days.length } as React.CSSProperties}
     >
-      <Scroller>
+      <Scroller fade="items">
         <div className="forecast-days">
           {days.map((d, i) => {
             const top = y(d.temp);

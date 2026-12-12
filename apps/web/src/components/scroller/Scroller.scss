@@ -32,7 +32,7 @@
     scroll-snap-type: none;
   }
 
-  [data-fade] > & {
+  [data-fade="row"] > & {
     mask-image: linear-gradient(
       var(--fade-to),
       transparent,
@@ -45,9 +45,10 @@
 
 // More beyond an edge: it fades out there.
 .scroller[data-fade] {
+  --fade: 32px;
   --fade-to: to right;
-  --fade-start: 32px;
-  --fade-end: 32px;
+  --fade-start: var(--fade);
+  --fade-end: var(--fade);
 
   &:dir(rtl) {
     --fade-to: to left;

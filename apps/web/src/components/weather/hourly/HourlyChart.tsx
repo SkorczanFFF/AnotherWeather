@@ -155,7 +155,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ weather, picked, units
         </span>
       </div>
       {/* Another day starts at its first hour. */}
-      <Scroller key={day} fade>
+      <Scroller key={day} fade="row">
         <div
           className="hours"
           style={{ "--columns": columns.length, "--plot-h": `${PLOT_H}px` } as React.CSSProperties}
