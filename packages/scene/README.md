@@ -404,7 +404,7 @@ src/
 ├── layers/                     sky, sky grade, sun glow, stars, moon, clouds/, precip/, thunder, diamond dust,
 │                               lens flare, frost glass
 ├── shaders/                    GLSL: the cloud passes (march, resolve, rays, composite) and every other layer's
-├── assets/                     the moon's photo, snowflake textures
+├── assets/                     the moon's map (NASA's Scientific Visualization Studio, public domain)
 └── debug/                      the renderer's per-frame counts
 ```
 
