@@ -1,4 +1,58 @@
-import { en, type UiText } from "./en";
+import type { UiText } from "./en";
 
-// TRANSLATE
-export const he: UiText = en;
+export const he: UiText = {
+  close: "סגירה",
+  or: "או",
+  place: {
+    useLocation: "שימוש במיקום שלי",
+    locating: "מאתר את המיקום…",
+    search: "חיפוש עיר",
+    noMatches: "לא נמצאו מקומות תואמים.",
+    searchFailed: "החיפוש אינו זמין. יש לבדוק את החיבור לאינטרנט.",
+    notSaved: "לא ניתן היה לשמור את המקום. יש לנסות שוב.",
+    blocked: "הגישה למיקום חסומה. אפשר לחפש את העיר שלך במקום זאת.",
+    timedOut: "איתור המיקום נמשך זמן רב מדי. אפשר לנסות שוב או לחפש את העיר שלך.",
+    notFound: "המיקום שלך לא נמצא. אפשר לחפש את העיר שלך במקום זאת.",
+  },
+  settings: {
+    title: "הגדרות",
+    general: "כללי",
+    scene: "סצנה",
+    units: "יחידות",
+    language: "שפה",
+    browserLanguages: "השפות של הדפדפן",
+    allLanguages: "כל השפות",
+    time: "שעה",
+    timeFormats: { "24h": "24 שעות", "12h": "12 שעות" },
+    accent: "צבע הדגשה",
+    accents: {
+      none: "שחור-לבן",
+      amber: "ענבר",
+      green: "ירוק",
+      teal: "ירוק-כחלחל",
+      blue: "כחול",
+      violet: "סגול",
+      pink: "ורוד",
+    },
+    glass: "זכוכית",
+    glasses: { clear: "שקופה", default: "ברירת מחדל", frosted: "חלבית" },
+    sky: "שמיים",
+    skyHint: "בזמן אמת – לפי השעון. האפשרויות האחרות מקבעות את השמיים של היום ברגע ההוא, עם מזג האוויר העדכני.",
+    skies: { live: "בזמן אמת", day: "יום", sunset: "שקיעה", night: "לילה" },
+    quality: "איכות הסצנה",
+    qualityNow: (tier) => `כרגע: ${tier}.`,
+    qualities: {
+      auto: "אוטומטית",
+      potato: "תפוח אדמה",
+      lite: "קלה",
+      low: "נמוכה",
+      medium: "בינונית",
+      high: "גבוהה",
+    },
+    frameRate: "חלקות התנועה",
+    frameRateHint: "אוטומטי – לפי האיכות. סטטי – השמיים עומדים במקום ומתעדכנים מדי דקה.",
+    frameRates: { auto: "אוטומטי", "30fps": "30 fps", "60fps": "60 fps", max: "מקסימום", still: "סטטי" },
+    parallax: "פרלקסה",
+    parallaxHint: "השמיים זזים מעט עם הסמן.",
+  },
+};

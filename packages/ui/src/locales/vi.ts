@@ -1,4 +1,59 @@
-import { en, type UiText } from "./en";
+import type { UiText } from "./en";
 
-// TRANSLATE
-export const vi: UiText = en;
+export const vi: UiText = {
+  close: "Đóng",
+  or: "hoặc",
+  place: {
+    useLocation: "Dùng vị trí của tôi",
+    locating: "Đang xác định vị trí…",
+    search: "Tìm thành phố",
+    noMatches: "Không có địa điểm phù hợp.",
+    searchFailed: "Không thể tìm kiếm. Hãy kiểm tra kết nối của bạn.",
+    notSaved: "Không lưu được địa điểm của bạn. Hãy thử lại.",
+    blocked: "Quyền truy cập vị trí đang bị chặn. Hãy tìm thành phố của bạn.",
+    timedOut: "Xác định vị trí mất quá nhiều thời gian. Hãy thử lại hoặc tìm thành phố của bạn.",
+    notFound: "Không tìm thấy vị trí của bạn. Hãy tìm thành phố của bạn.",
+  },
+  settings: {
+    title: "Cài đặt",
+    general: "Chung",
+    scene: "Khung cảnh",
+    units: "Đơn vị",
+    language: "Ngôn ngữ",
+    browserLanguages: "Ngôn ngữ của trình duyệt",
+    allLanguages: "Tất cả ngôn ngữ",
+    time: "Giờ",
+    timeFormats: { "24h": "24 giờ", "12h": "12 giờ" },
+    accent: "Màu nhấn",
+    accents: {
+      none: "Đen trắng",
+      amber: "Hổ phách",
+      green: "Xanh lá",
+      teal: "Xanh mòng két",
+      blue: "Xanh dương",
+      violet: "Tím",
+      pink: "Hồng",
+    },
+    glass: "Kính",
+    glasses: { clear: "Trong", default: "Mặc định", frosted: "Mờ" },
+    sky: "Bầu trời",
+    skyHint:
+      "Trực tiếp đi theo đồng hồ. Các lựa chọn khác giữ bầu trời hôm nay ở thời điểm đó, với thời tiết hiện tại.",
+    skies: { live: "Trực tiếp", day: "Ngày", sunset: "Hoàng hôn", night: "Đêm" },
+    quality: "Chất lượng khung cảnh",
+    qualityNow: (tier) => `Hiện tại: ${tier}.`,
+    qualities: {
+      auto: "Tự động",
+      potato: "Khoai tây",
+      lite: "Nhẹ",
+      low: "Thấp",
+      medium: "Trung bình",
+      high: "Cao",
+    },
+    frameRate: "Độ mượt",
+    frameRateHint: "Tự động tùy theo chất lượng. Tĩnh: bầu trời đứng yên và được cập nhật mỗi phút.",
+    frameRates: { auto: "Tự động", "30fps": "30 fps", "60fps": "60 fps", max: "Tối đa", still: "Tĩnh" },
+    parallax: "Hiệu ứng thị sai",
+    parallaxHint: "Bầu trời dịch chuyển nhẹ theo con trỏ.",
+  },
+};

@@ -1,4 +1,51 @@
-import { en, type UiText } from "./en";
+import type { UiText } from "./en";
 
-// TRANSLATE
-export const hi: UiText = en;
+export const hi: UiText = {
+  close: "बंद करें",
+  or: "या",
+  place: {
+    useLocation: "मेरी जगह इस्तेमाल करें",
+    locating: "जगह का पता लगाया जा रहा है…",
+    search: "शहर खोजें",
+    noMatches: "मिलती-जुलती कोई जगह नहीं मिली।",
+    searchFailed: "खोज अभी उपलब्ध नहीं है। अपना कनेक्शन जांचें।",
+    notSaved: "आपकी जगह सेव नहीं की जा सकी। फिर से कोशिश करें।",
+    blocked: "जगह की जानकारी का ऐक्सेस ब्लॉक है। इसके बजाय अपना शहर खोजें।",
+    timedOut: "आपकी जगह का पता लगाने में बहुत ज़्यादा समय लगा। फिर से कोशिश करें या अपना शहर खोजें।",
+    notFound: "आपकी जगह का पता नहीं लगाया जा सका। इसके बजाय अपना शहर खोजें।",
+  },
+  settings: {
+    title: "सेटिंग",
+    general: "सामान्य",
+    scene: "दृश्य",
+    units: "इकाइयां",
+    language: "भाषा",
+    browserLanguages: "आपके ब्राउज़र की भाषाएं",
+    allLanguages: "सभी भाषाएं",
+    time: "समय",
+    timeFormats: { "24h": "24 घंटे", "12h": "12 घंटे" },
+    accent: "ऐक्सेंट का रंग",
+    accents: {
+      none: "काला-सफ़ेद",
+      amber: "एम्बर",
+      green: "हरा",
+      teal: "टील",
+      blue: "नीला",
+      violet: "बैंगनी",
+      pink: "गुलाबी",
+    },
+    glass: "कांच",
+    glasses: { clear: "पारदर्शी", default: "डिफ़ॉल्ट", frosted: "धुंधला" },
+    sky: "आसमान",
+    skyHint: "“लाइव” घड़ी के साथ चलता है। बाकी विकल्प आज के आसमान को उसी पल पर रोक देते हैं, पर मौसम लाइव रहता है।",
+    skies: { live: "लाइव", day: "दिन", sunset: "सूर्यास्त", night: "रात" },
+    quality: "दृश्य की क्वालिटी",
+    qualityNow: (tier) => `अभी: ${tier}।`,
+    qualities: { auto: "ऑटो", potato: "आलू", lite: "हल्की", low: "कम", medium: "मध्यम", high: "ज़्यादा" },
+    frameRate: "फ़्रेम रेट",
+    frameRateHint: "“ऑटो” क्वालिटी के हिसाब से चलता है। “स्थिर” में आसमान रुका रहता है और हर मिनट अपडेट होता है।",
+    frameRates: { auto: "ऑटो", "30fps": "30 fps", "60fps": "60 fps", max: "अधिकतम", still: "स्थिर" },
+    parallax: "पैरलैक्स",
+    parallaxHint: "आसमान कर्सर के साथ थोड़ा खिसकता है।",
+  },
+};

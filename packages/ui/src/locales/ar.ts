@@ -1,4 +1,58 @@
-import { en, type UiText } from "./en";
+import type { UiText } from "./en";
 
-// TRANSLATE
-export const ar: UiText = en;
+export const ar: UiText = {
+  close: "إغلاق",
+  or: "أو",
+  place: {
+    useLocation: "استخدام موقعي",
+    locating: "جارٍ تحديد الموقع…",
+    search: "البحث عن مدينة",
+    noMatches: "لا توجد أماكن مطابقة.",
+    searchFailed: "البحث غير متاح. تحقق من اتصالك بالإنترنت.",
+    notSaved: "تعذر حفظ مكانك. حاول مرة أخرى.",
+    blocked: "الوصول إلى الموقع محظور. ابحث عن مدينتك بدلًا من ذلك.",
+    timedOut: "استغرق تحديد موقعك وقتًا طويلًا. حاول مرة أخرى أو ابحث عن مدينتك.",
+    notFound: "تعذر العثور على موقعك. ابحث عن مدينتك بدلًا من ذلك.",
+  },
+  settings: {
+    title: "الإعدادات",
+    general: "عام",
+    scene: "المشهد",
+    units: "الوحدات",
+    language: "اللغة",
+    browserLanguages: "لغات متصفحك",
+    allLanguages: "كل اللغات",
+    time: "الوقت",
+    timeFormats: { "24h": "24 ساعة", "12h": "12 ساعة" },
+    accent: "لون التمييز",
+    accents: {
+      none: "أبيض وأسود",
+      amber: "كهرماني",
+      green: "أخضر",
+      teal: "أزرق مخضر",
+      blue: "أزرق",
+      violet: "بنفسجي",
+      pink: "وردي",
+    },
+    glass: "الزجاج",
+    glasses: { clear: "شفاف", default: "افتراضي", frosted: "مصنفر" },
+    sky: "السماء",
+    skyHint: "«مباشر» يتبع الساعة. أما الخيارات الأخرى فتعرض سماء اليوم في تلك اللحظة، مع الطقس المباشر.",
+    skies: { live: "مباشر", day: "النهار", sunset: "الغروب", night: "الليل" },
+    quality: "جودة المشهد",
+    qualityNow: (tier) => `الآن: ${tier}.`,
+    qualities: {
+      auto: "تلقائية",
+      potato: "بطاطس",
+      lite: "خفيفة",
+      low: "منخفضة",
+      medium: "متوسطة",
+      high: "عالية",
+    },
+    frameRate: "السلاسة",
+    frameRateHint: "«تلقائي» يتبع الجودة. «ثابت» يجعل السماء ساكنة ويحدثها كل دقيقة.",
+    frameRates: { auto: "تلقائي", "30fps": "30 إطارًا/ث", "60fps": "60 إطارًا/ث", max: "الأقصى", still: "ثابت" },
+    parallax: "اختلاف المنظر",
+    parallaxHint: "تتحرك السماء قليلًا مع المؤشر.",
+  },
+};

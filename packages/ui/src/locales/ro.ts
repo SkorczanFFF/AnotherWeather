@@ -1,4 +1,58 @@
-import { en, type UiText } from "./en";
+import type { UiText } from "./en";
 
-// TRANSLATE
-export const ro: UiText = en;
+export const ro: UiText = {
+  close: "Închide",
+  or: "sau",
+  place: {
+    useLocation: "Folosește locația mea",
+    locating: "Se stabilește locația…",
+    search: "Caută un oraș",
+    noMatches: "Niciun loc potrivit.",
+    searchFailed: "Căutarea nu este disponibilă. Verifică-ți conexiunea.",
+    notSaved: "Locul nu a putut fi salvat. Încearcă din nou.",
+    blocked: "Accesul la locație este blocat. Caută-ți în schimb orașul.",
+    timedOut: "Stabilirea locației a durat prea mult. Încearcă din nou sau caută-ți orașul.",
+    notFound: "Locația ta nu a putut fi găsită. Caută-ți în schimb orașul.",
+  },
+  settings: {
+    title: "Setări",
+    general: "General",
+    scene: "Scenă",
+    units: "Unități",
+    language: "Limbă",
+    browserLanguages: "Limbile browserului",
+    allLanguages: "Toate limbile",
+    time: "Oră",
+    timeFormats: { "24h": "24 de ore", "12h": "12 ore" },
+    accent: "Culoare de accent",
+    accents: {
+      none: "Alb-negru",
+      amber: "Chihlimbar",
+      green: "Verde",
+      teal: "Verde-albăstrui",
+      blue: "Albastru",
+      violet: "Violet",
+      pink: "Roz",
+    },
+    glass: "Sticlă",
+    glasses: { clear: "Transparentă", default: "Implicită", frosted: "Mată" },
+    sky: "Cer",
+    skyHint: "În direct urmează ceasul. Celelalte păstrează cerul de azi din acel moment, cu vremea în timp real.",
+    skies: { live: "În direct", day: "Zi", sunset: "Apus", night: "Noapte" },
+    quality: "Calitatea scenei",
+    qualityNow: (tier) => `Acum: ${tier}.`,
+    qualities: {
+      auto: "Auto",
+      potato: "Cartof",
+      lite: "Ușoară",
+      low: "Scăzută",
+      medium: "Medie",
+      high: "Ridicată",
+    },
+    frameRate: "Fluiditate",
+    frameRateHint: "Auto se ghidează după calitate. Static ține cerul nemișcat și îl actualizează în fiecare minut.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Max.", still: "Static" },
+    parallax: "Paralaxă",
+    parallaxHint: "Cerul se mișcă ușor odată cu cursorul.",
+  },
+};

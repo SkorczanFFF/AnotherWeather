@@ -1,4 +1,51 @@
-import { en, type UiText } from "./en";
+import type { UiText } from "./en";
 
-// TRANSLATE
-export const ptPT: UiText = en;
+export const ptPT: UiText = {
+  close: "Fechar",
+  or: "ou",
+  place: {
+    useLocation: "Usar a minha localização",
+    locating: "A localizar…",
+    search: "Pesquisar uma cidade",
+    noMatches: "Nenhum local encontrado.",
+    searchFailed: "A pesquisa não está disponível. Verifique a sua ligação.",
+    notSaved: "Não foi possível guardar o local. Tente novamente.",
+    blocked: "O acesso à localização está bloqueado. Pesquise antes a sua cidade.",
+    timedOut: "A localização demorou demasiado. Tente novamente ou pesquise a sua cidade.",
+    notFound: "Não foi possível encontrar a sua localização. Pesquise antes a sua cidade.",
+  },
+  settings: {
+    title: "Definições",
+    general: "Geral",
+    scene: "Cena",
+    units: "Unidades",
+    language: "Idioma",
+    browserLanguages: "Idiomas do navegador",
+    allLanguages: "Todos os idiomas",
+    time: "Hora",
+    timeFormats: { "24h": "24 horas", "12h": "12 horas" },
+    accent: "Cor de destaque",
+    accents: {
+      none: "Preto e branco",
+      amber: "Âmbar",
+      green: "Verde",
+      teal: "Azul-petróleo",
+      blue: "Azul",
+      violet: "Violeta",
+      pink: "Rosa",
+    },
+    glass: "Vidro",
+    glasses: { clear: "Transparente", default: "Predefinido", frosted: "Fosco" },
+    sky: "Céu",
+    skyHint: "Em direto segue o relógio. Os outros mantêm o céu de hoje nesse momento, com o tempo em direto.",
+    skies: { live: "Em direto", day: "Dia", sunset: "Pôr do sol", night: "Noite" },
+    quality: "Qualidade da cena",
+    qualityNow: (tier) => `Agora: ${tier}.`,
+    qualities: { auto: "Auto", potato: "Batata", lite: "Leve", low: "Baixa", medium: "Média", high: "Alta" },
+    frameRate: "Fluidez",
+    frameRateHint: "Auto segue a qualidade. Estático mantém o céu imóvel e atualiza-o a cada minuto.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Máx.", still: "Estático" },
+    parallax: "Paralaxe",
+    parallaxHint: "O céu move-se ligeiramente com o cursor.",
+  },
+};

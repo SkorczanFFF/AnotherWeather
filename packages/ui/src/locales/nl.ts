@@ -1,4 +1,51 @@
-import { en, type UiText } from "./en";
+import type { UiText } from "./en";
 
-// TRANSLATE
-export const nl: UiText = en;
+export const nl: UiText = {
+  close: "Sluiten",
+  or: "of",
+  place: {
+    useLocation: "Mijn locatie gebruiken",
+    locating: "Locatie bepalen…",
+    search: "Stad zoeken",
+    noMatches: "Geen plaatsen gevonden.",
+    searchFailed: "Zoeken is niet beschikbaar. Controleer je verbinding.",
+    notSaved: "Je plaats kon niet worden opgeslagen. Probeer het opnieuw.",
+    blocked: "Toegang tot je locatie is geblokkeerd. Zoek in plaats daarvan je stad op.",
+    timedOut: "Het bepalen van je locatie duurde te lang. Probeer het opnieuw of zoek je stad op.",
+    notFound: "Je locatie kon niet worden gevonden. Zoek in plaats daarvan je stad op.",
+  },
+  settings: {
+    title: "Instellingen",
+    general: "Algemeen",
+    scene: "Scène",
+    units: "Eenheden",
+    language: "Taal",
+    browserLanguages: "Talen van je browser",
+    allLanguages: "Alle talen",
+    time: "Tijd",
+    timeFormats: { "24h": "24-uurs", "12h": "12-uurs" },
+    accent: "Accentkleur",
+    accents: {
+      none: "Zwart-wit",
+      amber: "Amber",
+      green: "Groen",
+      teal: "Blauwgroen",
+      blue: "Blauw",
+      violet: "Violet",
+      pink: "Roze",
+    },
+    glass: "Glas",
+    glasses: { clear: "Helder", default: "Standaard", frosted: "Mat" },
+    sky: "Lucht",
+    skyHint: "Live volgt de klok. De andere tonen de lucht van vandaag op dat moment, met het actuele weer.",
+    skies: { live: "Live", day: "Dag", sunset: "Zonsondergang", night: "Nacht" },
+    quality: "Scènekwaliteit",
+    qualityNow: (tier) => `Nu: ${tier}.`,
+    qualities: { auto: "Auto", potato: "Aardappel", lite: "Licht", low: "Laag", medium: "Gemiddeld", high: "Hoog" },
+    frameRate: "Vloeiendheid",
+    frameRateHint: "Auto hangt af van de kwaliteit. Stilstaand: de lucht beweegt niet en wordt elke minuut bijgewerkt.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Max", still: "Stilstaand" },
+    parallax: "Parallax",
+    parallaxHint: "De lucht verschuift een beetje mee met de cursor.",
+  },
+};

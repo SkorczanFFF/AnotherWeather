@@ -1,4 +1,51 @@
-import { en, type UiText } from "./en";
+import type { UiText } from "./en";
 
-// TRANSLATE
-export const da: UiText = en;
+export const da: UiText = {
+  close: "Luk",
+  or: "eller",
+  place: {
+    useLocation: "Brug min placering",
+    locating: "Finder placering…",
+    search: "Søg efter en by",
+    noMatches: "Ingen matchende steder.",
+    searchFailed: "Søgning er ikke tilgængelig. Tjek din forbindelse.",
+    notSaved: "Dit sted kunne ikke gemmes. Prøv igen.",
+    blocked: "Adgang til placering er blokeret. Søg efter din by i stedet.",
+    timedOut: "Det tog for lang tid at finde din placering. Prøv igen, eller søg efter din by.",
+    notFound: "Din placering kunne ikke findes. Søg efter din by i stedet.",
+  },
+  settings: {
+    title: "Indstillinger",
+    general: "Generelt",
+    scene: "Scene",
+    units: "Enheder",
+    language: "Sprog",
+    browserLanguages: "Din browsers sprog",
+    allLanguages: "Alle sprog",
+    time: "Tid",
+    timeFormats: { "24h": "24-timers", "12h": "12-timers" },
+    accent: "Accentfarve",
+    accents: {
+      none: "Sort-hvid",
+      amber: "Rav",
+      green: "Grøn",
+      teal: "Blågrøn",
+      blue: "Blå",
+      violet: "Violet",
+      pink: "Lyserød",
+    },
+    glass: "Glas",
+    glasses: { clear: "Klart", default: "Standard", frosted: "Mat" },
+    sky: "Himmel",
+    skyHint: "Live følger uret. De andre viser dagens himmel på det tidspunkt, med det aktuelle vejr.",
+    skies: { live: "Live", day: "Dag", sunset: "Solnedgang", night: "Nat" },
+    quality: "Scenekvalitet",
+    qualityNow: (tier) => `Nu: ${tier}.`,
+    qualities: { auto: "Auto", potato: "Kartoffel", lite: "Let", low: "Lav", medium: "Middel", high: "Høj" },
+    frameRate: "Billedhastighed",
+    frameRateHint: "Auto følger kvaliteten. Stillbillede: himlen står stille og opdateres hvert minut.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Maks", still: "Stillbillede" },
+    parallax: "Parallakse",
+    parallaxHint: "Himlen flytter sig lidt med markøren.",
+  },
+};

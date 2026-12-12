@@ -1,4 +1,58 @@
-import { en, type UiText } from "./en";
+import type { UiText } from "./en";
 
-// TRANSLATE
-export const id: UiText = en;
+export const id: UiText = {
+  close: "Tutup",
+  or: "atau",
+  place: {
+    useLocation: "Gunakan lokasi saya",
+    locating: "Mencari lokasi…",
+    search: "Cari kota",
+    noMatches: "Tidak ada tempat yang cocok.",
+    searchFailed: "Pencarian tidak tersedia. Periksa koneksi Anda.",
+    notSaved: "Tempat Anda tidak dapat disimpan. Coba lagi.",
+    blocked: "Akses lokasi diblokir. Sebagai gantinya, cari kota Anda.",
+    timedOut: "Pencarian lokasi Anda terlalu lama. Coba lagi, atau cari kota Anda.",
+    notFound: "Lokasi Anda tidak dapat ditemukan. Sebagai gantinya, cari kota Anda.",
+  },
+  settings: {
+    title: "Setelan",
+    general: "Umum",
+    scene: "Pemandangan",
+    units: "Satuan",
+    language: "Bahasa",
+    browserLanguages: "Bahasa browser Anda",
+    allLanguages: "Semua bahasa",
+    time: "Waktu",
+    timeFormats: { "24h": "24 jam", "12h": "12 jam" },
+    accent: "Warna aksen",
+    accents: {
+      none: "Hitam putih",
+      amber: "Amber",
+      green: "Hijau",
+      teal: "Toska",
+      blue: "Biru",
+      violet: "Ungu",
+      pink: "Merah muda",
+    },
+    glass: "Kaca",
+    glasses: { clear: "Bening", default: "Default", frosted: "Buram" },
+    sky: "Langit",
+    skyHint: "Langsung mengikuti jam. Pilihan lainnya menampilkan langit hari ini pada saat itu, dengan cuaca terkini.",
+    skies: { live: "Langsung", day: "Siang", sunset: "Senja", night: "Malam" },
+    quality: "Kualitas pemandangan",
+    qualityNow: (tier) => `Saat ini: ${tier}.`,
+    qualities: {
+      auto: "Otomatis",
+      potato: "Kentang",
+      lite: "Ringan",
+      low: "Rendah",
+      medium: "Sedang",
+      high: "Tinggi",
+    },
+    frameRate: "Kelancaran",
+    frameRateHint: "Otomatis mengikuti kualitas. Statis membekukan langit dan memperbaruinya setiap menit.",
+    frameRates: { auto: "Otomatis", "30fps": "30 fps", "60fps": "60 fps", max: "Maks", still: "Statis" },
+    parallax: "Paralaks",
+    parallaxHint: "Langit sedikit bergeser mengikuti kursor.",
+  },
+};

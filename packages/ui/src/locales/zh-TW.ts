@@ -1,4 +1,51 @@
-import { en, type UiText } from "./en";
+import type { UiText } from "./en";
 
-// TRANSLATE
-export const zhTW: UiText = en;
+export const zhTW: UiText = {
+  close: "關閉",
+  or: "或",
+  place: {
+    useLocation: "使用我的位置",
+    locating: "定位中…",
+    search: "搜尋城市",
+    noMatches: "找不到相符的地點。",
+    searchFailed: "目前無法使用搜尋功能。請檢查網路連線。",
+    notSaved: "無法儲存你的地點。請再試一次。",
+    blocked: "位置存取權已遭封鎖。請改為搜尋你所在的城市。",
+    timedOut: "定位時間過長。請再試一次，或搜尋你所在的城市。",
+    notFound: "找不到你的位置。請改為搜尋你所在的城市。",
+  },
+  settings: {
+    title: "設定",
+    general: "一般",
+    scene: "場景",
+    units: "單位",
+    language: "語言",
+    browserLanguages: "瀏覽器語言",
+    allLanguages: "所有語言",
+    time: "時間",
+    timeFormats: { "24h": "24 小時制", "12h": "12 小時制" },
+    accent: "強調色",
+    accents: {
+      none: "黑白",
+      amber: "琥珀色",
+      green: "綠色",
+      teal: "藍綠色",
+      blue: "藍色",
+      violet: "紫色",
+      pink: "粉紅色",
+    },
+    glass: "玻璃",
+    glasses: { clear: "透明", default: "預設", frosted: "霧面" },
+    sky: "天空",
+    skyHint: "「即時」會跟著時鐘變化。其他選項會固定顯示今天那個時刻的天空，天氣仍為即時。",
+    skies: { live: "即時", day: "白天", sunset: "日落", night: "夜晚" },
+    quality: "場景畫質",
+    qualityNow: (tier) => `目前：${tier}。`,
+    qualities: { auto: "自動", potato: "馬鈴薯", lite: "精簡", low: "低", medium: "中", high: "高" },
+    frameRate: "流暢度",
+    frameRateHint: "「自動」會依畫質調整。「靜止」會讓天空保持不動，並每分鐘更新一次。",
+    frameRates: { auto: "自動", "30fps": "30 fps", "60fps": "60 fps", max: "最高", still: "靜止" },
+    parallax: "視差效果",
+    parallaxHint: "天空會隨著游標稍微移動。",
+  },
+};

@@ -1,4 +1,51 @@
-import { en, type UiText } from "./en";
+import type { UiText } from "./en";
 
-// TRANSLATE
-export const th: UiText = en;
+export const th: UiText = {
+  close: "ปิด",
+  or: "หรือ",
+  place: {
+    useLocation: "ใช้ตำแหน่งของฉัน",
+    locating: "กำลังหาตำแหน่ง…",
+    search: "ค้นหาเมือง",
+    noMatches: "ไม่พบสถานที่ที่ตรงกัน",
+    searchFailed: "ใช้การค้นหาไม่ได้ โปรดตรวจสอบการเชื่อมต่อ",
+    notSaved: "บันทึกสถานที่ของคุณไม่ได้ โปรดลองอีกครั้ง",
+    blocked: "การเข้าถึงตำแหน่งถูกบล็อก โปรดค้นหาเมืองของคุณแทน",
+    timedOut: "การหาตำแหน่งของคุณใช้เวลานานเกินไป โปรดลองอีกครั้งหรือค้นหาเมืองของคุณ",
+    notFound: "ไม่พบตำแหน่งของคุณ โปรดค้นหาเมืองของคุณแทน",
+  },
+  settings: {
+    title: "การตั้งค่า",
+    general: "ทั่วไป",
+    scene: "ฉาก",
+    units: "หน่วย",
+    language: "ภาษา",
+    browserLanguages: "ภาษาของเบราว์เซอร์",
+    allLanguages: "ทุกภาษา",
+    time: "เวลา",
+    timeFormats: { "24h": "24 ชั่วโมง", "12h": "12 ชั่วโมง" },
+    accent: "สีเน้น",
+    accents: {
+      none: "ขาวดำ",
+      amber: "สีอำพัน",
+      green: "สีเขียว",
+      teal: "สีเขียวหัวเป็ด",
+      blue: "สีน้ำเงิน",
+      violet: "สีม่วง",
+      pink: "สีชมพู",
+    },
+    glass: "กระจก",
+    glasses: { clear: "ใส", default: "ค่าเริ่มต้น", frosted: "ฝ้า" },
+    sky: "ท้องฟ้า",
+    skyHint: "“เรียลไทม์” จะเปลี่ยนไปตามนาฬิกา ตัวเลือกอื่นจะคงท้องฟ้าของวันนี้ไว้ ณ ช่วงเวลานั้น พร้อมสภาพอากาศปัจจุบัน",
+    skies: { live: "เรียลไทม์", day: "กลางวัน", sunset: "อาทิตย์ตก", night: "กลางคืน" },
+    quality: "คุณภาพฉาก",
+    qualityNow: (tier) => `ขณะนี้: ${tier}`,
+    qualities: { auto: "อัตโนมัติ", potato: "มันฝรั่ง", lite: "เบา", low: "ต่ำ", medium: "ปานกลาง", high: "สูง" },
+    frameRate: "ความลื่นไหล",
+    frameRateHint: "อัตโนมัติจะปรับตามคุณภาพ ภาพนิ่ง: ท้องฟ้าจะหยุดนิ่งและอัปเดตทุกนาที",
+    frameRates: { auto: "อัตโนมัติ", "30fps": "30 fps", "60fps": "60 fps", max: "สูงสุด", still: "ภาพนิ่ง" },
+    parallax: "พารัลแลกซ์",
+    parallaxHint: "ท้องฟ้าจะเลื่อนเล็กน้อยตามเคอร์เซอร์",
+  },
+};
