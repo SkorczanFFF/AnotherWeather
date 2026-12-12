@@ -19,6 +19,8 @@ Don't get wet — check the weather first!
 - **Diamond dust**: sparkling ice crystals in very cold (≤ −10 °C), mostly clear, humid air with nothing falling.
 - **Quality tiers**: the scene steps down (high → medium → low → lite → potato) when the frame rate can't keep up. Every tier draws the same sky; the two lowest render it below the screen's pixel size, and the glass over it drops its backdrop blur. A still scene draws a short burst after each change and once a minute, then nothing.
 
+How each of these is computed, from the forecast's fields to the frame on screen: [packages/scene](packages/scene/README.md).
+
 ## The Repository
 
 A pnpm workspace: two apps on three packages, the packages TypeScript source imported by path (no build of their own).
@@ -33,7 +35,7 @@ packages/
 └── ui/         # @aw/ui: the design system (liquid glass, tokens, dialogs, controls, the debug menu), the apps' icon
 ```
 
-Each app has its own README and CHANGELOG.
+Each app and each package has its own README, and each app its CHANGELOG.
 
 ## Tech Stack
 
