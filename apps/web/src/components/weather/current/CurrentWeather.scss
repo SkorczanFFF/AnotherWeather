@@ -6,26 +6,9 @@
   border-radius: var(--radius);
   @include liquid-glass;
   overflow: hidden;
-  isolation: isolate;
 
   @media (prefers-reduced-motion: no-preference) {
     transition: $glass-glow-transition, $ink-transition;
-  }
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg, transparent, oklch(1 0 0 / 0.4), transparent) top / 100% 1px no-repeat,
-      radial-gradient(120% 100% at 50% 0%, oklch(1 0 0 / 0.06), transparent 60%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  > * {
-    position: relative;
-    z-index: 1;
   }
 
   .meta-row {

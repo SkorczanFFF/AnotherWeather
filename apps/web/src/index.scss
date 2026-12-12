@@ -5,8 +5,6 @@
 :root {
   // A see-through panel blurs this hard, or the cards under it read through.
   --panel-blur: 32px;
-
-  --blur: 6px;
 }
 
 // Small text that carries information (a reading's name, an hour, a date): --fg-dim under light ink, where --fg-faint
@@ -105,18 +103,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .stack > * {
-    animation: rise-in 0.6s $ease-out backwards;
-  }
-  .stack > *:nth-child(1) {
-    animation-delay: 0.05s;
-  }
-  .stack > *:nth-child(2) {
-    animation-delay: 0.15s;
-  }
-  .stack > *:nth-child(3) {
-    animation-delay: 0.22s;
-  }
-  .stack > *:nth-child(4) {
-    animation-delay: 0.3s;
+    animation: rise-in 0.6s $ease-spring backwards;
+    @include stagger(80ms, 4);
   }
 }

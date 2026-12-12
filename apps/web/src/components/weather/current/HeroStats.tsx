@@ -1,6 +1,8 @@
 import { CLOUD_PATH, LineIcon } from "@aw/ui/icons";
 import { useLang } from "@aw/ui/text";
 import {
+  formatDecimal,
+  formatPercent,
   formatPrecip,
   formatSpeed,
   formatTemperature,
@@ -30,7 +32,17 @@ interface Stat {
   value: string;
   /** Unit after the value, spacing included; none for a value that carries its own. */
   unit?: string;
+  /** Unit before the value, where the language writes it there ("%45" in Turkish). */
+  lead?: string;
 }
+
+/** A percentage as the language writes it, its sign (and space) as the unit on whichever side it goes. */
+const percent = (n: number, lang: Lang): Pick<Stat, "value" | "unit" | "lead"> => {
+  const whole = formatPercent(n, lang);
+  const value = formatDecimal(n, 0, lang);
+  const at = whole.indexOf(value);
+  return { lead: whole.slice(0, at) || undefined, value, unit: whole.slice(at + value.length) };
+};
 
 function stats(weather: WeatherData, units: Units, lang: Lang, text: WebText): Stat[] {
   const t = text.stats;
@@ -51,8 +63,7 @@ function stats(weather: WeatherData, units: Units, lang: Lang, text: WebText): S
     {
       label: measures.humidity,
       icon: <path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z" />,
-      value: `${weather.humidity.toFixed()}`,
-      unit: "%",
+      ...percent(weather.humidity, lang),
     },
     {
       label: t.pressure,
@@ -90,8 +101,7 @@ function stats(weather: WeatherData, units: Units, lang: Lang, text: WebText): S
     {
       label: t.cloud,
       icon: <path d={CLOUD_PATH} />,
-      value: weather.cloud_cover != null ? `${weather.cloud_cover.toFixed()}` : "—",
-      unit: "%",
+      ...(weather.cloud_cover != null ? percent(weather.cloud_cover, lang) : { value: "—" }),
     },
     {
       label: t.precip,
@@ -128,6 +138,7 @@ export const HeroStats: React.FC<{ weather: WeatherData; units: Units }> = ({ we
         <div className="info">
           <span className="label">{s.label}</span>
           <span className="value">
+            {s.lead && <span className="u">{s.lead}</span>}
             {s.value}
             {s.unit !== undefined && <span className="u">{s.unit}</span>}
           </span>

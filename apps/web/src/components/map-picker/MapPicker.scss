@@ -58,10 +58,28 @@
   transition: $glass-glow-transition;
   transform: translateX(100%);
 
+  // The panel goes on past the screen's edge, so the spring's overshoot opens no gap there.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    width: 24px;
+    background: inherit;
+  }
+
+  // Leaves quicker than it springs in.
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      transform 0.28s $ease-out,
+      transform 0.22s $ease-in,
       $glass-glow-transition;
+
+    &.map-picker-drawer--open {
+      transition:
+        transform 0.5s $ease-spring,
+        $glass-glow-transition;
+    }
   }
 
   &--open {
@@ -118,12 +136,8 @@
   border-radius: 999px;
   background: var(--fill);
   border: 1px solid var(--stroke);
-  backdrop-filter: blur(var(--blur));
+  @include glass-blur;
   pointer-events: none;
-
-  @include flat-glass {
-    backdrop-filter: none;
-  }
   transition:
     border-color 0.2s,
     background 0.2s;
@@ -231,12 +245,8 @@
     border-radius: 10px !important;
     overflow: hidden;
     background: var(--fill);
-    backdrop-filter: blur(var(--blur));
+    @include glass-blur;
     box-shadow: 0 6px 20px oklch(0 0 0 / 0.3);
-
-    @include flat-glass {
-      backdrop-filter: none;
-    }
 
     a {
       background: transparent !important;
@@ -260,7 +270,7 @@
   }
 
   .leaflet-control-attribution {
-    background: oklch(0 0 0 / 0.55) !important;
+    background: color-mix(in oklch, var(--panel) 70%, transparent) !important;
     color: var(--fg-mute) !important;
     @include mono-label(9.5px, 0.04em, false);
     padding: 3px 6px;
@@ -279,12 +289,8 @@
     background: color-mix(in oklch, var(--panel) 92%, transparent);
     color: var(--fg);
     border: 1px solid var(--stroke);
-    backdrop-filter: blur(var(--blur));
+    @include glass-blur;
     box-shadow: 0 6px 24px oklch(0 0 0 / 0.4);
-
-    @include flat-glass {
-      backdrop-filter: none;
-    }
   }
   .leaflet-popup-content {
     @include mono-label(11px, 0.04em, false);
@@ -306,7 +312,7 @@
   gap: 10px;
   padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--stroke);
-  background: color-mix(in oklch, color-mix(in oklch, var(--panel) 90%, black) 40%, transparent);
+  background: color-mix(in oklch, var(--panel) 40%, transparent);
 }
 
 .map-picker-coords {

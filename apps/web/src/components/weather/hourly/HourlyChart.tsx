@@ -1,6 +1,8 @@
+import { useMinute } from "@aw/ui/hooks/useMinute";
 import { startTone } from "@aw/ui/last-sky";
 import { useLang } from "@aw/ui/text";
 import { formatClockHour, formatDegrees, localeTimeFormat, tempSymbol } from "@aw/weather/format";
+import { hourFrom } from "@aw/weather/now";
 import { FORECAST_HOURS } from "@aw/weather/services/weatherService";
 import type { HourlyForecast, Units } from "@aw/weather/types";
 import type React from "react";
@@ -28,12 +30,9 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly, timezone, unit
   const hourStep = timeFormat === "24h" ? 1 : 2;
   const t = useText().hourly;
   const gradientId = `temp-grad${useId()}`;
-  const slice = useMemo(() => {
-    const nowSec = Date.now() / 1000;
-    let startIdx = hourly.findIndex((h) => h.time >= nowSec);
-    if (startIdx < 0) startIdx = 0;
-    return hourly.slice(startIdx, startIdx + FORECAST_HOURS);
-  }, [hourly]);
+  // From the hour now, as the tab's strip; none once the hours have run out.
+  const from = hourFrom(hourly, useMinute().getTime() / 1000);
+  const slice = useMemo(() => (from < 0 ? [] : hourly.slice(from, from + FORECAST_HOURS)), [hourly, from]);
 
   const chart = useMemo(() => {
     if (slice.length < 2) return null;

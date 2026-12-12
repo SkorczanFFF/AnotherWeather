@@ -99,14 +99,19 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
     0 14px 36px -16px oklch(0 0 0 / calc(0.4 + var(--scene-light) * 0.2));
 }
 
-@mixin liquid-glass {
-  @include glass-reveal;
-  @include glass-surface;
+// The glass's backdrop filter, none on the flat tiers.
+@mixin glass-blur {
   backdrop-filter: glass-backdrop();
 
   @include flat-glass {
     backdrop-filter: none;
   }
+}
+
+@mixin liquid-glass {
+  @include glass-reveal;
+  @include glass-surface;
+  @include glass-blur;
 }
 
 // Hovered (by a mouse; a tap leaves :hover behind), focused or open: when a control with no box at rest shows one.

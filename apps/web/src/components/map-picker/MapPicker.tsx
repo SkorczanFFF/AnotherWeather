@@ -7,7 +7,7 @@ import { CloseIcon, LineIcon, PIN_PATH, PinIcon } from "@aw/ui/icons";
 import { LoaderPill } from "@aw/ui/loader";
 import { LeavingWith, Presence } from "@aw/ui/presence";
 import { useLang, useUiText } from "@aw/ui/text";
-import { formatCoords, formatDecimal } from "@aw/weather/format";
+import { formatDecimal } from "@aw/weather/format";
 import { DEFAULT_LOCATION } from "@aw/weather/place";
 import { useText } from "../../text";
 import { useDrawerResize, useSlowTileLoading } from "./hooks";
@@ -61,6 +61,7 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
   const text = useText();
   const t = text.map;
   const [picked, setPicked] = useState<{ lat: number; lon: number } | null>(null);
+  const coords = picked && text.footer.coords(formatDecimal(picked.lat, 3, lang), formatDecimal(picked.lon, 3, lang));
   const { width: drawerWidth, onResizeMouseDown } = useDrawerResize();
   const { loading: tilesLoading, tileEvents } = useSlowTileLoading(open);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -150,7 +151,7 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
                         position={[picked.lat, picked.lon]}
                         icon={MARKER_ICON}
                       >
-                        <Popup>{formatCoords(picked.lat, picked.lon, 4)}</Popup>
+                        <Popup>{coords}</Popup>
                       </Marker>
                     )}
                   </MapContainer>
@@ -165,9 +166,7 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
             <div className="map-picker-coords" aria-live="polite">
               <span className="k">{t.selected}</span>
               {picked ? (
-                <span className="v">
-                  {text.footer.coords(formatDecimal(picked.lat, 3, lang), formatDecimal(picked.lon, 3, lang))}
-                </span>
+                <span className="v">{coords}</span>
               ) : (
                 <span className="v map-picker-coords--empty">{t.hint}</span>
               )}
