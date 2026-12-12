@@ -88,6 +88,8 @@ export const ko: TabText = {
     forecast: "예보",
     placeNames: "지명",
     citySearch: "도시 검색",
+    moon: "달 지도",
+    publicDomain: "퍼블릭 도메인",
     failed: "변경사항을 저장하지 못했습니다. 다시 시도하세요.",
     note: "장면 품질, 부드러움, 시차 효과는 이 컴퓨터에만 저장됩니다. 나머지 설정은 Chrome 프로필과 동기화됩니다.",
   },

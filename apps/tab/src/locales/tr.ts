@@ -88,6 +88,8 @@ export const tr: TabText = {
     forecast: "Tahmin",
     placeNames: "Yer adları",
     citySearch: "Şehir arama",
+    moon: "Ay haritası",
+    publicDomain: "Kamu malı",
     failed: "Değişiklik kaydedilemedi. Tekrar deneyin.",
     note: "Sahne kalitesi, akıcılık ve paralaks bu bilgisayarda kalır. Diğer ayarlar Chrome profilinizle senkronize edilir.",
   },

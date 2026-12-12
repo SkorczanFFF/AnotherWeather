@@ -31,7 +31,7 @@ The first release for the Chrome Web Store, as Not Another Weather Tab: Yet Anot
 - The glass: clear, default or frosted (less blur and a thinner tint, or more of both, never thinner than the text needs), from the first paint.
 - An accent colour: black and white (the default), or one of six hues, each as legible as amber and none red. A hue tints the glass lightly, as Aero did, from the first paint.
 - The sky: live, or held at today's noon, sunset or night at the place, with the live weather. It moves to the new day by itself; a debug hour or date pin wins.
-- About: the source code, each data source with its licence in full, and the version.
+- About: the source code, each data source with its licence in full, the moon's map (NASA's Scientific Visualization Studio, public domain, in the page's language), and the version.
 - Chrome's search engine, which the box searches with, a button away in Page (`chrome://settings/search`, in the same tab: a link can't open it). With it Page is the tallest tab in 10 languages, by 4–25 px (measured 12.12), and scrolls there: the dialog keeps the height the other tabs give it.
 
 ### Speed
@@ -47,6 +47,7 @@ The first release for the Chrome Web Store, as Not Another Weather Tab: Yet Anot
 
 ### Licences
 - The extension carries `third-party-licences.md`: the licence of each package bundled in it (React, three.js, R3F, drei, three.quarks, suncalc, luxon and the rest) and the fonts' OFL. MIT and BSD ask for their notice in every copy, and minifying drops it from the code. The file is built with the page, so a new dependency adds itself.
+- The extension's own code: © 2022–2026 Maciej Skorus, all rights reserved (`LICENSE` in the repository).
 
 ### History
 - 2026-12-08: started as its own repository from the web app at `4bb7e3d` (an MV3 new tab page with the scene and the F7 debug menu), then joined the web app's repository as `apps/tab`, with its history rewritten under that path and the same build byte for byte. The scene, the weather data and the design system it shared with the web app became the workspace's packages.

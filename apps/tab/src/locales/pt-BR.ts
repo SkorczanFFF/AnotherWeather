@@ -88,6 +88,8 @@ export const ptBR: TabText = {
     forecast: "Previsão",
     placeNames: "Nomes de lugares",
     citySearch: "Busca de cidades",
+    moon: "Mapa da Lua",
+    publicDomain: "Domínio público",
     failed: "Não foi possível salvar a alteração. Tente de novo.",
     note: "A qualidade da cena, a fluidez e a paralaxe ficam neste computador. Todo o resto segue seu perfil do Chrome.",
   },

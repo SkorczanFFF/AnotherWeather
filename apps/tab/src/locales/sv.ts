@@ -88,6 +88,8 @@ export const sv: TabText = {
     forecast: "Prognos",
     placeNames: "Platsnamn",
     citySearch: "Stadssökning",
+    moon: "Månkarta",
+    publicDomain: "Allmän egendom",
     failed: "Ändringen kunde inte sparas. Försök igen.",
     note: "Scenkvalitet, flyt och parallax sparas på den här datorn. Allt annat följer din Chrome-profil.",
   },

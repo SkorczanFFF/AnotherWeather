@@ -88,6 +88,8 @@ export const nb: TabText = {
     forecast: "Prognose",
     placeNames: "Stedsnavn",
     citySearch: "Bysøk",
+    moon: "Månekart",
+    publicDomain: "Allemannseie",
     failed: "Kunne ikke lagre endringen. Prøv igjen.",
     note: "Scenekvalitet, flyt og parallakse lagres på denne datamaskinen. Alt annet følger Chrome-profilen din.",
   },

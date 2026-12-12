@@ -72,3 +72,7 @@ The weather data, the scene and the design system are the workspace's packages (
 ## API
 
 This app uses the [Open-Meteo API](https://open-meteo.com/) — a free, open-source weather API that requires no API key or registration. No environment variables are needed.
+
+## Credits and licence
+
+The data, the moon's map and the bundled packages are credited in the [root README](../../README.md#credits). Copyright © 2022–2026 Maciej Skorus. All rights reserved: see [LICENSE](../../LICENSE).

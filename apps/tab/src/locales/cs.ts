@@ -88,6 +88,8 @@ export const cs: TabText = {
     forecast: "Předpověď",
     placeNames: "Názvy míst",
     citySearch: "Hledání měst",
+    moon: "Mapa Měsíce",
+    publicDomain: "Volné dílo",
     failed: "Změnu se nepodařilo uložit. Zkuste to znovu.",
     note: "Kvalita scény, plynulost a paralaxa zůstávají v tomto počítači. Vše ostatní se synchronizuje s vaším profilem Chrome.",
   },

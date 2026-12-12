@@ -1,0 +1,25 @@
+Copyright (c) 2022-2026 Maciej Skorus. All rights reserved.
+
+This repository and the software built from it, Another Weather (Yet Another Weather App and
+Not Another Weather Tab), are proprietary. No licence is granted to copy, modify, publish,
+distribute, sublicense or sell the source code, the builds or their own assets, in whole or in
+part, without the copyright holder's prior written permission.
+
+What is allowed without it:
+- using the published web app and the published extension, as their site and their stores offer
+  them;
+- viewing this repository and forking it on GitHub, as far as GitHub's Terms of Service allow
+  for public repositories, and no further.
+
+Third-party material keeps its own terms, and this notice does not cover it:
+- the packages and fonts bundled in each build, listed with their licences in that build's
+  third-party-licences.md;
+- the moon's map (packages/scene/src/assets/moon.jpg), from NASA's Scientific Visualization
+  Studio, CGI Moon Kit (https://svs.gsfc.nasa.gov/4720), in the public domain;
+- the data fetched at run time: weather by Open-Meteo.com (CC BY 4.0), place names by
+  OpenStreetMap contributors (ODbL) and GeoNames (CC BY 4.0).
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.

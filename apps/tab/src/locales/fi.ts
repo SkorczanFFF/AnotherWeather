@@ -89,6 +89,8 @@ export const fi: TabText = {
     forecast: "Ennuste",
     placeNames: "Paikannimet",
     citySearch: "Kaupunkihaku",
+    moon: "Kuun kartta",
+    publicDomain: "Vapaasti käytettävä",
     failed: "Muutosta ei voitu tallentaa. Yritä uudelleen.",
     note: "Näkymän laatu, sujuvuus ja parallaksi tallennetaan tälle tietokoneelle. Kaikki muu seuraa Chrome-profiiliasi.",
   },

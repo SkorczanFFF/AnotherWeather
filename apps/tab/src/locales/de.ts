@@ -88,6 +88,8 @@ export const de: TabText = {
     forecast: "Vorhersage",
     placeNames: "Ortsnamen",
     citySearch: "Ortssuche",
+    moon: "Mondkarte",
+    publicDomain: "Gemeinfrei",
     failed: "Die Änderung konnte nicht gespeichert werden. Versuchen Sie es noch einmal.",
     note: "Szenenqualität, Bildrate und Parallaxe bleiben auf diesem Computer. Alles andere wird mit Ihrem Chrome-Profil synchronisiert.",
   },

@@ -98,6 +98,8 @@ export const en = {
     forecast: "Forecast",
     placeNames: "Place names",
     citySearch: "City search",
+    moon: "Moon map",
+    publicDomain: "Public domain",
     failed: "That change couldn't be saved. Try again.",
     note: "Scene quality, smoothness and parallax stay on this computer. Everything else follows your Chrome profile.",
   },

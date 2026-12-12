@@ -88,6 +88,8 @@ export const hu: TabText = {
     forecast: "Előrejelzés",
     placeNames: "Helynevek",
     citySearch: "Városkeresés",
+    moon: "Holdtérkép",
+    publicDomain: "Közkincs",
     failed: "A módosítást nem sikerült menteni. Próbálja újra.",
     note: "A jelenet minősége, a gördülékenység és a parallaxis ezen a számítógépen marad. Minden más a Chrome-profiljával szinkronizálódik.",
   },

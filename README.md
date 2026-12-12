@@ -73,6 +73,10 @@ No environment variables: Open-Meteo and Nominatim are called from the browser.
 | `pnpm zip:tab` | Build and pack the extension for the Chrome Web Store |
 | `pnpm check` / `pnpm fix` | Lint and format check with Biome / apply its safe fixes |
 
-## Data
+## Credits
 
-Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Place names © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL) and [GeoNames](https://www.geonames.org/) (CC BY 4.0).
+Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Place names © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL) and [GeoNames](https://www.geonames.org/) (CC BY 4.0). The moon's map is [NASA's Scientific Visualization Studio](https://svs.gsfc.nasa.gov/4720)'s CGI Moon Kit (public domain). Each build lists the packages and fonts it bundles, with their licences, in `third-party-licences.md`.
+
+## Licence
+
+Copyright © 2022–2026 Maciej Skorus. All rights reserved: see [LICENSE](LICENSE).

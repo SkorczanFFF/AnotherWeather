@@ -88,6 +88,8 @@ export const sk: TabText = {
     forecast: "Predpoveď",
     placeNames: "Názvy miest",
     citySearch: "Hľadanie miest",
+    moon: "Mapa Mesiaca",
+    publicDomain: "Voľné dielo",
     failed: "Zmenu sa nepodarilo uložiť. Skúste to znova.",
     note: "Kvalita scény, plynulosť a paralaxa zostávajú v tomto počítači. Všetko ostatné sa synchronizuje s vaším profilom Chrome.",
   },

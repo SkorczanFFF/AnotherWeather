@@ -88,6 +88,8 @@ export const ja: TabText = {
     forecast: "予報",
     placeNames: "地名",
     citySearch: "都市検索",
+    moon: "月面図",
+    publicDomain: "パブリックドメイン",
     failed: "変更を保存できませんでした。もう一度お試しください。",
     note: "シーンの画質、滑らかさ、視差効果はこのパソコンにのみ保存されます。その他の設定は Chrome プロファイルと同期されます。",
   },

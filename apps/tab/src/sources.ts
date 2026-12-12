@@ -15,7 +15,7 @@ export const PLACE_NAMES_SOURCE = {
   licenceHref: "https://opendatacommons.org/licenses/odbl/",
 } as const;
 
-/** Where the page's data comes from, with each licence in full (settings); the page's own credits are the short form. */
+/** Where the page's data and the moon's map come from, with each licence in full (settings); the page's own credits are the short form. */
 export const SOURCES = [
   FORECAST_SOURCE,
   PLACE_NAMES_SOURCE,
@@ -25,5 +25,13 @@ export const SOURCES = [
     href: "https://www.geonames.org/",
     licence: "CC BY 4.0",
     licenceHref: CC_BY,
+  },
+  {
+    label: "moon",
+    name: "NASA's Scientific Visualization Studio",
+    href: "https://svs.gsfc.nasa.gov/4720",
+    // Public domain, which is no licence's name: the page says it in its own words.
+    licence: null,
+    licenceHref: "https://svs.gsfc.nasa.gov/help/",
   },
 ] as const;

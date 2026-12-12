@@ -88,6 +88,8 @@ export const pl: TabText = {
     forecast: "Prognoza",
     placeNames: "Nazwy miejsc",
     citySearch: "Wyszukiwanie miast",
+    moon: "Mapa Księżyca",
+    publicDomain: "Domena publiczna",
     failed: "Nie udało się zapisać zmiany. Spróbuj ponownie.",
     note: "Jakość sceny, płynność i paralaksa zostają na tym komputerze. Reszta synchronizuje się z profilem Chrome.",
   },

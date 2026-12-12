@@ -88,6 +88,8 @@ export const esMX: TabText = {
     forecast: "Pronóstico",
     placeNames: "Nombres de lugares",
     citySearch: "Búsqueda de ciudades",
+    moon: "Mapa de la Luna",
+    publicDomain: "Dominio público",
     failed: "No se pudo guardar el cambio. Vuelve a intentarlo.",
     note: "La calidad de la escena, la fluidez y el paralaje se quedan en esta computadora. Todo lo demás se sincroniza con tu perfil de Chrome.",
   },

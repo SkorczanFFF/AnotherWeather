@@ -88,6 +88,8 @@ export const fr: TabText = {
     forecast: "Prévisions",
     placeNames: "Noms de lieux",
     citySearch: "Recherche de villes",
+    moon: "Carte de la Lune",
+    publicDomain: "Domaine public",
     failed: "Impossible d’enregistrer ce changement. Réessayez.",
     note: "La qualité de la scène, la fluidité et la parallaxe restent sur cet ordinateur. Le reste suit votre profil Chrome.",
   },

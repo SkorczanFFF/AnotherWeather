@@ -231,7 +231,7 @@ export function SettingsPanel({
                     <span className="settings-links">
                       <a href={source.href}>{source.name}</a>
                       <a href={source.licenceHref} className="settings-licence">
-                        {source.licence}
+                        {source.licence ?? t.publicDomain}
                       </a>
                     </span>
                   </div>

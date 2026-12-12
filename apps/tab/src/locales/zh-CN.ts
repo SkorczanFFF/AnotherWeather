@@ -88,6 +88,8 @@ export const zhCN: TabText = {
     forecast: "预报",
     placeNames: "地名",
     citySearch: "城市搜索",
+    moon: "月球地图",
+    publicDomain: "公有领域",
     failed: "无法保存此更改。请重试。",
     note: "场景画质、流畅度和视差效果仅保存在这台计算机上，其他设置会随您的 Chrome 个人资料同步。",
   },
