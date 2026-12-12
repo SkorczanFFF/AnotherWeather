@@ -27,21 +27,11 @@
     }
   }
 
+  // The apps' icon brings its own glass tile.
   .logo-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    @include liquid-glass;
+    width: 34px;
+    height: 34px;
     flex: none;
-
-    svg {
-      width: 18px;
-      height: 18px;
-      color: var(--accent);
-    }
   }
 
   .brand-text {

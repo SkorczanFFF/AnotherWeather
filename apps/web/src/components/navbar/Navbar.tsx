@@ -1,3 +1,4 @@
+import appIcon from "@aw/ui/assets/icon.svg";
 import { useThumb } from "@aw/ui/hooks/useThumb";
 import { LineIcon, PinIcon, SearchIcon } from "@aw/ui/icons";
 import { startTone } from "@aw/ui/last-sky";
@@ -80,12 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="topbar" data-backdrop="top" data-tone={startTone("top")}>
       <a className="brand" href="https://skoftware.pl/" aria-label="Yet Another Weather App">
-        <span className="logo-mark" aria-hidden="true">
-          <LineIcon strokeWidth={1.6}>
-            <circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none" />
-            <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" />
-          </LineIcon>
-        </span>
+        <img className="logo-mark" src={appIcon} alt="" />
         <span className="brand-text">
           <span className="brand-line brand-line--top">YET ANOTHER</span>
           <span className="brand-line">WEATHER APP</span>

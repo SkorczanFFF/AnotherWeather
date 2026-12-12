@@ -17,7 +17,8 @@
     "./ticker": "./src/ticker/Ticker.tsx",
     "./text": "./src/text.tsx",
     "./source": "./src/source.ts",
-    "./last-sky": "./src/last-sky.ts"
+    "./last-sky": "./src/last-sky.ts",
+    "./assets/*": "./assets/*"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "5.3.1",
