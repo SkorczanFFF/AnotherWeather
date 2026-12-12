@@ -2,13 +2,11 @@ import type { QualityTier } from "@aw/scene/core/quality";
 import { Choice, Select, Toggle } from "@aw/ui/controls";
 import { GlassDialog } from "@aw/ui/glass-dialog";
 import { PlacePicker } from "@aw/ui/place-picker";
-import { LookRows, SceneRows, TimeFormatRow } from "@aw/ui/settings/rows";
+import { LocaleRows, LookRows, SceneRows, TimeFormatRow } from "@aw/ui/settings/rows";
 import { SettingsTabs } from "@aw/ui/settings/tabs";
 import { SOURCE_URL } from "@aw/ui/source";
 import { useLang, useUiText } from "@aw/ui/text";
-import { formatCountry, tempSymbol } from "@aw/weather/format";
-import { LANG_NAMES } from "@aw/weather/lang";
-import { WEATHER_TEXT } from "@aw/weather/text";
+import { formatCountry } from "@aw/weather/format";
 import type { Place } from "@aw/weather/types";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
@@ -40,11 +38,6 @@ export function SettingsPanel({
   const t = useText().settings;
   const ui = useUiText().settings;
   const [tab, setTab] = useState<Tab>("general");
-  const unitsLabel = (u: Settings["units"]) => `${tempSymbol(u)}, ${WEATHER_TEXT[lang].speed[u]}`;
-  const unitsLabels: Record<Settings["units"], string> = {
-    metric: unitsLabel("metric"),
-    imperial: unitsLabel("imperial"),
-  };
   // Shown at once; storage confirms each value a moment later, in every tab.
   const [pending, setPending] = useState<Partial<Settings>>({});
   const [failed, setFailed] = useState(false);
@@ -158,18 +151,7 @@ export function SettingsPanel({
                     <PlacePicker onPick={pickPlace} inputRef={placeInput} />
                   </div>
                 )}
-                <Choice
-                  label={t.units}
-                  value={shown.units}
-                  labels={unitsLabels}
-                  onChange={(units) => save({ units })}
-                />
-                <Select
-                  label={t.language}
-                  value={shown.lang}
-                  labels={{ auto: t.languageAuto, ...LANG_NAMES }}
-                  onChange={(next) => save({ lang: next })}
-                />
+                <LocaleRows value={shown} onChange={save} autoLabel={t.languageAuto} />
                 <TimeFormatRow value={shown.timeFormat} onChange={(timeFormat) => save({ timeFormat })} />
                 <hr className="settings-rule" />
                 <LookRows value={shown} onChange={save} glassHint={t.glassHint} />

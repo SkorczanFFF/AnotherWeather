@@ -18,6 +18,8 @@ export const tr: UiText = {
     title: "Ayarlar",
     general: "Genel",
     scene: "Sahne",
+    units: "Birimler",
+    language: "Dil",
     time: "Saat biçimi",
     timeFormats: { "24h": "24 saat", "12h": "12 saat" },
     accent: "Vurgu rengi",

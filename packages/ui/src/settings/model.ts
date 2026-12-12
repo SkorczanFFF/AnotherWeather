@@ -1,6 +1,8 @@
 import { QUALITY_TIERS, type QualityTier } from "@aw/scene/core/quality";
 import { SKIES, type Sky } from "@aw/scene/params/sky";
 import type { TimeFormat } from "@aw/weather/format";
+import { LANGS, type Lang, type LangChoice } from "@aw/weather/lang";
+import type { Units } from "@aw/weather/types";
 import { rememberLook } from "../last-sky";
 
 /** The accent's hue (OKLCH) for each choice: a few, each as legible as the next (equal OKLCH lightness), none red,
@@ -57,6 +59,17 @@ export const VALID_SCENE: Record<keyof SceneSettings, (value: unknown) => boolea
   quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),
   frameRate: (v) => typeof v === "string" && Object.hasOwn(FRAME_RATES, v),
   parallax: (v) => typeof v === "boolean",
+};
+
+/** The units and the language. */
+export interface LocaleSettings {
+  units: Units;
+  lang: LangChoice;
+}
+
+export const VALID_LOCALE: Record<keyof LocaleSettings, (value: unknown) => boolean> = {
+  units: (v) => v === "metric" || v === "imperial",
+  lang: (v) => v === "auto" || LANGS.includes(v as Lang),
 };
 
 export const validTimeFormat = (v: unknown): v is TimeFormat => v === "24h" || v === "12h";

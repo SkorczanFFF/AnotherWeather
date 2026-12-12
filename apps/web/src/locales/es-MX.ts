@@ -21,8 +21,6 @@ export const esMX: WebText = {
     searching: "Buscando…",
     submit: "Buscar",
     map: "Elegir ubicación en el mapa",
-    units: "Unidades",
-    language: "Idioma",
   },
   toasts: {
     invalidCity: "Ingresa un nombre de ciudad válido.",
@@ -66,6 +64,7 @@ export const esMX: WebText = {
     confirm: "Usar esta ubicación",
   },
   settings: {
+    languageAuto: "Igual que el navegador",
     glassHint: "Cuánto cielo se ve a través de las tarjetas y los paneles.",
     qualityHint: "Auto la reduce cuando bajan los fotogramas.",
   },

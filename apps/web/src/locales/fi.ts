@@ -21,8 +21,6 @@ export const fi: WebText = {
     searching: "Haetaan…",
     submit: "Hae",
     map: "Valitse sijainti kartalta",
-    units: "Yksiköt",
-    language: "Kieli",
   },
   toasts: {
     invalidCity: "Anna kelvollinen kaupungin nimi.",
@@ -72,6 +70,7 @@ export const fi: WebText = {
     confirm: "Käytä tätä sijaintia",
   },
   settings: {
+    languageAuto: "Sama kuin selaimessa",
     glassHint: "Kuinka paljon taivasta näkyy korttien ja paneelien läpi.",
     qualityHint: "Automaattinen tila heikentää laatua, kun kuvataajuus laskee.",
   },

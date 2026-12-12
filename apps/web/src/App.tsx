@@ -10,7 +10,7 @@ import { Presence } from "@aw/ui/presence";
 import { applyLook, FRAME_RATES } from "@aw/ui/settings/model";
 import { LangProvider } from "@aw/ui/text";
 import { formatCoords, tempSymbol } from "@aw/weather/format";
-import { browserLang, LANGS, type Lang } from "@aw/weather/lang";
+import { chosenLang } from "@aw/weather/lang";
 import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
 import type { Units } from "@aw/weather/types";
 import { Analytics } from "@vercel/analytics/react";
@@ -24,8 +24,8 @@ import { SettingsPanel } from "./components/settings/SettingsPanel";
 import { CurrentWeather } from "./components/weather/current/CurrentWeather";
 import { HourlyChart } from "./components/weather/hourly/HourlyChart";
 import { WeeklyForecast } from "./components/weather/weekly/WeeklyForecast";
-import { useSettings } from "./hooks/useSettings";
-import { lastView, useWeather } from "./hooks/useWeather";
+import { useSettings, type WebSettings } from "./hooks/useSettings";
+import { lastQuery, useWeather } from "./hooks/useWeather";
 import type { WebText } from "./locales/en";
 import type { WeatherQuery } from "./services/place";
 import { WEB_TEXT } from "./text";
@@ -48,28 +48,16 @@ const loadingLabel = (source: LoadSource, query: WeatherQuery, units: Units, t: 
   }
 };
 
-/** Chosen here before, else the browser's; with site storage blocked (it throws then) for this visit only. */
-const LANG_KEY = "lang";
-const initialLang = (): Lang => {
-  try {
-    const stored = localStorage.getItem(LANG_KEY);
-    return LANGS.find((lang) => lang === stored) ?? browserLang();
-  } catch {
-    return browserLang();
-  }
-};
-
 const App = (): React.ReactElement => {
   useGlassSpotlight();
-  const [opened] = useState(lastView);
-  const [query, setQuery] = useState<WeatherQuery>(opened?.query ?? { q: DEFAULT_LOCATION.name });
-  const [units, setUnits] = useState<Units>(opened?.units ?? "metric");
-  const [lang, setLang] = useState(initialLang);
+  const [query, setQuery] = useState<WeatherQuery>(() => lastQuery() ?? { q: DEFAULT_LOCATION.name });
+  const { settings, save } = useSettings();
+  const { units } = settings;
+  const lang = chosenLang(settings.lang);
   const t = WEB_TEXT[lang];
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
-  const { settings, save } = useSettings(lang);
   const { accent, glass } = settings;
   useEffect(() => applyLook({ accent, glass }), [accent, glass]);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -105,17 +93,11 @@ const App = (): React.ReactElement => {
     setLoadSource(source);
     setQuery(next);
   };
-  const changeUnits = (next: Units): void => {
-    if (next === units) return;
-    setLoadSource("units");
-    setUnits(next);
-  };
-  const changeLang = (next: Lang): void => {
-    try {
-      localStorage.setItem(LANG_KEY, next);
-    } catch {}
-    setLoadSource("language");
-    setLang(next);
+  // The forecast comes again in the new units or language: the pill says which.
+  const changeSettings = (patch: Partial<WebSettings>): void => {
+    if (patch.units && patch.units !== units) setLoadSource("units");
+    else if (patch.lang && chosenLang(patch.lang) !== lang) setLoadSource("language");
+    save(patch);
   };
   const initialLoading = loading && !weather;
   const refreshing = loading && !!weather;
@@ -133,10 +115,6 @@ const App = (): React.ReactElement => {
           <Navbar
             setQuery={requestQuery}
             onOpenMapPicker={() => setMapPanelOpen(true)}
-            units={units}
-            setUnits={changeUnits}
-            lang={lang}
-            setLang={changeLang}
             pending={loading ? loadSource : null}
             onOpenSettings={() => setSettingsOpen(true)}
             settingsOpen={settingsOpen}
@@ -196,7 +174,9 @@ const App = (): React.ReactElement => {
           initialCenter={weather ? [weather.lat, weather.lon] : undefined}
         />
         <Presence>
-          {settingsOpen && <SettingsPanel settings={settings} onChange={save} onClose={() => setSettingsOpen(false)} />}
+          {settingsOpen && (
+            <SettingsPanel settings={settings} onChange={changeSettings} onClose={() => setSettingsOpen(false)} />
+          )}
         </Presence>
         <DebugMenu {...debug.menu} />
         <Analytics />

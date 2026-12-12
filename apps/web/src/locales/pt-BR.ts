@@ -21,8 +21,6 @@ export const ptBR: WebText = {
     searching: "Pesquisando…",
     submit: "Pesquisar",
     map: "Escolher local no mapa",
-    units: "Unidades",
-    language: "Idioma",
   },
   toasts: {
     invalidCity: "Digite um nome de cidade válido.",
@@ -66,6 +64,7 @@ export const ptBR: WebText = {
     confirm: "Usar este local",
   },
   settings: {
+    languageAuto: "Igual ao navegador",
     glassHint: "Quanto do céu aparece através dos cartões e dos painéis.",
     qualityHint: "Auto reduz a qualidade quando a fluidez cai.",
   },

@@ -23,6 +23,8 @@ export const en = {
     title: "Settings",
     general: "General",
     scene: "Scene",
+    units: "Units",
+    language: "Language",
     time: "Time",
     timeFormats: { "24h": "24-hour", "12h": "12-hour" } satisfies Record<TimeFormat, string>,
     accent: "Accent color",

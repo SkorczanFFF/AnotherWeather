@@ -18,6 +18,8 @@ export const nb: UiText = {
     title: "Innstillinger",
     general: "Generelt",
     scene: "Scene",
+    units: "Enheter",
+    language: "Språk",
     time: "Tid",
     timeFormats: { "24h": "24-timers", "12h": "12-timers" },
     accent: "Aksentfarge",

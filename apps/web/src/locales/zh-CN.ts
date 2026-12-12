@@ -20,8 +20,6 @@ export const zhCN: WebText = {
     searching: "正在搜索…",
     submit: "搜索",
     map: "在地图上选择位置",
-    units: "单位",
-    language: "语言",
   },
   toasts: {
     invalidCity: "请输入有效的城市名称。",
@@ -65,6 +63,7 @@ export const zhCN: WebText = {
     confirm: "使用此位置",
   },
   settings: {
+    languageAuto: "与浏览器相同",
     glassHint: "透过卡片和面板能看到多少天空。",
     qualityHint: "“自动”会在帧率下降时降低画质。",
   },

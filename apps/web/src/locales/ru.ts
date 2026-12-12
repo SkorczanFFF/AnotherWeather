@@ -21,8 +21,6 @@ export const ru: WebText = {
     searching: "Поиск…",
     submit: "Найти",
     map: "Выбрать место на карте",
-    units: "Единицы",
-    language: "Язык",
   },
   toasts: {
     invalidCity: "Введите правильное название города.",
@@ -73,6 +71,7 @@ export const ru: WebText = {
     confirm: "Использовать это место",
   },
   settings: {
+    languageAuto: "Как в браузере",
     glassHint: "Сколько неба видно сквозь карточки и панели.",
     qualityHint: "«Авто» снижает качество, когда падает частота кадров.",
   },

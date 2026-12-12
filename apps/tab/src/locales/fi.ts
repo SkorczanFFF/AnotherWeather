@@ -69,8 +69,6 @@ export const fi: TabText = {
     place: "Paikka",
     change: "Vaihda",
     cancel: "Peruuta",
-    units: "Yksiköt",
-    language: "Kieli",
     languageAuto: "Sama kuin Chromessa",
     layout: "Asettelu",
     layouts: { center: "Sää", clock: "Kello", minimum: "Vain haku" },

@@ -69,8 +69,6 @@ export const ko: TabText = {
     place: "장소",
     change: "변경",
     cancel: "취소",
-    units: "단위",
-    language: "언어",
     languageAuto: "Chrome과 동일",
     layout: "레이아웃",
     layouts: { center: "날씨", clock: "시계", minimum: "검색만" },

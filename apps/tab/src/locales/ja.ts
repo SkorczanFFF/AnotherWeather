@@ -69,8 +69,6 @@ export const ja: TabText = {
     place: "場所",
     change: "変更",
     cancel: "キャンセル",
-    units: "単位",
-    language: "言語",
     languageAuto: "Chrome と同じ",
     layout: "レイアウト",
     layouts: { center: "天気", clock: "時計", minimum: "検索のみ" },

@@ -18,6 +18,8 @@ export const pl: UiText = {
     title: "Ustawienia",
     general: "Ogólne",
     scene: "Scena",
+    units: "Jednostki",
+    language: "Język",
     time: "Czas",
     timeFormats: { "24h": "24-godzinny", "12h": "12-godzinny" },
     accent: "Kolor akcentu",

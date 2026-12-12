@@ -69,8 +69,6 @@ export const tr: TabText = {
     place: "Konum",
     change: "Değiştir",
     cancel: "İptal",
-    units: "Birimler",
-    language: "Dil",
     languageAuto: "Chrome ile aynı",
     layout: "Düzen",
     layouts: { center: "Hava", clock: "Saat", minimum: "Yalnızca arama" },

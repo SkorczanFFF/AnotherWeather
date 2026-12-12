@@ -21,8 +21,6 @@ export const de: WebText = {
     searching: "Suche läuft…",
     submit: "Suchen",
     map: "Ort auf der Karte wählen",
-    units: "Einheiten",
-    language: "Sprache",
   },
   toasts: {
     invalidCity: "Geben Sie einen gültigen Städtenamen ein.",
@@ -66,6 +64,7 @@ export const de: WebText = {
     confirm: "Diesen Ort verwenden",
   },
   settings: {
+    languageAuto: "Wie im Browser",
     glassHint: "Wie viel Himmel durch die Karten und die Fenster scheint.",
     qualityHint: "Auto senkt sie, wenn die Bildrate einbricht.",
   },

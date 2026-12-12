@@ -69,8 +69,6 @@ export const cs: TabText = {
     place: "Místo",
     change: "Změnit",
     cancel: "Zrušit",
-    units: "Jednotky",
-    language: "Jazyk",
     languageAuto: "Podle Chromu",
     layout: "Rozložení",
     layouts: { center: "Počasí", clock: "Hodiny", minimum: "Jen hledání" },

@@ -69,8 +69,6 @@ export const de: TabText = {
     place: "Ort",
     change: "Ändern",
     cancel: "Abbrechen",
-    units: "Einheiten",
-    language: "Sprache",
     languageAuto: "Wie in Chrome",
     layout: "Layout",
     layouts: { center: "Wetter", clock: "Uhr", minimum: "Nur Suche" },

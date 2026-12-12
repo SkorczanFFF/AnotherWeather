@@ -20,8 +20,6 @@ export const ko: WebText = {
     searching: "검색 중…",
     submit: "검색",
     map: "지도에서 위치 선택",
-    units: "단위",
-    language: "언어",
   },
   toasts: {
     invalidCity: "올바른 도시 이름을 입력하세요.",
@@ -65,6 +63,7 @@ export const ko: WebText = {
     confirm: "이 위치 사용",
   },
   settings: {
+    languageAuto: "브라우저와 동일",
     glassHint: "카드와 패널 너머로 보이는 하늘의 양입니다.",
     qualityHint: "‘자동’은 프레임이 떨어지면 품질을 낮춥니다.",
   },

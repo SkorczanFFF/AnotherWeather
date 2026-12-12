@@ -18,6 +18,8 @@ export const fi: UiText = {
     title: "Asetukset",
     general: "Yleiset",
     scene: "Näkymä",
+    units: "Yksiköt",
+    language: "Kieli",
     time: "Aika",
     timeFormats: { "24h": "24-tuntinen", "12h": "12-tuntinen" },
     accent: "Korostusväri",

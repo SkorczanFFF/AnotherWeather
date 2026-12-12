@@ -81,6 +81,11 @@ export const browserLang = (): Lang =>
     .map(langOf)
     .find((lang) => lang !== undefined) ?? "en";
 
+/** A language picked, or the browser's own. */
+export type LangChoice = Lang | "auto";
+
+export const chosenLang = (choice: LangChoice): Lang => (choice === "auto" ? browserLang() : choice);
+
 /** Intl's locale for `lang`: the browser's own tag when it is that language (en-GB keeps its dates and clock). */
 export const intlLocale = (lang: Lang): string => browserTags().find((tag) => langOf(tag) === lang) ?? lang;
 

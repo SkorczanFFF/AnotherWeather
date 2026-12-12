@@ -18,6 +18,8 @@ export const hu: UiText = {
     title: "Beállítások",
     general: "Általános",
     scene: "Jelenet",
+    units: "Mértékegységek",
+    language: "Nyelv",
     time: "Idő",
     timeFormats: { "24h": "24 órás", "12h": "12 órás" },
     accent: "Kiemelőszín",

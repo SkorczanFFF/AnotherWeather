@@ -21,8 +21,6 @@ export const sk: WebText = {
     searching: "Hľadá sa…",
     submit: "Hľadať",
     map: "Vybrať miesto na mape",
-    units: "Jednotky",
-    language: "Jazyk",
   },
   toasts: {
     invalidCity: "Zadajte platný názov mesta.",
@@ -73,6 +71,7 @@ export const sk: WebText = {
     confirm: "Použiť toto miesto",
   },
   settings: {
+    languageAuto: "Podľa prehliadača",
     glassHint: "Koľko oblohy presvitá cez karty a panely.",
     qualityHint: "Auto ju zníži, keď klesne plynulosť.",
   },

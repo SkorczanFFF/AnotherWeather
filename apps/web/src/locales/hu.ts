@@ -20,8 +20,6 @@ export const hu: WebText = {
     searching: "Keresés…",
     submit: "Keresés",
     map: "Hely kiválasztása a térképen",
-    units: "Mértékegységek",
-    language: "Nyelv",
   },
   toasts: {
     invalidCity: "Adjon meg egy érvényes városnevet.",
@@ -65,6 +63,7 @@ export const hu: WebText = {
     confirm: "Kiválasztott hely használata",
   },
   settings: {
+    languageAuto: "A böngésző szerint",
     glassHint: "Mennyi égbolt látszik át a kártyákon és a paneleken.",
     qualityHint: "Az Auto lejjebb lép, ha akadozik a kép.",
   },

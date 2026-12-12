@@ -69,8 +69,6 @@ export const sv: TabText = {
     place: "Plats",
     change: "Ändra",
     cancel: "Avbryt",
-    units: "Enheter",
-    language: "Språk",
     languageAuto: "Samma som Chrome",
     layout: "Layout",
     layouts: { center: "Väder", clock: "Klocka", minimum: "Bara sök" },

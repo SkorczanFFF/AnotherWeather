@@ -79,8 +79,6 @@ export const en = {
     place: "Place",
     change: "Change",
     cancel: "Cancel",
-    units: "Units",
-    language: "Language",
     languageAuto: "Same as Chrome",
     layout: "Layout",
     layouts: { center: "Weather", clock: "Clock", minimum: "Search only" } satisfies Record<Layout, string>,

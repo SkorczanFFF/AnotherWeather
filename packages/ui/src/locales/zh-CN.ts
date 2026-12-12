@@ -18,6 +18,8 @@ export const zhCN: UiText = {
     title: "设置",
     general: "常规",
     scene: "场景",
+    units: "单位",
+    language: "语言",
     time: "时间",
     timeFormats: { "24h": "24 小时制", "12h": "12 小时制" },
     accent: "强调色",

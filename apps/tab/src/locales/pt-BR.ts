@@ -69,8 +69,6 @@ export const ptBR: TabText = {
     place: "Local",
     change: "Alterar",
     cancel: "Cancelar",
-    units: "Unidades",
-    language: "Idioma",
     languageAuto: "Igual ao Chrome",
     layout: "Layout",
     layouts: { center: "Tempo", clock: "Relógio", minimum: "Só a busca" },

@@ -1,9 +1,12 @@
 import type { QualityTier } from "@aw/scene/core/quality";
-import type { TimeFormat } from "@aw/weather/format";
+import { type TimeFormat, tempSymbol } from "@aw/weather/format";
+import { LANG_NAMES } from "@aw/weather/lang";
+import { WEATHER_TEXT } from "@aw/weather/text";
+import type { Units } from "@aw/weather/types";
 import type React from "react";
-import { Choice, Swatches, Toggle } from "../controls/Controls";
-import { useUiText } from "../text";
-import { ACCENT_HUES, type Accent, type LookSettings, type SceneSettings } from "./model";
+import { Choice, Select, Swatches, Toggle } from "../controls/Controls";
+import { useLang, useUiText } from "../text";
+import { ACCENT_HUES, type Accent, type LocaleSettings, type LookSettings, type SceneSettings } from "./model";
 
 /** Each accent as the panel shows it: every accent's lightness and chroma, with the choice's hue. */
 const ACCENT_COLORS = {
@@ -12,6 +15,38 @@ const ACCENT_COLORS = {
     Object.entries(ACCENT_HUES).map(([accent, hue]) => [accent, `oklch(var(--accent-l) var(--accent-c) ${hue})`]),
   ),
 } as Record<Accent, string>;
+
+/** The units (each named by its temperature and wind speed) and the language. */
+export function LocaleRows({
+  value,
+  onChange,
+  autoLabel,
+}: {
+  value: LocaleSettings;
+  onChange: (patch: Partial<LocaleSettings>) => void;
+  /** The browser's language, as this page names it. */
+  autoLabel: string;
+}): React.ReactElement {
+  const t = useUiText().settings;
+  const speed = WEATHER_TEXT[useLang()].speed;
+  const units = (u: Units) => `${tempSymbol(u)}, ${speed[u]}`;
+  return (
+    <>
+      <Choice
+        label={t.units}
+        value={value.units}
+        labels={{ metric: units("metric"), imperial: units("imperial") }}
+        onChange={(units) => onChange({ units })}
+      />
+      <Select
+        label={t.language}
+        value={value.lang}
+        labels={{ auto: autoLabel, ...LANG_NAMES }}
+        onChange={(lang) => onChange({ lang })}
+      />
+    </>
+  );
+}
 
 export function TimeFormatRow({
   value,

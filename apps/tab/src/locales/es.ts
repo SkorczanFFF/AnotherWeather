@@ -69,8 +69,6 @@ export const es: TabText = {
     place: "Lugar",
     change: "Cambiar",
     cancel: "Cancelar",
-    units: "Unidades",
-    language: "Idioma",
     languageAuto: "Igual que Chrome",
     layout: "Diseño",
     layouts: { center: "Tiempo", clock: "Reloj", minimum: "Solo búsqueda" },

@@ -69,8 +69,6 @@ export const nb: TabText = {
     place: "Sted",
     change: "Endre",
     cancel: "Avbryt",
-    units: "Enheter",
-    language: "Språk",
     languageAuto: "Samme som Chrome",
     layout: "Oppsett",
     layouts: { center: "Vær", clock: "Klokke", minimum: "Bare søk" },

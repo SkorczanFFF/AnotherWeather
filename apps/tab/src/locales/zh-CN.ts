@@ -69,8 +69,6 @@ export const zhCN: TabText = {
     place: "地点",
     change: "更改",
     cancel: "取消",
-    units: "单位",
-    language: "语言",
     languageAuto: "与 Chrome 相同",
     layout: "布局",
     layouts: { center: "天气", clock: "时钟", minimum: "仅搜索" },

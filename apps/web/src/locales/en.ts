@@ -19,8 +19,6 @@ export const en = {
     searching: "Searching…",
     submit: "Search",
     map: "Pick location from map",
-    units: "Units",
-    language: "Language",
   },
   toasts: {
     invalidCity: "Please enter a valid city name.",
@@ -65,6 +63,8 @@ export const en = {
     confirm: "Use this location",
   },
   settings: {
+    /** The language picker's first choice: the browser's own. */
+    languageAuto: "Same as the browser",
     glassHint: "How much of the sky shows through the cards and the panels.",
     /** Unlike the tab's, auto quality here steps down only. */
     qualityHint: "Auto steps down when frames drop.",

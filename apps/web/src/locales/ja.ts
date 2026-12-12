@@ -20,8 +20,6 @@ export const ja: WebText = {
     searching: "検索中…",
     submit: "検索",
     map: "地図から場所を選択",
-    units: "単位",
-    language: "言語",
   },
   toasts: {
     invalidCity: "有効な都市名を入力してください。",
@@ -65,6 +63,7 @@ export const ja: WebText = {
     confirm: "この場所を使用",
   },
   settings: {
+    languageAuto: "ブラウザと同じ",
     glassHint: "カードとパネル越しに見える空の量。",
     qualityHint: "「自動」はフレームレートが下がると画質を下げます。",
   },

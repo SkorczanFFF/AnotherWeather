@@ -18,6 +18,8 @@ export const cs: UiText = {
     title: "Nastavení",
     general: "Obecné",
     scene: "Scéna",
+    units: "Jednotky",
+    language: "Jazyk",
     time: "Čas",
     timeFormats: { "24h": "24hodinový", "12h": "12hodinový" },
     accent: "Barva zvýraznění",

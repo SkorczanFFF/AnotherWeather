@@ -69,8 +69,6 @@ export const uk: TabText = {
     place: "Місце",
     change: "Змінити",
     cancel: "Скасувати",
-    units: "Одиниці",
-    language: "Мова",
     languageAuto: "Як у Chrome",
     layout: "Макет",
     layouts: { center: "Погода", clock: "Годинник", minimum: "Лише пошук" },

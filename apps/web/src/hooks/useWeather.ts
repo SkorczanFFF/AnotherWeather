@@ -8,7 +8,7 @@ import { resolvePlace, type WeatherQuery } from "../services/place";
 
 /** Loaders stay up at least this long, so a fast fetch doesn't flash them. */
 const MIN_LOADING_MS = 500;
-/** The last forecast: a reload within REFRESH_MS shows it at once, and the page opens on its place and units. */
+/** The last forecast: a reload within REFRESH_MS shows it at once, and the page opens on its place. */
 const CACHE_KEY = "weather";
 
 /** What went wrong, as the page says it (`errors` in its texts). */
@@ -56,17 +56,15 @@ const writeCache = (entry: Cached): void => {
   } catch {}
 };
 
-/** The place and units the stored forecast answers, for the page to open on; null when there is none. */
-export const lastView = (): Pick<WeatherView, "query" | "units"> | null => {
-  const view = readEntry()?.view;
-  const { q, lat, lon, place: picked } = view?.query ?? {};
+/** The place the stored forecast answers, for the page to open on; null when there is none. */
+export const lastQuery = (): WeatherQuery | null => {
+  const query = readEntry()?.view?.query;
+  const { q, lat, lon, place: picked } = query ?? {};
   const place =
     typeof q === "string" ||
     (Number.isFinite(lat) && Number.isFinite(lon)) ||
     (typeof picked?.name === "string" && Number.isFinite(picked.lat) && Number.isFinite(picked.lon));
-  return view && place && (view.units === "metric" || view.units === "imperial")
-    ? { query: view.query, units: view.units }
-    : null;
+  return query && place ? query : null;
 };
 
 interface WeatherState {

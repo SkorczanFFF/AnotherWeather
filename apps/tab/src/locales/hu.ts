@@ -69,8 +69,6 @@ export const hu: TabText = {
     place: "Hely",
     change: "Módosítás",
     cancel: "Mégse",
-    units: "Mértékegységek",
-    language: "Nyelv",
     languageAuto: "Chrome szerint",
     layout: "Elrendezés",
     layouts: { center: "Időjárás", clock: "Óra", minimum: "Csak keresés" },

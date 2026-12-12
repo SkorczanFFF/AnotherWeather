@@ -20,8 +20,6 @@ export const tr: WebText = {
     searching: "Aranıyor…",
     submit: "Ara",
     map: "Haritadan konum seç",
-    units: "Birimler",
-    language: "Dil",
   },
   toasts: {
     invalidCity: "Geçerli bir şehir adı girin.",
@@ -65,6 +63,7 @@ export const tr: WebText = {
     confirm: "Bu konumu kullan",
   },
   settings: {
+    languageAuto: "Tarayıcı ile aynı",
     glassHint: "Kartlar ve paneller arkasından ne kadar gökyüzü göründüğü.",
     qualityHint: "Otomatik, kare hızı düştüğünde kaliteyi düşürür.",
   },

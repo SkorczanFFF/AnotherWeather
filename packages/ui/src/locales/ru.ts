@@ -18,6 +18,8 @@ export const ru: UiText = {
     title: "Настройки",
     general: "Общие",
     scene: "Сцена",
+    units: "Единицы",
+    language: "Язык",
     time: "Время",
     timeFormats: { "24h": "24-часовой", "12h": "12-часовой" },
     accent: "Цвет акцента",

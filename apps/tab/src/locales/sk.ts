@@ -69,8 +69,6 @@ export const sk: TabText = {
     place: "Miesto",
     change: "Zmeniť",
     cancel: "Zrušiť",
-    units: "Jednotky",
-    language: "Jazyk",
     languageAuto: "Podľa Chromu",
     layout: "Rozloženie",
     layouts: { center: "Počasie", clock: "Hodiny", minimum: "Len vyhľadávanie" },

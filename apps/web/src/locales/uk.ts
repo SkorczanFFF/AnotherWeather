@@ -21,8 +21,6 @@ export const uk: WebText = {
     searching: "Пошук…",
     submit: "Знайти",
     map: "Вибрати місце на карті",
-    units: "Одиниці",
-    language: "Мова",
   },
   toasts: {
     invalidCity: "Введіть правильну назву міста.",
@@ -73,6 +71,7 @@ export const uk: WebText = {
     confirm: "Використати це місце",
   },
   settings: {
+    languageAuto: "Як у браузері",
     glassHint: "Скільки неба видно крізь картки й панелі.",
     qualityHint: "«Авто» знижує якість, коли падає частота кадрів.",
   },

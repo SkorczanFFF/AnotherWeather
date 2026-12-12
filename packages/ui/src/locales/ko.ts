@@ -18,6 +18,8 @@ export const ko: UiText = {
     title: "설정",
     general: "일반",
     scene: "장면",
+    units: "단위",
+    language: "언어",
     time: "시간",
     timeFormats: { "24h": "24시간제", "12h": "12시간제" },
     accent: "강조 색상",

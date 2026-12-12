@@ -21,8 +21,6 @@ export const pl: WebText = {
     searching: "Wyszukiwanie…",
     submit: "Szukaj",
     map: "Wybierz miejsce na mapie",
-    units: "Jednostki",
-    language: "Język",
   },
   toasts: {
     invalidCity: "Wpisz poprawną nazwę miasta.",
@@ -67,6 +65,7 @@ export const pl: WebText = {
     confirm: "Użyj tego miejsca",
   },
   settings: {
+    languageAuto: "Jak w przeglądarce",
     glassHint: "Ile nieba prześwituje przez karty i panele.",
     qualityHint: "Auto obniża ją, gdy spada płynność.",
   },

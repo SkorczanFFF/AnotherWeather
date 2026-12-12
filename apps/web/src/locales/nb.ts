@@ -21,8 +21,6 @@ export const nb: WebText = {
     searching: "Søker…",
     submit: "Søk",
     map: "Velg sted på kartet",
-    units: "Enheter",
-    language: "Språk",
   },
   toasts: {
     invalidCity: "Skriv inn et gyldig bynavn.",
@@ -66,6 +64,7 @@ export const nb: WebText = {
     confirm: "Bruk dette stedet",
   },
   settings: {
+    languageAuto: "Samme som nettleseren",
     glassHint: "Hvor mye himmel som synes gjennom kortene og panelene.",
     qualityHint: "Auto senker kvaliteten når bildefrekvensen faller.",
   },

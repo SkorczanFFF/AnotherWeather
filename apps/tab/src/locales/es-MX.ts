@@ -69,8 +69,6 @@ export const esMX: TabText = {
     place: "Lugar",
     change: "Cambiar",
     cancel: "Cancelar",
-    units: "Unidades",
-    language: "Idioma",
     languageAuto: "Igual que Chrome",
     layout: "Diseño",
     layouts: { center: "Clima", clock: "Reloj", minimum: "Solo búsqueda" },

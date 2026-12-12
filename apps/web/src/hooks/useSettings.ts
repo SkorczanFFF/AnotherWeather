@@ -1,13 +1,26 @@
 import { useReducedMotion } from "@aw/ui/hooks/useReducedMotion";
-import { type LookSettings, type SceneSettings, VALID_LOOK, VALID_SCENE, validTimeFormat } from "@aw/ui/settings/model";
+import {
+  type LocaleSettings,
+  type LookSettings,
+  type SceneSettings,
+  VALID_LOCALE,
+  VALID_LOOK,
+  VALID_SCENE,
+  validTimeFormat,
+} from "@aw/ui/settings/model";
 import { localeTimeFormat, type TimeFormat } from "@aw/weather/format";
-import type { Lang } from "@aw/weather/lang";
+import { chosenLang } from "@aw/weather/lang";
+import { browserTimezone } from "@aw/weather/place";
+import { browserUnits } from "@aw/weather/units";
 import { useEffect, useState } from "react";
 
-export type WebSettings = LookSettings & SceneSettings & { timeFormat: TimeFormat };
+export type WebSettings = LocaleSettings & LookSettings & SceneSettings & { timeFormat: TimeFormat };
 
 const KEY = "settings";
+/** The language picked before it was a setting, kept under its own key: it stands until another is picked. */
+const OLD_LANG_KEY = "lang";
 const VALID: Record<keyof WebSettings, (value: unknown) => boolean> = {
+  ...VALID_LOCALE,
   ...VALID_LOOK,
   ...VALID_SCENE,
   timeFormat: validTimeFormat,
@@ -16,11 +29,14 @@ const VALID: Record<keyof WebSettings, (value: unknown) => boolean> = {
 /** What this browser keeps: each chosen value still valid, key by key; broken or blocked storage keeps none. */
 function readChosen(): Partial<WebSettings> {
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<string, unknown> | null;
+    const stored: Record<string, unknown> = {
+      lang: localStorage.getItem(OLD_LANG_KEY),
+      ...JSON.parse(localStorage.getItem(KEY) ?? "{}"),
+    };
     return Object.fromEntries(
       Object.entries(VALID)
-        .filter(([key, valid]) => valid(raw?.[key]))
-        .map(([key]) => [key, raw?.[key]]),
+        .filter(([key, valid]) => valid(stored[key]))
+        .map(([key]) => [key, stored[key]]),
     );
   } catch {
     return {};
@@ -28,10 +44,11 @@ function readChosen(): Partial<WebSettings> {
 }
 
 /**
- * The settings: each chosen value over its default (amber, the language's clock, a still scene while the system
- * reduces motion). Kept in this browser; another tab's change follows (the `storage` event).
+ * The settings: each chosen value over its default (the units where the computer is, never the place's, the browser's
+ * language, amber, the language's clock, a still scene while the system reduces motion). Kept in this browser; another
+ * tab's change follows (the `storage` event).
  */
-export function useSettings(lang: Lang): { settings: WebSettings; save: (patch: Partial<WebSettings>) => void } {
+export function useSettings(): { settings: WebSettings; save: (patch: Partial<WebSettings>) => void } {
   const reducedMotion = useReducedMotion();
   const [chosen, setChosen] = useState(readChosen);
   useEffect(() => {
@@ -52,13 +69,15 @@ export function useSettings(lang: Lang): { settings: WebSettings; save: (patch: 
     });
   return {
     settings: {
+      units: browserUnits(browserTimezone()),
+      lang: "auto",
       accent: "amber",
       glass: "default",
       sky: "live",
       quality: "auto",
       frameRate: reducedMotion ? "still" : "auto",
       parallax: true,
-      timeFormat: localeTimeFormat(lang),
+      timeFormat: localeTimeFormat(chosenLang(chosen.lang ?? "auto")),
       ...chosen,
     },
     save,

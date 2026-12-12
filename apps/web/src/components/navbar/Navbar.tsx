@@ -1,5 +1,4 @@
 import appIcon from "@aw/ui/assets/icon.svg";
-import { useThumb } from "@aw/ui/hooks/useThumb";
 import { LineIcon, PinIcon, SearchIcon } from "@aw/ui/icons";
 import { startTone } from "@aw/ui/last-sky";
 import { Spinner } from "@aw/ui/loader";
@@ -7,12 +6,9 @@ import { locateError } from "@aw/ui/place-picker";
 import { CityMatches, enterMatches } from "@aw/ui/place-picker/city-matches";
 import { useCitySearch } from "@aw/ui/place-picker/city-search";
 import { Presence, useLeaving } from "@aw/ui/presence";
-import { useUiText } from "@aw/ui/text";
-import { tempSymbol } from "@aw/weather/format";
-import { LANG_NAMES, LANGS, type Lang } from "@aw/weather/lang";
+import { useLang, useUiText } from "@aw/ui/text";
 import { type CityMatch, MIN_QUERY, placeOf } from "@aw/weather/services/geocoder";
 import { locateCoords } from "@aw/weather/services/locate";
-import type { Units } from "@aw/weather/types";
 import type React from "react";
 import { useRef, useState } from "react";
 import { toast } from "react-toastify";
@@ -26,17 +22,11 @@ export type LoadSource = "initial" | "search" | "location" | "map" | "units" | "
 interface NavbarProps {
   setQuery: (query: WeatherQuery, source: LoadSource) => void;
   onOpenMapPicker: () => void;
-  units: Units;
-  setUnits: (units: Units) => void;
-  lang: Lang;
-  setLang: (lang: Lang) => void;
   /** Source of the weather fetch in flight, if any. */
   pending: LoadSource | null;
   onOpenSettings: () => void;
   settingsOpen: boolean;
 }
-
-const UNIT_OPTIONS: Units[] = ["metric", "imperial"];
 
 /** Under the field, over the cards; it fades as it goes. */
 const MatchesPanel = ({ children }: { children: React.ReactNode }): React.ReactElement => {
@@ -60,30 +50,18 @@ const MatchesPanel = ({ children }: { children: React.ReactNode }): React.ReactE
 const isValidCityName = (name: string): boolean =>
   name.length >= 2 && name.length <= 100 && /^[\p{L}\s\-'.]+$/u.test(name);
 
-export const Navbar: React.FC<NavbarProps> = ({
-  setQuery,
-  onOpenMapPicker,
-  units,
-  setUnits,
-  lang,
-  setLang,
-  pending,
-  onOpenSettings,
-  settingsOpen,
-}) => {
+export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pending, onOpenSettings, settingsOpen }) => {
   const text = useText();
   const t = text.navbar;
   const ui = useUiText();
   const [city, setCity] = useState<string>("");
-  const search = useCitySearch(city, lang);
+  const search = useCitySearch(city, useLang());
   /** Put away by Escape, a pick or the focus leaving; brought back by the field's focus or a key. */
   const [listOpen, setListOpen] = useState(false);
   const field = useRef<HTMLInputElement>(null);
   const matches = useRef<HTMLDivElement>(null);
   const showMatches = listOpen && city.trim().length >= MIN_QUERY && (search.matches !== null || search.failed);
   const [locating, setLocating] = useState(false);
-  const unitToggle = useRef<HTMLDivElement>(null);
-  useThumb(unitToggle, '[aria-pressed="true"]', units);
   const locBusy = locating || pending === "location";
   const searchBusy = pending === "search";
 
@@ -194,27 +172,9 @@ export const Navbar: React.FC<NavbarProps> = ({
       </form>
 
       <div className="tools">
-        {/* The code shows; the native select over it lists every language in itself. */}
-        <label className="lang-select" aria-busy={pending === "language"}>
-          <span aria-hidden="true">{lang.split("-")[0]}</span>
-          <select aria-label={t.language} value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
-            {LANGS.map((option) => (
-              <option key={option} value={option}>
-                {LANG_NAMES[option]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div ref={unitToggle} className="unit-toggle" role="group" aria-label={t.units} aria-busy={pending === "units"}>
-          {UNIT_OPTIONS.map((u) => (
-            <button key={u} type="button" aria-pressed={units === u} onClick={() => setUnits(u)}>
-              {tempSymbol(u)}
-            </button>
-          ))}
-        </div>
         <button
           type="button"
-          className="settings-btn"
+          className="icon-btn"
           aria-label={ui.settings.title}
           aria-haspopup="dialog"
           aria-expanded={settingsOpen}

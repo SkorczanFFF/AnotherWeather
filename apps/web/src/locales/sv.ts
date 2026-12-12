@@ -21,8 +21,6 @@ export const sv: WebText = {
     searching: "Söker…",
     submit: "Sök",
     map: "Välj plats på kartan",
-    units: "Enheter",
-    language: "Språk",
   },
   toasts: {
     invalidCity: "Ange ett giltigt stadsnamn.",
@@ -66,6 +64,7 @@ export const sv: WebText = {
     confirm: "Använd den här platsen",
   },
   settings: {
+    languageAuto: "Samma som webbläsaren",
     glassHint: "Hur mycket himmel som syns genom korten och panelerna.",
     qualityHint: "Auto sänker kvaliteten när bildfrekvensen sjunker.",
   },

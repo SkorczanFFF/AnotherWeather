@@ -1,7 +1,16 @@
-import { type LookSettings, type SceneSettings, VALID_LOOK, VALID_SCENE, validTimeFormat } from "@aw/ui/settings/model";
+import {
+  type LocaleSettings,
+  type LookSettings,
+  type SceneSettings,
+  VALID_LOCALE,
+  VALID_LOOK,
+  VALID_SCENE,
+  validTimeFormat,
+} from "@aw/ui/settings/model";
 import { localeTimeFormat, type TimeFormat } from "@aw/weather/format";
-import { browserLang, LANGS, type Lang } from "@aw/weather/lang";
-import type { Place, Units } from "@aw/weather/types";
+import { chosenLang, type Lang } from "@aw/weather/lang";
+import type { Place } from "@aw/weather/types";
+import { unitsOf } from "@aw/weather/units";
 import { useEffect, useState } from "react";
 import { type Area, read, subscribe, write } from "../platform/storage";
 import { isSuggestEngine } from "../platform/suggest";
@@ -19,15 +28,12 @@ export const placeName = (place: SavedPlace, lang: Lang): string => place.names?
 
 /**
  * A setting joins when code reads it. A missing or invalid stored value falls back to
- * its default, so adding one needs no migration.
+ * its default, so adding one needs no migration. The units unless chosen: from the place's country, or the browser's
+ * region before there is a place. The language: every text, date and place name on the page.
  */
-export interface Settings extends LookSettings, SceneSettings {
+export interface Settings extends LocaleSettings, LookSettings, SceneSettings {
   /** null until a place is chosen; the page shows DEFAULT_LOCATION meanwhile. */
   location: SavedPlace | null;
-  /** Unless chosen: from the place's country, or the browser's region before there is a place. */
-  units: Units;
-  /** Every text, date and place name on the page; "auto": the browser's first language that is one of ours. */
-  lang: Lang | "auto";
   /** Every time on the page; unless chosen, the language's. */
   timeFormat: TimeFormat;
   layout: Layout;
@@ -64,9 +70,6 @@ const AREA: Record<keyof Settings, Area> = {
 };
 const KEYS = Object.keys(AREA) as (keyof Settings)[];
 
-/** Countries whose weather reports use °F (US with its territories, and a few others). */
-const FAHRENHEIT = new Set(["US", "PR", "GU", "VI", "AS", "MP", "UM", "BS", "BZ", "KY", "PW", "FM", "MH", "LR"]);
-
 /** A tag Intl can't parse (Firefox takes any string) has no region. */
 function browserRegion(): string | undefined {
   try {
@@ -76,14 +79,14 @@ function browserRegion(): string | undefined {
   }
 }
 
-export const pageLang = (lang: Settings["lang"]): Lang => (lang === "auto" ? browserLang() : lang);
+export const pageLang = chosenLang;
 
 /** The page's country: the place's, or the browser's region before there is a place. */
 export const pageRegion = (location: SavedPlace | null): string | undefined => location?.countryCode ?? browserRegion();
 
 const defaults = (location: SavedPlace | null, lang: Settings["lang"]): Settings => ({
   location,
-  units: FAHRENHEIT.has(pageRegion(location) ?? "") ? "imperial" : "metric",
+  units: unitsOf(pageRegion(location)),
   lang,
   timeFormat: localeTimeFormat(pageLang(lang)),
   layout: "center",
@@ -119,8 +122,7 @@ const isPlace = (value: unknown): boolean => {
 /** Synced values may come from another version of the extension. */
 const VALID: Record<keyof Settings, (value: unknown) => boolean> = {
   location: (v) => v === null || isPlace(v),
-  units: (v) => v === "metric" || v === "imperial",
-  lang: (v) => v === "auto" || LANGS.includes(v as Lang),
+  ...VALID_LOCALE,
   timeFormat: validTimeFormat,
   layout: (v) => LAYOUTS.includes(v as Layout),
   strip: (v) => typeof v === "boolean",

@@ -1,5 +1,5 @@
 import { GlassDialog } from "@aw/ui/glass-dialog";
-import { LookRows, SceneRows, TimeFormatRow } from "@aw/ui/settings/rows";
+import { LocaleRows, LookRows, SceneRows, TimeFormatRow } from "@aw/ui/settings/rows";
 import { SettingsTabs } from "@aw/ui/settings/tabs";
 import { useUiText } from "@aw/ui/text";
 import type React from "react";
@@ -31,7 +31,9 @@ export function SettingsPanel({
             label: ui.general,
             panel: (
               <>
+                <LocaleRows value={settings} onChange={onChange} autoLabel={t.languageAuto} />
                 <TimeFormatRow value={settings.timeFormat} onChange={(timeFormat) => onChange({ timeFormat })} />
+                <hr className="settings-rule" />
                 <LookRows value={settings} onChange={onChange} glassHint={t.glassHint} />
               </>
             ),

@@ -18,6 +18,8 @@ export const sv: UiText = {
     title: "Inställningar",
     general: "Allmänt",
     scene: "Scen",
+    units: "Enheter",
+    language: "Språk",
     time: "Tid",
     timeFormats: { "24h": "24-timmars", "12h": "12-timmars" },
     accent: "Accentfärg",
