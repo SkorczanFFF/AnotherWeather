@@ -1,5 +1,5 @@
 import { clamp, lerp, smoothstep } from "@aw/weather/math";
-import { type Camera, MathUtils, type Object3D, type Vector3, Vector4 } from "three";
+import { type Camera, MathUtils, type Object3D, Vector3, Vector4 } from "three";
 import { CELESTIAL_DISTANCE } from "./constants";
 import type { ViewFrame } from "./viewVolume";
 import { CAMERA_PITCH, directionFromRelative } from "./worldFrame";
@@ -101,19 +101,25 @@ function placeOnScreen(rel: number, alt: number, frame: ViewFrame, crossShare: n
   return out;
 }
 
-/** How much nearer the frame's middle (rad) the moon must be than the sun to switch sides fully. */
-const PAIR_INSIDE = 15 * MathUtils.DEG2RAD;
-
 /**
- * The moon's relative azimuth for display: with both up on one side, a moon nearer the middle is mirrored to the other,
- * so the evening crescent and the setting sun don't share a gutter (eased out as either goes down).
+ * The moon keeps this far from the sun on screen (rad), softly, never under half of it: the sun's rim is gone 4° out.
+ * The squeeze brings them far nearer on screen than in the sky.
  */
-function pairedMoonAzimuth(moonRel: number, sunRel: number, moonAlt: number, sunAlt: number): number {
-  if (Math.sign(moonRel) !== Math.sign(sunRel)) return moonRel;
-  // The sun's side stays lit through civil twilight: keep the pair apart until its glow fades.
-  const both = smoothstep(sunAlt * MathUtils.RAD2DEG, -10, -4) * smoothstep(moonAlt * MathUtils.RAD2DEG, -2, 2);
-  const inside = smoothstep(Math.abs(sunRel) - Math.abs(moonRel), 0, PAIR_INSIDE);
-  return lerp(moonRel, -moonRel, both * inside);
+const MIN_GAP = 8 * MathUtils.DEG2RAD;
+const away = new Vector3();
+
+/** Moves the moon's display direction away from the sun's, along the great circle through both, to keep MIN_GAP. */
+function keepApart(moon: Vector3, sun: Vector3): void {
+  const cos = clamp(moon.dot(sun), -1, 1);
+  const gap = Math.acos(cos);
+  if (gap >= MIN_GAP) return;
+  // Quadratic, meeting the real gap at MIN_GAP with its slope: no kink as the moon comes near.
+  const kept = MIN_GAP / 2 + (gap * gap) / (2 * MIN_GAP);
+  away.copy(moon).addScaledVector(sun, -cos);
+  // One on the other: straight up from the sun.
+  if (away.lengthSq() < 1e-12) away.set(0, 1, 0).addScaledVector(sun, -sun.y);
+  away.normalize();
+  moon.copy(sun).multiplyScalar(Math.cos(kept)).addScaledVector(away, Math.sin(kept));
 }
 
 interface CelestialDirections {
@@ -137,13 +143,11 @@ export function displayDirections(
   moonRel: number,
   out: CelestialDirections,
 ): void {
-  const sunFolded = foldedAzimuth(sunRel, sunAlt);
-  const moonFolded = foldedAzimuth(moonRel, moonAlt);
-  const sun = placeOnScreen(sunFolded, sunAlt, frame, CROSS_SHARE, sunPlace);
-  const moonPaired = pairedMoonAzimuth(moonFolded, sunFolded, moonAlt, sunAlt);
-  const moon = placeOnScreen(moonPaired, moonAlt, frame, MOON_CROSS_SHARE, moonPlace);
+  const sun = placeOnScreen(foldedAzimuth(sunRel, sunAlt), sunAlt, frame, CROSS_SHARE, sunPlace);
+  const moon = placeOnScreen(foldedAzimuth(moonRel, moonAlt), moonAlt, frame, MOON_CROSS_SHARE, moonPlace);
   directionFromRelative(sun.az, sun.alt, out.sunDir);
   directionFromRelative(moon.az, moon.alt, out.moonDir);
+  keepApart(out.moonDir, out.sunDir);
   directionFromRelative(sun.az, sunAlt, out.sunLightDir);
   directionFromRelative(moon.az, moonAlt, out.moonLightDir);
 }

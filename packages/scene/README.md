@@ -156,7 +156,7 @@ How the display direction is set:
   - The moon crosses within ±2.7°, so its transit in the middle of the night, its best hours, stays in view.
   - On a phone, where there are no margins, ±135° of azimuth maps to 80 % of the half-frame.
   - In the tropics the sun and the moon can pass on the far side of the zenith, behind the camera (the sun in Eritrea from April to August, a full moon there in December). Climbing from 35° to 55°, a body behind the camera is folded over the zenith to its mirror image in front, so it crosses the middle of the frame instead of jumping from one edge to the other. Every such crossing is over 60° up, and at 50° N the summer sun is behind the camera only below 30°, so the mid-latitudes keep their arc.
-- **Pairing.** With both up on the same side and the moon nearer the middle, the moon moves to the other side. In the evening a waxing crescent rises on the left while the sun sets on the right.
+- **Apart.** The squeeze can bring the moon much nearer the sun on screen than it is in the sky. Within 8° of the sun on screen the moon moves away from it, along the line through both, and never comes nearer than 4° (the sun's rim ends about 4° out). It stays on its own side of the sky: in the evening the waxing crescent hangs over the setting sun, as it does outside.
 
 The sun's disc is drawn 1.4° in radius and the moon 2.2° across, both larger than the real half-degree, which is a dot on a phone. The moon shows its real phase (suncalc), lit on the side facing the sun on screen. A daytime moon needs at least ~20 % of its face lit and fades below 12°.
 
