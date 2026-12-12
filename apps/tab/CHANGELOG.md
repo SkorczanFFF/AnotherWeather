@@ -15,6 +15,7 @@ The first release for the Chrome Web Store, as Not Another Weather Tab: Yet Anot
 - No bookmarks bar of its own: one was built and then removed with the `bookmarks` and `favicon` permissions. Chrome shows its own bar on this page with "Always show bookmarks bar" (Ctrl+Shift+B), and no API can turn it on.
 - One pill for every button and field of that shape (the place picker, Lens, the suggestion offer, the settings): 46 px tall with 14 px text, lit round the cursor and giving under a press like the page's other controls.
 - Chrome's monochrome new tab logo as the tab's icon; the extension's own icon is the page's partly cloudy weather icon, its sun amber, on a dark glass tile (a 3D cumulus behind a blue tile until 12.12 stood apart from the page's line icons).
+- Nothing on the page selects but the search box: a double-click, a drag or a long press over the weather or the strip no longer lights it in the system's blue.
 
 ### Readable over any sky
 - Each region of the page (the weather and search, the strip, the credits, Google's corner, the gear) reads the sky drawn behind it and turns its text dark and its glass light over a bright sky, with a halo where neither ink reads well. The frame is copied small right after a render and read in a worker, once a second, so the page never waits for the GPU. Over 25 scenes, 14 of 425 text checks fall under 4.5:1, down from 238.

@@ -39,9 +39,8 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    // Hidden debug entry (5 taps): no double-tap zoom, selection or tap flash.
+    // Hidden debug entry (5 taps): no double-tap zoom or tap flash.
     touch-action: manipulation;
-    user-select: none;
     -webkit-tap-highlight-color: transparent;
 
     .dot {

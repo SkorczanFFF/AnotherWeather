@@ -25,12 +25,10 @@ export function useDrawerResize() {
       document.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseup", onUp);
       document.body.style.cursor = "";
-      document.body.style.userSelect = "";
     };
     document.addEventListener("mousemove", onMove);
     document.addEventListener("mouseup", onUp);
     document.body.style.cursor = "col-resize";
-    document.body.style.userSelect = "none";
   };
 
   return { width, onResizeMouseDown };

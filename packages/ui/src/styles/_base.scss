@@ -212,6 +212,14 @@ body {
   letter-spacing: -0.005em;
   overflow-x: hidden;
   background: transparent;
+  // A page to use, not a document to copy from: a double-click, a drag or a long press selects nothing but a field.
+  user-select: none;
+}
+
+// Not left to `auto` under the page's `none`: iOS Safari won't focus a field that inherits it.
+input,
+textarea {
+  user-select: text;
 }
 
 .App {
