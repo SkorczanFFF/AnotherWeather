@@ -9,8 +9,21 @@ import { CAMERA_PITCH, directionFromRelative } from "./worldFrame";
 
 /** Any azimuth up to ±135° from straight ahead is squeezed into 80 % of the half-frame. */
 const AZ_SQUEEZE_RANGE = 135 * MathUtils.DEG2RAD;
-/** The zenith maps this far under the frame's top edge, so the disc stays in view. */
+/** The zenith maps this far under the frame's top edge, and no body comes nearer it where it is (lower to the sides). */
 const ZENITH_MARGIN = 5 * MathUtils.DEG2RAD;
+/**
+ * A body behind the camera is folded over the zenith to the front as it climbs from 35° (at 50° N the summer sun is
+ * behind only below 30°) to 55°: every upper culmination behind the camera is over 60° up, so it crosses the middle.
+ */
+const FOLD_FROM_DEG = 35;
+const FOLD_FULL_DEG = 55;
+
+/** Relative azimuth past ±90° (behind the camera) → its mirror in front, eased in by altitude (rad). */
+function foldedAzimuth(rel: number, alt: number): number {
+  if (Math.abs(rel) <= Math.PI / 2) return rel;
+  const mirrored = Math.sign(rel) * (Math.PI - Math.abs(rel));
+  return lerp(rel, mirrored, smoothstep(alt * MathUtils.RAD2DEG, FOLD_FROM_DEG, FOLD_FULL_DEG));
+}
 
 /**
  * Real altitude → on-screen altitude, zenith at `top`. sin() lifts the mid-sky
@@ -36,18 +49,41 @@ const CROSS_SHARE = 0.12;
  */
 const MOON_CROSS_SHARE = 0.02;
 
+/** Elevation of the frame's top edge at NDC `x` in the pitched base camera (rad). */
+function topElevationAt(x: number, frame: ViewFrame): number {
+  const tanV = Math.tan(frame.topElevRaw - CAMERA_PITCH);
+  const y = tanV * Math.cos(CAMERA_PITCH) + Math.sin(CAMERA_PITCH);
+  const z = tanV * Math.sin(CAMERA_PITCH) - Math.cos(CAMERA_PITCH);
+  return Math.atan2(y, Math.hypot(x * Math.tan(frame.hHalfRaw), z));
+}
+
+/** NDC x of relative azimuth `az` at elevation `e` in the pitched base camera. */
+function ndcX(az: number, e: number, frame: ViewFrame): number {
+  const depth = Math.cos(az) * Math.cos(e) * Math.cos(CAMERA_PITCH) + Math.sin(e) * Math.sin(CAMERA_PITCH);
+  return (Math.sin(az) * Math.cos(e)) / (Math.tan(frame.hHalfRaw) * depth);
+}
+
+/** Where a body is shown: azimuth relative to the facing direction and altitude (rad). */
+interface Placement {
+  az: number;
+  alt: number;
+}
+const sunPlace: Placement = { az: 0, alt: 0 };
+const moonPlace: Placement = { az: 0, alt: 0 };
+
 /**
- * Relative azimuth → on-screen azimuth at display altitude `alt`. With side
- * gutters next to the content column the body runs in them (morning left,
- * afternoon right, a quick crossing around noon) instead of behind the cards.
- * The azimuth is solved for the pitched base camera so a
- * high body lands on the same screen x as a low one. No gutters: ±135° → 80 %
- * of the half-frame.
+ * Relative azimuth and real altitude → on screen. With side gutters next to the content column the body runs in them
+ * (morning left, afternoon right, a quick crossing around noon) instead of behind the cards; the azimuth is solved for
+ * the pitched base camera so a high body lands on the same screen x as a low one. No gutters: ±135° → 80 % of the
+ * half-frame.
  */
-function displayAzimuth(rel: number, alt: number, frame: ViewFrame, crossShare = CROSS_SHARE): number {
+function placeOnScreen(rel: number, alt: number, frame: ViewFrame, crossShare: number, out: Placement): Placement {
+  const altD = displayAltitude(alt, frame.topElevRaw - ZENITH_MARGIN);
   const g0 = frame.coverHalf + COVER_MARGIN;
   if (frame.coverHalf <= 0 || EDGE_NDC - g0 < MIN_GUTTER_NDC) {
-    return rel * Math.min(1, (0.8 * frame.hHalfRaw) / AZ_SQUEEZE_RANGE);
+    out.az = rel * Math.min(1, (0.8 * frame.hHalfRaw) / AZ_SQUEEZE_RANGE);
+    out.alt = Math.min(altD, topElevationAt(ndcX(out.az, altD, frame), frame) - ZENITH_MARGIN);
+    return out;
   }
   const u = clamp(rel / AZ_SQUEEZE_RANGE, -1, 1);
   const a = Math.abs(u);
@@ -55,12 +91,14 @@ function displayAzimuth(rel: number, alt: number, frame: ViewFrame, crossShare =
     a < crossShare
       ? (u / crossShare) * g0
       : Math.sign(u) * (g0 + ((EDGE_NDC - g0) * (a - crossShare)) / (1 - crossShare));
+  out.alt = Math.min(altD, topElevationAt(x, frame) - ZENITH_MARGIN);
   // x·tanH·(cosφ·cos e·cos p + sin e·sin p) = sinφ·cos e, solved for φ.
   const k = x * Math.tan(frame.hHalfRaw);
-  const A = Math.cos(alt);
+  const A = Math.cos(out.alt);
   const B = k * A * Math.cos(CAMERA_PITCH);
-  const C = k * Math.sin(alt) * Math.sin(CAMERA_PITCH);
-  return Math.atan2(B, A) + Math.asin(clamp(C / Math.hypot(A, B), -1, 1));
+  const C = k * Math.sin(out.alt) * Math.sin(CAMERA_PITCH);
+  out.az = Math.atan2(B, A) + Math.asin(clamp(C / Math.hypot(A, B), -1, 1));
+  return out;
 }
 
 /** How much nearer the frame's middle (rad) the moon must be than the sun to switch sides fully. */
@@ -99,15 +137,15 @@ export function displayDirections(
   moonRel: number,
   out: CelestialDirections,
 ): void {
-  const altTop = frame.topElevRaw - ZENITH_MARGIN;
-  const sunAltD = displayAltitude(sunAlt, altTop);
-  const moonAltD = displayAltitude(moonAlt, altTop);
-  const sunAz = displayAzimuth(sunRel, sunAltD, frame);
-  const moonAz = displayAzimuth(pairedMoonAzimuth(moonRel, sunRel, moonAlt, sunAlt), moonAltD, frame, MOON_CROSS_SHARE);
-  directionFromRelative(sunAz, sunAltD, out.sunDir);
-  directionFromRelative(moonAz, moonAltD, out.moonDir);
-  directionFromRelative(sunAz, sunAlt, out.sunLightDir);
-  directionFromRelative(moonAz, moonAlt, out.moonLightDir);
+  const sunFolded = foldedAzimuth(sunRel, sunAlt);
+  const moonFolded = foldedAzimuth(moonRel, moonAlt);
+  const sun = placeOnScreen(sunFolded, sunAlt, frame, CROSS_SHARE, sunPlace);
+  const moonPaired = pairedMoonAzimuth(moonFolded, sunFolded, moonAlt, sunAlt);
+  const moon = placeOnScreen(moonPaired, moonAlt, frame, MOON_CROSS_SHARE, moonPlace);
+  directionFromRelative(sun.az, sun.alt, out.sunDir);
+  directionFromRelative(moon.az, moon.alt, out.moonDir);
+  directionFromRelative(sun.az, sunAlt, out.sunLightDir);
+  directionFromRelative(moon.az, moonAlt, out.moonLightDir);
 }
 
 export interface ScreenPoint {

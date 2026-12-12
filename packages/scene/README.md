@@ -149,12 +149,13 @@ It faces south on the northern hemisphere and north on the southern one, so the 
 
 How the display direction is set:
 
-- **Altitude.** Squeezed so the zenith lands 5° under the frame's top edge (top × sin(altitude)), and kept linear below the horizon so dusk isn't cut short.
+- **Altitude.** Squeezed so the zenith lands 5° under the frame's top edge (top × sin(altitude)), and kept linear below the horizon so dusk isn't cut short. The top edge is lower towards the sides of the frame (36° at the side edges of a 16:9 screen, 47° in the middle), so a body never comes nearer than 5° to it where it is.
 - **Azimuth.**
   - On a screen wide enough to leave margins beside the page's content column, the body runs in them: morning on the left, afternoon on the right.
   - It crosses behind the column within about ±16° of due south, about an hour round noon.
   - The moon crosses within ±2.7°, so its transit in the middle of the night, its best hours, stays in view.
   - On a phone, where there are no margins, ±135° of azimuth maps to 80 % of the half-frame.
+  - In the tropics the sun and the moon can pass on the far side of the zenith, behind the camera (the sun in Eritrea from April to August, a full moon there in December). Climbing from 35° to 55°, a body behind the camera is folded over the zenith to its mirror image in front, so it crosses the middle of the frame instead of jumping from one edge to the other. Every such crossing is over 60° up, and at 50° N the summer sun is behind the camera only below 30°, so the mid-latitudes keep their arc.
 - **Pairing.** With both up on the same side and the moon nearer the middle, the moon moves to the other side. In the evening a waxing crescent rises on the left while the sun sets on the right.
 
 The sun's disc is drawn 1.4° in radius and the moon 2.2° across, both larger than the real half-degree, which is a dot on a phone. The moon shows its real phase (suncalc), lit on the side facing the sun on screen. A daytime moon needs at least ~20 % of its face lit and fades below 12°.
