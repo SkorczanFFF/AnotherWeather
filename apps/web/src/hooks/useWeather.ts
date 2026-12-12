@@ -129,7 +129,7 @@ export function useWeather(query: WeatherQuery, units: Units, lang: Lang): Weath
     };
     const fetchView = async (view: WeatherView) => {
       const place = await resolvePlace(view.query, view.lang);
-      const data = await fetchWeather(place, view.units);
+      const data = await fetchWeather(place, view.units, { week: true });
       const at = Date.now();
       if (!cancelled) writeCache({ shape: WEATHER_SHAPE, view, fetchedAt: at, place, data });
       return { place, data, at };

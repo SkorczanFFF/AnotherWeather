@@ -83,6 +83,8 @@
   // The sun's warm as a mark in the ink (the tab's sunrise and sunset arrows): darker under dark ink, with less chroma
   // there, or it turns maroon.
   --sun-ink: oklch(calc(var(--sun-l) - var(--ink) * 0.37) calc(0.14 - var(--ink) * 0.03) var(--sun-h));
+  // What may fall, in the hours and days of a forecast.
+  --rain: oklch(calc(0.84 - var(--ink) * 0.56) calc(0.08 + var(--ink) * 0.04) 230);
   // What is drawn on the accent (a switch's knob).
   --on-accent: var(--fg);
   --danger: oklch(calc(0.78 - var(--ink) * 0.46) 0.14 30);

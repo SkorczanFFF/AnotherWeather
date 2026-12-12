@@ -17,12 +17,6 @@
   --start-light: oklch(0.66 0.02 250);
 }
 
-// Chance of precipitation in the forecast strip, darker under dark ink (`--ink`, @aw/ui's _base).
-:root,
-[data-backdrop] {
-  --rain: oklch(calc(0.84 - var(--ink) * 0.56) calc(0.08 + var(--ink) * 0.04) 230);
-}
-
 // The glass tinted with the accent, paler on dark glass, where the same chroma reads stronger.
 :root:not([data-accent="none"]) {
   --glass-h: var(--accent-h);

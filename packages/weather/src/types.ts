@@ -24,6 +24,9 @@ export interface DailyWeather {
   wind_max: number;
   wind_dir?: number;
   uv_max: number;
+  /** Unix seconds; at the day's start or end in a polar night or day. */
+  sunrise: number;
+  sunset: number;
 }
 
 export interface HourlyForecast {
@@ -35,6 +38,11 @@ export interface HourlyForecast {
   /** %, 0–100; absent where the model gives none. */
   precip_prob?: number;
   is_day: number;
+  /** The web app's alone (`fetchWeather`'s `week`): what falls in the hour, mm (never inches), and the wind, in the
+   * same unit as `speed`, from (degrees). */
+  precip?: number;
+  wind?: number;
+  wind_dir?: number;
 }
 
 /** A quarter hour ahead (Open-Meteo's minutely_15). */

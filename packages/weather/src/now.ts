@@ -1,8 +1,18 @@
-import type { HourlyForecast, WeatherData } from "./types";
+import type { DailyWeather, HourlyForecast, WeatherData } from "./types";
 
 /** Seconds: a quarter hour (each of `quarters`) and half an hour (an hour's span either side of its point). */
 export const QUARTER_S = 900;
 export const HALF_HOUR_S = 1800;
+
+/** The last day's length, with no next day to end it (one with a clock change has its own), s. */
+const DAY_S = 86_400;
+
+/** Today and the days after it: a forecast from days before (a laptop waking offline) starts with days gone by. */
+export const daysFrom = (weather: WeatherData, nowSeconds: number): DailyWeather[] => {
+  const days = weather.today ? [weather.today, ...weather.daily] : weather.daily;
+  const first = days.findIndex((d, i) => (days[i + 1]?.time ?? d.time + DAY_S) > nowSeconds);
+  return first < 0 ? [] : days.slice(first);
+};
 
 /** Older than this, a forecast's own reading is an hour gone: now comes from its hours, ms. */
 const READING_MS = 3_600_000;

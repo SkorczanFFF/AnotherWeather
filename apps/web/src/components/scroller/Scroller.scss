@@ -1,0 +1,149 @@
+@use "@aw/ui/styles/glass" as *;
+@use "../../styles/tokens" as *;
+
+.scroller-view {
+  overflow-x: auto;
+  // The bar below stands in for the system's.
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  // Inside the box: the fade's mask clips what lies outside it.
+  &:focus-visible {
+    @include focus-ring(-2px);
+  }
+
+  // A mouse drags it too.
+  @media (hover: hover) and (pointer: fine) {
+    [data-overflow] > & {
+      cursor: grab;
+    }
+
+    [data-dragging] > & {
+      cursor: grabbing;
+      user-select: none;
+    }
+  }
+
+  // Snapping would pull a dragged row (or thumb) to the nearest item at every step.
+  .scroller[data-dragging] > & {
+    scroll-snap-type: none;
+  }
+
+  [data-fade] > & {
+    mask-image: linear-gradient(
+      var(--fade-to),
+      transparent,
+      #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)),
+      transparent
+    );
+  }
+}
+
+// More beyond an edge: it fades out there.
+.scroller[data-fade] {
+  --fade-to: to right;
+  --fade-start: 32px;
+  --fade-end: 32px;
+
+  &:dir(rtl) {
+    --fade-to: to left;
+  }
+  &[data-start] {
+    --fade-start: 0px;
+  }
+  &[data-end] {
+    --fade-end: 0px;
+  }
+}
+
+.scroller-bar {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+
+  [data-overflow] > & {
+    display: flex;
+  }
+}
+
+.scroller-arrow {
+  @include plain-control;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  color: var(--fg);
+  // A button even at rest: it says the row goes on.
+  box-shadow: inset 0 0 0 1px var(--stroke);
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  // Start and end turn round right to left.
+  &:dir(rtl) svg {
+    scale: -1 1;
+  }
+
+  // Nothing more that way.
+  [data-start] .scroller-bar &.is-start,
+  [data-end] .scroller-bar &.is-end {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+}
+
+// The rail, thin; the track round it tall enough for a finger.
+.scroller-track {
+  position: relative;
+  flex: 1;
+  height: 28px;
+  touch-action: none;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 4px;
+    translate: 0 -50%;
+    border-radius: 999px;
+    background: var(--fill-strong);
+    box-shadow: inset 0 0 0 1px var(--stroke);
+  }
+}
+
+.scroller-thumb {
+  --thumb: max(calc(var(--size, 1) * 100%), 32px);
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc((100% - var(--thumb)) * var(--pos, 0));
+  width: var(--thumb);
+  height: 6px;
+  translate: 0 -50%;
+  border-radius: 999px;
+  background: var(--accent);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: height 0.2s $ease-out;
+  }
+
+  .scroller-track:active & {
+    height: 10px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .scroller-track:hover & {
+      height: 10px;
+    }
+  }
+}

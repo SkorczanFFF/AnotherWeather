@@ -20,6 +20,7 @@
     "./text": "./src/text.tsx",
     "./source": "./src/source.ts",
     "./last-sky": "./src/last-sky.ts",
+    "./sky-tint": "./src/sky-tint.ts",
     "./assets/*": "./assets/*",
     "./settings/model": "./src/settings/model.ts",
     "./settings/tabs": "./src/settings/SettingsTabs.tsx",

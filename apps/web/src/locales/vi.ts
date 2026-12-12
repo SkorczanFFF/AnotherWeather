@@ -45,7 +45,7 @@ export const vi: WebText = {
   },
   weekly: {
     label: (days) => `Dự báo ${days} ngày`,
-    precip: "Khả năng mưa",
+    precip: "Lượng mưa",
     uvMax: "UV tối đa",
   },
   footer: {

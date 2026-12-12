@@ -2,6 +2,7 @@ import { HORIZON_DEG, sunAltitudeDeg } from "@aw/scene/params/sky";
 import { useMinute } from "@aw/ui/hooks/useMinute";
 import { useThumb } from "@aw/ui/hooks/useThumb";
 import { RefreshIcon, WeatherIcon } from "@aw/ui/icons";
+import { skyTint } from "@aw/ui/sky-tint";
 import { useLang } from "@aw/ui/text";
 import { Ticker } from "@aw/ui/ticker";
 import {
@@ -14,8 +15,8 @@ import {
   type TimeFormat,
 } from "@aw/weather/format";
 import type { Lang } from "@aw/weather/lang";
-import { clamp, smoothstep } from "@aw/weather/math";
-import { HALF_HOUR_S, hourFrom, type Reading, readingAt } from "@aw/weather/now";
+import { clamp } from "@aw/weather/math";
+import { daysFrom, HALF_HOUR_S, hourFrom, type Reading, readingAt } from "@aw/weather/now";
 import { FORECAST_HOURS } from "@aw/weather/services/weatherService";
 import { codeLabel } from "@aw/weather/text";
 import type { Units, WeatherData } from "@aw/weather/types";
@@ -64,18 +65,6 @@ const BAR_MIN = 6;
 const MIN_SPAN = 8;
 /** Samples of the sky per hour column: its edges and every quarter hour. */
 const SKY_STEPS = 4;
-/** The last day's length, with no next day to end it (one with a clock change has its own), s. */
-const DAY_S = 86_400;
-
-/** Lighter by day than at night (in light ink the day is tinted, in dark ink the night: `--ink`), warm while the sun is
- * near the horizon. Mixed in oklab: in oklch the warm hue would swing through red to dark ink's blue. */
-const skyTint = (altitude: number): string => {
-  const day = smoothstep(altitude, -6, 6);
-  const glow = clamp(1 - Math.abs(altitude + 1) / 7, 0, 1);
-  const tint = `calc(5% + (${day.toFixed(2)} + var(--ink) * ${(1 - 2 * day).toFixed(2)}) * 20%)`;
-  const warm = `${Math.round(glow * 75)}%`;
-  return `color-mix(in oklab, var(--sun) ${warm}, color-mix(in oklab, var(--fg) ${tint}, transparent))`;
-};
 
 const hourColumns = (
   weather: WeatherData,
@@ -133,10 +122,7 @@ const dayColumns = (
   lang: Lang,
   t: TabText["strip"],
 ): Column[] => {
-  const days = weather.today ? [weather.today, ...weather.daily] : weather.daily;
-  // A cache from days before (a laptop waking offline) starts with days gone by: the strip starts at the place's today.
-  const first = days.findIndex((d, i) => (days[i + 1]?.time ?? d.time + DAY_S) > nowSeconds);
-  return (first < 0 ? [] : days.slice(first)).map((d, i) => {
+  return daysFrom(weather, nowSeconds).map((d, i) => {
     const today = i === 0 && d.time <= nowSeconds;
     return {
       label: today ? t.today : formatLocalDate(d.time, weather.timezone, lang, { weekday: "short" }),

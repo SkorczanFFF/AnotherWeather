@@ -45,7 +45,7 @@ export const zhCN: WebText = {
   },
   weekly: {
     label: (days) => `${days} 天预报`,
-    precip: "降水概率",
+    precip: "降水量",
     uvMax: "最高 UV",
   },
   footer: {

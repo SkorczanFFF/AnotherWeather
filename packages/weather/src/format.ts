@@ -112,6 +112,10 @@ export const formatOutlook = (outlook: Outlook, format: TimeFormat, lang: Lang):
         : formatClockTime(new Date(outlook.at * 1000), format, lang),
   );
 
+/** "today", "now": the moment as the language says it, in Intl's own words. */
+export const formatRelative = (unit: "day" | "second", lang: Lang): string =>
+  new Intl.RelativeTimeFormat(intlLocale(lang), { numeric: "auto" }).format(0, unit);
+
 /** A country code's name; a code Intl doesn't know stays a code. */
 export const formatCountry = (code: string, lang: Lang): string => {
   try {

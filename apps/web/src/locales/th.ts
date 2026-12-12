@@ -45,7 +45,7 @@ export const th: WebText = {
   },
   weekly: {
     label: (days) => `พยากรณ์ ${days} วัน`,
-    precip: "โอกาสฝน",
+    precip: "ปริมาณฝน",
     uvMax: "UV สูงสุด",
   },
   footer: {

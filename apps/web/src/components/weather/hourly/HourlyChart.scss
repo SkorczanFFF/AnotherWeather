@@ -1,6 +1,11 @@
 @use "@aw/ui/styles/glass" as *;
 @use "../../../styles/tokens" as *;
 
+$label-h: 16px;
+$icon-size: 22px;
+// The plot's top in a column, under the hour and its icon.
+$plot-at: $label-h + 4px + $icon-size + 6px;
+
 .hourly {
   padding: calc(var(--pad) * 0.8) var(--pad);
   border-radius: var(--radius);
@@ -12,8 +17,10 @@
 
   .section-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
+    gap: 4px 12px;
     margin-bottom: 14px;
   }
 
@@ -26,90 +33,190 @@
     @include mono-label(10.5px, 0.06em, false);
     color: var(--fg-faint);
   }
+}
 
-  .chart {
-    position: relative;
-    width: 100%;
-    height: 140px;
+// Too narrow for every hour, they scroll sideways in the card (Scroller), a little wider apart.
+.hours {
+  position: relative;
+  min-width: calc(var(--columns) * 34px);
 
-    .chart-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-
-      // Drawn left to right; right to left the hours run the other way, as the labels (`inset-inline-start`).
-      &:dir(rtl) {
-        scale: -1 1;
-      }
-    }
-    .grid-line,
-    .line {
-      vector-effect: non-scaling-stroke;
-    }
-    .grid-line {
-      stroke: var(--stroke);
-      stroke-width: 1;
-      stroke-dasharray: 2 4;
-    }
-    .line {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .chart-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .chart-pt {
-      position: absolute;
-      width: 0;
-      height: 0;
-    }
-
-    .chart-pt-label {
-      position: absolute;
-      left: 0;
-      top: -16px;
-      transform: translateX(-50%);
-      @include mono-label(10.5px, inherit, false);
-      color: var(--fg-dim);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .chart-dot {
-      position: absolute;
-      left: 0;
-      top: 0;
-      transform: translate(-50%, -50%);
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--fg);
-      border: 1.5px solid var(--accent);
-    }
-
-    .chart-hr {
-      position: absolute;
-      bottom: 0;
-      transform: translateX(calc(-50% * var(--dir)));
-      @include mono-label(10px, 0.06em, false);
-      color: var(--fg-info-faint);
-      white-space: nowrap;
-    }
+  @include below($bp-tablet) {
+    min-width: calc(var(--columns) * 40px);
   }
 }
 
-@include below($bp-tablet) {
-  .hourly .chart {
-    height: 120px;
+.hours-art {
+  position: absolute;
+  inset-inline: 0;
+  top: $plot-at;
+  height: var(--plot-h);
+  pointer-events: none;
+
+  // Drawn left to right; right to left the hours run the other way.
+  &:dir(rtl) {
+    scale: -1 1;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+}
+
+.hours-sky {
+  position: absolute;
+  inset: 0;
+}
+
+.hours-columns {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+  }
+
+  // Midnight: another day.
+  .is-new-day {
+    border-inline-start: 1px dashed var(--stroke);
+  }
+}
+
+.hour-label {
+  height: $label-h;
+  @include mono-label(10px, 0.04em, false);
+  line-height: $label-h;
+  color: var(--fg-info-faint);
+  white-space: nowrap;
+
+  // From the column's start: a long word runs on into the next hour's place, left unlabelled.
+  .is-now & {
+    align-self: flex-start;
+    color: var(--fg);
+  }
+}
+
+.hour-icon {
+  width: $icon-size;
+  height: $icon-size;
+  margin: 4px 0 6px;
+  flex: none;
+  color: var(--fg);
+
+  // The same weather as the hour before: the change is what stands out.
+  &.is-same {
+    opacity: 0.4;
+  }
+}
+
+.hour-plot {
+  position: relative;
+  align-self: stretch;
+  height: var(--plot-h);
+}
+
+.hour-temp {
+  position: absolute;
+  inset-inline: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hour-dot {
+  position: absolute;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--fg);
+  translate: -50% -50%;
+}
+
+.hour-rain {
+  align-self: stretch;
+  height: 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.hour-bar {
+  width: 50%;
+  max-width: 12px;
+  border-radius: 3px 3px 0 0;
+  background: var(--rain);
+}
+
+.hour-chance {
+  height: 16px;
+  margin-top: 3px;
+  @include mono-label(10.5px, 0, false);
+  line-height: 16px;
+  color: var(--rain);
+  white-space: nowrap;
+}
+
+.hour-wind {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-top: 2px;
+  @include mono-label(10.5px, 0, false);
+  color: var(--fg-dim);
+
+  svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+// At the foot of the plot; centred on its moment, or kept inside the card at its ends (--shift).
+.hours-sun {
+  position: absolute;
+  top: calc(#{$plot-at} + var(--plot-h) - 16px);
+  inset-inline-start: calc(var(--x) * 100%);
+  translate: calc(var(--shift) * var(--dir)) 0;
+  @include mono-label(10.5px, 0.02em, false);
+  line-height: 14px;
+  color: var(--fg-dim);
+  white-space: nowrap;
+  pointer-events: none;
+
+  &::before {
+    margin-inline-end: 2px;
+    color: var(--sun-ink);
+  }
+  &.is-sunrise::before {
+    content: "↑" / "";
+  }
+  &.is-sunset::before {
+    content: "↓" / "";
   }
 }

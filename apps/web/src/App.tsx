@@ -59,6 +59,9 @@ const App = (): React.ReactElement => {
   const { accent, glass } = settings;
   useEffect(() => applyLook({ accent, glass }), [accent, glass]);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // The day whose hours the hourly card shows, by its start (a refetch or another place keeps no index); null: the
+  // coming hours.
+  const [pickedDay, setPickedDay] = useState<number | null>(null);
   const {
     weather,
     place,
@@ -144,17 +147,13 @@ const App = (): React.ReactElement => {
                     timeFormat={settings.timeFormat}
                   />
                   <HourlyChart
-                    hourly={weather.hourly}
-                    timezone={weather.timezone}
-                    units={weatherUnits}
-                    timeFormat={settings.timeFormat}
-                  />
-                  <WeeklyForecast
-                    items={weather.daily}
-                    timezone={weather.timezone}
+                    weather={weather}
+                    picked={pickedDay}
                     units={weatherUnits}
                     wind={settings.wind}
+                    timeFormat={settings.timeFormat}
                   />
+                  <WeeklyForecast weather={weather} units={weatherUnits} picked={pickedDay} onPick={setPickedDay} />
                   <Footer
                     weather={weather}
                     fetchedAt={fetchedAt}

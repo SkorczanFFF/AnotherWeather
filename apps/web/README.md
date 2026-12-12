@@ -14,8 +14,8 @@ Don't get wet — check the weather first!
 - **Geolocation** — weather for your current location via the browser Geolocation API; the place name comes from Nominatim reverse geocoding
 - **Map picker** — resizable drawer with a Leaflet/OpenStreetMap map (a full-width sheet on narrow phones); click to drop a pin, confirm to load it
 - **Current conditions** — condition and icon, temperature, feels like, today's high/low, wind (speed and direction), humidity, pressure, UV index, visibility, cloud cover, precipitation and dew point; a live clock and the sun's arc from sunrise to sunset (the moon's from sunset to sunrise at night), all in the location's time zone
-- **Next 12 hours** — temperature chart
-- **6-day forecast** — the next six days as tiles with icon, condition, high/low, precipitation chance, max wind with its direction and max UV
+- **Hours** — the next 24 hours, or a day picked from the week: each hour's icon, temperature on a line over the sky (night, the low sun's glow, day) with sunrise and sunset, what falls (a bar by the amount, the chance from 30 %) and the wind with its direction
+- **The week** — today and the next six days as tiles to pick from: icon, high and low on one scale for the week (today's temperature now marked on its bar), precipitation and max UV
 - **Units** — Metric (°C, mm) or Imperial (°F, in), and the wind in km/h, m/s or mph, in the settings; pressure (hPa) and visibility (km) stay metric. The first visit takes the units of where the computer is, by its time zone (°F in the US, its territories and the few countries reporting in it), and a searched place never changes them: New York looked up from Poland stays in °C. The wind's comes the same way: m/s in the Nordic and Baltic countries, the former Soviet Union, Mongolia, Japan and Korea, mph with °F and in the UK, km/h elsewhere.
 - **Weather-driven 3D scene** — see [how the weather scene works](../../README.md#how-the-weather-scene-works)
 - **Parallax** — the camera shifts slightly with device tilt on phones (iOS asks for permission on the first tap) and with the mouse elsewhere

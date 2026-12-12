@@ -45,7 +45,7 @@ export const ja: WebText = {
   },
   weekly: {
     label: (days) => `${days} 日間の天気予報`,
-    precip: "降水確率",
+    precip: "降水量",
     uvMax: "最大 UV",
   },
   footer: {

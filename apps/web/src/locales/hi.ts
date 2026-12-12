@@ -46,7 +46,7 @@ export const hi: WebText = {
   },
   weekly: {
     label: (days) => plural("hi", days, { one: `${days} दिन का पूर्वानुमान`, other: `${days} दिनों का पूर्वानुमान` }),
-    precip: "बारिश की संभावना",
+    precip: "वर्षा",
     uvMax: "अधिकतम यूवी",
   },
   footer: {

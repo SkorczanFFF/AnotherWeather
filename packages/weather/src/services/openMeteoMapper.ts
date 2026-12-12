@@ -123,6 +123,8 @@ export const mapForecast = (
     wind_max: daily.wind_speed_10m_max?.[i] ?? 0,
     wind_dir: daily.wind_direction_10m_dominant?.[i] ?? undefined,
     uv_max: daily.uv_index_max?.[i] ?? 0,
+    sunrise: localSeconds(daily.sunrise[i], timezone),
+    sunset: localSeconds(daily.sunset[i], timezone),
   });
   // Day 0 is today; the rest is the forecast.
   const weeklyData = daily.time.slice(1).map((_, index) => day(index + 1));
@@ -141,6 +143,9 @@ export const mapForecast = (
                   code: codes[i],
                   precip_prob: hourly.precipitation_probability?.[i] ?? undefined,
                   is_day: days[i],
+                  precip: hourly.precipitation?.[i] ?? undefined,
+                  wind: hourly.wind_speed_10m?.[i] ?? undefined,
+                  wind_dir: hourly.wind_direction_10m?.[i] ?? undefined,
                 },
               ]
             : [],

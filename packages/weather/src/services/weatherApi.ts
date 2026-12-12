@@ -87,6 +87,9 @@ interface OpenMeteoHourlyData {
   /** null where the model gives none. */
   precipitation_probability?: (number | null)[];
   is_day?: number[];
+  precipitation?: (number | null)[];
+  wind_speed_10m?: (number | null)[];
+  wind_direction_10m?: (number | null)[];
 }
 
 interface OpenMeteoQuarterData {
@@ -113,6 +116,13 @@ export const HOURLY_FIELDS = [
   "weather_code",
   "precipitation_probability",
   "is_day",
+] satisfies (keyof OpenMeteoHourlyData)[];
+
+/** The web app's hours only (weatherService's `week`). */
+export const WEEK_HOURLY_FIELDS = [
+  "precipitation",
+  "wind_speed_10m",
+  "wind_direction_10m",
 ] satisfies (keyof OpenMeteoHourlyData)[];
 
 export const QUARTER_FIELDS = ["weather_code"] satisfies (keyof OpenMeteoQuarterData)[];
@@ -151,8 +161,8 @@ interface OpenMeteoQueryParams {
   hourly: string;
   minutely_15: string;
   daily: string;
-  past_hours: number;
-  forecast_hours: number;
+  past_hours?: number;
+  forecast_hours?: number;
   forecast_minutely_15: number;
   forecast_days: number;
 }

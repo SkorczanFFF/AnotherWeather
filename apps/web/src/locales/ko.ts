@@ -45,7 +45,7 @@ export const ko: WebText = {
   },
   weekly: {
     label: (days) => `${days}일 예보`,
-    precip: "강수 확률",
+    precip: "강수량",
     uvMax: "최대 UV",
   },
   footer: {

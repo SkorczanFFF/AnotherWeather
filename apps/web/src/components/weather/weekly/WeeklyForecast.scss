@@ -2,18 +2,31 @@
 @use "../../../styles/tokens" as *;
 
 .forecast {
-  display: grid;
-  grid-template-columns: repeat(var(--days), minmax(0, 1fr));
-  gap: 10px;
+  .forecast-days {
+    display: grid;
+    grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  // Fits beside each other: nothing to scroll, and the cards keep their shadows.
+  .scroller-view {
+    overflow: visible;
+  }
 
   .day {
-    padding: 14px 12px;
+    padding: 14px 10px 12px;
     border-radius: var(--radius-sm);
     @include liquid-glass;
+    @include press(0.97);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    align-items: stretch;
+    gap: 8px;
     overflow: hidden;
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
     transition:
       --glass-lift 0.25s,
       $glass-glow-transition,
@@ -29,20 +42,20 @@
 
     @media (prefers-reduced-motion: no-preference) {
       transition:
-        transform 0.25s $ease-out,
+        $press-transition,
         --glass-lift 0.25s,
         $glass-glow-transition,
         border-color 0.25s;
     }
 
-    @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-      &:hover {
-        transform: translateY(-2px);
-      }
+    &:focus-visible {
+      @include focus-ring;
     }
-    &[aria-current="date"] {
-      --glass-lift: 0.04;
-      border-color: var(--stroke-strong);
+
+    // The day whose hours the card above shows.
+    &[aria-pressed="true"] {
+      --glass-lift: 0.08;
+      border-color: var(--accent);
     }
   }
 
@@ -50,91 +63,129 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 0 6px;
     min-width: 0;
   }
 
   .day-name {
     @include mono-label(11px, 0.08em);
     color: var(--fg-dim);
+    white-space: nowrap;
   }
 
   .day-date {
     @include mono-label(10px, 0.04em, false);
     color: var(--fg-info-faint);
-  }
-
-  .day-body {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    white-space: nowrap;
   }
 
   .day-icon {
-    width: 44px;
-    height: 44px;
+    align-self: center;
+    width: 40px;
+    height: 40px;
     flex: none;
     color: var(--fg);
     filter: drop-shadow(0 2px 6px oklch(0 0 0 / 0.3));
   }
 
-  .day-temps {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
+  // Each day's high over its low, on one scale for the week.
+  .day-plot {
+    position: relative;
+    height: 92px;
+  }
+
+  .day-temp {
+    position: absolute;
+    inset-inline: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 16px;
+    text-align: center;
     font-variant-numeric: tabular-nums;
   }
 
-  .day-hi {
-    font-size: 20px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-  }
-
-  .day-lo {
+  .day-low {
     font-size: 13px;
+    font-weight: 400;
     color: var(--fg-info-mute);
   }
 
+  .day-bar {
+    position: absolute;
+    left: 50%;
+    width: 6px;
+    margin-left: -3px;
+    border-radius: 3px;
+    background: linear-gradient(var(--fg), var(--fg-faint));
+  }
+
+  .day-now {
+    position: absolute;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--fg);
+    box-shadow: 0 0 0 2px color-mix(in oklch, var(--panel) 70%, transparent);
+    translate: -50% -50%;
+  }
+
   .day-extra {
-    @include mono-label(10.5px, inherit, false);
-    color: var(--fg-dim);
     display: flex;
     flex-direction: column;
     gap: 4px;
-    margin-top: 2px;
 
     .row {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
+      gap: 0 6px;
       padding-top: 6px;
       border-top: 1px solid var(--stroke);
-    }
-    .row:first-child {
-      border-top: 0;
-      padding-top: 0;
     }
     .k {
       @include mono-label(9.5px, 0.06em);
       color: var(--fg-info-faint);
     }
     .v {
+      @include mono-label(10.5px, inherit, false);
       color: var(--fg-dim);
+      white-space: nowrap;
+    }
+    .is-rain {
+      color: var(--rain);
     }
   }
 }
 
+// Too narrow for seven days side by side: the week scrolls sideways (Scroller).
 @include below($bp-tablet) {
   .forecast {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
+    .forecast-days {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(96px, 1fr);
+    }
 
-@include below($bp-phone) {
-  .forecast {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    .scroller-view {
+      overflow-x: auto;
+      // Room for the focus ring, which the scroll would clip.
+      padding: 4px;
+      margin: -4px;
+      scroll-padding-inline: 4px;
+      // A swipe settles on a day's start.
+      scroll-snap-type: x proximity;
+    }
+
+    .day {
+      scroll-snap-align: start;
+    }
+
+    // The date under the day's name, in every day alike.
+    .day-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 }
