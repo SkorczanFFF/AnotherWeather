@@ -1,13 +1,6 @@
 import { LineIcon } from "@aw/ui/icons";
 import type React from "react";
 
-export const SearchIcon = (): React.ReactElement => (
-  <LineIcon strokeWidth={1.8}>
-    <circle cx="11" cy="11" r="6.5" />
-    <path d="m16 16 4.5 4.5" />
-  </LineIcon>
-);
-
 export const MicIcon = (): React.ReactElement => (
   <LineIcon strokeWidth={1.7}>
     <rect x="9" y="3" width="6" height="11" rx="3" />

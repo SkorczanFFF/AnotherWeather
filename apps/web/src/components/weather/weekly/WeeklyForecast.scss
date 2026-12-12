@@ -19,9 +19,12 @@
       $glass-glow-transition,
       border-color 0.25s;
 
-    &:hover {
-      --glass-lift: 0.06;
-      border-color: var(--stroke-strong);
+    // A mouse's hover only: a tap would leave the day lifted.
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        --glass-lift: 0.06;
+        border-color: var(--stroke-strong);
+      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -30,7 +33,9 @@
         --glass-lift 0.25s,
         $glass-glow-transition,
         border-color 0.25s;
+    }
 
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
       &:hover {
         transform: translateY(-2px);
       }

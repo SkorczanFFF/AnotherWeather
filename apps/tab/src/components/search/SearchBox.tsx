@@ -1,3 +1,4 @@
+import { SearchIcon } from "@aw/ui/icons";
 import { Presence, useLeaving } from "@aw/ui/presence";
 import { useLang } from "@aw/ui/text";
 import type React from "react";
@@ -9,7 +10,7 @@ import { allowSuggest, canSuggest, enginesFor, isSuggestEngine, keepOnly } from 
 import { SUGGEST_ENGINES, type SuggestEngine } from "../../platform/suggestEngines";
 import { canListen, listen } from "../../platform/voice";
 import { useText } from "../../text";
-import { LensIcon, MicIcon, SearchIcon, SparkIcon } from "../icons";
+import { LensIcon, MicIcon, SparkIcon } from "../icons";
 import { LensDialog } from "./LensDialog";
 import { useSuggestions } from "./useSuggestions";
 import "./SearchBox.scss";

@@ -1,5 +1,4 @@
 @forward "@aw/ui/styles/tokens";
-@use "@aw/ui/styles/glass" as *;
 @use "@aw/ui/styles/tokens" as *;
 
 // The page's side padding, which the top corners keep too, and the forecast strip's width.
@@ -9,28 +8,3 @@ $strip-width: 1080px;
 // The top corners' row: how far down it sits and its buttons' size.
 $corner-top: 14px;
 $corner-size: 40px;
-
-// Text or an icon over the scene, glass only while hovered, focused or open (the corners, the forecast's refresh).
-@mixin plain-control {
-  @include glass-on-hover;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--fg-dim);
-  font: inherit;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    color 0.2s,
-    $glass-glow-transition,
-    $press-transition;
-  @include press;
-
-  &:hover:not(:disabled) {
-    color: var(--fg);
-  }
-
-  &:focus-visible {
-    @include focus-ring;
-  }
-}

@@ -219,6 +219,31 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
   }
 }
 
+// Text or an icon over the scene, glass only while hovered, focused or open (the tab's corners, both apps' refresh buttons).
+@mixin plain-control {
+  @include glass-on-hover;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-dim);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    $glass-glow-transition,
+    $press-transition;
+  @include press;
+
+  &:hover:not(:disabled) {
+    color: var(--fg);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
 // A native <select>'s open list in the glass where CSS may draw it (`appearance: base-select`, Chrome 135+); the
 // browser's own list elsewhere. The select keeps its keyboard, its screen reader and its choice.
 @mixin select-picker {

@@ -24,30 +24,14 @@
   }
 
   .refresh-button {
+    @include plain-control;
     display: grid;
     place-items: center;
     padding: 5px;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--fg-mute);
-    cursor: pointer;
-    transition:
-      color 0.2s,
-      $press-transition;
-    @include press(0.85);
 
     svg {
       width: 15px;
       height: 15px;
-    }
-
-    &:hover {
-      color: var(--fg);
-    }
-
-    &:focus-visible {
-      @include focus-ring;
     }
   }
 
@@ -88,9 +72,13 @@
       height: 14px;
     }
 
-    &:hover {
+    @include when-lit {
       color: var(--fg);
       --glass-lift: 0.06;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
     }
   }
 

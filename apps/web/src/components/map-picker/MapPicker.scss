@@ -183,32 +183,17 @@
 }
 
 .map-picker-close {
-  @include glass-reveal;
+  @include plain-control;
   width: 32px;
   height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--stroke);
-  background: var(--fill);
-  border-radius: 50%;
-  cursor: pointer;
-  color: var(--fg-mute);
-  transition:
-    color 0.2s,
-    background 0.2s,
-    border-color 0.2s,
-    $glass-glow-transition;
+  padding: 0;
 
   svg {
     width: 14px;
     height: 14px;
-  }
-
-  &:hover {
-    color: var(--fg);
-    background: var(--fill-strong);
-    border-color: var(--stroke-strong);
   }
 }
 
@@ -264,9 +249,12 @@
       &:last-child {
         border-bottom: 0 !important;
       }
-      &:hover {
+      @include when-lit {
         background: var(--fill-strong) !important;
         color: var(--fg) !important;
+      }
+      &:focus-visible {
+        @include focus-ring(-2px);
       }
     }
   }
@@ -341,25 +329,15 @@
 }
 
 .map-picker-confirm {
-  @include glass-reveal;
+  @include pill-button(38px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 18px;
   @include mono-label(11px, 0.12em);
   font-weight: 500;
-  color: var(--fg);
   background: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    border-color 0.2s,
-    color 0.2s,
-    opacity 0.2s,
-    $glass-glow-transition;
+  border-color: var(--accent);
 
   svg {
     width: 14px;

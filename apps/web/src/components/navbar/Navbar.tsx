@@ -1,5 +1,5 @@
 import { useThumb } from "@aw/ui/hooks/useThumb";
-import { LineIcon, PinIcon } from "@aw/ui/icons";
+import { LineIcon, PinIcon, SearchIcon } from "@aw/ui/icons";
 import { startTone } from "@aw/ui/last-sky";
 import { Spinner } from "@aw/ui/loader";
 import { locateError } from "@aw/ui/place-picker";
@@ -117,14 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label={searchBusy ? t.searching : t.submit}
             aria-busy={searchBusy}
           >
-            {searchBusy ? (
-              <Spinner />
-            ) : (
-              <LineIcon strokeWidth={2}>
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </LineIcon>
-            )}
+            {searchBusy ? <Spinner /> : <SearchIcon />}
           </button>
         </div>
         <button type="button" className="icon-btn map-btn" onClick={onOpenMapPicker} aria-label={t.map}>

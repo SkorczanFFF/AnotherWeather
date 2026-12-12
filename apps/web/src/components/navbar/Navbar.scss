@@ -18,8 +18,12 @@
     text-decoration: none;
     transition: color 0.2s;
 
-    &:hover {
+    @include when-lit {
       color: var(--fg);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
     }
   }
 
@@ -131,9 +135,13 @@
         --spinner-size: 15px;
       }
 
-      &:hover {
+      @include when-lit {
         color: var(--fg);
         background: var(--fill-strong);
+      }
+
+      &:focus-visible {
+        @include focus-ring;
       }
     }
   }
@@ -165,9 +173,13 @@
       color: var(--accent);
     }
 
-    &:hover {
+    @include when-lit {
       --glass-lift: 0.06;
       border-color: var(--stroke-strong);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
     }
 
     .loader-spinner {
@@ -213,8 +225,11 @@
         $press-transition;
       @include press(0.9);
 
-      &:hover {
+      @include when-lit {
         color: var(--fg-dim);
+      }
+      &:focus-visible {
+        @include focus-ring;
       }
       &[aria-pressed="true"] {
         color: var(--fg);
