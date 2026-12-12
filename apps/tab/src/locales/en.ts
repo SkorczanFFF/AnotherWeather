@@ -1,7 +1,3 @@
-import type { QualityTier } from "@aw/scene/core/quality";
-import type { Sky } from "@aw/scene/params/sky";
-import type { Accent, FrameRateChoice, Glass } from "@aw/ui/settings/model";
-import type { TimeFormat } from "@aw/weather/format";
 import type { Layout } from "../hooks/useSettings";
 
 /** The source: every other language has the same keys, or the build fails. */
@@ -78,16 +74,13 @@ export const en = {
     gemini: "Gemini",
   },
   settings: {
-    title: "Settings",
-    tabs: { general: "General", page: "Page", scene: "Scene", about: "About" },
+    tabs: { page: "Page", about: "About" },
     place: "Place",
     change: "Change",
     cancel: "Cancel",
     units: "Units",
     language: "Language",
     languageAuto: "Same as Chrome",
-    time: "Time",
-    timeFormats: { "24h": "24-hour", "12h": "12-hour" } satisfies Record<TimeFormat, string>,
     layout: "Layout",
     layouts: { center: "Weather", clock: "Clock", minimum: "Search only" } satisfies Record<Layout, string>,
     strip: "Forecast strip",
@@ -99,45 +92,8 @@ export const en = {
     suggest: "Search suggestions",
     suggestHint: "As you type, from this engine, which gets what you type. Searches still go to Chrome's engine.",
     suggestOff: "Off",
-    accent: "Accent color",
-    accents: {
-      none: "Black and white",
-      amber: "Amber",
-      green: "Green",
-      teal: "Teal",
-      blue: "Blue",
-      violet: "Violet",
-      pink: "Pink",
-    } satisfies Record<Accent, string>,
-    glass: "Glass",
     glassHint: "How much of the sky shows through the search box and the panels.",
-    glasses: { clear: "Clear", default: "Default", frosted: "Frosted" } satisfies Record<Glass, string>,
-    sky: "Sky",
-    skyHint: "Live follows the clock. The others hold today's sky at that moment, with the live weather.",
-    skies: { live: "Live", day: "Day", sunset: "Sunset", night: "Night" } satisfies Record<Sky, string>,
-    quality: "Scene quality",
     qualityHint: "Auto steps down when frames drop and tries a step up once a day.",
-    /** The auto tier now, after qualityHint. */
-    qualityNow: (tier: string): string => `Now: ${tier}.`,
-    qualities: {
-      auto: "Auto",
-      potato: "Potato",
-      lite: "Lite",
-      low: "Low",
-      medium: "Medium",
-      high: "High",
-    } satisfies Record<QualityTier | "auto", string>,
-    frameRate: "Smoothness",
-    frameRateHint: "Auto goes by the quality. Still keeps the sky motionless and updates it every minute.",
-    frameRates: {
-      auto: "Auto",
-      "30fps": "30 fps",
-      "60fps": "60 fps",
-      max: "Max",
-      still: "Still",
-    } satisfies Record<FrameRateChoice, string>,
-    parallax: "Parallax",
-    parallaxHint: "The sky shifts a little with the cursor.",
     source: "Source code",
     forecast: "Forecast",
     placeNames: "Place names",

@@ -19,7 +19,9 @@
     "./source": "./src/source.ts",
     "./last-sky": "./src/last-sky.ts",
     "./assets/*": "./assets/*",
-    "./settings/model": "./src/settings/model.ts"
+    "./settings/model": "./src/settings/model.ts",
+    "./settings/tabs": "./src/settings/SettingsTabs.tsx",
+    "./settings/rows": "./src/settings/SettingsRows.tsx"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "5.3.1",

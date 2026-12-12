@@ -1,3 +1,8 @@
+import type { QualityTier } from "@aw/scene/core/quality";
+import type { Sky } from "@aw/scene/params/sky";
+import type { TimeFormat } from "@aw/weather/format";
+import type { Accent, FrameRateChoice, Glass } from "../settings/model";
+
 /** The source: every other language has the same keys, or the build fails. */
 export const en = {
   close: "Close",
@@ -13,6 +18,50 @@ export const en = {
     blocked: "Location access is blocked. Search for your city instead.",
     timedOut: "Finding your location took too long. Try again, or search for your city.",
     notFound: "Your location couldn't be found. Search for your city instead.",
+  },
+  settings: {
+    title: "Settings",
+    general: "General",
+    scene: "Scene",
+    time: "Time",
+    timeFormats: { "24h": "24-hour", "12h": "12-hour" } satisfies Record<TimeFormat, string>,
+    accent: "Accent color",
+    accents: {
+      none: "Black and white",
+      amber: "Amber",
+      green: "Green",
+      teal: "Teal",
+      blue: "Blue",
+      violet: "Violet",
+      pink: "Pink",
+    } satisfies Record<Accent, string>,
+    glass: "Glass",
+    glasses: { clear: "Clear", default: "Default", frosted: "Frosted" } satisfies Record<Glass, string>,
+    sky: "Sky",
+    skyHint: "Live follows the clock. The others hold today's sky at that moment, with the live weather.",
+    skies: { live: "Live", day: "Day", sunset: "Sunset", night: "Night" } satisfies Record<Sky, string>,
+    quality: "Scene quality",
+    /** The auto tier now, after the app's own hint on the quality. */
+    qualityNow: (tier: string): string => `Now: ${tier}.`,
+    qualities: {
+      auto: "Auto",
+      potato: "Potato",
+      lite: "Lite",
+      low: "Low",
+      medium: "Medium",
+      high: "High",
+    } satisfies Record<QualityTier | "auto", string>,
+    frameRate: "Smoothness",
+    frameRateHint: "Auto goes by the quality. Still keeps the sky motionless and updates it every minute.",
+    frameRates: {
+      auto: "Auto",
+      "30fps": "30 fps",
+      "60fps": "60 fps",
+      max: "Max",
+      still: "Still",
+    } satisfies Record<FrameRateChoice, string>,
+    parallax: "Parallax",
+    parallaxHint: "The sky shifts a little with the cursor.",
   },
 };
 
