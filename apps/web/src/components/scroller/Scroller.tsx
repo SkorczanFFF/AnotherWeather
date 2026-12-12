@@ -26,7 +26,11 @@ function fadeItems(view: HTMLElement, start: boolean, end: boolean, width: numbe
     const box = item.getBoundingClientRect();
     const shown = box.right > left && box.left < right;
     const crosses = shown && (box.left < left + fadeLeft || box.right > right - fadeRight);
-    (item as HTMLElement).style.maskImage = crosses
+    const style = (item as HTMLElement).style;
+    // Down the item's whole height and past it: its shadow fades with it instead of being cut off.
+    style.maskClip = crosses ? "no-clip" : "";
+    style.maskRepeat = crosses ? "repeat-y" : "";
+    style.maskImage = crosses
       ? `linear-gradient(to right, transparent ${left - box.left}px, #000 ${left + fadeLeft - box.left}px, ` +
         `#000 ${right - fadeRight - box.left}px, transparent ${right - box.left}px)`
       : "";
