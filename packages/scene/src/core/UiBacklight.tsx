@@ -53,7 +53,7 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
     let next = 0;
     let skyNext = -1;
     let last = -1;
-    // The value the page started with (the tab's remembered sky) until the first measure, else none (−1).
+    // The value the page started with (its remembered sky's, from sky.js) until the first measure, else none (−1).
     let light = Number.parseFloat(root.style.getPropertyValue(VAR));
     if (!(light >= 0)) light = -1;
     s.measuredLight = light;

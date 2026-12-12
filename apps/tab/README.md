@@ -22,7 +22,7 @@ A new tab page for Chrome with the sky outside on it: a live 3D scene drawn from
 
 | Permission | Why |
 |---|---|
-| `storage` | The settings (synced) and, on this computer, the last forecast, the scene's measured quality and the last sky |
+| `storage` | The settings (synced, but the scene's quality, smoothness and parallax only on this computer) and, on this computer, the last forecast and the scene's measured quality |
 | `search` | The search box sends the query to the browser's default search engine (`chrome.search`), as the Web Store asks of new tab pages |
 | Optional: one engine's suggestion address | Asked only when you turn suggestions on, for the engine you pick, which then gets what you type (without cookies); given back when you pick another or turn them off |
 
@@ -50,7 +50,7 @@ apps/tab/
 └── src/
     ├── App.tsx         # The page: the scene, the weather and the search, the strip, the corners
     ├── components/     # weather-now, search (+ Lens), forecast-strip, corner, settings, location-prompt
-    ├── hooks/          # Settings, the shared forecast cache, the remembered tier, the held sky, the place's name
+    ├── hooks/          # Settings, the shared forecast cache, the remembered tier, the place's name, when the scene starts and when a hidden tab lets it go
     ├── platform/       # chrome.storage, chrome.search, suggestions, speech, Google's links, the version
     └── locales/        # The page's words in 20 languages
 ```

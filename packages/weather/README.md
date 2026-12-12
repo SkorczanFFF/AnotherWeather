@@ -15,12 +15,12 @@ The weather both apps show and the scene draws, with no React and no 3D. It does
 
 | Part | What it holds |
 |---|---|
-| `current` fields | the reading now: temperature and feels-like, humidity, dew point, pressure, wind with gusts and direction, visibility, UV, the WMO weather code, precipitation split into rain, showers and snowfall, total cloud cover and its low, mid and high layers, day or night |
+| `current` fields | the reading now: temperature and feels-like, humidity, dew point, pressure, wind with gusts and direction, visibility, UV, the WMO weather code, precipitation split into rain, showers and snowfall, total cloud cover and its low, mid and high layers, day or night; today's high, low, sunrise and sunset, and tomorrow's sunrise |
 | `atmosphere` | what the scene's cloud physics reads: boundary-layer height, CAPE, lifted index, freezing level, shortwave, direct and top-of-atmosphere radiation, the 850 and 300 hPa winds, and cloud cover with geopotential height at nine pressure levels from 1000 to 250 hPa |
-| `hourly` | the next 14 hours: temperature, code, chance of precipitation, day or night |
+| `hourly` | the hour before and the next 15 hours: temperature, code, chance of precipitation, day or night |
 | `quarters` | the next 10 quarter hours' codes (Open-Meteo's `minutely_15`): a 15-minute model over central Europe and North America, the hours interpolated elsewhere |
-| `daily` | today and the next 6 days: high, low, code, precipitation sum and chance, the strongest wind and the day's prevailing direction, the highest UV, sunrise and sunset |
-| `today` | today as a whole |
+| `daily` | the next 6 days: high, low, code, precipitation sum and chance, the strongest wind and the day's prevailing direction, the highest UV |
+| `today` | today as a whole, in the same fields (its code the day's worst) |
 
 - **Units.** `units` is `metric` (°C, km/h) or `imperial` (°F, mph). Open-Meteo converts temperatures and speeds itself. Pressure, visibility and precipitation stay metric (`units.ts`).
 - **Times.** Open-Meteo gives local times without an offset; they are read in the place's zone, never the browser's.
@@ -59,7 +59,7 @@ Twenty languages (`LANGS` in `lang.ts`): English, Polish, French, Italian, Germa
   - the compass points;
   - the unit names;
   - the readings' labels (feels like, wind, humidity).
-- **`en.ts`** is the source and the type. A missing key fails the build; a language not yet written is `= en`, marked `// TRANSLATE`.
+- **`en.ts`** is the source and the type. A missing key fails the build.
 - **`langOf`, `browserLang` and `intlLocale`** map browser tags to ours and back. en-GB keeps its own dates and 24-hour clock.
 - **`plural(lang, n, forms)`** picks a plural form through `Intl.PluralRules`.
 - No i18n library.

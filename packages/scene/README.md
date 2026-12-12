@@ -43,7 +43,7 @@ const params = mapToSceneParams(weather, units, overrides, heldTime);
 - `weather` is `@aw/weather`'s `WeatherData`, or `null` for a default sky.
 - `units` is what the forecast was fetched in, because Open-Meteo answers in °F and mph in imperial mode.
 - `overrides` are the debug menu's pins.
-- `heldTime` is a held instant in unix ms, or `null` for the real clock. The tab's sky setting uses it to hold the sky at noon, sunset or night while the weather stays live.
+- `heldTime` is a held instant in unix ms, or `null` for the real clock. Both apps' sky setting uses it to hold the sky at noon, sunset or night while the weather stays live.
 
 `<WeatherSceneContainer>` wraps the canvas in an error boundary. If the scene fails, it renders nothing and logs the error, and the page works on without it.
 
