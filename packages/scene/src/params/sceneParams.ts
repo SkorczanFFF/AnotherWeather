@@ -128,7 +128,9 @@ export function mapToSceneParams(
   heldTime: number | null = null,
 ): SceneParams {
   const base = weather ? fromWeather(weather, units) : DEFAULT_PARAMS;
-  const params = overrides ? applyOverrides(base, overrides) : base;
+  const params = overrides
+    ? applyOverrides(base, overrides, !!weather && !!codeInfo(weather.weather_code).freezing)
+    : base;
   // A debug pin of the hour or date beats the sky setting.
   return params.time !== null || heldTime === null ? params : { ...params, time: heldTime };
 }

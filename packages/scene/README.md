@@ -305,9 +305,9 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 
 **Frost** (`FrostGlass`) is a procedural frosted pane at the frame's edges.
 
-- It grows from 0 °C to full at −20 °C (stronger in humid air), and at a third under freezing rain or rime fog.
+- It grows from 0 °C to full at −20 °C (stronger in humid air), and at a third under freezing rain or drizzle or rime fog. Rain with snow in it (sleet, wet snow just under 0 °C) doesn't glaze the glass.
 - It grows and melts slowly towards that amount.
-- It reaches at most a third of the screen's short side from the edges (less along the corners' diagonals as it thickens), so the middle stays clear.
+- It reaches at most a third of the screen's short side from the edges (40 % less along the corners' diagonals, so a corner goes no deeper than the edges beside it), so the middle stays clear.
 
 **Diamond dust** shows at −10 °C and colder, with under half the sky clouded, at least 70 % humidity and nothing falling.
 

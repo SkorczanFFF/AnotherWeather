@@ -5,7 +5,7 @@ import { DateTime } from "luxon";
 import type { QualityTier } from "../core/quality";
 import { dewPointFromHumidity, physicsFor } from "./cloudPhysics";
 import { RIME_VISIBILITY_M } from "./fog";
-import { falls, finalizePrecip, type PrecipState } from "./precip";
+import { falls, finalizePrecip, freezesOnContact, type PrecipState } from "./precip";
 import type { CloudLayers, SceneParams } from "./sceneParams";
 
 export type Auto<T> = T | "auto";
@@ -100,7 +100,12 @@ function resolveTime(o: SceneOverrides, timezone: string): number | null {
 }
 
 /** Rates and flags with the pins applied; a flag pinned on with no rate still shows something. */
-function precipFromOverrides(base: SceneParams, o: SceneOverrides, temperatureC: number): PrecipState {
+function precipFromOverrides(
+  base: SceneParams,
+  o: SceneOverrides,
+  temperatureC: number,
+  codedFreezing: boolean,
+): PrecipState {
   // Measured weather (e.g. dry thundersnow) keeps its rates.
   const pinnedOn = (v: Auto<boolean> | undefined) => isSet(v) && v;
   let baseRain = base.precip.rainMmH;
@@ -112,9 +117,10 @@ function precipFromOverrides(base: SceneParams, o: SceneOverrides, temperatureC:
   let baseSnow = base.precip.snowCmH;
   if (baseSnow === 0 && pinnedOn(o.grains) && !isSet(o.rain)) baseSnow = 0.4;
 
-  return finalizePrecip(Math.max(0, pick(o.rain, baseRain)), Math.max(0, pick(o.snow, baseSnow)), {
+  const snowCmH = Math.max(0, pick(o.snow, baseSnow));
+  return finalizePrecip(Math.max(0, pick(o.rain, baseRain)), snowCmH, {
     drizzle: pick(o.drizzle, base.precip.drizzle),
-    freezing: pick(o.freezing, base.precip.freezing || temperatureC < 0),
+    freezing: pick(o.freezing, freezesOnContact(codedFreezing, temperatureC, snowCmH)),
     showers: pick(o.showers, base.precip.showers),
     hail: pick(o.hail, base.precip.hail),
     grains: pick(o.grains, base.precip.grains),
@@ -142,10 +148,16 @@ function cloudsFromOverrides(
   return { clouds: { total, low, mid, high }, touched };
 }
 
-export function applyOverrides(base: SceneParams, o: SceneOverrides): SceneParams {
+export function applyOverrides(
+  base: SceneParams,
+  o: SceneOverrides,
+  /** The forecast's code is freezing rain or drizzle: base.precip.freezing also holds the temperature's rule, which
+   * the pinned temperature and snow decide anew. */
+  codedFreezing = false,
+): SceneParams {
   const thunder = pick(o.thunder, base.thunder);
   const temperatureC = pick(o.temperature, base.temperatureC);
-  const precip = precipFromOverrides(base, o, temperatureC);
+  const precip = precipFromOverrides(base, o, temperatureC, codedFreezing);
   const precipPinned = PRECIP_KEYS.some((k) => isSet(o[k]));
   const { clouds, touched: layersTouched } = cloudsFromOverrides(base, o, thunder, precip, precipPinned);
 

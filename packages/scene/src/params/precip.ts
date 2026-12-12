@@ -33,6 +33,11 @@ export const DRY: PrecipState = {
   grains: false,
 };
 
+/** Freezing rain or drizzle: the code's, or rain below 0 °C with no snow in it (with snow it fell through a layer that
+ * only half melted it: sleet or wet snow, not the supercooled rain that glazes). */
+export const freezesOnContact = (coded: boolean | undefined, temperatureC: number, snowCmH: number): boolean =>
+  !!coded || (temperatureC < 0 && snowCmH === 0);
+
 /** The rates, and each flag only where something falls to carry it (drizzle and glaze are liquid, grains are snow). */
 export function finalizePrecip(
   rainMmH: number,
@@ -94,7 +99,7 @@ export function precipFromWeather(weather: WeatherData, info: CodeInfo, temperat
 
   return finalizePrecip(rainMmH, snowCmH, {
     drizzle,
-    freezing: !!info.freezing || temperatureC < 0,
+    freezing: freezesOnContact(info.freezing, temperatureC, snowCmH),
     showers: !!info.showers,
     hail: !!info.hail,
     grains: !!info.grains,

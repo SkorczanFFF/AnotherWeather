@@ -9,7 +9,7 @@ const FROST_FULL_AT_C = -20;
 
 /**
  * Frosted-glass strength, 0..1: eased from 0 °C to FROST_FULL_AT_C, scaled by
- * humidity; freezing precipitation and rime glaze the glass even near 0 °C.
+ * humidity; freezing rain or drizzle and rime glaze the glass even near 0 °C.
  */
 export function getFrostAmount(params: SceneParams): number {
   const cold = clamp01(params.temperatureC / FROST_FULL_AT_C) ** 1.6;
