@@ -156,8 +156,8 @@ interface WeatherIconProps {
   /** Night swaps the sun for the moon. */
   isDay?: boolean;
   className?: string;
-  /** Sun, moon and lightning in the sun as a mark in the ink (`--sun-ink`: `--sun` under light ink); the rest in
-   * `currentColor`. */
+  /** The sun and lightning in the sun as a mark in the ink (`--sun-ink`: `--sun` under light ink); the moon and the
+   * rest in `currentColor`. */
   tinted?: boolean;
 }
 
@@ -172,6 +172,7 @@ export const WeatherIcon = ({
   const strokeWidth = 1.5;
   const maskId = `wi${useId()}`;
   const warm = tinted ? { stroke: "var(--sun-ink)" } : undefined;
+  const warmSky = isDay ? warm : undefined;
   const c = Math.floor(code);
   const info = codeInfo(c);
 
@@ -188,7 +189,7 @@ export const WeatherIcon = ({
           strokeWidth={r2((strokeWidth + 2.5) / front.s)}
         />
       </mask>
-      <g mask={`url(#${maskId})`} style={tintBehind ? warm : undefined}>
+      <g mask={`url(#${maskId})`} style={tintBehind ? warmSky : undefined}>
         {behind}
       </g>
       <Cloud place={front} sw={strokeWidth} />
@@ -201,7 +202,7 @@ export const WeatherIcon = ({
   let body: React.ReactNode;
   const marks = precipMarks(info);
   if (c === 0) {
-    body = <g style={warm}>{celestial(12, 12, 4.5)}</g>;
+    body = <g style={warmSky}>{celestial(12, 12, 4.5)}</g>;
   } else if (c === 1) {
     body = occluded(celestial(10, 10, 4), { cx: 15.5, by: 20, s: 0.55 });
   } else if (c === 2) {
