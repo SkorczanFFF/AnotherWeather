@@ -45,5 +45,8 @@ The first release for the Chrome Web Store, as Not Another Weather Tab: Yet Anot
 ### Motion
 - Airy, and all off when the system reduces motion. The search fades up first, the rest a beat later. The strip's columns come in one after another while its line draws on. Dialogs unfold from where they open and leave quicker than they came, turning back if reopened. The search's suggestions unfold under the box on a spring, their rows rising one after another, and fold away quicker; a new list while typing changes the words in place. The settings' panels slide in from their tab's side, rows and launcher icons come in one after another, presses give and spring back, the gear turns, and the clock and temperature tick.
 
+### Licences
+- The extension carries `third-party-licences.md`: the licence of each package bundled in it (React, three.js, R3F, drei, three.quarks, suncalc, luxon and the rest) and the fonts' OFL. MIT and BSD ask for their notice in every copy, and minifying drops it from the code. The file is built with the page, so a new dependency adds itself.
+
 ### History
 - 2026-12-08: started as its own repository from the web app at `4bb7e3d` (an MV3 new tab page with the scene and the F7 debug menu), then joined the web app's repository as `apps/tab`, with its history rewritten under that path and the same build byte for byte. The scene, the weather data and the design system it shared with the web app became the workspace's packages.

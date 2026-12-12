@@ -59,4 +59,4 @@ The data, the scene and the design system are the workspace's packages (`@aw/wea
 
 ## Credits
 
-Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Place names © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL) and [GeoNames](https://www.geonames.org/) (CC BY 4.0). Fonts: Chakra Petch, Geist Mono and Exo 2 (SIL Open Font License).
+Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Place names © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL) and [GeoNames](https://www.geonames.org/) (CC BY 4.0). Fonts: Chakra Petch, Geist Mono and Exo 2 (SIL Open Font License). The licences of the code and fonts bundled in the extension are in it as `third-party-licences.md`.

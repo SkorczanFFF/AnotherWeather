@@ -97,6 +97,7 @@ Notable changes, newest first. Dates are commit dates; history before 2026-10 is
 - npm → **pnpm 12** (`packageManager`, `pnpm-lock.yaml`, settings in `pnpm-workspace.yaml`); `.npmrc` (`legacy-peer-deps`) and `package-lock.json` removed. `quarks.core` is an override instead of a direct dependency.
 - Dependencies updated to the latest releases and pinned exact: React 19.3, three 0.186, R3F 9.8, drei 10.7.9, Vite 8 (Rolldown) + plugin-react 6, TypeScript 7, sass-embedded 1.105, @vercel/analytics 2, suncalc 2; `@types/node` follows the Node 24 runtime; `@types/suncalc` dropped (suncalc 2 ships its own types).
 - suncalc 2 returns degrees, azimuth clockwise from north and refraction-corrected altitude: converted to the scene's radians-from-south in `SceneDriver` (`azimuthFromCompassDeg`); positions agree with v1 within ~0.7°.
+- The build writes `third-party-licences.md` (Vite's `build.license`, through `@aw/ui`'s `thirdPartyLicences()`): each bundled package's licence and the fonts' OFL, whose notices minifying drops from the code. React Three Fiber publishes no licence file, so its text is in `packages/ui/licences/`; a package with neither fails the build. Some packages publish CRLF texts: the file is LF throughout, the same bytes on every checkout.
 
 ### Changed (comments)
 - **Sky, cloud and physics comments.** The comments added with the sun-in-view, god-ray, mid-layer and lens-flare work are cut to the why. The incident stories are gone:

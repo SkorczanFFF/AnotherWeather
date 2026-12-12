@@ -6,13 +6,14 @@ It sits on [`@aw/scene`](../scene) and [`@aw/weather`](../weather), and both app
 
 ## Using it
 
-An app does five things:
+An app does six things:
 
 1. **Styles.** Its `index.scss` does `@use "@aw/ui/styles/base"`, which brings the tokens, the reset and the scene pinned behind the page. Its own styles `@use "@aw/ui/styles/glass"` for the glass mixins and `@aw/ui/styles/tokens` for breakpoints, labels, motion and the z-index scale.
 2. **Fonts.** It imports `@aw/ui/fonts`. Chakra Petch, Geist Mono and Exo 2's Cyrillic are bundled from @fontsource, never loaded from a font CDN.
 3. **Language.** It wraps its page in `<LangProvider value={lang}>`.
 4. **Start script.** It adds `skyScript()` to its Vite plugins. The plugin puts `sky.js` in the page's `<head>` as a file, since an extension's content security policy runs no inline script.
 5. **Regions.** It marks the regions over the scene with `data-backdrop="name"` and `data-tone={startTone("name")}`.
+6. **Licences.** It adds `thirdPartyLicences()` to its Vite plugins. The build then carries `third-party-licences.md`: each bundled package's licence and the fonts' OFL, whose notices minifying drops from the code. A package that publishes no licence file has its text in `licences/` (React Three Fiber does), and one with neither fails the build.
 
 ## How it looks
 
@@ -88,6 +89,7 @@ src/
 ├── controls/, glass-dialog/, place-picker/, loader/, ticker/
 ├── settings/      model.ts, SettingsTabs, SettingsRows
 └── debug-menu/
-sky.js, skyScript.ts   the start script and the Vite plugin that serves it
+sky.js, skyScript.ts     the start script and the Vite plugin that serves it
+licences.ts, licences/   the Vite plugin that writes the build's third-party licences, and the texts packages don't publish
 assets/icon.svg
 ```
