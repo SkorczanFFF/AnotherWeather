@@ -99,8 +99,4 @@ export const fr: TabText = {
     privacy:
       "Les recherches ne sont envoyées qu’à Open-Meteo et OpenStreetMap. Votre lieu est enregistré dans votre navigateur et synchronisé avec votre profil.",
   },
-  credits: {
-    weather: "Données météo : Open-Meteo",
-    places: "Noms de lieux © OpenStreetMap",
-  },
 };

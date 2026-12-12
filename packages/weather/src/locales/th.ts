@@ -46,4 +46,9 @@ export const th: WeatherText = {
   measures: { feels: "รู้สึกเหมือน", wind: "ลม", humidity: "ความชื้น" },
   speed: { kmh: "กม./ชม.", ms: "ม./วินาที", mph: "ไมล์/ชม." },
   precip: { metric: "มม.", imperial: "นิ้ว" },
+  credits: {
+    weather: "ข้อมูลสภาพอากาศจาก Open-Meteo",
+    places: "ชื่อสถานที่ © OpenStreetMap contributors",
+    cities: "ค้นหาเมือง © GeoNames",
+  },
 };

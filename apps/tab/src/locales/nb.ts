@@ -99,8 +99,4 @@ export const nb: TabText = {
     privacy:
       "Søk sendes bare til Open-Meteo og OpenStreetMap. Stedet ditt lagres i nettleseren og synkroniseres med profilen din.",
   },
-  credits: {
-    weather: "Værdata fra Open-Meteo",
-    places: "Stedsnavn © OpenStreetMap",
-  },
 };

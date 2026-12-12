@@ -50,4 +50,9 @@ export const ptPT: WeatherText = {
   measures: { feels: "Sensação", wind: "Vento", humidity: "Humidade" },
   speed: en.speed,
   precip: { metric: "mm", imperial: "pol" },
+  credits: {
+    weather: "Dados meteorológicos: Open-Meteo",
+    places: "Nomes de locais © OpenStreetMap contributors",
+    cities: "Pesquisa de cidades © GeoNames",
+  },
 };

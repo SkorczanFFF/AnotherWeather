@@ -50,4 +50,9 @@ export const it: WeatherText = {
   measures: { feels: "Percepita", wind: "Vento", humidity: "Umidità" },
   speed: en.speed,
   precip: en.precip,
+  credits: {
+    weather: "Dati meteo: Open-Meteo",
+    places: "Nomi dei luoghi © OpenStreetMap contributors",
+    cities: "Ricerca città © GeoNames",
+  },
 };

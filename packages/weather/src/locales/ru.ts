@@ -51,4 +51,9 @@ export const ru: WeatherText = {
   measures: { feels: "Ощущается", wind: "Ветер", humidity: "Влажность" },
   speed: { kmh: "км/ч", ms: "м/с", mph: "миль/ч" },
   precip: { metric: "мм", imperial: "дюйм" },
+  credits: {
+    weather: "Данные о погоде: Open-Meteo",
+    places: "Названия мест © OpenStreetMap contributors",
+    cities: "Поиск городов © GeoNames",
+  },
 };

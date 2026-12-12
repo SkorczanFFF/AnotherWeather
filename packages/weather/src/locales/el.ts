@@ -50,4 +50,9 @@ export const el: WeatherText = {
   measures: { feels: "Αισθητή", wind: "Άνεμος", humidity: "Υγρασία" },
   speed: { kmh: "χλμ/ώ", ms: "μ/δ", mph: "mph" },
   precip: en.precip,
+  credits: {
+    weather: "Δεδομένα καιρού: Open-Meteo",
+    places: "Ονόματα τοποθεσιών © OpenStreetMap contributors",
+    cities: "Αναζήτηση πόλεων © GeoNames",
+  },
 };

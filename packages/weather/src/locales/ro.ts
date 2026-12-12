@@ -54,4 +54,9 @@ export const ro: WeatherText = {
   measures: { feels: "Resimțită", wind: "Vânt", humidity: "Umiditate" },
   speed: en.speed,
   precip: en.precip,
+  credits: {
+    weather: "Date meteo de la Open-Meteo",
+    places: "Nume de locuri © OpenStreetMap contributors",
+    cities: "Căutarea orașelor © GeoNames",
+  },
 };

@@ -100,9 +100,12 @@ html::before {
   gap: 16px;
 }
 
+// The widest credits (Spanish, 306 px, measured 12.12) and a gap.
+$corner-room: 330px;
+
 // The bottom corners beside the strip: the source on the gear's side, the data credits on the side of Google's links
 // (right, unless right to left); under the strip at those edges, in one row, once the centred strip leaves no room
-// (~200 px and a gap) beside it.
+// (`$corner-room`) beside it.
 .page-source,
 .page-credits {
   position: absolute;
@@ -112,7 +115,7 @@ html::before {
   margin: 0;
   @include mono-label(10.5px, 0.02em, false);
 
-  @include below($strip-width + 2 * ($page-pad-max + 224px)) {
+  @include below($strip-width + 2 * ($page-pad-max + $corner-room)) {
     position: static;
     // One cell for both, at its two ends: a second item in the row would open a column of its own.
     grid-area: 3 / 1;
@@ -137,7 +140,7 @@ html::before {
 .page-source {
   inset-inline-start: $page-pad;
 
-  @include below($strip-width + 2 * ($page-pad-max + 224px)) {
+  @include below($strip-width + 2 * ($page-pad-max + $corner-room)) {
     justify-self: start;
   }
 
@@ -158,7 +161,7 @@ html::before {
   flex-direction: column;
   align-items: flex-end;
 
-  @include below($strip-width + 2 * ($page-pad-max + 224px)) {
+  @include below($strip-width + 2 * ($page-pad-max + $corner-room)) {
     justify-self: end;
     flex-direction: row;
   }

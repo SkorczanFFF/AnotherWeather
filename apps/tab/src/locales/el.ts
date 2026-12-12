@@ -100,8 +100,4 @@ export const el: TabText = {
     privacy:
       "Οι αναζητήσεις πηγαίνουν μόνο στο Open-Meteo και στο OpenStreetMap. Η τοποθεσία σας αποθηκεύεται στο πρόγραμμα περιήγησης και συγχρονίζεται με το προφίλ σας.",
   },
-  credits: {
-    weather: "Δεδομένα καιρού: Open-Meteo",
-    places: "Ονόματα τοποθεσιών © OpenStreetMap",
-  },
 };

@@ -52,6 +52,33 @@
     }
   }
 
+  .credits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+    margin: 0;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+
+      &:hover {
+        color: var(--fg);
+      }
+      &:focus-visible {
+        @include focus-ring(2px);
+      }
+    }
+
+    // A licence's own name ("ODbL"), its parentheses kept round it right to left too (dir="ltr").
+    .licence {
+      color: var(--fg-mute);
+      text-transform: none;
+    }
+  }
+
   .git-link {
     display: inline-flex;
     align-items: center;

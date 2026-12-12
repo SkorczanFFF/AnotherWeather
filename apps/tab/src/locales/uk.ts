@@ -99,8 +99,4 @@ export const uk: TabText = {
     privacy:
       "Пошукові запити надходять лише до Open-Meteo та OpenStreetMap. Місце зберігається в браузері й синхронізується з профілем.",
   },
-  credits: {
-    weather: "Дані про погоду: Open-Meteo",
-    places: "Назви місць © OpenStreetMap",
-  },
 };

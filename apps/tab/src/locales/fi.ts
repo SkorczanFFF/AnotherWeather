@@ -100,8 +100,4 @@ export const fi: TabText = {
     privacy:
       "Haut lähetetään vain Open-Meteolle ja OpenStreetMapille. Paikkasi tallennetaan selaimeen ja synkronoidaan profiilisi kanssa.",
   },
-  credits: {
-    weather: "Säätiedot: Open-Meteo",
-    places: "Paikannimet © OpenStreetMap",
-  },
 };

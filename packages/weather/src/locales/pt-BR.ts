@@ -51,4 +51,9 @@ export const ptBR: WeatherText = {
   measures: { feels: "Sensação", wind: "Vento", humidity: "Umidade" },
   speed: { kmh: "km/h", ms: "m/s", mph: "mph" },
   precip: { metric: "mm", imperial: "pol" },
+  credits: {
+    weather: "Dados meteorológicos: Open-Meteo",
+    places: "Nomes de lugares © OpenStreetMap contributors",
+    cities: "Busca de cidades © GeoNames",
+  },
 };

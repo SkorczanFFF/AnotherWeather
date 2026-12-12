@@ -99,8 +99,4 @@ export const ro: TabText = {
     privacy:
       "Căutările ajung doar la Open-Meteo și OpenStreetMap. Locul tău se salvează în browser și se sincronizează cu profilul tău.",
   },
-  credits: {
-    weather: "Date meteo de la Open-Meteo",
-    places: "Nume de locuri © OpenStreetMap",
-  },
 };

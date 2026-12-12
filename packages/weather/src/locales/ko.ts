@@ -62,4 +62,9 @@ export const ko: WeatherText = {
   measures: { feels: "체감", wind: "바람", humidity: "습도" },
   speed: { kmh: "km/h", ms: "m/s", mph: "mph" },
   precip: { metric: "mm", imperial: "인치" },
+  credits: {
+    weather: "날씨 데이터: Open-Meteo",
+    places: "장소 이름 © OpenStreetMap contributors",
+    cities: "도시 검색 © GeoNames",
+  },
 };

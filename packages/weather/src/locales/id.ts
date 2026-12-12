@@ -46,4 +46,9 @@ export const id: WeatherText = {
   measures: { feels: "Terasa", wind: "Angin", humidity: "Kelembapan" },
   speed: { kmh: "km/j", ms: "m/d", mph: "mph" },
   precip: en.precip,
+  credits: {
+    weather: "Data cuaca dari Open-Meteo",
+    places: "Nama tempat © OpenStreetMap contributors",
+    cities: "Pencarian kota © GeoNames",
+  },
 };

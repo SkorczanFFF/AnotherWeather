@@ -100,8 +100,4 @@ export const he: TabText = {
     lead: "הסצנה מציגה את השמיים בזמן אמת מעל המקום שבוחרים.",
     privacy: "החיפושים נשלחים רק ל-Open-Meteo ול-OpenStreetMap. המקום שלך נשמר בדפדפן ומסונכרן עם הפרופיל שלך.",
   },
-  credits: {
-    weather: "נתוני מזג אוויר: Open-Meteo",
-    places: "שמות מקומות © OpenStreetMap",
-  },
 };

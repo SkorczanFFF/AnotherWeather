@@ -99,8 +99,4 @@ export const ptBR: TabText = {
     privacy:
       "As pesquisas vão só para o Open-Meteo e o OpenStreetMap. Seu local fica salvo no navegador e é sincronizado com seu perfil.",
   },
-  credits: {
-    weather: "Dados meteorológicos: Open-Meteo",
-    places: "Nomes de lugares © OpenStreetMap",
-  },
 };

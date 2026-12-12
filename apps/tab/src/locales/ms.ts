@@ -99,8 +99,4 @@ export const ms: TabText = {
     privacy:
       "Carian hanya dihantar kepada Open-Meteo dan OpenStreetMap. Tempat anda disimpan dalam penyemak imbas dan disegerakkan dengan profil anda.",
   },
-  credits: {
-    weather: "Data cuaca oleh Open-Meteo",
-    places: "Nama tempat © OpenStreetMap",
-  },
 };

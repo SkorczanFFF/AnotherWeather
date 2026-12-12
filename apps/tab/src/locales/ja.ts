@@ -99,8 +99,4 @@ export const ja: TabText = {
     privacy:
       "検索内容は Open-Meteo と OpenStreetMap にのみ送信されます。場所はブラウザに保存され、プロファイルと同期されます。",
   },
-  credits: {
-    weather: "気象データ：Open-Meteo",
-    places: "地名 © OpenStreetMap",
-  },
 };

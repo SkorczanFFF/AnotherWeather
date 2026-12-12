@@ -65,4 +65,9 @@ export const hu: WeatherText = {
   measures: { feels: "Hőérzet", wind: "Szél", humidity: "Páratartalom" },
   speed: en.speed,
   precip: en.precip,
+  credits: {
+    weather: "Időjárásadatok: Open-Meteo",
+    places: "Helynevek © OpenStreetMap contributors",
+    cities: "Városkeresés © GeoNames",
+  },
 };

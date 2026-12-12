@@ -57,4 +57,9 @@ export const ar: WeatherText = {
   measures: { feels: "المحسوسة", wind: "الرياح", humidity: "الرطوبة" },
   speed: { kmh: "كم/س", ms: "م/ث", mph: "ميل/س" },
   precip: { metric: "مم", imperial: "بوصة" },
+  credits: {
+    weather: "بيانات الطقس من Open-Meteo",
+    places: "أسماء الأماكن © OpenStreetMap contributors",
+    cities: "البحث عن المدن © GeoNames",
+  },
 };

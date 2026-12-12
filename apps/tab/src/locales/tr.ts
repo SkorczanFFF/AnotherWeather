@@ -99,8 +99,4 @@ export const tr: TabText = {
     privacy:
       "Aramalar yalnızca Open-Meteo ve OpenStreetMap'e gönderilir. Seçtiğiniz yer tarayıcınıza kaydedilir ve profilinizle senkronize edilir.",
   },
-  credits: {
-    weather: "Hava durumu verileri: Open-Meteo",
-    places: "Yer adları © OpenStreetMap",
-  },
 };

@@ -100,8 +100,4 @@ export const id: TabText = {
     privacy:
       "Pencarian hanya dikirim ke Open-Meteo dan OpenStreetMap. Tempat Anda disimpan di browser dan disinkronkan dengan profil Anda.",
   },
-  credits: {
-    weather: "Data cuaca dari Open-Meteo",
-    places: "Nama tempat © OpenStreetMap",
-  },
 };

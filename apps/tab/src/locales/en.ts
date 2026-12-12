@@ -109,10 +109,6 @@ export const en = {
     privacy:
       "Searches go only to Open-Meteo and OpenStreetMap. Your place is saved in your browser and syncs with your profile.",
   },
-  credits: {
-    weather: "Weather data by Open-Meteo",
-    places: "Place names © OpenStreetMap",
-  },
 };
 
 export type TabText = typeof en;

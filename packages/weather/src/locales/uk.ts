@@ -52,4 +52,9 @@ export const uk: WeatherText = {
   measures: { feels: "Відчувається", wind: "Вітер", humidity: "Вологість" },
   speed: { kmh: "км/год", ms: "м/с", mph: "миль/год" },
   precip: { metric: "мм", imperial: "дюйм" },
+  credits: {
+    weather: "Дані про погоду: Open-Meteo",
+    places: "Назви місць © OpenStreetMap contributors",
+    cities: "Пошук міст © GeoNames",
+  },
 };

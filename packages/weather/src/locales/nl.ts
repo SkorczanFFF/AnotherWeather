@@ -48,4 +48,9 @@ export const nl: WeatherText = {
   measures: { feels: "Voelt als", wind: "Wind", humidity: "Luchtvochtigheid" },
   speed: { kmh: "km/u", ms: "m/s", mph: "mph" },
   precip: en.precip,
+  credits: {
+    weather: "Weergegevens van Open-Meteo",
+    places: "Plaatsnamen © OpenStreetMap contributors",
+    cities: "Steden zoeken © GeoNames",
+  },
 };

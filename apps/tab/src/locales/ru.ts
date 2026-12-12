@@ -99,8 +99,4 @@ export const ru: TabText = {
     privacy:
       "Поисковые запросы отправляются только в Open-Meteo и OpenStreetMap. Место сохраняется в браузере и синхронизируется с профилем.",
   },
-  credits: {
-    weather: "Данные о погоде: Open-Meteo",
-    places: "Названия мест © OpenStreetMap",
-  },
 };

@@ -49,4 +49,9 @@ export const de: WeatherText = {
   measures: { feels: "Gefühlt", wind: "Wind", humidity: "Luftfeuchte" },
   speed: en.speed,
   precip: en.precip,
+  credits: {
+    weather: "Wetterdaten von Open-Meteo",
+    places: "Ortsnamen © OpenStreetMap contributors",
+    cities: "Ortssuche © GeoNames",
+  },
 };

@@ -46,4 +46,9 @@ export const zhCN: WeatherText = {
   measures: { feels: "体感", wind: "风", humidity: "湿度" },
   speed: { kmh: "km/h", ms: "米/秒", mph: "英里/时" },
   precip: { metric: "mm", imperial: "英寸" },
+  credits: {
+    weather: "天气数据：Open-Meteo",
+    places: "地名 © OpenStreetMap contributors",
+    cities: "城市搜索 © GeoNames",
+  },
 };

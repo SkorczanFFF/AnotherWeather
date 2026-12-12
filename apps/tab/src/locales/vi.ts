@@ -99,8 +99,4 @@ export const vi: TabText = {
     privacy:
       "Nội dung tìm kiếm chỉ được gửi đến Open-Meteo và OpenStreetMap. Địa điểm của bạn được lưu trong trình duyệt và đồng bộ với hồ sơ của bạn.",
   },
-  credits: {
-    weather: "Dữ liệu thời tiết từ Open-Meteo",
-    places: "Tên địa điểm © OpenStreetMap",
-  },
 };

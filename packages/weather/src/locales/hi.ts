@@ -54,4 +54,9 @@ export const hi: WeatherText = {
   measures: { feels: "महसूस", wind: "हवा", humidity: "नमी" },
   speed: { kmh: "किमी/घं", ms: "मी/से", mph: "मील/घं" },
   precip: { metric: "मिमी", imperial: "इंच" },
+  credits: {
+    weather: "मौसम का डेटा: Open-Meteo",
+    places: "जगहों के नाम © OpenStreetMap contributors",
+    cities: "शहर की खोज © GeoNames",
+  },
 };

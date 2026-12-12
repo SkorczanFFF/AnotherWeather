@@ -64,4 +64,9 @@ export const tr: WeatherText = {
   measures: { feels: "Hissedilen", wind: "Rüzgar", humidity: "Nem" },
   speed: { kmh: "km/sa", ms: "m/sn", mph: "mil/sa" },
   precip: { metric: "mm", imperial: "inç" },
+  credits: {
+    weather: "Hava durumu verileri: Open-Meteo",
+    places: "Yer adları © OpenStreetMap contributors",
+    cities: "Şehir arama © GeoNames",
+  },
 };

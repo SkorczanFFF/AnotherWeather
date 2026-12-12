@@ -69,6 +69,12 @@ export const en = {
   measures: { feels: "Feels", wind: "Wind", humidity: "Humidity" },
   speed: { kmh: "km/h", ms: "m/s", mph: "mph" } satisfies Record<WindUnit, string>,
   precip: { metric: "mm", imperial: "in" } as Record<Units, string>,
+  /** The data's short credits, which link to their sources (`sources.ts`); OpenStreetMap's own words stay English. */
+  credits: {
+    weather: "Weather data by Open-Meteo",
+    places: "Place names © OpenStreetMap contributors",
+    cities: "City search © GeoNames",
+  },
 };
 
 export type WeatherText = typeof en;

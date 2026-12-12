@@ -55,4 +55,9 @@ export const fi: WeatherText = {
   measures: { feels: "Tuntuu", wind: "Tuuli", humidity: "Kosteus" },
   speed: { kmh: "km/h", ms: "m/s", mph: "mph" },
   precip: { metric: "mm", imperial: "in" },
+  credits: {
+    weather: "Säätiedot: Open-Meteo",
+    places: "Paikannimet © OpenStreetMap contributors",
+    cities: "Kaupunkihaku © GeoNames",
+  },
 };

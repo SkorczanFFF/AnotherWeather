@@ -98,8 +98,4 @@ export const ko: TabText = {
     lead: "선택한 장소의 실시간 하늘을 장면으로 보여 줍니다.",
     privacy: "검색어는 Open-Meteo와 OpenStreetMap에만 전송됩니다. 장소는 브라우저에 저장되며 프로필과 동기화됩니다.",
   },
-  credits: {
-    weather: "날씨 데이터: Open-Meteo",
-    places: "장소 이름 © OpenStreetMap",
-  },
 };

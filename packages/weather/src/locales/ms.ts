@@ -47,4 +47,9 @@ export const ms: WeatherText = {
   // A second is "saat": metres per second stay m/s.
   speed: { kmh: "km/j", ms: "m/s", mph: "mph" },
   precip: en.precip,
+  credits: {
+    weather: "Data cuaca oleh Open-Meteo",
+    places: "Nama tempat © OpenStreetMap contributors",
+    cities: "Carian bandar © GeoNames",
+  },
 };

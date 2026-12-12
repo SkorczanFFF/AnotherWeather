@@ -62,4 +62,9 @@ export const ja: WeatherText = {
   measures: { feels: "体感", wind: "風", humidity: "湿度" },
   speed: { kmh: "km/h", ms: "m/s", mph: "mph" },
   precip: { metric: "mm", imperial: "インチ" },
+  credits: {
+    weather: "気象データ：Open-Meteo",
+    places: "地名 © OpenStreetMap contributors",
+    cities: "都市検索 © GeoNames",
+  },
 };

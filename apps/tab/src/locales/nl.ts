@@ -99,8 +99,4 @@ export const nl: TabText = {
     privacy:
       "Zoekopdrachten gaan alleen naar Open-Meteo en OpenStreetMap. Je plaats wordt in je browser opgeslagen en gesynchroniseerd met je profiel.",
   },
-  credits: {
-    weather: "Weergegevens van Open-Meteo",
-    places: "Plaatsnamen © OpenStreetMap",
-  },
 };

@@ -49,4 +49,9 @@ export const sv: WeatherText = {
   measures: { feels: "Känns", wind: "Vind", humidity: "Luftfuktighet" },
   speed: { kmh: "km/h", ms: "m/s", mph: "mph" },
   precip: { metric: "mm", imperial: "tum" },
+  credits: {
+    weather: "Väderdata från Open-Meteo",
+    places: "Ortnamn © OpenStreetMap contributors",
+    cities: "Stadssökning © GeoNames",
+  },
 };

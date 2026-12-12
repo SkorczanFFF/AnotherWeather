@@ -98,8 +98,4 @@ export const th: TabText = {
     lead: "ฉากจะแสดงท้องฟ้าแบบเรียลไทม์เหนือสถานที่ที่คุณเลือก",
     privacy: "การค้นหาจะส่งไปยัง Open-Meteo และ OpenStreetMap เท่านั้น สถานที่ของคุณจะบันทึกไว้ในเบราว์เซอร์และซิงค์กับโปรไฟล์ของคุณ",
   },
-  credits: {
-    weather: "ข้อมูลสภาพอากาศจาก Open-Meteo",
-    places: "ชื่อสถานที่ © OpenStreetMap",
-  },
 };

@@ -48,4 +48,9 @@ export const da: WeatherText = {
   measures: { feels: "Føles som", wind: "Vind", humidity: "Luftfugtighed" },
   speed: { kmh: "km/t", ms: "m/s", mph: "mph" },
   precip: { metric: "mm", imperial: "in" },
+  credits: {
+    weather: "Vejrdata fra Open-Meteo",
+    places: "Stednavne © OpenStreetMap contributors",
+    cities: "Bysøgning © GeoNames",
+  },
 };

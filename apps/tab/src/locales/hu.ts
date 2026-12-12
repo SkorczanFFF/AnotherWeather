@@ -99,8 +99,4 @@ export const hu: TabText = {
     privacy:
       "A keresések csak ide jutnak el: Open-Meteo és OpenStreetMap. A helye a böngészőben tárolódik, és szinkronizálódik a profiljával.",
   },
-  credits: {
-    weather: "Időjárásadatok: Open-Meteo",
-    places: "Helynevek © OpenStreetMap",
-  },
 };

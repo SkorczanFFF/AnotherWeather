@@ -47,4 +47,9 @@ export const cs: WeatherText = {
   measures: { feels: "Pocitově", wind: "Vítr", humidity: "Vlhkost" },
   speed: en.speed,
   precip: en.precip,
+  credits: {
+    weather: "Data o počasí: Open-Meteo",
+    places: "Názvy míst © OpenStreetMap contributors",
+    cities: "Hledání měst © GeoNames",
+  },
 };

@@ -45,4 +45,9 @@ export const vi: WeatherText = {
   measures: { feels: "Cảm giác như", wind: "Gió", humidity: "Độ ẩm" },
   speed: en.speed,
   precip: en.precip,
+  credits: {
+    weather: "Dữ liệu thời tiết từ Open-Meteo",
+    places: "Tên địa điểm © OpenStreetMap contributors",
+    cities: "Tìm kiếm thành phố © GeoNames",
+  },
 };

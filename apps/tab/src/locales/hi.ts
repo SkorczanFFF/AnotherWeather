@@ -99,8 +99,4 @@ export const hi: TabText = {
     privacy:
       "खोज सिर्फ़ Open-Meteo और OpenStreetMap को भेजी जाती है। आपकी जगह आपके ब्राउज़र में सेव होती है और आपकी प्रोफ़ाइल के साथ सिंक होती है।",
   },
-  credits: {
-    weather: "मौसम का डेटा: Open-Meteo",
-    places: "जगहों के नाम © OpenStreetMap",
-  },
 };

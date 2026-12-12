@@ -62,4 +62,9 @@ export const zhTW: WeatherText = {
   measures: { feels: "體感", wind: "風", humidity: "濕度" },
   speed: { kmh: "公里/時", ms: "公尺/秒", mph: "英里/時" },
   precip: { metric: "毫米", imperial: "英吋" },
+  credits: {
+    weather: "天氣資料：Open-Meteo",
+    places: "地名 © OpenStreetMap contributors",
+    cities: "城市搜尋 © GeoNames",
+  },
 };

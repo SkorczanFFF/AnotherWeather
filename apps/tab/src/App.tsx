@@ -9,6 +9,8 @@ import { applyLang, applyLook, FRAME_RATES } from "@aw/ui/settings/model";
 import { SOURCE_URL } from "@aw/ui/source";
 import { LangProvider } from "@aw/ui/text";
 import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
+import { FORECAST_SOURCE, PLACE_NAMES_SOURCE } from "@aw/weather/sources";
+import { WEATHER_TEXT } from "@aw/weather/text";
 import type React from "react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Corner } from "./components/corner/Corner";
@@ -23,7 +25,6 @@ import { useHiddenFor } from "./hooks/useHiddenFor";
 import { usePlaceName } from "./hooks/usePlaceName";
 import { pageLang, pageRegion, savePlace, saveSettings, useSettings } from "./hooks/useSettings";
 import { useWeatherCache } from "./hooks/useWeatherCache";
-import { FORECAST_SOURCE, PLACE_NAMES_SOURCE } from "./sources";
 import { TAB_TEXT } from "./text";
 
 // The debug menu (F7) in its own chunk: it draws the wind with three.js, which the page loads only with the scene.
@@ -160,8 +161,8 @@ const App = (): React.ReactElement => {
             </a>
           </p>
           <p className="page-credits" data-backdrop="credits" data-tone={startTone("credits")}>
-            <a href={FORECAST_SOURCE.href}>{t.credits.weather}</a>
-            <a href={PLACE_NAMES_SOURCE.href}>{t.credits.places}</a>
+            <a href={FORECAST_SOURCE.href}>{WEATHER_TEXT[lang].credits.weather}</a>
+            <a href={PLACE_NAMES_SOURCE.href}>{WEATHER_TEXT[lang].credits.places}</a>
           </p>
           {settings && <Corner settings={settings} autoTier={autoTier.tier} />}
         </main>

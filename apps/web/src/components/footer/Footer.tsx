@@ -5,6 +5,8 @@ import { SOURCE_URL } from "@aw/ui/source";
 import { useLang } from "@aw/ui/text";
 import { Ticker } from "@aw/ui/ticker";
 import { formatDecimal, formatFetchTime, formatGmtOffset, type TimeFormat } from "@aw/weather/format";
+import { CITY_SEARCH_SOURCE, FORECAST_SOURCE, PLACE_NAMES_SOURCE } from "@aw/weather/sources";
+import { WEATHER_TEXT } from "@aw/weather/text";
 import type { WeatherData } from "@aw/weather/types";
 import type React from "react";
 import { useText } from "../../text";
@@ -17,6 +19,12 @@ const FetchTime = ({ at, timeFormat }: { at: number; timeFormat: TimeFormat }): 
   const t = useText().footer;
   return <Ticker text={t.updated(formatFetchTime(new Date(at), now, timeFormat, lang))} />;
 };
+
+const CREDITS = [
+  [FORECAST_SOURCE, "weather"],
+  [PLACE_NAMES_SOURCE, "places"],
+  [CITY_SEARCH_SOURCE, "cities"],
+] as const;
 
 interface FooterProps {
   weather: WeatherData;
@@ -59,6 +67,18 @@ export const Footer = ({
           {gmtOffset && <span>{gmtOffset}</span>}
         </div>
       </div>
+      <p className="credits">
+        {CREDITS.map(([source, key]) => (
+          <span key={key}>
+            <a href={source.href} target="_blank" rel="noreferrer">
+              {WEATHER_TEXT[lang].credits[key]}
+            </a>{" "}
+            <a className="licence" dir="ltr" href={source.licenceHref} target="_blank" rel="noreferrer">
+              ({source.licence})
+            </a>
+          </span>
+        ))}
+      </p>
       <a className="git-link" href={SOURCE_URL} target="_blank" rel="noreferrer" aria-label={t.source}>
         <GitHubIcon />
         <span>SkorczanFFF</span>

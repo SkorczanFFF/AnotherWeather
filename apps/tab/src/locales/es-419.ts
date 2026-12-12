@@ -99,8 +99,4 @@ export const es419: TabText = {
     privacy:
       "Las búsquedas solo van a Open-Meteo y OpenStreetMap. Tu lugar se guarda en el navegador y se sincroniza con tu perfil.",
   },
-  credits: {
-    weather: "Datos del clima de Open-Meteo",
-    places: "Nombres de lugares © OpenStreetMap",
-  },
 };

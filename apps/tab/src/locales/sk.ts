@@ -99,8 +99,4 @@ export const sk: TabText = {
     privacy:
       "Vyhľadávanie sa odosiela iba službám Open-Meteo a OpenStreetMap. Miesto sa uloží v prehliadači a synchronizuje sa s vaším profilom.",
   },
-  credits: {
-    weather: "Údaje o počasí: Open-Meteo",
-    places: "Názvy miest © OpenStreetMap",
-  },
 };

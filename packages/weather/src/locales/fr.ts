@@ -50,4 +50,9 @@ export const fr: WeatherText = {
   measures: { feels: "Ressenti", wind: "Vent", humidity: "Humidité" },
   speed: { kmh: "km/h", ms: "m/s", mph: "mi/h" },
   precip: { metric: "mm", imperial: "po" },
+  credits: {
+    weather: "Données météo : Open-Meteo",
+    places: "Noms de lieux © OpenStreetMap contributors",
+    cities: "Recherche de villes © GeoNames",
+  },
 };

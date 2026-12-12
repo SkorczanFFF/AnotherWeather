@@ -99,8 +99,4 @@ export const ar: TabText = {
     lead: "يعرض المشهد السماء كما هي الآن فوق المكان الذي تختاره.",
     privacy: "يقتصر إرسال عمليات البحث على Open-Meteo وOpenStreetMap. يتم حفظ مكانك في متصفحك ومزامنته مع ملفك الشخصي.",
   },
-  credits: {
-    weather: "بيانات الطقس من Open-Meteo",
-    places: "أسماء الأماكن © OpenStreetMap",
-  },
 };

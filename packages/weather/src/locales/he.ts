@@ -54,4 +54,9 @@ export const he: WeatherText = {
   measures: { feels: "מורגש", wind: "רוח", humidity: "לחות" },
   speed: { kmh: "קמ״ש", ms: "מ׳/שנ׳", mph: "מייל/ש׳" },
   precip: { metric: "מ״מ", imperial: "אינץ׳" },
+  credits: {
+    weather: "נתוני מזג אוויר: Open-Meteo",
+    places: "שמות מקומות © OpenStreetMap contributors",
+    cities: "חיפוש ערים © GeoNames",
+  },
 };

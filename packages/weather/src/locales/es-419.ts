@@ -33,4 +33,9 @@ export const es419: WeatherText = {
     96: "Tormenta con granizo ligero",
     99: "Tormenta con granizo fuerte",
   },
+  credits: {
+    weather: "Datos del clima de Open-Meteo",
+    places: "Nombres de lugares © OpenStreetMap contributors",
+    cities: "Búsqueda de ciudades © GeoNames",
+  },
 };

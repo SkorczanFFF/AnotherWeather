@@ -98,8 +98,4 @@ export const zhCN: TabText = {
     lead: "场景会显示您所选地点的实时天空。",
     privacy: "搜索内容只会发送给 Open-Meteo 和 OpenStreetMap。您的地点保存在浏览器中，并会与您的个人资料同步。",
   },
-  credits: {
-    weather: "天气数据：Open-Meteo",
-    places: "地名 © OpenStreetMap",
-  },
 };
