@@ -30,8 +30,10 @@ import type { WebText } from "./locales/en";
 import type { WeatherQuery } from "./services/place";
 import { WEB_TEXT } from "./text";
 
-const describeQuery = (query: WeatherQuery): string =>
-  query.q ? query.q.charAt(0).toUpperCase() + query.q.slice(1) : formatCoords(query.lat ?? 0, query.lon ?? 0);
+const describeQuery = (query: WeatherQuery): string => {
+  if (query.place) return query.place.name;
+  return query.q ? query.q.charAt(0).toUpperCase() + query.q.slice(1) : formatCoords(query.lat ?? 0, query.lon ?? 0);
+};
 
 const loadingLabel = (source: LoadSource, query: WeatherQuery, units: Units, t: WebText["loading"]): string => {
   switch (source) {

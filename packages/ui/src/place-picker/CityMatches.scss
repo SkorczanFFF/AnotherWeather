@@ -1,0 +1,63 @@
+@use "../styles/glass" as *;
+@use "../styles/tokens" as *;
+
+.place-notice {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--fg-dim);
+}
+
+.city-matches {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  li {
+    @include stagger(30ms, 5);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise-in 0.4s $ease-spring backwards;
+    }
+  }
+
+  button {
+    @include glass-reveal-lit;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--fg);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s,
+      $glass-glow-transition;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--fill-hover);
+      border-color: var(--stroke);
+    }
+  }
+}
+
+.city-matches-name {
+  font-size: 15px;
+}
+
+.city-matches-detail {
+  @include mono-label(10.5px, 0.04em, $upper: false);
+  color: var(--fg-mute);
+}

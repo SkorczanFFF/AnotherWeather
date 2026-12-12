@@ -60,8 +60,13 @@
     width: min(560px, 100%);
   }
 
-  .search {
+  .search-field {
+    position: relative;
     flex: 1;
+    min-width: 0;
+  }
+
+  .search {
     height: var(--search-h);
     display: flex;
     align-items: center;
@@ -132,6 +137,43 @@
 
       &:focus-visible {
         @include focus-ring;
+      }
+    }
+  }
+
+  // Under the field, over the cards, as wide as the group: a sibling of the field's glass, as glass inside glass blurs
+  // only its parent. Nearly opaque where glass can't blur, as a dialog.
+  .search-matches {
+    @include liquid-glass;
+    --glass-flat-tint: 0.85;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: calc(-1 * (var(--search-h) + 8px));
+    right: calc(-1 * (var(--search-h) + 8px));
+    z-index: $z-search-matches;
+    padding: 6px;
+    border-radius: var(--radius);
+
+    .place-notice {
+      padding: 8px 12px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity 0.2s $ease-out,
+        translate 0.4s $ease-spring,
+        $glass-glow-transition;
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 -6px;
+      }
+
+      &[data-leaving] {
+        opacity: 0;
+        translate: 0 -6px;
+        transition-duration: 0.15s;
+        transition-timing-function: $ease-in;
       }
     }
   }

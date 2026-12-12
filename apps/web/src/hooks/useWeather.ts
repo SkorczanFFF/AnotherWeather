@@ -59,8 +59,11 @@ const writeCache = (entry: Cached): void => {
 /** The place and units the stored forecast answers, for the page to open on; null when there is none. */
 export const lastView = (): Pick<WeatherView, "query" | "units"> | null => {
   const view = readEntry()?.view;
-  const { q, lat, lon } = view?.query ?? {};
-  const place = typeof q === "string" || (Number.isFinite(lat) && Number.isFinite(lon));
+  const { q, lat, lon, place: picked } = view?.query ?? {};
+  const place =
+    typeof q === "string" ||
+    (Number.isFinite(lat) && Number.isFinite(lon)) ||
+    (typeof picked?.name === "string" && Number.isFinite(picked.lat) && Number.isFinite(picked.lon));
   return view && place && (view.units === "metric" || view.units === "imperial")
     ? { query: view.query, units: view.units }
     : null;

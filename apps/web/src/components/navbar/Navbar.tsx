@@ -4,9 +4,13 @@ import { LineIcon, PinIcon, SearchIcon } from "@aw/ui/icons";
 import { startTone } from "@aw/ui/last-sky";
 import { Spinner } from "@aw/ui/loader";
 import { locateError } from "@aw/ui/place-picker";
+import { CityMatches, enterMatches } from "@aw/ui/place-picker/city-matches";
+import { useCitySearch } from "@aw/ui/place-picker/city-search";
+import { Presence, useLeaving } from "@aw/ui/presence";
 import { useUiText } from "@aw/ui/text";
 import { tempSymbol } from "@aw/weather/format";
 import { LANG_NAMES, LANGS, type Lang } from "@aw/weather/lang";
+import { type CityMatch, MIN_QUERY, placeOf } from "@aw/weather/services/geocoder";
 import { locateCoords } from "@aw/weather/services/locate";
 import type { Units } from "@aw/weather/types";
 import type React from "react";
@@ -34,6 +38,24 @@ interface NavbarProps {
 
 const UNIT_OPTIONS: Units[] = ["metric", "imperial"];
 
+/** Under the field, over the cards; it fades as it goes. */
+const MatchesPanel = ({ children }: { children: React.ReactNode }): React.ReactElement => {
+  const box = useRef<HTMLDivElement>(null);
+  const leaving = useLeaving(box);
+  return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: a press in the list keeps the focus in the field: Safari focuses no button on a press, so the blur would close the list before the click
+    <div
+      ref={box}
+      className="search-matches"
+      data-leaving={leaving || undefined}
+      inert={leaving}
+      onMouseDown={(e) => e.preventDefault()}
+    >
+      {children}
+    </div>
+  );
+};
+
 /** Letters, spaces, hyphens, apostrophes and dots; 2–100 characters (already trimmed). */
 const isValidCityName = (name: string): boolean =>
   name.length >= 2 && name.length <= 100 && /^[\p{L}\s\-'.]+$/u.test(name);
@@ -53,11 +75,25 @@ export const Navbar: React.FC<NavbarProps> = ({
   const t = text.navbar;
   const ui = useUiText();
   const [city, setCity] = useState<string>("");
+  const search = useCitySearch(city, lang);
+  /** Put away by Escape, a pick or the focus leaving; brought back by the field's focus or a key. */
+  const [listOpen, setListOpen] = useState(false);
+  const field = useRef<HTMLInputElement>(null);
+  const matches = useRef<HTMLDivElement>(null);
+  const showMatches = listOpen && city.trim().length >= MIN_QUERY && (search.matches !== null || search.failed);
   const [locating, setLocating] = useState(false);
   const unitToggle = useRef<HTMLDivElement>(null);
   useThumb(unitToggle, '[aria-pressed="true"]', units);
   const locBusy = locating || pending === "location";
   const searchBusy = pending === "search";
+
+  const pick = (match: CityMatch, byKey = false): void => {
+    // A key's pick goes back to the field as the list goes; a press's leaves it, closing a phone's keyboard.
+    if (byKey) field.current?.focus();
+    else field.current?.blur();
+    setListOpen(false);
+    setQuery({ place: placeOf(match) }, "search");
+  };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
@@ -67,7 +103,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       toast.error(text.toasts.invalidCity);
       return;
     }
-    setQuery({ q: trimmedCity }, "search");
+    // The first match, as the list shows it; none found (or the search down), the name as typed, which says why.
+    search.takeFirst((match) => (match ? pick(match) : setQuery({ q: trimmedCity }, "search")));
   };
 
   const handleLocation = async (): Promise<void> => {
@@ -103,22 +140,49 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           {locBusy ? <Spinner /> : <PinIcon strokeWidth={1.8} />}
         </button>
-        <div className="search">
-          <input
-            value={city}
-            onChange={(e) => setCity(e.currentTarget.value)}
-            type="text"
-            placeholder={t.search}
-            aria-label={t.searchLabel}
-          />
-          <button
-            type="submit"
-            className="search-submit"
-            aria-label={searchBusy ? t.searching : t.submit}
-            aria-busy={searchBusy}
-          >
-            {searchBusy ? <Spinner /> : <SearchIcon />}
-          </button>
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: closes the list when the focus leaves the field and its matches, or on Escape from either */}
+        <div
+          className="search-field"
+          onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setListOpen(false)}
+          onKeyDown={(e) => {
+            if (e.key !== "Escape" || !showMatches) return;
+            e.preventDefault();
+            setListOpen(false);
+            field.current?.focus();
+          }}
+        >
+          <div className="search">
+            <input
+              ref={field}
+              value={city}
+              onChange={(e) => {
+                setCity(e.currentTarget.value);
+                setListOpen(true);
+              }}
+              onFocus={(e) => !e.currentTarget.closest(".search-field")?.contains(e.relatedTarget) && setListOpen(true)}
+              onKeyDown={(e) => enterMatches(e, matches)}
+              type="text"
+              placeholder={t.search}
+              aria-label={t.searchLabel}
+              autoComplete="off"
+              spellCheck={false}
+            />
+            <button
+              type="submit"
+              className="search-submit"
+              aria-label={searchBusy ? t.searching : t.submit}
+              aria-busy={searchBusy}
+            >
+              {searchBusy ? <Spinner /> : <SearchIcon />}
+            </button>
+          </div>
+          <Presence>
+            {showMatches && (
+              <MatchesPanel>
+                <CityMatches search={search} onPick={pick} field={field} ref={matches} />
+              </MatchesPanel>
+            )}
+          </Presence>
         </div>
         <button type="button" className="icon-btn map-btn" onClick={onOpenMapPicker} aria-label={t.map}>
           <LineIcon strokeWidth={1.6}>

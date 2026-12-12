@@ -60,7 +60,7 @@ An app does five things:
 | `glass-dialog` | `GlassDialog`, the modal glass panel: under a top corner or over a box; Escape, a press outside or ✕ closes it; Tab stays inside; it leaves with motion |
 | `controls` | `Choice` (one of a few), `Select` (one of many, its open list in the glass where the browser lets CSS draw it), `Toggle`, `Swatches` (one colour of a few), all native inputs |
 | `settings/model`, `settings/tabs`, `settings/rows` | the settings both apps offer (the accent, the glass, the time format, the sky, the scene's quality, smoothness and parallax), their stored values' checks, `applyLook` (the look on `<html>`); the settings dialog's tabs and its rows, with their words |
-| `place-picker` | the device's location or a city search, for a first run or a settings panel |
+| `place-picker`, `place-picker/city-search`, `place-picker/city-matches` | the device's location or a city search, for a first run or a settings panel; on their own, the search as the user types (`useCitySearch`: its matches, Enter's first) and its list (`CityMatches`: each match with region and country, ↑ ↓ through them), for a search field elsewhere |
 | `loader` | `Spinner`, `LoaderPill`, `LoaderPanel` |
 | `ticker` | `Ticker` |
 | `presence` | `Presence`, `useLeaving`, `LeavingWith` |

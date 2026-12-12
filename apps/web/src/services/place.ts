@@ -1,4 +1,4 @@
-/** What the app asks the weather for (a searched name or a point on the map) → a named place. */
+/** What the app asks the weather for (a searched name, a picked match or a point on the map) → a named place. */
 
 import type { Lang } from "@aw/weather/lang";
 import { WeatherError } from "@aw/weather/services/errors";
@@ -9,6 +9,8 @@ export interface WeatherQuery {
   q?: string;
   lat?: number;
   lon?: number;
+  /** A match picked from the search: that place, not the first one its name finds. */
+  place?: Place;
 }
 
 /**
@@ -24,6 +26,7 @@ const searchedName = ({ q, lat, lon }: WeatherQuery): string | undefined =>
   lat == null || lon == null ? q : undefined;
 
 const placeKey = (query: WeatherQuery): string => {
+  if (query.place) return query.place.id != null ? `id:${query.place.id}` : `${query.place.lat},${query.place.lon}`;
   const name = searchedName(query);
   return name ? `q:${name.trim().toLowerCase()}` : `${query.lat},${query.lon}`;
 };
@@ -44,7 +47,11 @@ export async function resolvePlace(query: WeatherQuery, lang: Lang): Promise<Pla
 
   let place: Place;
   const searched = searchedName(query);
-  if (searched) {
+  if (query.place) {
+    // Its name is in the language it was picked in; a reload may be in another.
+    place = placeOf(query.place);
+    place = { ...place, name: (await placeNameIn(place, lang)) ?? place.name };
+  } else if (searched) {
     const [found] = await searchCities(searched, lang);
     if (!found) {
       throw new WeatherError(`Could not find coordinates for city: ${searched}`, "GEOCODE_FAILED");
