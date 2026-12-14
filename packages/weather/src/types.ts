@@ -87,7 +87,7 @@ export interface WeatherData {
   uv_index?: number;
   /** Dew point in the same temp unit as `temp`. */
   dew_point?: number;
-  /** Current precipitation, mm (never inches: only temperature/wind units are requested). */
+  /** Current precipitation, mm per hour (never inches: only temperature/wind units are requested). */
   precipitation?: number;
   /** Cloud cover per altitude band, %, 0–100. */
   cloud_cover_low?: number;
@@ -95,10 +95,10 @@ export interface WeatherData {
   cloud_cover_high?: number;
   /** Wind gusts in the same speed unit as `speed`. */
   wind_gusts?: number;
-  /** Liquid precipitation split, mm (preceding hour). */
+  /** Liquid precipitation split, mm per hour. */
   rain?: number;
   showers?: number;
-  /** Snowfall, cm (preceding hour). */
+  /** Snowfall, cm per hour. */
   snowfall?: number;
   /** Vertical structure of the atmosphere — drives the cloud physics in the scene. */
   atmosphere?: AtmosphereData;

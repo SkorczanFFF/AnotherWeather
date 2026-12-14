@@ -42,6 +42,8 @@ export const mapCurrent = (
   } = current;
   const { temperature_2m_max, temperature_2m_min, sunrise, sunset } = daily;
   const weather_code = codeForCover(modelCode, cloud_cover);
+  // The scene reads rates per hour, as the hours' sums are: these cover the current block's 15 minutes.
+  const perHour = (sum?: number) => (sum == null ? undefined : (sum * 3600) / current.interval);
   const sunrise_time = localSeconds(sunrise[0], timezone);
   const sunset_time = localSeconds(sunset[0], timezone);
   const next_sunrise = sunrise[1] ? localSeconds(sunrise[1], timezone) : undefined;
@@ -70,14 +72,14 @@ export const mapCurrent = (
     visibility,
     uv_index,
     dew_point: dew_point_2m,
-    precipitation,
+    precipitation: perHour(precipitation),
     cloud_cover_low,
     cloud_cover_mid,
     cloud_cover_high,
     wind_gusts: wind_gusts_10m,
-    rain,
-    showers,
-    snowfall,
+    rain: perHour(rain),
+    showers: perHour(showers),
+    snowfall: perHour(snowfall),
     atmosphere: mapAtmosphere(data),
   };
 };

@@ -5,6 +5,8 @@ const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const FETCH_TIMEOUT_MS = 30_000;
 
 interface OpenMeteoCurrentData {
+  /** Seconds its sums (precipitation, rain, showers, snowfall) cover: 900. */
+  interval: number;
   temperature_2m: number;
   apparent_temperature: number;
   relative_humidity_2m: number;
