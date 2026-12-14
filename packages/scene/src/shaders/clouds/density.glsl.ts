@@ -89,14 +89,15 @@ float closeGaps(float cov, float c) {
 // is cloud — and (y) the rank of its large-scale part alone.
 vec2 coverRank(vec2 xz, float hf, float km) {
   vec2 q = xz * WEATHER_SCALE;
+  float e = uEvolve.x * WEATHER_SCALE;
   // Perlin-Worley + Worley at two scales — irregular cells, not round blobs.
   // Drifting through the third axis with height makes rims lean and bulge
   // instead of extruding into vertical curtains; every slice has the same stats.
   // The cells drift by the shell's share, so a tower stays on its base; the rims
-  // by the kilometre (km above the base), so a tall one bulges all the way up.
-  float large = noise3(vec3(q * ${glslFloat(COVER_OCTAVES[0])}, 0.31 + uEvolve * 0.05 + hf * 0.06)).r * 0.55
-              + noise3(vec3(q * ${glslFloat(COVER_OCTAVES[1])} + 0.29, 0.52 + hf * 0.12)).g * 0.25;
-  float n = large + noise3(vec3(q * ${glslFloat(COVER_OCTAVES[2])} + 0.17, 0.73 + km * 0.3)).g * 0.2;
+  // by the kilometre (km above the base), so a tall one bulges all the way up. The cells morph through that axis.
+  float large = noise3(vec3(q * ${glslFloat(COVER_OCTAVES[0])}, 0.31 + e * ${glslFloat(COVER_OCTAVES[0])} + hf * 0.06)).r * 0.55
+              + noise3(vec3(q * ${glslFloat(COVER_OCTAVES[1])} + 0.29, 0.52 + e * ${glslFloat(COVER_OCTAVES[1])} + hf * 0.12)).g * 0.25;
+  float n = large + noise3(vec3(q * ${glslFloat(COVER_OCTAVES[2])} + 0.17, 0.73 + e * ${glslFloat(COVER_OCTAVES[2])} + km * 0.3)).g * 0.2;
   return vec2(noiseRank(n, COVER_NOISE), noiseRank(large / 0.8, COVER_NOISE_LOW));
 }
 
@@ -126,7 +127,8 @@ float density(vec3 p, float hf, bool detail, out float column) {
   cov = closeGaps(cov, c);
   if (cov < 0.01) return 0.0;
 
-  vec3 uvw = vec3(xz.x, y + uEvolve * 400.0, xz.y) * SHAPE_SCALE;
+  // The billows rise through the cloud as it morphs.
+  vec3 uvw = vec3(xz.x, y - uEvolve.x, xz.y) * SHAPE_SCALE;
   vec4 n = noise3(uvw);
   float lowFbm = dot(n.gba, FBM_WEIGHTS);
   float base = remap(n.r, lowFbm - 1.0, 1.0, 0.0, 1.0);
@@ -140,7 +142,7 @@ float density(vec3 p, float hf, bool detail, out float column) {
   if (detail) {
     // Its own drift: the same wind, wrapped by the detail tile instead.
     vec2 dxz = pn - uWindDetail;
-    vec3 duvw = vec3(dxz.x, y, dxz.y) * DETAIL_SCALE + vec3(uEvolve * 2.0);
+    vec3 duvw = vec3(dxz.x, y - uEvolve.y, dxz.y) * DETAIL_SCALE;
     vec4 d = noise3(duvw);
     float hfFbm = dot(d.gba, FBM_WEIGHTS);
     // Wispy bottoms, billowy tops; the cloud glaciates only well above the freezing level

@@ -39,7 +39,8 @@ uniform vec4 uCirrusDrift;   // cirrus (300 hPa), in tiles of its two lookups
 uniform vec2 uHighWindDir;   // unit, xz — cirrus streaks stretch along it
 uniform float uCirrusAlt;    // m above ground
 uniform float uFreezeAlt;    // 0 °C level above ground, m — ice above it
-uniform float uEvolve;       // slow morphing offset
+uniform vec2 uEvolve;        // the low/mid noise's morph, m: wrapped by the cover/shape period (x), the detail tile (y)
+uniform vec2 uCirrusEvolve;  // the cirrus lookups' morph, in tiles
 uniform float uHigh;         // cirrus cover 0..1
 uniform float uMid;          // cover of the thin mid layer above a low deck, 0..1
 uniform float uMidAlt;       // its height above ground, m

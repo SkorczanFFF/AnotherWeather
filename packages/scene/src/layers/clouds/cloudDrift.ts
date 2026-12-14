@@ -34,6 +34,17 @@ export function lowDrift(windNoise: Vector2, outWind: Vector2, outDetail: Vector
   outDetail.set(wrap(windNoise.x, DETAIL_TILE_M), wrap(windNoise.y, DETAIL_TILE_M));
 }
 
+/** The low/mid noise's morph (noise space, m) → uEvolve: (cover and shape, detail). */
+export function lowEvolve(evolve: number, out: Vector2): void {
+  out.set(wrap(evolve, LOW_PERIOD), wrap(evolve, DETAIL_TILE_M));
+}
+
+/** The cirrus's morph (m, its noise's third axis read at the across tile) → uCirrusEvolve, in tiles of each lookup. */
+export function cirrusEvolve(evolve: number, out: Vector2): void {
+  const [a, b] = CIRRUS_TILES_M;
+  out.set(wrap(evolve / a[1], 1), wrap(evolve / b[1], 1));
+}
+
 /**
  * The 300 hPa drift (m, xz) → uMidDrift (half of it, wrapped) and uCirrusDrift
  * (along / across `dir`, the unit wind direction, in tiles of each cirrus lookup).

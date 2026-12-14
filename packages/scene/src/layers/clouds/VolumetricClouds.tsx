@@ -8,7 +8,7 @@ import { CAMERA_ALTITUDE_M, CLOUD_TIMELAPSE, METRES_PER_UNIT } from "../../core/
 import type { SceneParams } from "../../params/sceneParams";
 import { COVER_FADE_IN } from "../../shaders/clouds/density.glsl";
 import { LAYER_MIN } from "../../shaders/clouds/layers.glsl";
-import { highDrift, lowDrift } from "./cloudDrift";
+import { cirrusEvolve, highDrift, lowDrift, lowEvolve } from "./cloudDrift";
 import { cloudLighting, createCloudLight } from "./cloudLighting";
 import { loadCloudNoise3D } from "./cloudNoise3D";
 import {
@@ -25,6 +25,14 @@ import { SHELL_KEYS, type ShellTargets, shellTargets, withDerived } from "./shel
 
 /** Shell cover under which the march is skipped: well inside its fade-in (COVER_FADE_IN), a cell draws next to nothing. */
 const COVER_SKIP = 0.3 * COVER_FADE_IN;
+/**
+ * How fast the clouds change shape, m/s, time-lapsed as the drift: their noise moves through its third axis at this
+ * speed, so a cell turns over in about its size ÷ the speed, the small ones first. Stratus to a storm by the shell's
+ * type; the cirrus its own.
+ */
+const EVOLVE_STRATUS = 0.3;
+const EVOLVE_STORM = 2;
+const EVOLVE_CIRRUS = 1;
 
 interface VolumetricCloudsProps {
   params: SceneParams;
@@ -116,6 +124,8 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
     frame: 0,
     /** Low/mid drift integrated in noise space (m ÷ featureScale). */
     windNoise: new Vector2(),
+    /** Low/mid morph integrated in noise space, m. */
+    evolve: 0,
     read: 0,
     historyValid: false,
     /** Targets the history belongs to; new targets have none to reuse. */
@@ -146,6 +156,7 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
     const drift = (CLOUD_TIMELAPSE * s.motionDt) / sh.featureScale;
     st.windNoise.x += s.windVelocityLow.x * drift;
     st.windNoise.y += s.windVelocityLow.z * drift;
+    st.evolve += MathUtils.lerp(EVOLVE_STRATUS, EVOLVE_STORM, sh.type) * drift;
 
     const camera = frameState.camera;
     const gl = frameState.gl;
@@ -187,7 +198,8 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
       u.uMidDrift.value as Vector2,
       u.uCirrusDrift.value as Vector4,
     );
-    u.uEvolve.value = s.motionTime * 0.002;
+    lowEvolve(st.evolve, u.uEvolve.value as Vector2);
+    cirrusEvolve(s.motionTime * CLOUD_TIMELAPSE * EVOLVE_CIRRUS, u.uCirrusEvolve.value as Vector2);
 
     cloudLighting(s, sh, light);
     u.uHazeDist.value = sh.hazeDist;

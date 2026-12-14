@@ -240,6 +240,7 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 - The density is a Perlin–Worley noise shape times a height profile (stratus to cumulus to cumulonimbus), cut by a scrolling cover field and eroded at the edges by finer Worley detail.
 - **Coverage is calibrated.** The cover noise's distribution was measured, and a logistic curve turns each point into its rank. The top *cover* share of ranks becomes cloud: 60 % cover draws 60 % of the sky. Cell edges are wide and gated by a larger-scale field, so no small islands float alone.
 - The cover field drifts with height: rims lean with the wind instead of standing as vertical curtains, and a tower stays on its base.
+- The clouds change shape as they drift. Their noise moves slowly through its third axis, so a cell turns over in about its size ÷ a speed, the small ones first, and the billows rise. The speed is 0.3 m/s for a stratus deck up to 2 m/s for a storm and 1 m/s for cirrus, time-lapsed as the drift. A still scene holds its shape.
 - Convective cells narrow as they rise, so towers are domes and only the strongest cells reach the top. Near the top a storm cell spreads into an anvil.
 - Cloud glaciates 1.5–3 km above the freezing level (water stays liquid to about −10 … −20 °C), and its edges turn fibrous.
 - The noise scale follows the deck's height, so a low deck keeps cumulus-sized cells on screen.

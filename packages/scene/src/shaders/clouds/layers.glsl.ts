@@ -62,8 +62,8 @@ void cirrusLayer(vec3 ro, vec3 rd, float cosTheta, inout vec3 scat, inout float 
     // In the wind's frame; the drift comes in per lookup, already in tiles.
     vec2 q = (ro + rd * tc).xz;
     vec2 qw = vec2(dot(q, uHighWindDir), dot(q, vec2(-uHighWindDir.y, uHighWindDir.x)));
-    float n = noise3(vec3(qw / vec2(${glslFloat(CIRRUS_TILES_M[0][0])}, ${glslFloat(CIRRUS_TILES_M[0][1])}) - uCirrusDrift.xy, 0.57)).g;
-    n = n * 0.7 + noise3(vec3(qw / vec2(${glslFloat(CIRRUS_TILES_M[1][0])}, ${glslFloat(CIRRUS_TILES_M[1][1])}) - uCirrusDrift.zw, 0.11)).b * 0.3;
+    float n = noise3(vec3(qw / vec2(${glslFloat(CIRRUS_TILES_M[0][0])}, ${glslFloat(CIRRUS_TILES_M[0][1])}) - uCirrusDrift.xy, 0.57 + uCirrusEvolve.x)).g;
+    n = n * 0.7 + noise3(vec3(qw / vec2(${glslFloat(CIRRUS_TILES_M[1][0])}, ${glslFloat(CIRRUS_TILES_M[1][1])}) - uCirrusDrift.zw, 0.11 + uCirrusEvolve.y)).b * 0.3;
     float a = cirrusAlpha(noiseRank(n, CIRRUS_NOISE), uHigh) * (1.0 - smoothstep(SHEET_FADE, CIRRUS_REACH, tc));
     vec3 col = uLightColor * mix(hg(cosTheta, 0.6), 1.0, 0.5) * 0.9 + uAmbientTop * 1.2;
     col = mix(col, uHazeColor, aerial(tc, 2.5, rd));
