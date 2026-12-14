@@ -25,6 +25,8 @@ interface KindDef {
   /** Stretched billboards: streak length = |velocity| × stretch × size. */
   stretch?: number;
   tiles?: number;
+  /** A flake's spin in its own plane, rad/s, each at its own rate up to this either way; it wobbles too (Flutter). */
+  spin?: number;
 }
 
 // Streaks start further out than flakes: a drop 1.5 units away would stretch
@@ -32,6 +34,8 @@ interface KindDef {
 const RAIN_VOLUME: PrecipVolume = { dNear: 3, dFar: 40, pad: 1.5 };
 const SNOW_VOLUME: PrecipVolume = { dNear: 1.5, dFar: 30, pad: 1 };
 const HAIL_VOLUME: PrecipVolume = { dNear: 3, dFar: 30, pad: 1 };
+// Most snowflakes turn as they fall, some hardly at all (Kajikawa 1982: ~80 % spiral or rotate).
+const SNOW_SPIN = 2;
 
 // biome-ignore format: a table, two lines per kind so the kinds compare at a glance
 export const KINDS: Record<Kind, KindDef> = {
@@ -48,13 +52,13 @@ export const KINDS: Record<Kind, KindDef> = {
     windFactor: 0.5, sizeMin: 0.05, sizeMax: 0.08, fall: [3.5, 5],
   },
   snow: {
-    mode: RenderMode.BillBoard, texture: getSnowAtlas, volume: SNOW_VOLUME,
-    windFactor: 0.55, sizeMin: 0.16, sizeMax: 0.3, fall: [1.1, 2], tiles: SNOW_TILES,
+    mode: RenderMode.Mesh, texture: getSnowAtlas, volume: SNOW_VOLUME,
+    windFactor: 0.55, sizeMin: 0.16, sizeMax: 0.3, fall: [1.1, 2], tiles: SNOW_TILES, spin: SNOW_SPIN,
   },
   // Wet flakes: smaller and faster.
   "wet-snow": {
-    mode: RenderMode.BillBoard, texture: getSnowAtlas, volume: SNOW_VOLUME,
-    windFactor: 0.55, sizeMin: 0.12, sizeMax: 0.2, fall: [2.6, 3.6], tiles: SNOW_TILES,
+    mode: RenderMode.Mesh, texture: getSnowAtlas, volume: SNOW_VOLUME,
+    windFactor: 0.55, sizeMin: 0.12, sizeMax: 0.2, fall: [2.6, 3.6], tiles: SNOW_TILES, spin: SNOW_SPIN,
   },
   // Short streaks — hail is fast enough to blur.
   hail: {

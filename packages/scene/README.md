@@ -283,7 +283,7 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 |---|---|---|
 | rain | stretched streaks; heavier rain, faster and longer | 14–20, +0.2–0.25 per mm/h |
 | drizzle | short, thin, dense streaks | 6.5–9 |
-| snow | flakes from a texture atlas, swaying with the wind | 1.1–2 |
+| snow | flakes from a texture atlas, swaying with the wind, each spinning at its own rate up to 2 rad/s either way and wobbling away from facing the eye, never past 45° | 1.1–2 |
 | wet snow (sleet: rain and snow together) | smaller, faster flakes beside the rain | 2.6–3.6 |
 | snow grains | small dots | 3.5–5 |
 | hail | short fast streaks | 22–28 |
