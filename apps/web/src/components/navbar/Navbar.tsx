@@ -104,7 +104,10 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
     e.preventDefault();
     const trimmedCity = city.trim();
     if (!trimmedCity) return;
-    if (picked.current?.name === trimmedCity) return pick(picked.current, true);
+    if (picked.current?.name === trimmedCity) {
+      pick(picked.current, true);
+      return;
+    }
     if (!isValidCityName(trimmedCity)) {
       toast.error(text.toasts.invalidCity);
       return;
