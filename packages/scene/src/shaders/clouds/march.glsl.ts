@@ -68,16 +68,13 @@ ${CLOUD_DENSITY}
 ${CLOUD_LIGHTING}
 ${CLOUD_LAYERS}
 
-// Adaptive march: cheap 3× steps (no detail, no lighting) through empty air,
-// back up one and go fine on a hit; the fine step grows with distance (a far
-// sample covers more per pixel). uSteps caps the lit samples, not the iterations.
-const int MAX_ITERATIONS = 192;
-const float STEP_PER_METRE = 0.02;   // fine step ≈ 2 % of the distance…
+// The step grows with distance (a far sample covers more per pixel); uSteps caps the lit samples, not the iterations.
+// The same step through empty air: a longer one skips thin cloud in some pixels only (dots on rims, stripes far off).
+const int MAX_ITERATIONS = 256;      // from the nearest base to uMaxDist: ~250 steps at most
+const float STEP_PER_METRE = 0.02;   // step ≈ 2 % of the distance…
 const float MAX_STEP = 900.0;        // …up to this, m
-const float CHEAP_FACTOR = 3.0;
-const int EMPTY_TO_CHEAP = 3;
 
-float fineStep(float t, float minStep) {
+float marchStep(float t, float minStep) {
   return clamp(t * STEP_PER_METRE, minStep, max(minStep, MAX_STEP));
 }
 
@@ -98,34 +95,16 @@ vec4 march(vec3 ro, vec3 rd, float jitter) {
     // No key light (the sun in Earth's shadow and no moon up): its march would add nothing.
     bool lightOn = max(uLightColor.r, max(uLightColor.g, uLightColor.b)) > 0.0;
     float minStep = max(25.0, uThickness / float(uSteps));
-    float t = tStart + fineStep(tStart, minStep) * jitter;
-    bool cheap = true;
-    float tHit = 0.0;
-    int empty = 0;
+    float t = tStart + marchStep(tStart, minStep) * jitter;
     int lit = 0;
     for (int i = 0; i < MAX_ITERATIONS; i++) {
       if (t >= tEnd || lit >= uSteps) break;
-      float dt = fineStep(t, minStep);
+      float dt = marchStep(t, minStep);
       vec3 p = ro + rd * t;
       float hf = heightFraction(p);
-
-      if (cheap) {
-        if (density(p, hf, false) > 0.0) {
-          // Something is here: back up and walk in with fine steps.
-          cheap = false;
-          empty = 0;
-          tHit = t;
-          t = max(tStart, t - dt * CHEAP_FACTOR);
-        } else {
-          t += dt * CHEAP_FACTOR;
-        }
-        continue;
-      }
-
       float column;
       float d = density(p, hf, true, column);
       if (d > 0.002) {
-        empty = 0;
         lit++;
         if (tFirst < 0.0) tFirst = t;
         float sigma = d * uDensity;
@@ -141,10 +120,6 @@ vec4 march(vec3 ro, vec3 rd, float jitter) {
         scat += T * L * (1.0 - tr);
         T *= tr;
         if (T < 0.015) break;
-      } else if (++empty >= EMPTY_TO_CHEAP && t > tHit) {
-        // Only past the hit that sent us here — or a cloud whose detail
-        // erodes to nothing would bounce between the two modes forever.
-        cheap = true;
       }
       t += dt;
     }
