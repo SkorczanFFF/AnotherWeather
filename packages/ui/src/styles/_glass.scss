@@ -102,7 +102,9 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
     inset 0 1px 0 oklch(1 0 0 / 0.35),
     inset 0 -1px 1px oklch(1 0 0 / 0.06),
     inset 0 0 16px oklch(1 0 0 / 0.05),
-    0 14px 36px -16px oklch(0 0 0 / calc(0.4 + var(--scene-light) * 0.2));
+    0 14px 36px -16px oklch(0 0 0 / calc(0.4 + var(--scene-light) * 0.2)),
+    // A further drop shadow for glass floating over other UI (the web app's navbar over the scrolled cards).
+    var(--glass-drop, 0 0 transparent);
 }
 
 // The glass's backdrop filter, none on the flat tiers.

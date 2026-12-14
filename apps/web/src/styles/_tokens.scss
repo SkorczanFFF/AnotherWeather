@@ -1,6 +1,10 @@
 @forward "@aw/ui/styles/tokens";
 
+// The page's margin round its content, which the sticky navbar takes into its own.
+$shell-pad: 16px;
+
 // The web app's own fixed layers.
+$z-topbar: 40;
 $z-refresh-pill: 50;
 $z-search-matches: 60;
 $z-map-drawer: 8000;

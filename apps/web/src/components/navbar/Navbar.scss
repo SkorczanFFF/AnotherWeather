@@ -4,6 +4,12 @@
 .topbar {
   --search-h: 42px;
 
+  // Sticky where it sits; once the page scrolls, its controls float over the cards on a deeper shadow, the name
+  // condensed to its mark (bare text would lie on the cards' own). Only the controls take the pointer.
+  position: sticky;
+  top: $shell-pad;
+  z-index: $z-topbar;
+  pointer-events: none;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -52,6 +58,7 @@
     transition:
       border-color 0.2s,
       --glass-lift 0.2s,
+      box-shadow 0.25s,
       $glass-glow-transition;
     min-width: 0;
 
@@ -171,6 +178,7 @@
       $glass-glow-transition,
       border-color 0.2s,
       color 0.2s,
+      box-shadow 0.25s,
       $press-transition;
     @include press(0.9);
 
@@ -205,11 +213,47 @@
     align-items: center;
     gap: 10px;
   }
+
+  > * {
+    pointer-events: auto;
+  }
+
+  &.is-scrolled {
+    --glass-drop: 0 2px 4px oklch(0 0 0 / 0.22), 0 12px 28px -6px oklch(0 0 0 / 0.5);
+  }
+
+  // A phone's brand scrolls away instead.
+  @media (min-width: #{$bp-tablet + 1px}) {
+    &.is-scrolled {
+      .brand {
+        pointer-events: none;
+      }
+      .brand-text {
+        opacity: 0;
+      }
+      .logo-mark {
+        pointer-events: auto;
+        filter: drop-shadow(0 2px 2px oklch(0 0 0 / 0.22)) drop-shadow(0 8px 12px oklch(0 0 0 / 0.45));
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-text {
+      transition: opacity 0.25s;
+    }
+    .logo-mark {
+      transition: filter 0.25s;
+    }
+  }
 }
 
 @include below($bp-tablet) {
   .topbar {
     --search-h: 44px;
+
+    // Only the search row stays: the brand and the gear (the first row, as tall as a button) scroll away with the page.
+    top: calc(-1 * var(--search-h));
 
     grid-template-columns: 1fr auto;
     grid-template-areas:

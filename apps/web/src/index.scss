@@ -10,6 +10,11 @@
   --dialog-side: 16px;
 }
 
+// Focus scrolled into view clears the sticky navbar (where it ends, from `Navbar`).
+html {
+  scroll-padding-top: var(--topbar-bottom, 0px);
+}
+
 // Small text that carries information (a reading's name, an hour, a date): --fg-dim under light ink, where --fg-faint
 // and --fg-mute read 1.9–4.3:1 over the night sky; as they were under dark ink, which passes.
 :root,
@@ -33,7 +38,7 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 16px;
+  padding: $shell-pad;
   gap: clamp(20px, 3.5vh, 48px);
 }
 

@@ -65,6 +65,25 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
   const showMatches = listOpen && city.trim().length >= MIN_QUERY && (search.matches !== null || search.failed);
   const [locating, setLocating] = useState(false);
   const locBusy = locating || pending === "location";
+  const bar = useRef<HTMLElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  // Sticky: its controls lifted once the page scrolls, and where it ends when stuck for the page's scroll padding.
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const onScroll = (): void => setScrolled(window.scrollY > 0);
+    const sized = new ResizeObserver(() => {
+      const bottom = el.offsetHeight + Number.parseFloat(getComputedStyle(el).top);
+      document.documentElement.style.setProperty("--topbar-bottom", `${bottom}px`);
+    });
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    sized.observe(el);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      sized.disconnect();
+    };
+  }, []);
   const searchBusy = pending === "search";
   // A point from the map is no city the field could name.
   useEffect(() => {
@@ -108,7 +127,12 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
   };
 
   return (
-    <header className="topbar" data-backdrop="top" data-tone={startTone("top")}>
+    <header
+      ref={bar}
+      className={`topbar${scrolled ? " is-scrolled" : ""}`}
+      data-backdrop="top"
+      data-tone={startTone("top")}
+    >
       <Brand />
 
       <form className="search-group" role="search" onSubmit={handleSubmit}>
