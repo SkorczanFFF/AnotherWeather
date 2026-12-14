@@ -57,6 +57,7 @@
   flex-direction: column;
   transition: $glass-glow-transition;
   transform: translateX(calc(100% * var(--dir)));
+  visibility: hidden; // closed: its shadow would fall on the page's edge
 
   // The panel goes on past the screen's edge, so the spring's overshoot opens no gap there.
   &::before {
@@ -73,6 +74,7 @@
   @media (prefers-reduced-motion: no-preference) {
     transition:
       transform 0.22s $ease-in,
+      visibility 0s 0.22s,
       $glass-glow-transition;
 
     &.map-picker-drawer--open {
@@ -84,6 +86,7 @@
 
   &--open {
     transform: translateX(0);
+    visibility: visible;
   }
 }
 
