@@ -35,6 +35,8 @@
 }
 
 .privacy-main {
+  // A document: its text (the contact address included) can be selected and copied, unlike the app's.
+  user-select: text;
   width: min(760px, 100%);
   margin-inline: auto;
   display: flex;

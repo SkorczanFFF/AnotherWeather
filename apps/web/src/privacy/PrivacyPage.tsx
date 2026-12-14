@@ -10,7 +10,7 @@ import { WeatherSceneContainer } from "@aw/scene/WeatherSceneContainer";
 import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
 import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
 import { startTone } from "@aw/ui/last-sky";
-import { applyLang, applyLook, FRAME_RATES } from "@aw/ui/settings/model";
+import { applyLook, FRAME_RATES } from "@aw/ui/settings/model";
 import { LangProvider } from "@aw/ui/text";
 import { chosenLang, LANG_NAMES } from "@aw/weather/lang";
 import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
@@ -101,7 +101,9 @@ export const PrivacyPage = (): React.ReactElement => {
   useEffect(() => applyLook({ accent, glass }), [accent, glass]);
   const [head, ...parts] = POLICY[lang];
   useEffect(() => {
-    applyLang(lang);
+    // Not applyLang: it would remember this page's direction for the app's next start.
+    document.documentElement.lang = lang;
+    document.documentElement.dir = "ltr";
     const title = head.find((block) => block.kind === "h1");
     if (title?.kind === "h1") document.title = title.text;
   }, [lang, head]);
