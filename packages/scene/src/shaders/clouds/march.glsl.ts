@@ -103,17 +103,19 @@ vec4 march(vec3 ro, vec3 rd, float jitter) {
       float dt = marchStep(t, minStep);
       vec3 p = ro + rd * t;
       float hf = heightFraction(p);
-      float column;
-      float d = density(p, hf, true, column);
+      float column, floorHf;
+      float d = density(p, hf, true, column, floorHf);
       if (d > 0.002) {
         lit++;
         if (tFirst < 0.0) tFirst = t;
         float sigma = d * uDensity;
+        // Lit by its height over its own base: a raised base has the ground under it and the deck over it.
+        float hl = (hf - floorHf) / (1.0 - floorHf);
         // Denser pockets are darker — gives a closed deck its mottled base.
-        vec3 L = mix(uAmbientBottom, uAmbientTop, smoothstep(0.0, 0.9, hf)) * mix(1.15, 0.7, d);
+        vec3 L = mix(uAmbientBottom, uAmbientTop, smoothstep(0.0, 0.9, hl)) * mix(1.15, 0.7, d);
         if (lightOn) {
           float od = lightOpticalDepth(p, fract(jitter + float(lit) * GOLDEN));
-          L += uLightColor * max(sunEnergy(od, phase, cosTheta), diffuseLight(od, hf, column));
+          L += uLightColor * max(sunEnergy(od, phase, cosTheta), diffuseLight(od, hl, column));
         }
         // Lightning lights the cloud from inside.
         L += ${glslColor(CLOUD_LIGHTNING)} * uFlash * 6.0 * exp(-distance(p, uFlashPos) / 1800.0);

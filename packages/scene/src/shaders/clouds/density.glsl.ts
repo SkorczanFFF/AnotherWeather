@@ -45,14 +45,15 @@ float towering() {
   return smoothstep(0.35, 0.9, uType);
 }
 
-// Vertical density profile per cloud type; towers keep their density up to the dome (density()). A convective
-// base is flat however deep the cloud: its ramp is metres, not a share of the shell.
+// Vertical density profile per cloud type, rising from the point's own base (liftHf); towers keep their density up
+// to the dome (density()). A convective base is sharp however deep the cloud: its ramp is metres, not a share.
 const float CONVECTIVE_BASE_M = 100.0;
-float heightGradient(float hf) {
+float heightGradient(float hf, float floorHf) {
+  float h = hf - floorHf;
   float ramp = CONVECTIVE_BASE_M / uThickness;
-  float stratus = smoothstep(0.0, 0.2, hf) * (1.0 - smoothstep(0.5, 0.9, hf));
-  float cumulus = smoothstep(0.0, min(0.08, ramp), hf) * (1.0 - smoothstep(mix(0.25, 0.75, towering()), 0.95, hf));
-  float cb = smoothstep(0.0, min(0.05, ramp), hf) * (1.0 - smoothstep(0.8, 1.0, hf));
+  float stratus = smoothstep(0.0, 0.2, h) * (1.0 - smoothstep(0.5, 0.9, hf));
+  float cumulus = smoothstep(0.0, min(0.08, ramp), h) * (1.0 - smoothstep(mix(0.25, 0.75, towering()), 0.95, hf));
+  float cb = smoothstep(0.0, min(0.05, ramp), h) * (1.0 - smoothstep(0.8, 1.0, hf));
   return uType < 0.5
     ? mix(stratus, cumulus, uType * 2.0)
     : mix(cumulus, cb, uType * 2.0 - 1.0);
@@ -85,9 +86,9 @@ float closeGaps(float cov, float c) {
   return clamp(cov + smoothstep(0.85, 1.0, c), 0.0, 1.0);
 }
 
-// Rank (0..1) of the slowly scrolling weather noise — the top uCoverage share
-// is cloud — and (y) the rank of its large-scale part alone.
-vec2 coverRank(vec2 xz, float hf, float km) {
+// Rank (0..1) of the slowly scrolling weather noise (the top uCoverage share is cloud), (y) the rank of its
+// large-scale part alone and (z) a field for the base's billows (liftHf).
+vec3 coverRank(vec2 xz, float hf, float km) {
   vec2 q = xz * WEATHER_SCALE;
   float e = uEvolve.x * WEATHER_SCALE;
   // Perlin-Worley + Worley at two scales — irregular cells, not round blobs.
@@ -95,16 +96,31 @@ vec2 coverRank(vec2 xz, float hf, float km) {
   // instead of extruding into vertical curtains; every slice has the same stats.
   // The cells drift by the shell's share, so a tower stays on its base; the rims
   // by the kilometre (km above the base), so a tall one bulges all the way up. The cells morph through that axis.
-  float large = noise3(vec3(q * ${glslFloat(COVER_OCTAVES[0])}, 0.31 + e * ${glslFloat(COVER_OCTAVES[0])} + hf * 0.06)).r * 0.55
+  vec4 cells = noise3(vec3(q * ${glslFloat(COVER_OCTAVES[0])}, 0.31 + e * ${glslFloat(COVER_OCTAVES[0])} + hf * 0.06));
+  float large = cells.r * 0.55
               + noise3(vec3(q * ${glslFloat(COVER_OCTAVES[1])} + 0.29, 0.52 + e * ${glslFloat(COVER_OCTAVES[1])} + hf * 0.12)).g * 0.25;
   float n = large + noise3(vec3(q * ${glslFloat(COVER_OCTAVES[2])} + 0.17, 0.73 + e * ${glslFloat(COVER_OCTAVES[2])} + km * 0.3)).g * 0.2;
-  return vec2(noiseRank(n, COVER_NOISE), noiseRank(large / 0.8, COVER_NOISE_LOW));
+  return vec3(noiseRank(n, COVER_NOISE), noiseRank(large / 0.8, COVER_NOISE_LOW), cells.a);
+}
+
+// A point's own base, above the shell's: rising towards its cell's rim, where drier air mixes in, and sagging in
+// billows underneath. In metres, and small: real bases are nearly flat, at the condensation level. At most a quarter
+// of a thin deck; liftHf turns them into hf. The billows come from coverRank's z: Worley fbm at ~600 m, nearly the
+// same at every height of the shell, so the base is one surface (a field that changes with height hangs thin fins
+// under it); 5–95 % of it in 0.29–0.68. No height of each cell's own: added to the billows it dug narrow wells into
+// the base, whose unlit inner walls a low sun showed as dark, straight-edged patches.
+const float RIM_LIFT_M = 150.0;
+const float BASE_SAG_M = 100.0;
+const float BASE_LIFT_SHARE = 0.25;
+float liftHf(float m) {
+  return m / max(uThickness, (RIM_LIFT_M + BASE_SAG_M) / BASE_LIFT_SHARE);
 }
 
 // Density at p (0..1). column: a closing deck's column thickness there,
-// relative to its mean (its lumpy-base factor; 1 elsewhere).
-float density(vec3 p, float hf, bool detail, out float column) {
+// relative to its mean (its lumpy-base factor; 1 elsewhere); floorHf: the base there (liftHf).
+float density(vec3 p, float hf, bool detail, out float column, out float floorHf) {
   column = 1.0;
+  floorHf = 0.0;
   if (hf < 0.0 || hf > 1.0) return 0.0;
   // Noise space is metres ÷ uFeatureScale, so a low deck keeps cumulus-sized cells
   // on screen. uWind is already in noise space: a changing scale zooms around the camera.
@@ -112,12 +128,12 @@ float density(vec3 p, float hf, bool detail, out float column) {
   vec2 xz = pn - uWind;
   float y = p.y / uFeatureScale;
   float c = uCoverage;
-  vec2 ranks = coverRank(xz, hf, hf * uThickness * 0.001);
+  vec3 ranks = coverRank(xz, hf, hf * uThickness * 0.001);
   float rank = ranks.x;
   // Convective cells narrow with height round their strongest part: the cover threshold rises, so a tower is a
   // dome of shrinking contours and only the strongest cells reach the top, not a footprint extruded into a wall.
   float towerCover = c * (1.0 - TOWER_NARROW * towering() * pow(hf, 1.5));
-  float cov = coverMask(ranks, towerCover) * smoothstep(0.0, COVER_FADE_IN, c);
+  float cov = coverMask(ranks.xy, towerCover) * smoothstep(0.0, COVER_FADE_IN, c);
   // Cumulonimbus anvil: near the top each cell spreads into a wider halo of
   // its own — not into the clear air between cells.
   if (uType > 0.9) {
@@ -126,13 +142,17 @@ float density(vec3 p, float hf, bool detail, out float column) {
   }
   cov = closeGaps(cov, c);
   if (cov < 0.01) return 0.0;
+  floorHf = liftHf(RIM_LIFT_M * (1.0 - cov) * (1.0 - cov) + BASE_SAG_M * (1.0 - smoothstep(0.29, 0.68, ranks.z)));
+  // Under its base: no shape lookup.
+  if (hf < floorHf) return 0.0;
 
   // The billows rise through the cloud as it morphs.
   vec3 uvw = vec3(xz.x, y - uEvolve.x, xz.y) * SHAPE_SCALE;
   vec4 n = noise3(uvw);
   float lowFbm = dot(n.gba, FBM_WEIGHTS);
   float base = remap(n.r, lowFbm - 1.0, 1.0, 0.0, 1.0);
-  base *= heightGradient(hf);
+  // The column keeps its optical depth (cloudPhysics' τ) over the shorter height.
+  base *= heightGradient(hf, floorHf) / (1.0 - floorHf);
   base = remap(base, 1.0 - cov, 1.0, 0.0, 1.0) * cov;
   // A closed deck still has structure: undulating, lumpy base.
   column = mix(1.0, 0.35 + 1.1 * lowFbm, smoothstep(0.75, 1.0, c));
@@ -149,14 +169,14 @@ float density(vec3 p, float hf, bool detail, out float column) {
     // (water stays supercooled to about −10 … −20 °C): softer, fibrous edges (anvils, ice tops).
     float altitude = hf * uThickness + uBase;
     float ice = smoothstep(uFreezeAlt + 1500.0, uFreezeAlt + 3000.0, altitude);
-    float modifier = mix(hfFbm, 1.0 - hfFbm, clamp(hf * 6.0, 0.0, 1.0) * (1.0 - ice * 0.7));
+    float modifier = mix(hfFbm, 1.0 - hfFbm, clamp((hf - floorHf) * 6.0, 0.0, 1.0) * (1.0 - ice * 0.7));
     base = remap(base, modifier * (0.5 + 0.2 * ice), 1.0, 0.0, 1.0);
   }
   return clamp(base, 0.0, 1.0);
 }
 
 float density(vec3 p, float hf, bool detail) {
-  float column;
-  return density(p, hf, detail, column);
+  float column, floorHf;
+  return density(p, hf, detail, column, floorHf);
 }
 `;

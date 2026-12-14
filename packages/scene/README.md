@@ -242,6 +242,7 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 - The cover field drifts with height: rims lean with the wind instead of standing as vertical curtains, and a tower stays on its base.
 - The clouds change shape as they drift. Their noise moves slowly through its third axis, so a cell turns over in about its size ÷ a speed, the small ones first, and the billows rise. The speed is 0.3 m/s for a stratus deck up to 2 m/s for a storm and 1 m/s for cirrus, time-lapsed as the drift. A still scene holds its shape.
 - Convective cells narrow as they rise, so towers are domes and only the strongest cells reach the top. Near the top a storm cell spreads into an anvil.
+- Bases aren't one plane, though they stay near it, as real cumulus bases sit nearly flat at the condensation level. Each base rises towards its cell's rim (up to 150 m) and sags in billows underneath (up to 100 m), at most a quarter of a thin deck. A column keeps its optical depth, and a raised base is lit as a base.
 - Cloud glaciates 1.5–3 km above the freezing level (water stays liquid to about −10 … −20 °C), and its edges turn fibrous.
 - The noise scale follows the deck's height, so a low deck keeps cumulus-sized cells on screen.
 - The 3D noise is a tileable texture generated on the GPU once per size and kept: 128³ on the top tier, 64³ on the lowest.

@@ -32,7 +32,7 @@ void midLayer(vec3 ro, vec3 rd, float cosTheta, inout vec3 scat, inout float T) 
   float tm = raySphere(ro, rd, EARTH_R + uMidAlt).y;
   if (tm > 0.0 && tm < MID_REACH) {
     vec2 xz = (ro + rd * tm).xz - uMidDrift;
-    vec2 ranks = coverRank(xz * MID_CELL_SCALE, 0.5, 0.5);
+    vec2 ranks = coverRank(xz * MID_CELL_SCALE, 0.5, 0.5).xy;
     float c = uMid;
     float cov = closeGaps(coverMask(ranks, c), c);
     float cells = noise3(vec3(xz / ${glslFloat(MID_CELLS_TILE_M)}, 0.83)).g;
