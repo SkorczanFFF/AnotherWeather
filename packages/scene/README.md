@@ -305,7 +305,7 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 
 **Frost** (`FrostGlass`) is a procedural frosted pane at the frame's edges.
 
-- It grows below 0 °C, from a thin rim already at −1 °C to full at −18 °C (stronger in humid air), and at a third under freezing rain or drizzle or rime fog. Rain with snow in it (sleet, wet snow just under 0 °C) doesn't glaze the glass.
+- It grows from −1 °C, from a thin rim to full at −18 °C (stronger in humid air), and at a third under freezing rain or drizzle or rime fog. Nothing frosts while the page reads 0 °C or 32 °F (below −0.5 °C it reads −1 °C), under freezing rain or rime fog either. Rain with snow in it (sleet, wet snow just under 0 °C) doesn't glaze the glass.
 - It grows and melts slowly towards that amount.
 - It reaches at most a third of the screen's short side from the edges (40 % less along the corners' diagonals, so a corner goes no deeper than the edges beside it), so the middle stays clear.
 
