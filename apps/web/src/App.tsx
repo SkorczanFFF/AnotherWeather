@@ -11,7 +11,7 @@ import { applyLang, applyLook, FRAME_RATES } from "@aw/ui/settings/model";
 import { LangProvider } from "@aw/ui/text";
 import { formatCoords, tempSymbol } from "@aw/weather/format";
 import { chosenLang } from "@aw/weather/lang";
-import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
+import { browserTimezone, DEFAULT_LOCATION, timezoneCityName } from "@aw/weather/place";
 import type { Units } from "@aw/weather/types";
 import { Analytics } from "@vercel/analytics/react";
 import type React from "react";
@@ -32,6 +32,7 @@ import { WEB_TEXT } from "./text";
 
 const describeQuery = (query: WeatherQuery): string => {
   if (query.place) return query.place.name;
+  if (query.zone) return timezoneCityName(query.zone) ?? DEFAULT_LOCATION.name;
   return query.q ? query.q.charAt(0).toUpperCase() + query.q.slice(1) : formatCoords(query.lat ?? 0, query.lon ?? 0);
 };
 
@@ -50,7 +51,8 @@ const loadingLabel = (source: LoadSource, query: WeatherQuery, units: Units, t: 
 
 const App = (): React.ReactElement => {
   useGlassSpotlight();
-  const [query, setQuery] = useState<WeatherQuery>(() => lastQuery() ?? { q: DEFAULT_LOCATION.name });
+  // A first visit asks for no location: the city of the browser's time zone.
+  const [query, setQuery] = useState<WeatherQuery>(() => lastQuery() ?? { zone: browserTimezone() });
   const { settings, save } = useSettings();
   const { units } = settings;
   const lang = chosenLang(settings.lang);

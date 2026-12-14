@@ -25,6 +25,7 @@ import { useHiddenFor } from "./hooks/useHiddenFor";
 import { usePlaceName } from "./hooks/usePlaceName";
 import { pageLang, pageRegion, savePlace, saveSettings, useSettings } from "./hooks/useSettings";
 import { useWeatherCache } from "./hooks/useWeatherCache";
+import { useZonePlace } from "./hooks/useZonePlace";
 import { TAB_TEXT } from "./text";
 
 // The debug menu (F7) in its own chunk: it draws the wind with three.js, which the page loads only with the scene.
@@ -60,7 +61,8 @@ const App = (): React.ReactElement => {
     if (accent && glass) applyLook({ accent, glass });
   }, [accent, glass]);
   const placeName = usePlaceName(settings?.location ?? null, lang);
-  const place = settings?.location ?? DEFAULT_LOCATION;
+  const zonePlace = useZonePlace(settings !== null && settings.location === null);
+  const place = settings?.location ?? zonePlace;
   const { weather, sceneWeather, weatherUnits, fetchedAt, ready, failed, refreshing, refresh } = useWeatherCache(
     settings && place,
     settings?.units ?? null,
@@ -72,8 +74,8 @@ const App = (): React.ReactElement => {
   // For the place the scene shows: the one before, until the new place's forecast is in.
   const heldTime = useSkyTime(
     settings?.sky ?? "live",
-    sceneWeather?.lat ?? place.lat,
-    sceneWeather?.lon ?? place.lon,
+    sceneWeather?.lat ?? place?.lat ?? DEFAULT_LOCATION.lat,
+    sceneWeather?.lon ?? place?.lon ?? DEFAULT_LOCATION.lon,
     sceneWeather?.timezone || browserTimezone(),
   );
   const debug = useSceneDebug(

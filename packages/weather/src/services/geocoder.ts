@@ -1,4 +1,5 @@
 import { browserLang, type Lang } from "../lang";
+import { timezoneCityName } from "../place";
 import type { Place } from "../types";
 import { WeatherError } from "./errors";
 
@@ -26,6 +27,7 @@ interface GeocodingResult {
   admin1?: string;
   population?: number;
   feature_code?: string;
+  timezone?: string;
 }
 
 // Open-Meteo ignores most regions ("pt-BR" names nothing, "pt" gives Portugal's names), but "zh" alone is
@@ -112,6 +114,47 @@ export const searchCities = async (query: string, lang: Lang, signal?: AbortSign
     region: r.admin1 && r.admin1 !== r.name ? r.admin1 : undefined,
     country: r.country,
   }));
+};
+
+/** A zone as this browser names it, null if it knows none: Chrome says Asia/Calcutta for Asia/Kolkata, Firefox the reverse. */
+const browserZone = (zone: string): string | null => {
+  try {
+    return new Intl.DateTimeFormat("en", { timeZone: zone }).resolvedOptions().timeZone;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * The city the time zone `zone` is named after, named in `lang`: a place to show before one is chosen, asking no
+ * permission (every page knows the browser's zone). Only a match in that zone counts, so Warsaw is never Indiana's;
+ * null for a zone named after no city or when no match is in it; a failed lookup throws, as a search does.
+ */
+export const timezoneCity = async (zone: string, lang: Lang): Promise<Place | null> => {
+  const city = timezoneCityName(zone);
+  const own = browserZone(zone);
+  if (!city || !own) return null;
+  const url = new URL(GEOCODING_URL);
+  url.searchParams.set("name", city);
+  url.searchParams.set("count", "10");
+  url.searchParams.set("language", apiLanguage(lang));
+  const response = await fetch(url.toString(), { signal: AbortSignal.timeout(GEOCODE_TIMEOUT_MS) });
+  if (!response.ok) {
+    throw new WeatherError(`Geocoding API error: ${response.status} ${response.statusText}`, "API_ERROR");
+  }
+  const data = (await response.json()) as { results?: GeocodingResult[] };
+  const [found] = (data.results ?? [])
+    .filter((r) => r.timezone && browserZone(r.timezone) === own)
+    .sort((a, b) => rank(b) - rank(a));
+  return found
+    ? {
+        name: found.name,
+        lat: found.latitude,
+        lon: found.longitude,
+        countryCode: found.country_code?.toUpperCase() || undefined,
+        id: found.id,
+      }
+    : null;
 };
 
 /** The place itself, without a match's region and country names. */

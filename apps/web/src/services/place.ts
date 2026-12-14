@@ -1,8 +1,12 @@
-/** What the app asks the weather for (a searched name, a picked match or a point on the map) → a named place. */
+/**
+ * What the app asks the weather for (a searched name, a picked match, a point on the map, or before any of them the
+ * browser's time zone) → a named place.
+ */
 
 import type { Lang } from "@aw/weather/lang";
+import { DEFAULT_LOCATION } from "@aw/weather/place";
 import { WeatherError } from "@aw/weather/services/errors";
-import { placeNameIn, placeOf, reverseGeocode, searchCities } from "@aw/weather/services/geocoder";
+import { placeNameIn, placeOf, reverseGeocode, searchCities, timezoneCity } from "@aw/weather/services/geocoder";
 import type { Place } from "@aw/weather/types";
 
 export interface WeatherQuery {
@@ -11,6 +15,8 @@ export interface WeatherQuery {
   lon?: number;
   /** A match picked from the search: that place, not the first one its name finds. */
   place?: Place;
+  /** The browser's time zone: the city it is named after, else DEFAULT_LOCATION. */
+  zone?: string;
 }
 
 /**
@@ -26,6 +32,7 @@ const searchedName = ({ q, lat, lon }: WeatherQuery): string | undefined =>
   lat == null || lon == null ? q : undefined;
 
 const placeKey = (query: WeatherQuery): string => {
+  if (query.zone) return `zone:${query.zone}`;
   if (query.place) return query.place.id != null ? `id:${query.place.id}` : `${query.place.lat},${query.place.lon}`;
   const name = searchedName(query);
   return name ? `q:${name.trim().toLowerCase()}` : `${query.lat},${query.lon}`;
@@ -47,7 +54,12 @@ export async function resolvePlace(query: WeatherQuery, lang: Lang): Promise<Pla
 
   let place: Place;
   const searched = searchedName(query);
-  if (query.place) {
+  if (query.zone) {
+    const found = await timezoneCity(query.zone, lang);
+    // A zone named after no city (UTC) asks for the default place by name, as the first visit did before.
+    if (!found) return resolvePlace({ q: DEFAULT_LOCATION.name }, lang);
+    place = found;
+  } else if (query.place) {
     // Its name is in the language it was picked in; a reload may be in another.
     place = placeOf(query.place);
     place = { ...place, name: (await placeNameIn(place, lang)) ?? place.name };

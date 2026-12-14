@@ -10,7 +10,7 @@ Don't get wet — check the weather first!
 
 ## Features
 
-- **City search** — worldwide geocoding (Open-Meteo), listing what it finds as you type with region and country, so of two places with one name the right one is a click away; matches are ranked capitals first, then regional capitals, then by population. The search runs in the page's language and the browser's, and in English when neither finds anything, so local names like "Warszawa" or "Waszyngton" resolve too. The app opens on the last place it showed, Katowice the first time
+- **City search** — worldwide geocoding (Open-Meteo), listing what it finds as you type with region and country, so of two places with one name the right one is a click away; matches are ranked capitals first, then regional capitals, then by population. The search runs in the page's language and the browser's, and in English when neither finds anything, so local names like "Warszawa" or "Waszyngton" resolve too. The app opens on the last place it showed; the first time, without asking for your location, on the city your computer's time zone is named after (Katowice for a zone named after none)
 - **Geolocation** — weather for your current location via the browser Geolocation API; the place name comes from Nominatim reverse geocoding
 - **Map picker** — resizable drawer with a Leaflet/OpenStreetMap map (a full-width sheet on narrow phones); click to drop a pin, confirm to load it
 - **Current conditions** — condition and icon, temperature, feels like, today's high/low, wind (speed and direction), humidity, pressure, UV index, visibility, cloud cover, precipitation and dew point; a live clock and the sun's arc from sunrise to sunset (the moon's from sunset to sunrise at night), all in the location's time zone
