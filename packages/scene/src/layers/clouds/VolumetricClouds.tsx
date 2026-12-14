@@ -199,6 +199,7 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
     r.uMarch.value = targets.march.texture;
     r.uHistory.value = targets.history[st.read].texture;
     r.uHistoryValid.value = st.historyValid ? 1 : 0;
+    r.uStill.value = s.still ? 1 : 0;
     (r.uMarchSize.value as Vector2).set(targets.march.width, targets.march.height);
     (r.uPrevViewProj.value as Matrix4).copy(st.prevViewProj);
 

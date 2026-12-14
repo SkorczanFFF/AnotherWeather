@@ -263,7 +263,7 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 - The clouds render to a target smaller than the screen: half its size on the top tier, a third on the lowest.
 - Each frame marches one pixel of every 2×2 block.
 - The march's step grows with the distance (2 % of it, at most 900 m), through cloud and empty air alike, capped at a tier's number of lit samples.
-- A temporal resolve reprojects the last frames by view direction, clips them to the fresh neighbourhood (mean ± 1.5σ) and blends 30 % new where marched, 6 % where only upsampled.
+- A temporal resolve reprojects the last frames by view direction, clips them to the fresh neighbourhood (mean ± 1.5σ) and blends 10 % new where marched, 2 % where only upsampled (a still scene 30 % and 6 %, so its short settle converges).
 - A clear sky skips the march altogether.
 - Cirrus and the thin mid sheet are 2D layers read in the same pass.
 

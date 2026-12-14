@@ -124,6 +124,7 @@ export function createResolvePass(march: FullscreenPass): FullscreenPass {
         uMarch: { value: null },
         uHistory: { value: null },
         uHistoryValid: { value: 0 },
+        uStill: { value: 0 },
         uFrame: view.uFrame,
         uMarchSize: { value: new Vector2() },
         uInvProj: view.uInvProj,

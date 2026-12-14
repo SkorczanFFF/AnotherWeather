@@ -9,6 +9,7 @@ precision highp float;
 uniform sampler2D uMarch;     // this frame's march, half × half
 uniform sampler2D uHistory;   // last resolved frame, full
 uniform float uHistoryValid;
+uniform float uStill;        // 1 in a still scene
 uniform float uFrame;
 uniform vec2 uMarchSize;
 uniform mat4 uInvProj;
@@ -23,10 +24,11 @@ ${VIEW_RAY}
 // How far history may stray outside the fresh neighbourhood's spread, in
 // standard deviations: lower ghosts less but lets the jitter noise through.
 const float CLIP_GAMMA = 1.5;
-// Blend towards this frame: a freshly marched pixel brings real information,
-// elsewhere the upsampled march only nudges the history.
-const float ALPHA_MARCHED = 0.3;
-const float ALPHA_UPSAMPLED = 0.06;
+// Blend towards this frame (marched pixel, upsampled one): a freshly marched pixel brings real information,
+// elsewhere the upsampled march only nudges the history. A moving scene averages longer, or a thin rim's samples
+// shimmer from frame to frame; a still one must converge within its short settle.
+const vec2 ALPHA_MOVING = vec2(0.1, 0.02);
+const vec2 ALPHA_STILL = vec2(0.3, 0.06);
 
 void main() {
   ivec2 px = ivec2(gl_FragCoord.xy);
@@ -65,6 +67,7 @@ void main() {
   vec4 hi = max(mean + spread, current);
 
   vec4 history = clamp(texture2D(uHistory, prevUv), lo, hi);
-  gl_FragColor = mix(history, current, marched ? ALPHA_MARCHED : ALPHA_UPSAMPLED);
+  vec2 alpha = uStill > 0.5 ? ALPHA_STILL : ALPHA_MOVING;
+  gl_FragColor = mix(history, current, marched ? alpha.x : alpha.y);
 }
 `;
