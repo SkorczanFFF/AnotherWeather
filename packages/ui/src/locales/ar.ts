@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const ar: UiText = {
   close: "إغلاق",
   or: "أو",
+  privacy: "سياسة الخصوصية",
   place: {
     useLocation: "استخدام موقعي",
     locating: "جارٍ تحديد الموقع…",

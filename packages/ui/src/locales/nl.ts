@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const nl: UiText = {
   close: "Sluiten",
   or: "of",
+  privacy: "Privacybeleid",
   place: {
     useLocation: "Mijn locatie gebruiken",
     locating: "Locatie bepalen…",

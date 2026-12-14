@@ -30,7 +30,7 @@ No other host permissions: Open-Meteo and Nominatim answer the page directly.
 
 ## Privacy
 
-No account, analytics, ads or servers of its own. Your place stays in the browser and goes only to Open-Meteo (the forecast, the city search) and Nominatim (its name). With suggestions on, what you type in the search box goes to the engine you picked for them. The full policy: [PRIVACY.md](PRIVACY.md) (in Polish: [PRIVACY.pl.md](PRIVACY.pl.md)).
+No account, analytics, ads or servers of its own. Your place stays in the browser and goes only to Open-Meteo (the forecast, the city search) and Nominatim (its name). With suggestions on, what you type in the search box goes to the engine you picked for them. The full policy, linked from the settings' About tab: [on the web app](https://yet-another-weather-app.vercel.app/privacy/), from the repository's [PRIVACY.md](../../PRIVACY.md) (in Polish: [PRIVACY.pl.md](../../PRIVACY.pl.md)).
 
 ## Development
 

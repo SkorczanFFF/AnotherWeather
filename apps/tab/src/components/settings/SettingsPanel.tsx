@@ -4,7 +4,7 @@ import { GlassDialog } from "@aw/ui/glass-dialog";
 import { PlacePicker } from "@aw/ui/place-picker";
 import { LocaleRows, LookRows, SceneRows, TimeFormatRow } from "@aw/ui/settings/rows";
 import { SettingsTabs } from "@aw/ui/settings/tabs";
-import { SOURCE_URL } from "@aw/ui/source";
+import { PRIVACY_URL, SOURCE_URL } from "@aw/ui/source";
 import { useLang, useUiText } from "@aw/ui/text";
 import { formatCountry } from "@aw/weather/format";
 import type { Place } from "@aw/weather/types";
@@ -36,7 +36,7 @@ export function SettingsPanel({
 }): React.ReactElement {
   const lang = useLang();
   const t = useText().settings;
-  const ui = useUiText().settings;
+  const { settings: ui, privacy } = useUiText();
   const [tab, setTab] = useState<Tab>("general");
   // Shown at once; storage confirms each value a moment later, in every tab.
   const [pending, setPending] = useState<Partial<Settings>>({});
@@ -236,11 +236,6 @@ export function SettingsPanel({
                     </span>
                   </div>
                 ))}
-                {extension && (
-                  <p className="settings-version">
-                    {extension.name} {extension.version}
-                  </p>
-                )}
               </>
             ),
           },
@@ -252,10 +247,17 @@ export function SettingsPanel({
           {t.failed}
         </p>
       )}
-      {/* Hidden, not gone, on About (nothing there syncs): the dialog keeps its height. */}
-      <p className="settings-note" style={tab === "about" ? { visibility: "hidden" } : undefined}>
-        {t.note}
-      </p>
+      {/* One cell shows the note (nothing on About syncs) or About's foot: the dialog keeps its height. */}
+      <div className="settings-foot">
+        <p className="settings-note" style={tab === "about" ? { visibility: "hidden" } : undefined}>
+          {t.note}
+        </p>
+        <p className="settings-version" style={tab === "about" ? undefined : { visibility: "hidden" }}>
+          {extension && `${extension.name} ${extension.version} · `}
+          {/* The policy is in English and Polish: Polish for a Polish page, English for any other. */}
+          <a href={`${PRIVACY_URL}?lang=${lang === "pl" ? "pl" : "en"}`}>{privacy}</a>
+        </p>
+      </div>
     </GlassDialog>
   );
 }

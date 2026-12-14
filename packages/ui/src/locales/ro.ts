@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const ro: UiText = {
   close: "Închide",
   or: "sau",
+  privacy: "Politica de confidențialitate",
   place: {
     useLocation: "Folosește locația mea",
     locating: "Se stabilește locația…",

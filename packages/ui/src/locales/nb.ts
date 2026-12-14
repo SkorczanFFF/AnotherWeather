@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const nb: UiText = {
   close: "Lukk",
   or: "eller",
+  privacy: "Personvernerklæring",
   place: {
     useLocation: "Bruk posisjonen min",
     locating: "Henter posisjon…",

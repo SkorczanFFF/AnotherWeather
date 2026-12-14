@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const hu: UiText = {
   close: "Bezárás",
   or: "vagy",
+  privacy: "Adatvédelmi irányelvek",
   place: {
     useLocation: "Saját hely használata",
     locating: "Hely meghatározása…",

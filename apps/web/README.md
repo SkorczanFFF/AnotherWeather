@@ -23,6 +23,7 @@ Don't get wet — check the weather first!
 - **Silent refresh** — data reloads every 15 minutes without a loader; a failed refresh keeps the data on screen
 - **Quality tiers** — phones start on `low`, desktops on `high`; the scene steps down (high → medium → low → lite → potato) when the frame rate can't keep up. Every tier draws the same sky; the two lowest render it below the screen's pixel size
 - **Settings** — behind the gear in the navbar, as the new-tab extension's: the units, the wind's unit, the language (the browser's, or one of 33; Arabic and Hebrew mirror the page), the time format (24 or 12 hours), the accent colour and the glass (clear, default or frosted), the sky (live, or held at noon, sunset or night), the scene's quality, smoothness (auto, 30, 60 fps, the display's rate, or still: the default when the system reduces motion) and parallax. Kept in this browser; every open tab follows
+- **Privacy policy** — [`/privacy/`](https://yet-another-weather-app.vercel.app/privacy/), linked from the footer: both apps' policy in English and Polish on glass over the live sky of the place last shown here (or of your time zone's city), asking for no location
 - **Debug menu** — F7 (or 5 quick taps on the footer status on phones): weather presets, time and date, every scene input, cloud physics pins and readout, quality tier and parallax pins, perf readout, forced lightning
 
 ## Tech Stack
@@ -58,16 +59,22 @@ The dev server opens [http://localhost:3000](http://localhost:3000) in the brows
 ```
 apps/web/
 ├── index.html, public/     # The page, favicon and manifest
+├── privacy/index.html      # The privacy policy's page, a second entry of the same build
 └── src/
     ├── App.tsx             # Top-level state and layout
     ├── hooks/              # useWeather (fetch + refresh), useSettings (kept in this browser)
     ├── services/place.ts   # A searched name, a picked match or a map point → a named place
     ├── components/         # UI: navbar, current/hourly/weekly cards, footer, map picker, settings
+    ├── privacy/            # The privacy page: the repository's PRIVACY.md and PRIVACY.pl.md over the scene
     ├── locales/            # The app's words in 33 languages
     └── styles/             # The app's own tokens
 ```
 
 The weather data, the scene and the design system are the workspace's packages (`@aw/weather`, `@aw/scene`, `@aw/ui`). The history is in [CHANGELOG.md](CHANGELOG.md).
+
+## Privacy
+
+No account, ads or cookies. Settings and the last forecast stay in your browser; places go to Open-Meteo and Nominatim, and Vercel Web Analytics counts visits without cookies. The full policy: [`/privacy/`](https://yet-another-weather-app.vercel.app/privacy/), from the repository's [PRIVACY.md](../../PRIVACY.md) (in Polish: [PRIVACY.pl.md](../../PRIVACY.pl.md)).
 
 ## API
 

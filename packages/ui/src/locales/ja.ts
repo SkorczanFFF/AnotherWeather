@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const ja: UiText = {
   close: "閉じる",
   or: "または",
+  privacy: "プライバシーポリシー",
   place: {
     useLocation: "現在地を使用",
     locating: "現在地を取得中…",

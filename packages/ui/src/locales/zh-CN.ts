@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const zhCN: UiText = {
   close: "关闭",
   or: "或",
+  privacy: "隐私政策",
   place: {
     useLocation: "使用我的位置",
     locating: "正在定位…",

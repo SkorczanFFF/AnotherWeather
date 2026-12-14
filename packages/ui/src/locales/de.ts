@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const de: UiText = {
   close: "Schließen",
   or: "oder",
+  privacy: "Datenschutzerklärung",
   place: {
     useLocation: "Meinen Standort verwenden",
     locating: "Standort wird ermittelt…",

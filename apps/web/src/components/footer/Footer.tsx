@@ -1,8 +1,8 @@
 import { useMinute } from "@aw/ui/hooks/useMinute";
 import { GitHubIcon, RefreshIcon } from "@aw/ui/icons";
 import { startTone } from "@aw/ui/last-sky";
-import { SOURCE_URL } from "@aw/ui/source";
-import { useLang } from "@aw/ui/text";
+import { PRIVACY_PATH, SOURCE_URL } from "@aw/ui/source";
+import { useLang, useUiText } from "@aw/ui/text";
 import { Ticker } from "@aw/ui/ticker";
 import { formatDecimal, formatFetchTime, formatGmtOffset, type TimeFormat } from "@aw/weather/format";
 import { CITY_SEARCH_SOURCE, FORECAST_SOURCE, PLACE_NAMES_SOURCE } from "@aw/weather/sources";
@@ -26,6 +26,36 @@ const CREDITS = [
   [CITY_SEARCH_SOURCE, "cities"],
 ] as const;
 
+/** Where the data comes from, each with its licence: also on the privacy page, whose sky is drawn from it. */
+export const Credits = (): React.ReactElement => {
+  const lang = useLang();
+  return (
+    <p className="credits">
+      {CREDITS.map(([source, key]) => (
+        <span key={key}>
+          <a href={source.href} target="_blank" rel="noreferrer">
+            {WEATHER_TEXT[lang].credits[key]}
+          </a>{" "}
+          <a className="licence" dir="ltr" href={source.licenceHref} target="_blank" rel="noreferrer">
+            ({source.licence})
+          </a>
+        </span>
+      ))}
+    </p>
+  );
+};
+
+/** The source on GitHub. */
+export const SourceLink = (): React.ReactElement => {
+  const t = useText().footer;
+  return (
+    <a className="git-link" href={SOURCE_URL} target="_blank" rel="noreferrer" aria-label={t.source}>
+      <GitHubIcon />
+      <span>SkorczanFFF</span>
+    </a>
+  );
+};
+
 interface FooterProps {
   weather: WeatherData;
   fetchedAt: number;
@@ -46,6 +76,7 @@ export const Footer = ({
 }: FooterProps): React.ReactElement => {
   const lang = useLang();
   const t = useText().footer;
+  const { privacy } = useUiText();
   const gmtOffset = formatGmtOffset(weather.timezone);
   return (
     <div className="footer" data-backdrop="footer" data-tone={startTone("footer")}>
@@ -67,22 +98,13 @@ export const Footer = ({
           {gmtOffset && <span>{gmtOffset}</span>}
         </div>
       </div>
-      <p className="credits">
-        {CREDITS.map(([source, key]) => (
-          <span key={key}>
-            <a href={source.href} target="_blank" rel="noreferrer">
-              {WEATHER_TEXT[lang].credits[key]}
-            </a>{" "}
-            <a className="licence" dir="ltr" href={source.licenceHref} target="_blank" rel="noreferrer">
-              ({source.licence})
-            </a>
-          </span>
-        ))}
-      </p>
-      <a className="git-link" href={SOURCE_URL} target="_blank" rel="noreferrer" aria-label={t.source}>
-        <GitHubIcon />
-        <span>SkorczanFFF</span>
-      </a>
+      <Credits />
+      <div className="footer-links">
+        <SourceLink />
+        <a className="privacy-link" href={PRIVACY_PATH}>
+          {privacy}
+        </a>
+      </div>
     </div>
   );
 };

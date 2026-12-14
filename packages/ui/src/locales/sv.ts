@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const sv: UiText = {
   close: "Stäng",
   or: "eller",
+  privacy: "Integritetspolicy",
   place: {
     useLocation: "Använd min plats",
     locating: "Hämtar plats…",

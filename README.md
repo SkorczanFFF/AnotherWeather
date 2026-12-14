@@ -35,7 +35,7 @@ packages/
 └── ui/         # @aw/ui: the design system (liquid glass, tokens, dialogs, controls, the debug menu), the apps' icon
 ```
 
-Each app and each package has its own README, and each app its CHANGELOG.
+Each app and each package has its own README, and each app its CHANGELOG. Both apps' privacy policy is [PRIVACY.md](PRIVACY.md) (in Polish: [PRIVACY.pl.md](PRIVACY.pl.md)), shown on the web app at [`/privacy/`](https://yet-another-weather-app.vercel.app/privacy/).
 
 ## Tech Stack
 

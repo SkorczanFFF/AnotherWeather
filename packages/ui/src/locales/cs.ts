@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const cs: UiText = {
   close: "Zavřít",
   or: "nebo",
+  privacy: "Zásady ochrany osobních údajů",
   place: {
     useLocation: "Použít moji polohu",
     locating: "Zjišťování polohy…",

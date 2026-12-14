@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const sk: UiText = {
   close: "Zavrieť",
   or: "alebo",
+  privacy: "Zásady ochrany osobných údajov",
   place: {
     useLocation: "Použiť moju polohu",
     locating: "Zisťuje sa poloha…",

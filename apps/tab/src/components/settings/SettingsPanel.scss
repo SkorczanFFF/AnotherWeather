@@ -28,6 +28,14 @@
   gap: 10px;
   font-size: 13px;
 
+  .settings-licence {
+    @include mono-label(11px, 0.02em, false);
+    color: var(--fg-dim);
+  }
+}
+
+.settings-links,
+.settings-version {
   a {
     color: var(--fg);
     text-decoration: underline;
@@ -44,11 +52,6 @@
       border-radius: 2px;
     }
   }
-
-  .settings-licence {
-    @include mono-label(11px, 0.02em, false);
-    color: var(--fg-dim);
-  }
 }
 
 .settings-version {
@@ -63,10 +66,18 @@
   color: var(--danger);
 }
 
-.settings-note {
-  margin: 0;
+.settings-foot {
+  display: grid;
   padding-top: 14px;
   border-top: 1px solid var(--stroke);
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.settings-note {
+  margin: 0;
   font-size: 12px;
   line-height: 1.45;
   color: var(--fg-mute);

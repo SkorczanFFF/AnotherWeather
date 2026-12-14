@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const vi: UiText = {
   close: "Đóng",
   or: "hoặc",
+  privacy: "Chính sách quyền riêng tư",
   place: {
     useLocation: "Dùng vị trí của tôi",
     locating: "Đang xác định vị trí…",

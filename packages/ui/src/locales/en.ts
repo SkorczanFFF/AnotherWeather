@@ -8,6 +8,8 @@ export const en = {
   close: "Close",
   /** Between two ways to do one thing. */
   or: "or",
+  /** The link to both apps' privacy policy. */
+  privacy: "Privacy policy",
   place: {
     useLocation: "Use my location",
     locating: "Locating…",

@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const el: UiText = {
   close: "Κλείσιμο",
   or: "ή",
+  privacy: "Πολιτική απορρήτου",
   place: {
     useLocation: "Χρήση της τοποθεσίας μου",
     locating: "Εντοπισμός…",

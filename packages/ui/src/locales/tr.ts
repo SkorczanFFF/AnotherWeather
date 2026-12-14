@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const tr: UiText = {
   close: "Kapat",
   or: "veya",
+  privacy: "Gizlilik politikası",
   place: {
     useLocation: "Konumumu kullan",
     locating: "Konum bulunuyor…",

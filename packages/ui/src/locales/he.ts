@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const he: UiText = {
   close: "סגירה",
   or: "או",
+  privacy: "מדיניות פרטיות",
   place: {
     useLocation: "שימוש במיקום שלי",
     locating: "מאתר את המיקום…",

@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const ptBR: UiText = {
   close: "Fechar",
   or: "ou",
+  privacy: "Política de privacidade",
   place: {
     useLocation: "Usar minha localização",
     locating: "Localizando…",

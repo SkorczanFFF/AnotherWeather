@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const id: UiText = {
   close: "Tutup",
   or: "atau",
+  privacy: "Kebijakan privasi",
   place: {
     useLocation: "Gunakan lokasi saya",
     locating: "Mencari lokasi…",

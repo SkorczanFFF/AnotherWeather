@@ -35,7 +35,7 @@ The first release for the Chrome Web Store, as Not Another Weather Tab: Yet Anot
 - The glass: clear, default or frosted (less blur and a thinner tint, or more of both, never thinner than the text needs), from the first paint.
 - An accent colour: black and white (the default), or one of six hues, each as legible as amber and none red. A hue tints the glass lightly, as Aero did, from the first paint; on the dark glass of a night sky, which takes the sky's colour whatever its tint (every hue measured alike), the hue is in the glass's edge.
 - The sky: live, or held at today's noon, sunset or night at the place, with the live weather. It moves to the new day by itself; a debug hour or date pin wins.
-- About: the source code, each data source with its licence in full, the moon's map (NASA's Scientific Visualization Studio, public domain, in the page's language), and the version.
+- About: the source code, each data source with its licence in full, the moon's map (NASA's Scientific Visualization Studio, public domain, in the page's language), and the version beside a link to the privacy policy, both apps' page on the web app (English, or Polish for a Polish page), at the dialog's foot, where the other tabs have their note.
 - Chrome's search engine, which the box searches with, a button away in Page (`chrome://settings/search`, in the same tab: a link can't open it). With it Page is the tallest tab in 10 languages, by 4–25 px (measured 12.12), and scrolls there: the dialog keeps the height the other tabs give it.
 
 ### Speed

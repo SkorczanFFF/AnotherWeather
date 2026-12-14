@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const th: UiText = {
   close: "ปิด",
   or: "หรือ",
+  privacy: "นโยบายความเป็นส่วนตัว",
   place: {
     useLocation: "ใช้ตำแหน่งของฉัน",
     locating: "กำลังหาตำแหน่ง…",

@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const ko: UiText = {
   close: "닫기",
   or: "또는",
+  privacy: "개인정보 처리방침",
   place: {
     useLocation: "내 위치 사용",
     locating: "위치 확인 중…",

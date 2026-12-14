@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const uk: UiText = {
   close: "Закрити",
   or: "або",
+  privacy: "Політика конфіденційності",
   place: {
     useLocation: "Використати моє місцезнаходження",
     locating: "Визначення місцезнаходження…",

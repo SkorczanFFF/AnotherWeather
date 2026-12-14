@@ -1,0 +1,45 @@
+@use "@aw/ui/styles/glass" as *;
+@use "../../styles/tokens" as *;
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  @include mono-label(12px, 0.08em);
+  color: var(--fg-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+
+  @include when-lit {
+    color: var(--fg);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// The apps' icon brings its own glass tile.
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.brand-line--top {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}

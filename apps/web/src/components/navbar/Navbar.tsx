@@ -1,4 +1,3 @@
-import appIcon from "@aw/ui/assets/icon.svg";
 import { CloseIcon, LineIcon, PinIcon, SearchIcon } from "@aw/ui/icons";
 import { startTone } from "@aw/ui/last-sky";
 import { Spinner } from "@aw/ui/loader";
@@ -14,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import type { WeatherQuery } from "../../services/place";
 import { useText } from "../../text";
+import { Brand } from "../brand/Brand";
 import "./Navbar.scss";
 
 /** What started the current weather fetch — picks the loader, its label and which control spins. */
@@ -109,13 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
 
   return (
     <header className="topbar" data-backdrop="top" data-tone={startTone("top")}>
-      <a className="brand" href="/" aria-label="Yet Another Weather App">
-        <img className="logo-mark" src={appIcon} alt="" />
-        <span className="brand-text">
-          <span className="brand-line brand-line--top">YET ANOTHER</span>
-          <span className="brand-line">WEATHER APP</span>
-        </span>
-      </a>
+      <Brand />
 
       <form className="search-group" role="search" onSubmit={handleSubmit}>
         <button

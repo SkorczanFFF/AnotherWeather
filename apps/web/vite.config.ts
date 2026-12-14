@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { thirdPartyLicences } from "../../packages/ui/licences.ts";
@@ -14,5 +15,12 @@ export default defineConfig({
   build: {
     outDir: "build",
     sourcemap: true,
+    // The app and its privacy page (/privacy/), one build.
+    rolldownOptions: {
+      input: {
+        app: fileURLToPath(new URL("./index.html", import.meta.url)),
+        privacy: fileURLToPath(new URL("./privacy/index.html", import.meta.url)),
+      },
+    },
   },
 });

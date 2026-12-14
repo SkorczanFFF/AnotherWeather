@@ -3,6 +3,7 @@ import type { UiText } from "./en";
 export const fi: UiText = {
   close: "Sulje",
   or: "tai",
+  privacy: "Tietosuojakäytäntö",
   place: {
     useLocation: "Käytä sijaintiani",
     locating: "Paikannetaan…",
