@@ -29,12 +29,9 @@ const BY_NAME = [...LANGS].sort((a, b) => ROOT_ORDER.compare(LANG_NAMES[a], LANG
 export function LocaleRows({
   value,
   onChange,
-  autoLabel,
 }: {
   value: LocaleSettings;
   onChange: (patch: Partial<LocaleSettings>) => void;
-  /** The browser's language, as this page names it. */
-  autoLabel: string;
 }): React.ReactElement {
   const t = useUiText().settings;
   const { precip, speed, measures } = WEATHER_TEXT[useLang()];
@@ -63,7 +60,7 @@ export function LocaleRows({
       <Select
         label={t.language}
         value={value.lang}
-        labels={{ auto: `${autoLabel} (${LANG_NAMES[browserLang()]})`, ...LANG_NAMES }}
+        labels={{ auto: `${t.languageAuto} (${LANG_NAMES[browserLang()]})`, ...LANG_NAMES }}
         order={order}
         onChange={(lang) => onChange({ lang })}
       />

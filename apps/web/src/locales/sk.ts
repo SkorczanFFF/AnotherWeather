@@ -72,7 +72,6 @@ export const sk: WebText = {
     confirm: "Použiť toto miesto",
   },
   settings: {
-    languageAuto: "Podľa prehliadača",
     glassHint: "Koľko oblohy presvitá cez karty a panely.",
     qualityHint: "Auto ju zníži, keď klesne plynulosť.",
   },

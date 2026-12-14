@@ -21,6 +21,7 @@ export const es419: UiText = {
     scene: "Escena",
     units: "Unidades",
     language: "Idioma",
+    languageAuto: "Igual que el navegador",
     browserLanguages: "Idiomas del navegador",
     allLanguages: "Todos los idiomas",
     time: "Hora",

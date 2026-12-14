@@ -70,7 +70,6 @@ export const he: WebText = {
     confirm: "שימוש במיקום הזה",
   },
   settings: {
-    languageAuto: "כמו בדפדפן",
     glassHint: "כמה מהשמיים נראים דרך הכרטיסים והחלוניות.",
     qualityHint: "במצב אוטומטי האיכות יורדת כשקצב הפריימים נופל.",
   },

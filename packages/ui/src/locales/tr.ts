@@ -21,6 +21,7 @@ export const tr: UiText = {
     scene: "Sahne",
     units: "Birimler",
     language: "Dil",
+    languageAuto: "Tarayıcı ile aynı",
     browserLanguages: "Tarayıcı dilleri",
     allLanguages: "Tüm diller",
     time: "Saat biçimi",

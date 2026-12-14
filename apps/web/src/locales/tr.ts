@@ -64,7 +64,6 @@ export const tr: WebText = {
     confirm: "Bu konumu kullan",
   },
   settings: {
-    languageAuto: "Tarayıcı ile aynı",
     glassHint: "Kartlar ve paneller arkasından ne kadar gökyüzü göründüğü.",
     qualityHint: "Otomatik, kare hızı düştüğünde kaliteyi düşürür.",
   },

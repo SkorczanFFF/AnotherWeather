@@ -64,7 +64,6 @@ export const zhCN: WebText = {
     confirm: "使用此位置",
   },
   settings: {
-    languageAuto: "与浏览器相同",
     glassHint: "透过卡片和面板能看到多少天空。",
     qualityHint: "“自动”会在帧率下降时降低画质。",
   },

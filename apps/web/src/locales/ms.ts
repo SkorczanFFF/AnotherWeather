@@ -64,7 +64,6 @@ export const ms: WebText = {
     confirm: "Gunakan lokasi ini",
   },
   settings: {
-    languageAuto: "Sama seperti penyemak imbas",
     glassHint: "Sejauh mana langit kelihatan melalui kad dan panel.",
     qualityHint: "Auto menurunkannya apabila kadar bingkai jatuh.",
   },

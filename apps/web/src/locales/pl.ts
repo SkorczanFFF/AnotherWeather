@@ -66,7 +66,6 @@ export const pl: WebText = {
     confirm: "Użyj tego miejsca",
   },
   settings: {
-    languageAuto: "Jak w przeglądarce",
     glassHint: "Ile nieba prześwituje przez karty i panele.",
     qualityHint: "Auto obniża ją, gdy spada płynność.",
   },

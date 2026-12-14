@@ -71,7 +71,6 @@ export const fi: WebText = {
     confirm: "Käytä tätä sijaintia",
   },
   settings: {
-    languageAuto: "Sama kuin selaimessa",
     glassHint: "Kuinka paljon taivasta näkyy korttien ja paneelien läpi.",
     qualityHint: "Automaattinen tila heikentää laatua, kun kuvataajuus laskee.",
   },

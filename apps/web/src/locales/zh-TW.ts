@@ -64,7 +64,6 @@ export const zhTW: WebText = {
     confirm: "使用這個位置",
   },
   settings: {
-    languageAuto: "與瀏覽器相同",
     glassHint: "透過卡片和面板能看見多少天空。",
     qualityHint: "「自動」會在幀率下降時調低畫質。",
   },

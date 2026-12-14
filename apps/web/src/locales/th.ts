@@ -64,7 +64,6 @@ export const th: WebText = {
     confirm: "ใช้ตำแหน่งนี้",
   },
   settings: {
-    languageAuto: "ตามเบราว์เซอร์",
     glassHint: "ท้องฟ้าจะมองเห็นผ่านการ์ดและแผงมากน้อยเพียงใด",
     qualityHint: "อัตโนมัติจะลดระดับลงเมื่อเฟรมเรตตก",
   },

@@ -65,7 +65,6 @@ export const hi: WebText = {
     confirm: "यह जगह इस्तेमाल करें",
   },
   settings: {
-    languageAuto: "ब्राउज़र जैसी",
     glassHint: "कार्ड और पैनल में से आसमान कितना दिखता है।",
     qualityHint: "“ऑटो” फ़्रेम रेट गिरने पर क्वालिटी घटा देता है।",
   },

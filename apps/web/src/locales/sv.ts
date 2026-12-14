@@ -65,7 +65,6 @@ export const sv: WebText = {
     confirm: "Använd den här platsen",
   },
   settings: {
-    languageAuto: "Samma som webbläsaren",
     glassHint: "Hur mycket himmel som syns genom korten och panelerna.",
     qualityHint: "Auto sänker kvaliteten när bildfrekvensen sjunker.",
   },

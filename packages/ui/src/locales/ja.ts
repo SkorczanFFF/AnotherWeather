@@ -21,6 +21,7 @@ export const ja: UiText = {
     scene: "シーン",
     units: "単位",
     language: "言語",
+    languageAuto: "ブラウザと同じ",
     browserLanguages: "ブラウザの言語",
     allLanguages: "すべての言語",
     time: "時刻",

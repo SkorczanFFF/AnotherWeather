@@ -21,6 +21,7 @@ export const hi: UiText = {
     scene: "दृश्य",
     units: "इकाइयां",
     language: "भाषा",
+    languageAuto: "ब्राउज़र जैसी",
     browserLanguages: "आपके ब्राउज़र की भाषाएं",
     allLanguages: "सभी भाषाएं",
     time: "समय",

@@ -65,7 +65,6 @@ export const nb: WebText = {
     confirm: "Bruk dette stedet",
   },
   settings: {
-    languageAuto: "Samme som nettleseren",
     glassHint: "Hvor mye himmel som synes gjennom kortene og panelene.",
     qualityHint: "Auto senker kvaliteten når bildefrekvensen faller.",
   },

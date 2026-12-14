@@ -64,7 +64,6 @@ export const vi: WebText = {
     confirm: "Dùng vị trí này",
   },
   settings: {
-    languageAuto: "Theo trình duyệt",
     glassHint: "Mức độ bầu trời nhìn thấy qua các thẻ và bảng.",
     qualityHint: "Tự động giảm một mức khi tốc độ khung hình giảm.",
   },

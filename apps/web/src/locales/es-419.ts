@@ -65,7 +65,6 @@ export const es419: WebText = {
     confirm: "Usar esta ubicación",
   },
   settings: {
-    languageAuto: "Igual que el navegador",
     glassHint: "Cuánto cielo se ve a través de las tarjetas y los paneles.",
     qualityHint: "Auto la reduce cuando bajan los fotogramas.",
   },

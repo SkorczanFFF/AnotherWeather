@@ -31,7 +31,7 @@ export function SettingsPanel({
             label: ui.general,
             panel: (
               <>
-                <LocaleRows value={settings} onChange={onChange} autoLabel={t.languageAuto} />
+                <LocaleRows value={settings} onChange={onChange} />
                 <TimeFormatRow value={settings.timeFormat} onChange={(timeFormat) => onChange({ timeFormat })} />
                 <hr className="settings-rule" />
                 <LookRows value={settings} onChange={onChange} glassHint={t.glassHint} />

@@ -65,7 +65,6 @@ export const da: WebText = {
     confirm: "Brug dette sted",
   },
   settings: {
-    languageAuto: "Samme som browseren",
     glassHint: "Hvor meget af himlen der ses gennem kortene og panelerne.",
     qualityHint: "Auto sænker kvaliteten, når billedhastigheden falder.",
   },

@@ -65,7 +65,6 @@ export const nl: WebText = {
     confirm: "Deze locatie gebruiken",
   },
   settings: {
-    languageAuto: "Zelfde als de browser",
     glassHint: "Hoeveel lucht er door de kaarten en panelen te zien is.",
     qualityHint: "Auto gaat een stap omlaag als de beeldsnelheid daalt.",
   },

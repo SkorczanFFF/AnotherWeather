@@ -21,6 +21,7 @@ export const ptBR: UiText = {
     scene: "Cena",
     units: "Unidades",
     language: "Idioma",
+    languageAuto: "Igual ao navegador",
     browserLanguages: "Idiomas do navegador",
     allLanguages: "Todos os idiomas",
     time: "Horário",

@@ -64,7 +64,6 @@ export const id: WebText = {
     confirm: "Gunakan lokasi ini",
   },
   settings: {
-    languageAuto: "Sama seperti browser",
     glassHint: "Seberapa banyak langit yang terlihat melalui kartu dan panel.",
     qualityHint: "Otomatis menurunkannya saat kecepatan frame turun.",
   },

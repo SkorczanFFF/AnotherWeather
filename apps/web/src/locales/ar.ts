@@ -81,7 +81,6 @@ export const ar: WebText = {
     confirm: "استخدام هذا الموقع",
   },
   settings: {
-    languageAuto: "مثل المتصفح",
     glassHint: "مقدار ما يظهر من السماء عبر البطاقات واللوحات.",
     qualityHint: "يخفض الوضع التلقائي الجودة عند انخفاض معدل الإطارات.",
   },

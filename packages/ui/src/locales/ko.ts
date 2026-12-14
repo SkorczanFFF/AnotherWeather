@@ -21,6 +21,7 @@ export const ko: UiText = {
     scene: "장면",
     units: "단위",
     language: "언어",
+    languageAuto: "브라우저와 동일",
     browserLanguages: "브라우저 언어",
     allLanguages: "모든 언어",
     time: "시간",

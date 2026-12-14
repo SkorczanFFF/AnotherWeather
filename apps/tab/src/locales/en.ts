@@ -39,8 +39,8 @@ export const en = {
     voiceUnavailable: "Voice search is unavailable",
     suggestions: "Suggestions",
     /** Over the engines offered once, under what was typed first (each under its own name). */
-    suggestAsk: "Suggestions as you type, from the search engine you use in Chrome:",
-    engineSettings: "Change search engine in Chrome",
+    suggestAsk: "Suggestions as you type, from the search engine you use in this browser:",
+    engineSettings: "Change the browser's search engine",
     suggestDecline: "No thanks",
   },
   lens: {
@@ -79,7 +79,6 @@ export const en = {
     place: "Place",
     change: "Change",
     cancel: "Cancel",
-    languageAuto: "Same as Chrome",
     layout: "Layout",
     layouts: { center: "Weather", clock: "Clock", minimum: "Search only" } satisfies Record<Layout, string>,
     strip: "Forecast strip",
@@ -87,8 +86,8 @@ export const en = {
     details: "Weather details",
     detailsHint: "Feels like, wind and humidity under the weather.",
     googleLinks: "Google links",
-    googleLinksHint: "Gmail, Images, apps and your account, as on Chrome's new tab.",
-    engine: "Chrome's search engine",
+    googleLinksHint: "Gmail, Images, apps and your account, as on Google's home page.",
+    engine: "Browser search engine",
     suggest: "Search suggestions",
     suggestHint: "As you type, from this engine, which gets what you type.",
     suggestOff: "Off",
@@ -101,7 +100,7 @@ export const en = {
     moon: "Moon map",
     publicDomain: "Public domain",
     failed: "That change couldn't be saved. Try again.",
-    note: "Scene quality, smoothness and parallax stay on this computer. Everything else follows your Chrome profile.",
+    note: "Scene quality, smoothness and parallax stay on this computer. Everything else follows your browser profile.",
   },
   prompt: {
     title: "Where's your weather?",

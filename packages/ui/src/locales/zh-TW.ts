@@ -21,6 +21,7 @@ export const zhTW: UiText = {
     scene: "場景",
     units: "單位",
     language: "語言",
+    languageAuto: "與瀏覽器相同",
     browserLanguages: "瀏覽器語言",
     allLanguages: "所有語言",
     time: "時間",

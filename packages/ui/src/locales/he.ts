@@ -21,6 +21,7 @@ export const he: UiText = {
     scene: "סצנה",
     units: "יחידות",
     language: "שפה",
+    languageAuto: "כמו בדפדפן",
     browserLanguages: "השפות של הדפדפן",
     allLanguages: "כל השפות",
     time: "שעה",

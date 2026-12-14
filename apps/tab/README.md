@@ -1,21 +1,22 @@
 # Not Another Weather Tab
 
-A new tab page for Chrome with the sky outside on it: a live 3D scene drawn from the forecast for your place (volumetric clouds, the real sun and moon, rain, snow, lightning and frost on the glass) under a search box that always comes first.
+A new tab page for Chrome, Edge and other browsers built on Chromium, with the sky outside on it: a live 3D scene drawn from the forecast for your place (volumetric clouds, the real sun and moon, rain, snow, lightning and frost on the glass) under a search box that always comes first.
 
 ## Install
 
-- **Chrome Web Store:** the listing is on its way.
-- **From source:** `pnpm install` and `pnpm build:tab` in the repository's root, then `chrome://extensions` → Developer mode → Load unpacked → `apps/tab/build`.
+- **Chrome Web Store:** the listing is on its way. Brave and Vivaldi install from there too.
+- **Microsoft Edge Add-ons:** the listing is on its way.
+- **From source:** `pnpm install` and `pnpm build:tab` in the repository's root, then the browser's extensions page (`chrome://extensions`, `edge://extensions`) → Developer mode → Load unpacked → `apps/tab/build`.
 
 ## Features
 
-- **Search first.** The box is ready before anything else and keeps working whatever fails (the weather, the scene, the whole page). It searches with the browser's own search engine, with suggestions as you type from one of the engines Chrome offers in your country, once you pick the one you use in Chrome; voice search, Google Lens and AI Mode sit beside it. Typing anywhere on the page goes into it.
+- **Search first.** The box is ready before anything else and keeps working whatever fails (the weather, the scene, the whole page). It searches with the browser's own search engine, with suggestions as you type from one of the engines Chrome offers in your country, once you pick the one you use in the browser; voice search, Google Lens and AI Mode sit beside it. Typing anywhere on the page goes into it.
 - **The weather now.** The temperature, the sky in your place (with its country's code: "Overcast in Katowice, PL") and what comes next ("Rain in 25 minutes", from Open-Meteo's quarter hours), with the clock.
 - **The forecast strip.** The next 12 hours (a temperature line over the coming sky, from night through the low sun's glow to day, with sunrise and sunset marked, fading out at both ends) or today and the next 6 days (low–high bars on one scale, the day's precipitation, today's temperature now on its bar). "Updated" says when the forecast was fetched, beside a button that fetches it again.
 - **The sky.** The scene of the web app (see the [root README](../../README.md#how-the-weather-scene-works)): clouds built from the forecast's layers, the real sun and moon, precipitation, lightning, fog and frost. The Sky setting holds it at today's noon, sunset or night with the live weather.
 - **Readable over any sky.** Each part of the page measures the sky drawn behind it and turns its text dark and its glass light over a bright sky, with a halo where neither ink reads well. A new tab opens in the colours the last one drew, so a daytime tab doesn't open black.
-- **Chrome's corners.** Gmail, Images, the Google apps and the account on the right, as on Chrome's own new tab (a setting turns them off); the settings under the gear on the left, and the source on GitHub below it.
-- **Settings.** The place (the device's location or a city search; until one is chosen, the sky of the city your computer's time zone is named after), units, the wind's unit (km/h, m/s or mph), 33 languages (Arabic and Hebrew right to left, the page mirrored), 24- or 12-hour time, the layout (the weather over the search, a large clock, or the search alone), the forecast strip, the clock, the weather's details, Google's links, the search suggestions' engine (and a way to Chrome's own), an accent colour, the glass (clear, default or frosted, tinted by the accent), the sky, the scene's quality, smoothness and parallax. Everything but the last three follows your browser profile to your other computers.
+- **The corners.** Gmail, Images, the Google apps and the account on the right, as on Google's home page and Chrome's own new tab (a setting turns them off); the settings under the gear on the left, and the source on GitHub below it.
+- **Settings.** The place (the device's location or a city search; until one is chosen, the sky of the city your computer's time zone is named after), units, the wind's unit (km/h, m/s or mph), 33 languages (Arabic and Hebrew right to left, the page mirrored), 24- or 12-hour time, the layout (the weather over the search, a large clock, or the search alone), the forecast strip, the clock, the weather's details, Google's links, the search suggestions' engine (and a way to the browser's own), an accent colour, the glass (clear, default or frosted, tinted by the accent), the sky, the scene's quality, smoothness and parallax. Everything but the last three follows your browser profile to your other computers.
 - **Light on the computer.** The scene measures which quality tier the graphics card keeps up with and starts every tab at it, trying a step up once a day. Smoothness can cap the frame rate or keep the sky still (redrawn once a minute; the default when the system reduces motion). A tab left in the background lets its scene go after 5 minutes; three.js loads in its own chunk after the search.
 
 ## Permissions

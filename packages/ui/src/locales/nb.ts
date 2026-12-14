@@ -21,6 +21,7 @@ export const nb: UiText = {
     scene: "Scene",
     units: "Enheter",
     language: "Språk",
+    languageAuto: "Samme som nettleseren",
     browserLanguages: "Nettleserens språk",
     allLanguages: "Alle språk",
     time: "Tid",

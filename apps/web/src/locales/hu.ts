@@ -64,7 +64,6 @@ export const hu: WebText = {
     confirm: "Kiválasztott hely használata",
   },
   settings: {
-    languageAuto: "A böngésző szerint",
     glassHint: "Mennyi égbolt látszik át a kártyákon és a paneleken.",
     qualityHint: "Az Auto lejjebb lép, ha akadozik a kép.",
   },

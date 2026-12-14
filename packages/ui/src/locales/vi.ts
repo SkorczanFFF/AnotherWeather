@@ -21,6 +21,7 @@ export const vi: UiText = {
     scene: "Khung cảnh",
     units: "Đơn vị",
     language: "Ngôn ngữ",
+    languageAuto: "Theo trình duyệt",
     browserLanguages: "Ngôn ngữ của trình duyệt",
     allLanguages: "Tất cả ngôn ngữ",
     time: "Giờ",

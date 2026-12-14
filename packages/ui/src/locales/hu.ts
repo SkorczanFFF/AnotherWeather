@@ -21,6 +21,7 @@ export const hu: UiText = {
     scene: "Jelenet",
     units: "Mértékegységek",
     language: "Nyelv",
+    languageAuto: "A böngésző szerint",
     browserLanguages: "A böngésző nyelvei",
     allLanguages: "Összes nyelv",
     time: "Idő",

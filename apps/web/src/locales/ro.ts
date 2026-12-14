@@ -71,7 +71,6 @@ export const ro: WebText = {
     confirm: "Folosește acest loc",
   },
   settings: {
-    languageAuto: "La fel ca browserul",
     glassHint: "Cât din cer se vede prin carduri și prin panouri.",
     qualityHint: "Auto coboară un nivel când cadrele scad.",
   },

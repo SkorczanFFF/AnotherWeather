@@ -21,6 +21,7 @@ export const sk: UiText = {
     scene: "Scéna",
     units: "Jednotky",
     language: "Jazyk",
+    languageAuto: "Podľa prehliadača",
     browserLanguages: "Jazyky prehliadača",
     allLanguages: "Všetky jazyky",
     time: "Čas",

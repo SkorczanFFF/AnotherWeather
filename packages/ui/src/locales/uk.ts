@@ -21,6 +21,7 @@ export const uk: UiText = {
     scene: "Сцена",
     units: "Одиниці",
     language: "Мова",
+    languageAuto: "Як у браузері",
     browserLanguages: "Мови браузера",
     allLanguages: "Усі мови",
     time: "Час",

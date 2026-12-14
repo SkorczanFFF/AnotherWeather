@@ -151,7 +151,7 @@ export function SettingsPanel({
                     <PlacePicker onPick={pickPlace} inputRef={placeInput} />
                   </div>
                 )}
-                <LocaleRows value={shown} onChange={save} autoLabel={t.languageAuto} />
+                <LocaleRows value={shown} onChange={save} />
                 <TimeFormatRow value={shown.timeFormat} onChange={(timeFormat) => save({ timeFormat })} />
                 <hr className="settings-rule" />
                 <LookRows value={shown} onChange={save} glassHint={t.glassHint} />

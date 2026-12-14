@@ -64,8 +64,6 @@ export const en = {
     confirm: "Use this location",
   },
   settings: {
-    /** The language picker's first choice: the browser's own. */
-    languageAuto: "Same as the browser",
     glassHint: "How much of the sky shows through the cards and the panels.",
     /** Unlike the tab's, auto quality here steps down only. */
     qualityHint: "Auto steps down when frames drop.",

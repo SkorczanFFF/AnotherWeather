@@ -72,7 +72,6 @@ export const uk: WebText = {
     confirm: "Використати це місце",
   },
   settings: {
-    languageAuto: "Як у браузері",
     glassHint: "Скільки неба видно крізь картки й панелі.",
     qualityHint: "«Авто» знижує якість, коли падає частота кадрів.",
   },

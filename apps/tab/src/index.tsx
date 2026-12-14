@@ -7,6 +7,9 @@ import App from "./App";
 import { Isolated } from "./components/Isolated";
 import { SearchBox } from "./components/search/SearchBox";
 import { pageLang } from "./hooks/useSettings";
+import { chromeTabIcon } from "./platform/favicon";
+
+chromeTabIcon();
 
 const root = ReactDOM.createRoot(document.getElementById("root") as HTMLElement);
 root.render(

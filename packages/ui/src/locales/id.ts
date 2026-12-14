@@ -21,6 +21,7 @@ export const id: UiText = {
     scene: "Pemandangan",
     units: "Satuan",
     language: "Bahasa",
+    languageAuto: "Sama seperti browser",
     browserLanguages: "Bahasa browser Anda",
     allLanguages: "Semua bahasa",
     time: "Waktu",

@@ -21,6 +21,7 @@ export const ar: UiText = {
     scene: "المشهد",
     units: "الوحدات",
     language: "اللغة",
+    languageAuto: "مثل المتصفح",
     browserLanguages: "لغات متصفحك",
     allLanguages: "كل اللغات",
     time: "الوقت",

@@ -21,6 +21,7 @@ export const th: UiText = {
     scene: "ฉาก",
     units: "หน่วย",
     language: "ภาษา",
+    languageAuto: "ตามเบราว์เซอร์",
     browserLanguages: "ภาษาของเบราว์เซอร์",
     allLanguages: "ทุกภาษา",
     time: "เวลา",

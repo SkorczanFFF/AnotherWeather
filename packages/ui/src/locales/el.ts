@@ -21,6 +21,7 @@ export const el: UiText = {
     scene: "Σκηνή",
     units: "Μονάδες",
     language: "Γλώσσα",
+    languageAuto: "Όπως στο πρόγραμμα περιήγησης",
     browserLanguages: "Γλώσσες του προγράμματος περιήγησης",
     allLanguages: "Όλες οι γλώσσες",
     time: "Ώρα",

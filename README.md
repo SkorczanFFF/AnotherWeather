@@ -3,7 +3,7 @@
 A live 3D sky computed from the weather forecast, and the two things built on it:
 
 - **[Yet Another Weather App](apps/web)**: the weather web app, with the sky behind liquid-glass cards, city search and a map. [Live demo](https://www.yet-another-weather-app.skoftware.pl).
-- **[Not Another Weather Tab](apps/tab)**: Chrome's new tab page with the same sky, the weather now and a search box that comes first. The Chrome Web Store listing is on its way.
+- **[Not Another Weather Tab](apps/tab)**: a new tab page for Chrome, Edge and other browsers built on Chromium, with the same sky, the weather now and a search box that comes first. The Chrome Web Store listing is on its way.
 
 Don't get wet — check the weather first!
 
@@ -70,7 +70,7 @@ No environment variables: Open-Meteo and Nominatim are called from the browser.
 | `pnpm dev:tab` | The new tab page's development server |
 | `pnpm build` | Type-check and build both apps |
 | `pnpm build:tab` | Build the extension into `apps/tab/build/` |
-| `pnpm zip:tab` | Build and pack the extension for the Chrome Web Store |
+| `pnpm zip:tab` | Build and pack the extension for the Chrome Web Store and Edge Add-ons |
 | `pnpm check` / `pnpm fix` | Lint and format check with Biome / apply its safe fixes |
 
 ## Credits

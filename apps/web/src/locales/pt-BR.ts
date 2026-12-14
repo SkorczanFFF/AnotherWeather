@@ -65,7 +65,6 @@ export const ptBR: WebText = {
     confirm: "Usar este local",
   },
   settings: {
-    languageAuto: "Igual ao navegador",
     glassHint: "Quanto do céu aparece através dos cartões e dos painéis.",
     qualityHint: "Auto reduz a qualidade quando a fluidez cai.",
   },

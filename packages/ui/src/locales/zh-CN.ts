@@ -21,6 +21,7 @@ export const zhCN: UiText = {
     scene: "场景",
     units: "单位",
     language: "语言",
+    languageAuto: "与浏览器相同",
     browserLanguages: "浏览器语言",
     allLanguages: "所有语言",
     time: "时间",

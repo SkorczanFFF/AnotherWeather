@@ -21,6 +21,7 @@ export const fi: UiText = {
     scene: "Näkymä",
     units: "Yksiköt",
     language: "Kieli",
+    languageAuto: "Sama kuin selaimessa",
     browserLanguages: "Selaimen kielet",
     allLanguages: "Kaikki kielet",
     time: "Aika",

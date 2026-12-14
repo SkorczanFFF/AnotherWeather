@@ -27,6 +27,8 @@ export const en = {
     scene: "Scene",
     units: "Units",
     language: "Language",
+    /** The language picker's first choice: the browser's own. */
+    languageAuto: "Same as the browser",
     browserLanguages: "Your browser's languages",
     allLanguages: "All languages",
     time: "Time",

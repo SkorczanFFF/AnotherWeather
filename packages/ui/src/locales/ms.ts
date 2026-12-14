@@ -21,6 +21,7 @@ export const ms: UiText = {
     scene: "Pemandangan",
     units: "Unit",
     language: "Bahasa",
+    languageAuto: "Sama seperti penyemak imbas",
     browserLanguages: "Bahasa penyemak imbas anda",
     allLanguages: "Semua bahasa",
     time: "Masa",

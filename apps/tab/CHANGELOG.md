@@ -1,6 +1,14 @@
 # Changelog
 
-Notable changes to the extension, newest first. Versions follow the Chrome Web Store (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@aw/scene`.
+Notable changes to the extension, newest first. Versions follow the stores, the Chrome Web Store and Edge Add-ons (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@aw/scene`.
+
+## 1.0.1 — 2026-12-15
+
+For Microsoft Edge Add-ons, and for Brave, Vivaldi and the other browsers built on Chromium that install from the Chrome Web Store: the page names the browser, not Chrome.
+
+- In all 33 languages: the suggestions' question ("from the search engine you use in this browser"), the way to its search engine settings and their row, the language's first choice ("Same as the browser", the web app's words, now one text for both), the corner links' hint ("as on Google's home page") and the settings' note on what follows the browser profile.
+- Chrome's logo is the tab's icon only in Chrome (by `navigator.userAgentData`'s brands); other browsers show the extension's own icon there.
+- The sky of 14.12 ([the web app's changelog](../web/CHANGELOG.md)): no dots and stripes on the clouds, and a cheaper march for it (the frame's GPU time at `high` 0.49 → 0.33 ms, 17 → 21 fps on SwiftShader at `potato`, measured 15.12 against 1.0.0's build); rims that no longer shimmer at night; clouds that change shape as they drift; bases no longer cut by one plane; snowflakes that turn as they fall.
 
 ## 1.0.0 — 2026-12-09
 

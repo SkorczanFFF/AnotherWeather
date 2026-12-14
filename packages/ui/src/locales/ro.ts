@@ -21,6 +21,7 @@ export const ro: UiText = {
     scene: "Scenă",
     units: "Unități",
     language: "Limbă",
+    languageAuto: "La fel ca browserul",
     browserLanguages: "Limbile browserului",
     allLanguages: "Toate limbile",
     time: "Oră",
