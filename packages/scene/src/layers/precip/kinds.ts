@@ -25,8 +25,8 @@ interface KindDef {
   /** Stretched billboards: streak length = |velocity| × stretch × size. */
   stretch?: number;
   tiles?: number;
-  /** A flake's spin in its own plane, rad/s, each at its own rate up to this either way; it wobbles too (Flutter). */
-  spin?: number;
+  /** A flake's spin in its own plane, rad/s: each its own rate in this range, either way; it wobbles too (Flutter). */
+  spin?: readonly [number, number];
 }
 
 // Streaks start further out than flakes: a drop 1.5 units away would stretch
@@ -34,8 +34,9 @@ interface KindDef {
 const RAIN_VOLUME: PrecipVolume = { dNear: 3, dFar: 40, pad: 1.5 };
 const SNOW_VOLUME: PrecipVolume = { dNear: 1.5, dFar: 30, pad: 1 };
 const HAIL_VOLUME: PrecipVolume = { dNear: 3, dFar: 30, pad: 1 };
-// Most snowflakes turn as they fall, some hardly at all (Kajikawa 1982: ~80 % spiral or rotate).
-const SNOW_SPIN = 2;
+// Most snowflakes turn as they fall (Kajikawa 1982: ~80 % spiral or rotate). Each here turns visibly, 115–285°/s:
+// one under ~30°/s reads as still on screen.
+const SNOW_SPIN = [2, 5] as const;
 
 // biome-ignore format: a table, two lines per kind so the kinds compare at a glance
 export const KINDS: Record<Kind, KindDef> = {

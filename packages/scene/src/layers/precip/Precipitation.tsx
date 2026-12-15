@@ -45,8 +45,8 @@ interface LiveSystem {
   material: MeshBasicMaterial;
 }
 
-/** A flake's widest tilt away from the eye: seen edge-on it would read as a raindrop's streak. */
-const MAX_TILT = Math.PI / 4;
+/** A flake's widest tilt away from the eye: 15° short of edge-on, where it would vanish, a quarter of its width. */
+const MAX_TILT = (75 * Math.PI) / 180;
 /** The wobble's rates, rad/s: a sway every 3–8 s. */
 const WOBBLE_MIN = 0.8;
 const WOBBLE_MAX = 2;
@@ -67,23 +67,23 @@ interface Eye {
 
 /**
  * A flake's turn, set from its age (so it holds in a still scene): facing the eye (off the frame's middle the screen's
- * plane is up to 40° from it, which a tilt would add to), spinning in its own plane up to `spin` rad/s either way, and
- * wobbling out of it about the screen's two axes, never past MAX_TILT.
+ * plane is up to 40° from it, which a tilt would add to), spinning in its own plane at a rate within `spin` rad/s either
+ * way, and wobbling out of it about the screen's two axes, never past MAX_TILT.
  */
 class Flutter implements Behavior {
   type = "Flutter";
   private index = 0;
   constructor(
-    private readonly spin: number,
+    private readonly spin: readonly [number, number],
     private readonly eye: Eye,
   ) {}
   initialize(particle: Particle): void {
     const m = particle.memory;
     this.index = m.length;
-    m.push(Math.random() * Math.PI * 2, MathUtils.randFloat(-this.spin, this.spin));
+    m.push(Math.random() * Math.PI * 2, MathUtils.randFloat(...this.spin) * (Math.random() < 0.5 ? -1 : 1));
     for (let axis = 0; axis < 2; axis++)
       m.push(
-        (MAX_TILT / Math.SQRT2) * MathUtils.randFloat(0.4, 1),
+        MAX_TILT * MathUtils.randFloat(0.5, 1),
         MathUtils.randFloat(WOBBLE_MIN, WOBBLE_MAX),
         Math.random() * Math.PI * 2,
       );
@@ -95,8 +95,9 @@ class Flutter implements Behavior {
     const t = particle.age;
     const x = m[i + 2] * Math.sin(m[i + 3] * t + m[i + 4]);
     const y = m[i + 5] * Math.sin(m[i + 6] * t + m[i + 7]);
-    const angle = Math.hypot(x, y);
-    if (angle > 1e-6) tilt.setFromAxisAngle(tiltAxis.set(x / angle, y / angle, 0), angle);
+    const swing = Math.hypot(x, y);
+    // Both axes near their peak would pass MAX_TILT: the flake rolls round at it instead.
+    if (swing > 1e-6) tilt.setFromAxisAngle(tiltAxis.set(x / swing, y / swing, 0), Math.min(swing, MAX_TILT));
     else tilt.identity();
     turn.setFromAxisAngle(SPIN_AXIS, m[i] + m[i + 1] * t);
     face.setFromUnitVectors(this.eye.back, toEye.copy(this.eye.position).sub(particle.position).normalize());
