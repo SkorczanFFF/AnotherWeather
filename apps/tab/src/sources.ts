@@ -7,7 +7,8 @@ export const SOURCES = [
   CITY_SEARCH_SOURCE,
   {
     label: "moon",
-    name: "NASA's Scientific Visualization Studio",
+    // The studio's short name: the full one doesn't fit the row beside its label and licence.
+    name: "NASA SVS",
     href: "https://svs.gsfc.nasa.gov/4720",
     // Public domain, which is no licence's name: the page says it in its own words.
     licence: null,

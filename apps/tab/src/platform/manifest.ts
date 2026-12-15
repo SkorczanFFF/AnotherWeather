@@ -1,4 +1,4 @@
-/// <reference types="chrome" />
-/** The extension's name and version (public/manifest.json); none under `pnpm dev`, a plain page. */
-export const extension: { name: string; version: string } | undefined =
-  typeof chrome !== "undefined" ? chrome.runtime?.getManifest?.() : undefined;
+declare const __EXTENSION__: { name: string; version: string };
+
+/** The extension's name and version, from public/manifest.json at build time (vite `define`). */
+export const extension = __EXTENSION__;

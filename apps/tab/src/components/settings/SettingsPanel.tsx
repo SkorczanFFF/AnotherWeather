@@ -252,11 +252,11 @@ export function SettingsPanel({
         <p className="settings-note" style={tab === "about" ? { visibility: "hidden" } : undefined}>
           {t.note}
         </p>
-        <p className="settings-version" style={tab === "about" ? undefined : { visibility: "hidden" }}>
-          {extension && `${extension.name} ${extension.version} · `}
+        <div className="settings-version" style={tab === "about" ? undefined : { visibility: "hidden" }}>
+          <p>{`${extension.name} ${extension.version}`}</p>
           {/* The policy is in English and Polish: Polish for a Polish page, English for any other. */}
           <a href={`${PRIVACY_URL}?lang=${lang === "pl" ? "pl" : "en"}`}>{privacy}</a>
-        </p>
+        </div>
       </div>
     </GlassDialog>
   );
