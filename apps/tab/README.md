@@ -6,7 +6,7 @@ A new tab page for Chrome, Edge and other browsers built on Chromium, with the s
 
 - **[Chrome Web Store](https://chromewebstore.google.com/detail/not-another-weather-tab/befmkaboakdbkgakmjlanpahconigdal)**. Brave and Vivaldi install from there too.
 - **Microsoft Edge Add-ons:** the listing is on its way.
-- **From source:** `pnpm install` and `pnpm build:tab` in the repository's root, then the browser's extensions page (`chrome://extensions`, `edge://extensions`) → Developer mode → Load unpacked → `apps/tab/build`.
+- **From source:** `pnpm install` and `pnpm build:tab` in the repository's root, then the browser's extensions page (`chrome://extensions`, `edge://extensions`) → Developer mode → Load unpacked → `apps/tab/build/chrome`. In Firefox (140 or later), until it closes: `about:debugging` → This Firefox → Load Temporary Add-on → `apps/tab/build/firefox/manifest.json`.
 
 ## Features
 
@@ -38,16 +38,24 @@ No account, analytics, ads or servers of its own. Your place stays in the browse
 | Command (from the root) | What it does |
 |---|---|
 | `pnpm dev:tab` | The page at [localhost:5174](http://localhost:5174): `localStorage` instead of `chrome.storage`, a Google link instead of `chrome.search`, no suggestions |
-| `pnpm build:tab` | The unpacked extension in `apps/tab/build/` |
-| `pnpm zip:tab` | Builds and packs `apps/tab/not-another-weather-tab-<version>.zip` for the store, without source maps |
+| `pnpm build:tab` | The unpacked extension: `apps/tab/build/chrome/` and `apps/tab/build/firefox/` (the same files, with Firefox's manifest) |
+| `pnpm zip:tab` | The stores' uploads from the last commit (uncommitted changes stop it), built in a checkout of their own: `apps/tab/not-another-weather-tab-<version>-chrome.zip` (the Chrome Web Store, Edge Add-ons) and `-firefox.zip` (Firefox Add-ons), without source maps, and `-source.zip`, the sources Firefox Add-ons reviews |
 | `pnpm --filter @aw/tab suggest-engines` | Reads Chromium's search engine data again: each country's engines with suggestions and their addresses (`src/platform/suggestEngines.ts`, the manifest's optional host permissions); then `pnpm fix` |
 
 F7 opens the scene's debug menu (after a click on the page: a new tab starts with focus in the address bar). The version lives only in `public/manifest.json`.
 
+### The packages from their sources
+
+As Firefox Add-ons' review builds `-source.zip`, on any system:
+
+1. Node.js 24 with npm. The repository installs only with pnpm, which brings the Node it builds with (`devEngines` in the root `package.json`).
+2. In the sources' root: `npx pnpm@12.11.2 install --frozen-lockfile`, then `npx pnpm@12.11.2 build:tab`.
+3. `apps/tab/build/firefox/` holds the files of `not-another-weather-tab-<version>-firefox.zip`, and beside them the `.map` files the package leaves out.
+
 ```
 apps/tab/
 ├── public/             # manifest.json, _locales/ (the store description), icons/
-├── scripts/            # The store's zip, the suggestion engines from Chromium's data
+├── scripts/            # The stores' packages, the suggestion engines from Chromium's data
 └── src/
     ├── App.tsx         # The page: the scene, the weather and the search, the strip, the corners
     ├── components/     # weather-now, search (+ Lens), forecast-strip, corner, settings, location-prompt

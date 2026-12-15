@@ -69,8 +69,8 @@ No environment variables: Open-Meteo and Nominatim are called from the browser.
 | `pnpm preview` | Serve the web app's production build |
 | `pnpm dev:tab` | The new tab page's development server |
 | `pnpm build` | Type-check and build both apps |
-| `pnpm build:tab` | Build the extension into `apps/tab/build/` |
-| `pnpm zip:tab` | Build and pack the extension for the Chrome Web Store and Edge Add-ons |
+| `pnpm build:tab` | Build the extension into `apps/tab/build/chrome/` and `apps/tab/build/firefox/` |
+| `pnpm zip:tab` | Pack the extension for the Chrome Web Store, Edge Add-ons and Firefox Add-ons, from the last commit |
 | `pnpm check` / `pnpm fix` | Lint and format check with Biome / apply its safe fixes |
 
 ## Credits
