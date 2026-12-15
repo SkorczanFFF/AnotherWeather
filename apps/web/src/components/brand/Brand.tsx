@@ -4,10 +4,10 @@ import "./Brand.scss";
 
 /** The apps' icon and the app's name in two lines: a link to the app's start. */
 export const Brand = (): React.ReactElement => (
-  <a className="brand" href="/" aria-label="Yet Another Weather App">
+  <a className="brand" href="/" aria-label="Not Another Weather App">
     <img className="logo-mark" src={appIcon} alt="" />
     <span className="brand-text">
-      <span className="brand-line brand-line--top">YET ANOTHER</span>
+      <span className="brand-line brand-line--top">NOT ANOTHER</span>
       <span className="brand-line">WEATHER APP</span>
     </span>
   </a>

@@ -1,10 +1,10 @@
-# Not Another Weather Tab and Yet Another Weather App: Privacy Policy
+# Not Another Weather Tab and Not Another Weather App: Privacy Policy
 
 [Polski](PRIVACY.pl.md)
 
-Last updated: December 14, 2026
+Last updated: December 15, 2026
 
-Not Another Weather Tab, a browser extension that replaces the new tab page, and Yet Another Weather App, a website, are made by Maciej Skorus and draw a live 3D sky from the weather forecast. Neither has accounts or ads, neither keeps anything about you on servers of its own, and neither sells or shares your data. This policy explains what each keeps in your browser, what it sends and to whom.
+Not Another Weather Tab, a browser extension that replaces the new tab page, and Not Another Weather App, a website, are made by Maciej Skorus and draw a live 3D sky from the weather forecast. Neither has accounts or ads, neither keeps anything about you on servers of its own, and neither sells or shares your data. This policy explains what each keeps in your browser, what it sends and to whom.
 
 ## 1. Data Controller
 
@@ -48,7 +48,7 @@ The links in the corner open Google’s pages (Gmail, Images, Google apps, your 
 
 The extension uses data only to show the weather and the page you asked for. It does not sell it, use it for advertising or credit decisions, or transfer it to anyone except as described above. Its use of information received from the browser complies with the Chrome Web Store User Data Policy, including the Limited Use requirements, and with the policies of any other store it is installed from.
 
-## 3. Yet Another Weather App (the Website)
+## 3. Not Another Weather App (the Website)
 
 ### What Stays in Your Browser
 

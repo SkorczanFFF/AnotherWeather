@@ -1,12 +1,12 @@
-# Yet Another Weather App
+# Not Another Weather App
 
-Yet another weather app — but the background is a live 3D sky computed from the forecast: volumetric clouds from the model's cloud layers and atmosphere, real sun and moon positions, rain, snow, hail, lightning and frost on the glass. Liquid-glass UI that adapts to how bright the sky is.
+Not just another weather app — its background is a live 3D sky computed from the forecast: volumetric clouds from the model's cloud layers and atmosphere, real sun and moon positions, rain, snow, hail, lightning and frost on the glass. Liquid-glass UI that adapts to how bright the sky is.
 
 Don't get wet — check the weather first!
 
 ## Live Demo
 
-[https://www.yet-another-weather-app.skoftware.pl](https://www.yet-another-weather-app.skoftware.pl) (mirror: [yet-another-weather-app.vercel.app](https://yet-another-weather-app.vercel.app))
+[https://not-another-weather-app.vercel.app](https://not-another-weather-app.vercel.app)
 
 ## Features
 
@@ -23,7 +23,7 @@ Don't get wet — check the weather first!
 - **Silent refresh** — data reloads every 15 minutes without a loader; a failed refresh keeps the data on screen
 - **Quality tiers** — phones start on `low`, desktops on `high`; the scene steps down (high → medium → low → lite → potato) when the frame rate can't keep up. Every tier draws the same sky; the two lowest render it below the screen's pixel size
 - **Settings** — behind the gear in the navbar, as the new-tab extension's: the units, the wind's unit, the language (the browser's, or one of 33; Arabic and Hebrew mirror the page), the time format (24 or 12 hours), the accent colour and the glass (clear, default or frosted), the sky (live, or held at noon, sunset or night), the scene's quality, smoothness (auto, 30, 60 fps, the display's rate, or still: the default when the system reduces motion) and parallax. Kept in this browser; every open tab follows
-- **Privacy policy** — [`/privacy/`](https://yet-another-weather-app.vercel.app/privacy/), linked from the footer: both apps' policy in English and Polish on glass over the live sky of the place last shown here (or of your time zone's city), asking for no location
+- **Privacy policy** — [`/privacy/`](https://not-another-weather-app.vercel.app/privacy/), linked from the footer: both apps' policy in English and Polish on glass over the live sky of the place last shown here (or of your time zone's city), asking for no location
 - **Debug menu** — F7 (or 5 quick taps on the footer status on phones): weather presets, time and date, every scene input, cloud physics pins and readout, quality tier and parallax pins, perf readout, forced lightning
 
 ## Tech Stack
@@ -74,7 +74,7 @@ The weather data, the scene and the design system are the workspace's packages (
 
 ## Privacy
 
-No account, ads or cookies. Settings and the last forecast stay in your browser; places go to Open-Meteo and Nominatim, and Vercel Web Analytics counts visits without cookies. The full policy: [`/privacy/`](https://yet-another-weather-app.vercel.app/privacy/), from the repository's [PRIVACY.md](../../PRIVACY.md) (in Polish: [PRIVACY.pl.md](../../PRIVACY.pl.md)).
+No account, ads or cookies. Settings and the last forecast stay in your browser; places go to Open-Meteo and Nominatim, and Vercel Web Analytics counts visits without cookies. The full policy: [`/privacy/`](https://not-another-weather-app.vercel.app/privacy/), from the repository's [PRIVACY.md](../../PRIVACY.md) (in Polish: [PRIVACY.pl.md](../../PRIVACY.pl.md)).
 
 ## API
 

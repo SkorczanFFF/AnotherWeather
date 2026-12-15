@@ -4,7 +4,7 @@ A new tab page for Chrome, Edge and other browsers built on Chromium, with the s
 
 ## Install
 
-- **Chrome Web Store:** the listing is on its way. Brave and Vivaldi install from there too.
+- **[Chrome Web Store](https://chromewebstore.google.com/detail/not-another-weather-tab/befmkaboakdbkgakmjlanpahconigdal)**. Brave and Vivaldi install from there too.
 - **Microsoft Edge Add-ons:** the listing is on its way.
 - **From source:** `pnpm install` and `pnpm build:tab` in the repository's root, then the browser's extensions page (`chrome://extensions`, `edge://extensions`) → Developer mode → Load unpacked → `apps/tab/build`.
 
@@ -31,7 +31,7 @@ No other host permissions: Open-Meteo and Nominatim answer the page directly.
 
 ## Privacy
 
-No account, analytics, ads or servers of its own. Your place stays in the browser and goes only to Open-Meteo (the forecast, the city search) and Nominatim (its name). With suggestions on, what you type in the search box goes to the engine you picked for them. The full policy, linked from the settings' About tab: [on the web app](https://yet-another-weather-app.vercel.app/privacy/), from the repository's [PRIVACY.md](../../PRIVACY.md) (in Polish: [PRIVACY.pl.md](../../PRIVACY.pl.md)).
+No account, analytics, ads or servers of its own. Your place stays in the browser and goes only to Open-Meteo (the forecast, the city search) and Nominatim (its name). With suggestions on, what you type in the search box goes to the engine you picked for them. The full policy, linked from the settings' About tab: [on the web app](https://not-another-weather-app.vercel.app/privacy/), from the repository's [PRIVACY.md](../../PRIVACY.md) (in Polish: [PRIVACY.pl.md](../../PRIVACY.pl.md)).
 
 ## Development
 

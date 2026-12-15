@@ -1,10 +1,10 @@
-# Not Another Weather Tab i Yet Another Weather App: polityka prywatności
+# Not Another Weather Tab i Not Another Weather App: polityka prywatności
 
 [English](PRIVACY.md)
 
-Ostatnia aktualizacja: 14 grudnia 2026
+Ostatnia aktualizacja: 15 grudnia 2026
 
-Not Another Weather Tab (rozszerzenie przeglądarki, które zastępuje stronę nowej karty) i Yet Another Weather App (strona internetowa) rysują żywe niebo 3D z prognozy pogody; tworzy je Maciej Skorus. Żaden z nich nie ma kont ani reklam, nie przechowuje niczego o Tobie na własnych serwerach i nie sprzedaje ani nie udostępnia Twoich danych. Ta polityka wyjaśnia, co każdy z nich zostawia w przeglądarce, co wysyła i dokąd.
+Not Another Weather Tab (rozszerzenie przeglądarki, które zastępuje stronę nowej karty) i Not Another Weather App (strona internetowa) rysują żywe niebo 3D z prognozy pogody; tworzy je Maciej Skorus. Żaden z nich nie ma kont ani reklam, nie przechowuje niczego o Tobie na własnych serwerach i nie sprzedaje ani nie udostępnia Twoich danych. Ta polityka wyjaśnia, co każdy z nich zostawia w przeglądarce, co wysyła i dokąd.
 
 ## 1. Administrator danych
 
@@ -48,7 +48,7 @@ Linki w rogu otwierają strony Google (Gmail, Grafika, aplikacje Google, konto G
 
 Rozszerzenie używa danych tylko po to, by pokazać pogodę i stronę, o którą prosisz. Nie sprzedaje ich, nie używa do reklam ani oceny zdolności kredytowej i nie przekazuje nikomu poza opisanymi wyżej serwisami. Korzystanie z informacji otrzymanych od przeglądarki jest zgodne z Polityką danych użytkownika Chrome Web Store, w tym z wymogami ograniczonego wykorzystania (Limited Use), oraz z zasadami każdego innego sklepu, z którego zostało zainstalowane.
 
-## 3. Yet Another Weather App (strona internetowa)
+## 3. Not Another Weather App (strona internetowa)
 
 ### Co zostaje w przeglądarce
 

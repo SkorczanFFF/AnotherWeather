@@ -11,6 +11,7 @@ For Microsoft Edge Add-ons, and for Brave, Vivaldi and the other browsers built 
 - The sky of 14.12 ([the web app's changelog](../web/CHANGELOG.md)): no dots and stripes on the clouds, and a cheaper march for it (the frame's GPU time at `high` 0.49 → 0.33 ms, 17 → 21 fps on SwiftShader at `potato`, measured 15.12 against 1.0.0's build); rims that no longer shimmer at night; clouds that change shape as they drift; bases no longer cut by one plane; snowflakes that turn as they fall.
 - Rain and snow start with the frame full ([the web app's changelog](../web/CHANGELOG.md)): a still scene's snow kept 40 % of its flakes for good, and a new tab's filled over 20 s. A still tab's rain no longer slants as in a full gust, but as a moving tab's does on average.
 - About: the moon's map fits its row in every language, its studio named NASA SVS (the full name broke the row into two lines in all 33 and cut its label in 6), and the name and version stand above the privacy policy's link, under `pnpm dev` too (read from the manifest at build time).
+- The privacy policy's link goes to the web app's new address, not-another-weather-app.vercel.app: the web app is Not Another Weather App now. The old address, which 1.0.0 links, stays.
 
 ## 1.0.0 — 2026-12-09
 

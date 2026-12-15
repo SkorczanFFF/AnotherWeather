@@ -1,6 +1,6 @@
 # @aw/scene — the live sky
 
-A 3D sky computed from a weather forecast, drawn behind a page with three.js. Its clouds are a raymarched volume built from the model's cloud layers and its atmosphere. The sun and the moon are where they really are, and the light follows the sun's real altitude through the day and the twilight. It also draws rain, drizzle, sleet, snow, snow grains, hail, lightning, fog and haze, frost on the window and diamond dust. Both apps in this repository draw it: [Yet Another Weather App](../../apps/web) and [Not Another Weather Tab](../../apps/tab).
+A 3D sky computed from a weather forecast, drawn behind a page with three.js. Its clouds are a raymarched volume built from the model's cloud layers and its atmosphere. The sun and the moon are where they really are, and the light follows the sun's real altitude through the day and the twilight. It also draws rain, drizzle, sleet, snow, snow grains, hail, lightning, fog and haze, frost on the window and diamond dust. Both apps in this repository draw it: [Not Another Weather App](../../apps/web) and [Not Another Weather Tab](../../apps/tab).
 
 The scene takes the weather from [`@aw/weather`](../weather) and draws nothing of its own UI. Its debug menu lives in [`@aw/ui`](../ui). Like every package here it is TypeScript source with no build of its own; each app's `tsc -b` and Vite compile it.
 

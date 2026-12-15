@@ -2,8 +2,8 @@
 
 A live 3D sky computed from the weather forecast, and the two things built on it:
 
-- **[Yet Another Weather App](apps/web)**: the weather web app, with the sky behind liquid-glass cards, city search and a map. [Live demo](https://www.yet-another-weather-app.skoftware.pl).
-- **[Not Another Weather Tab](apps/tab)**: a new tab page for Chrome, Edge and other browsers built on Chromium, with the same sky, the weather now and a search box that comes first. The Chrome Web Store listing is on its way.
+- **[Not Another Weather App](apps/web)**: the weather web app, with the sky behind liquid-glass cards, city search and a map. [Live demo](https://not-another-weather-app.vercel.app).
+- **[Not Another Weather Tab](apps/tab)**: a new tab page for Chrome, Edge and other browsers built on Chromium, with the same sky, the weather now and a search box that comes first. [In the Chrome Web Store](https://chromewebstore.google.com/detail/not-another-weather-tab/befmkaboakdbkgakmjlanpahconigdal).
 
 Don't get wet — check the weather first!
 
@@ -27,7 +27,7 @@ A pnpm workspace: two apps on three packages, the packages TypeScript source imp
 
 ```
 apps/
-├── web/        # Yet Another Weather App (Vercel)
+├── web/        # Not Another Weather App (Vercel)
 └── tab/        # Not Another Weather Tab (Manifest V3 extension)
 packages/
 ├── weather/    # @aw/weather: the weather data, Open-Meteo and Nominatim, 33 languages, display formatting; no 3D
@@ -35,7 +35,7 @@ packages/
 └── ui/         # @aw/ui: the design system (liquid glass, tokens, dialogs, controls, the debug menu), the apps' icon
 ```
 
-Each app and each package has its own README, and each app its CHANGELOG. Both apps' privacy policy is [PRIVACY.md](PRIVACY.md) (in Polish: [PRIVACY.pl.md](PRIVACY.pl.md)), shown on the web app at [`/privacy/`](https://yet-another-weather-app.vercel.app/privacy/).
+Each app and each package has its own README, and each app its CHANGELOG. Both apps' privacy policy is [PRIVACY.md](PRIVACY.md) (in Polish: [PRIVACY.pl.md](PRIVACY.pl.md)), shown on the web app at [`/privacy/`](https://not-another-weather-app.vercel.app/privacy/).
 
 ## Tech Stack
 
