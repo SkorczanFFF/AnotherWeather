@@ -294,6 +294,7 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
   - Each is born inside the frame's volume, between 3 and 40 units away for rain (1.5–30 for snow).
   - Its life ends exactly when it leaves the frame, whichever edge it leaves by: the four sides, the near plane and the far end, which follow its drift in depth. With the wind towards the viewer, drops no longer appear or vanish mid-frame.
   - Freezing rain is tinted.
+- **The frame starts full**, as a long fall would have left it: each first particle as if born at a random moment before, kept if it would still be in view. Snow, which takes 16 s on average to cross the frame, doesn't start thin, and a still scene holds the full count.
 - **Wind in layers.** Each particle takes the wind at its depth, turned a little its own way by slow eddies: about 6 units deep, turning over a minute, ±30 % of the wind in the open and up to ±50 % for the nearest. The near drops may slant one way and the far ones another. Particles of different fall speeds would cross those layers at different slants, so the eddies fade with the wind along the view.
 - **Against a bright sky**, measured from the drawn frame, rain turns dark: a light streak doesn't show on a deck near white.
 
@@ -344,7 +345,7 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 
 **Still scene** (`frameRate="still"`): nothing moves.
 
-- The clouds, rain, stars and gusts hold. Frost snaps to its amount, and there is no lightning and no parallax.
+- The clouds, rain and stars hold, and the wind holds at a moving scene's mean, gusts included, so the rain slants as it does on average. Frost snaps to its amount, and there is no lightning and no parallax.
 - The scene draws a short burst (48 frames) after any change of weather, tier, size or layout, and once a minute for the sun and the moon; otherwise it draws nothing.
 - A burst too slow for the tier steps it down.
 - Both apps start in it while the system asks for reduced motion and nothing else is chosen.

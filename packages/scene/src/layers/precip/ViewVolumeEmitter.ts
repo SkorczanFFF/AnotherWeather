@@ -22,8 +22,12 @@ interface ViewVolumeEmitterOptions {
 const wind = new Vector3();
 /** How far beyond the volume's far end a particle drifting along the view comes from or goes to, × that end. */
 const FAR_REACH = 1;
+/** How far back a fill's spawns reach, × the mean life (lives reach ~2.1 × the mean). */
+const FILL_REACH = 3;
 // Time in view round the sampled moment: back to where the particle enters, on to where it leaves.
 const span = { back: 0, fwd: 0 };
+// The sampled point and the velocity through it.
+const at = { x: 0, y: 0, d: 0, vx: 0, fall: 0, vz: 0 };
 
 /** An edge whose margin (≥ 0 at the sampled point) changes by `rate` a second bounds the time in view one way. */
 function edge(margin: number, rate: number): void {
@@ -48,8 +52,36 @@ export class ViewVolumeEmitter implements EmitterShape {
     this.meanLife = initialMeanLife;
   }
 
-  initialize(particle: Particle, _state: EmissionState): void {
-    const { frame, volume, fallMin, fallMax, signals, windFactor, tiles } = this.options;
+  initialize(particle: Particle, state: EmissionState): void {
+    let age = 0;
+    let life: number;
+    // The burst that starts a system fills the frame as a long fall would have: each particle a spawn of a random
+    // moment before, kept if it is still in view.
+    if (state.isBursting) {
+      const reach = FILL_REACH * this.meanLife;
+      do {
+        age = Math.random() * reach;
+        life = this.sample(-age);
+      } while (age >= life);
+    } else {
+      life = this.sample(0);
+      this.meanLife += (life - this.meanLife) * 0.01;
+    }
+    const { x, y, d, vx, fall, vz } = at;
+    const lead = span.back - age;
+    particle.position.set(x - vx * lead, y + fall * lead, -d - vz * lead);
+    particle.velocity.set(vx, -fall, vz);
+    particle.life = life;
+    particle.age = age;
+    const { tiles } = this.options;
+    if (tiles && tiles > 1) {
+      (particle as Particle & { uvTile: number }).uvTile = Math.floor(Math.random() * tiles);
+    }
+  }
+
+  /** A spawn `born` s from now: a random point in view and its way, into `at` and `span`; returns its time in view. */
+  private sample(born: number): number {
+    const { frame, volume, fallMin, fallMax, signals, windFactor } = this.options;
     const d = sampleDistance(volume.dNear, volume.dFar);
     const yTop = topAt(frame, volume, d);
     const yBottom = bottomAt(frame, volume, d);
@@ -69,22 +101,19 @@ export class ViewVolumeEmitter implements EmitterShape {
     // Its eddy is read where and when it crosses the eye's height: neighbours share that, not their sampled points.
     const toEye = py / fall;
     const scatter = Math.abs(vz) * (1 / fallMin - 1 / fallMax) * (yTop - yBottom);
-    localWind(signals.windVelocity, -d + vz * toEye, signals.motionTime + span.back + toEye, scatter, wind);
+    localWind(signals.windVelocity, -d + vz * toEye, signals.motionTime + born + span.back + toEye, scatter, wind);
     const vx = wind.x * windFactor;
 
     const spread = (halfWidthAt(frame, d + 1, topAt(frame, volume, d + 1)) + volume.pad - hw) * -vz;
     edge(hw - px, spread - vx);
     edge(hw + px, spread + vx);
-    const { back, fwd } = span;
-    const life = back + fwd;
-
-    particle.position.set(px - vx * back, py + fall * back, -d - vz * back);
-    particle.velocity.set(vx, -fall, vz);
-    particle.life = life;
-    this.meanLife += (life - this.meanLife) * 0.01;
-    if (tiles && tiles > 1) {
-      (particle as Particle & { uvTile: number }).uvTile = Math.floor(Math.random() * tiles);
-    }
+    at.x = px;
+    at.y = py;
+    at.d = d;
+    at.vx = vx;
+    at.fall = fall;
+    at.vz = vz;
+    return span.back + span.fwd;
   }
 
   update(): void {}

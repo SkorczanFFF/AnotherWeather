@@ -9,6 +9,7 @@ For Microsoft Edge Add-ons, and for Brave, Vivaldi and the other browsers built 
 - In all 33 languages: the suggestions' question ("from the search engine you use in this browser"), the way to its search engine settings and their row, the language's first choice ("Same as the browser", the web app's words, now one text for both), the corner links' hint ("as on Google's home page") and the settings' note on what follows the browser profile.
 - Chrome's logo is the tab's icon only in Chrome (by `navigator.userAgentData`'s brands); other browsers show the extension's own icon there.
 - The sky of 14.12 ([the web app's changelog](../web/CHANGELOG.md)): no dots and stripes on the clouds, and a cheaper march for it (the frame's GPU time at `high` 0.49 → 0.33 ms, 17 → 21 fps on SwiftShader at `potato`, measured 15.12 against 1.0.0's build); rims that no longer shimmer at night; clouds that change shape as they drift; bases no longer cut by one plane; snowflakes that turn as they fall.
+- Rain and snow start with the frame full ([the web app's changelog](../web/CHANGELOG.md)): a still scene's snow kept 40 % of its flakes for good, and a new tab's filled over 20 s. A still tab's rain no longer slants as in a full gust, but as a moving tab's does on average.
 
 ## 1.0.0 — 2026-12-09
 

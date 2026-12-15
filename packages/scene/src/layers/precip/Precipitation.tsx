@@ -118,9 +118,9 @@ const rateOf = (spec: { max: number; intensity: number }, meanLife: number, puls
 
 /**
  * All precipitation kinds on one quarks BatchedRenderer, a ViewVolumeEmitter system each. Systems rebuild when the set
- * of kinds changes (a rebuild simulates 10 s ahead), in a still scene also when a rate, budget, frame or the wind does
- * (its particles keep their velocities); otherwise the frame, rate, fall speed, colour and sway update live, so a
- * resize or a changing rate never pops.
+ * of kinds changes (a rebuild starts with the frame full), in a still scene also when a rate, budget, frame or the
+ * wind does (its particles keep their velocities); otherwise the frame, rate, fall speed, colour and sway update live,
+ * so a resize or a changing rate never pops.
  */
 export function Precipitation({ params, frame, budget, still }: PrecipitationProps) {
   const s = useSceneSignals();
@@ -176,9 +176,12 @@ export function Precipitation({ params, frame, budget, still }: PrecipitationPro
         initialMeanLife(frame, spec),
       );
       const system = new ParticleSystem({
+        // One burst fills the frame at once (ViewVolumeEmitter): a system that looped would fire it again each time.
         looping: true,
-        duration: 10,
-        prewarm: true,
+        duration: Number.POSITIVE_INFINITY,
+        emissionBursts: [
+          { time: 0, count: new ConstantValue(spec.max * spec.intensity), cycle: 1, interval: 0, probability: 1 },
+        ],
         worldSpace: true,
         shape: emitter,
         startLife: new ConstantValue(1), // overridden per particle by the emitter

@@ -26,6 +26,13 @@ function gustEnvelope(t: number): number {
   return Math.max(0, n) ** 1.5 * 2.2;
 }
 
+/** The envelope's mean over time: a still scene's, so its rain slants as a moving scene's does on average. */
+const GUST_MEAN = (() => {
+  let sum = 0;
+  for (let i = 0; i < 4000; i++) sum += Math.min(1, gustEnvelope(i * 0.5));
+  return sum / 4000;
+})();
+
 /**
  * Writes the per-frame SceneSignals: clock, sun/moon (real + display
  * direction), light/fog colours, gust-modulated wind. Mount after the camera
@@ -72,7 +79,9 @@ export function SceneDriver({ params, frame, still }: SceneDriverProps) {
     updateSkyLight(s, params, s.dt);
 
     const { speedMs, gustMs, fromDeg } = params.wind;
-    const speed = Math.max(MIN_DRIFT_MS, speedMs + (gustMs - speedMs) * Math.min(1, gustEnvelope(s.motionTime)));
+    // A still scene's stopped clock would hold one moment of the envelope: at 0, a full gust.
+    const gust = still ? GUST_MEAN : Math.min(1, gustEnvelope(s.motionTime));
+    const speed = Math.max(MIN_DRIFT_MS, speedMs + (gustMs - speedMs) * gust);
     windVelocity(fromDeg, speed, facing, s.windVelocity);
 
     // Clouds ride the winds aloft, not the surface wind (cloudPhysics.ts).
