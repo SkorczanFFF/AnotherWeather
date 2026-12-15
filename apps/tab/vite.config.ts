@@ -14,7 +14,8 @@ export default defineConfig({
   plugins: [react(), skyScript(), thirdPartyLicences()],
   define: { __WEATHER_SHAPE__: weatherShape(), __EXTENSION__: JSON.stringify({ name, version }) },
   server: {
-    port: 3000,
+    port: 5174,
+    strictPort: true,
     open: true,
   },
   build: {

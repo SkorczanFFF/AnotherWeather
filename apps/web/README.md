@@ -52,7 +52,7 @@ pnpm install
 pnpm dev
 ```
 
-The dev server opens [http://localhost:3000](http://localhost:3000) in the browser. `pnpm build` type-checks and builds it into `apps/web/build/`, `pnpm preview` serves that build.
+The dev server opens [http://localhost:5173](http://localhost:5173) in the browser. `pnpm build` type-checks and builds it into `apps/web/build/`, `pnpm preview` serves that build.
 
 ## Project Structure
 

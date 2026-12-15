@@ -37,7 +37,7 @@ No account, analytics, ads or servers of its own. Your place stays in the browse
 
 | Command (from the root) | What it does |
 |---|---|
-| `pnpm dev:tab` | The page at [localhost:3000](http://localhost:3000): `localStorage` instead of `chrome.storage`, a Google link instead of `chrome.search`, no suggestions |
+| `pnpm dev:tab` | The page at [localhost:5174](http://localhost:5174): `localStorage` instead of `chrome.storage`, a Google link instead of `chrome.search`, no suggestions |
 | `pnpm build:tab` | The unpacked extension in `apps/tab/build/` |
 | `pnpm zip:tab` | Builds and packs `apps/tab/not-another-weather-tab-<version>.zip` for the store, without source maps |
 | `pnpm --filter @aw/tab suggest-engines` | Reads Chromium's search engine data again: each country's engines with suggestions and their addresses (`src/platform/suggestEngines.ts`, the manifest's optional host permissions); then `pnpm fix` |
