@@ -4,6 +4,7 @@ export const hi: UiText = {
   close: "बंद करें",
   or: "या",
   privacy: "गोपनीयता नीति",
+  support: "मुझे एक कॉफ़ी पिलाएँ",
   place: {
     useLocation: "मेरी जगह इस्तेमाल करें",
     locating: "जगह का पता लगाया जा रहा है…",

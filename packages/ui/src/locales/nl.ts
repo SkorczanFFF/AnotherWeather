@@ -4,6 +4,7 @@ export const nl: UiText = {
   close: "Sluiten",
   or: "of",
   privacy: "Privacybeleid",
+  support: "Trakteer me op koffie",
   place: {
     useLocation: "Mijn locatie gebruiken",
     locating: "Locatie bepalen…",

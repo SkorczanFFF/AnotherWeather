@@ -4,6 +4,7 @@ export const vi: UiText = {
   close: "Đóng",
   or: "hoặc",
   privacy: "Chính sách quyền riêng tư",
+  support: "Mời tôi một ly cà phê",
   place: {
     useLocation: "Dùng vị trí của tôi",
     locating: "Đang xác định vị trí…",

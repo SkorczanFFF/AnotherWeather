@@ -4,6 +4,7 @@ export const el: UiText = {
   close: "Κλείσιμο",
   or: "ή",
   privacy: "Πολιτική απορρήτου",
+  support: "Κεράστε με έναν καφέ",
   place: {
     useLocation: "Χρήση της τοποθεσίας μου",
     locating: "Εντοπισμός…",

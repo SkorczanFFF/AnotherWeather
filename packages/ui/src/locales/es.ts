@@ -4,6 +4,7 @@ export const es: UiText = {
   close: "Cerrar",
   or: "o",
   privacy: "Política de privacidad",
+  support: "Invítame a un café",
   place: {
     useLocation: "Usar mi ubicación",
     locating: "Localizando…",

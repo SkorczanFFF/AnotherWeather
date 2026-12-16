@@ -4,6 +4,7 @@ export const ro: UiText = {
   close: "Închide",
   or: "sau",
   privacy: "Politica de confidențialitate",
+  support: "Cumpără-mi o cafea",
   place: {
     useLocation: "Folosește locația mea",
     locating: "Se stabilește locația…",

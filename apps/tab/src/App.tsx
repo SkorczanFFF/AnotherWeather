@@ -3,11 +3,10 @@ import type { WeatherSceneContainer } from "@aw/scene/WeatherSceneContainer";
 import { useSceneDebug } from "@aw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
 import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
-import { GitHubIcon } from "@aw/ui/icons";
 import { rememberSky, startTone } from "@aw/ui/last-sky";
 import { applyLang, applyLook, FRAME_RATES } from "@aw/ui/settings/model";
-import { SOURCE_URL } from "@aw/ui/source";
-import { LangProvider } from "@aw/ui/text";
+import { SUPPORT_URL } from "@aw/ui/source";
+import { LangProvider, useUiText } from "@aw/ui/text";
 import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
 import { FORECAST_SOURCE, PLACE_NAMES_SOURCE } from "@aw/weather/sources";
 import { WEATHER_TEXT } from "@aw/weather/text";
@@ -16,6 +15,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { Corner } from "./components/corner/Corner";
 import { ForecastStrip } from "./components/forecast-strip/ForecastStrip";
 import { Isolated } from "./components/Isolated";
+import { CoffeeIcon } from "./components/icons";
 import { LocationPrompt } from "./components/location-prompt/LocationPrompt";
 import { SearchBox } from "./components/search/SearchBox";
 import { WeatherNow } from "./components/weather-now/WeatherNow";
@@ -33,6 +33,17 @@ const DebugMenu = lazy(() => import("@aw/ui/debug-menu").then((m) => ({ default:
 
 /** A tab hidden this long lets its scene go (its WebGL context and GPU memory), and starts it again when shown. */
 const PARK_AFTER_MS = 5 * 60_000;
+
+/** The bottom corner on the gear's side: the author's Ko-fi. */
+const SupportLink = (): React.ReactElement => (
+  <p className="page-support" data-backdrop="support" data-tone={startTone("support")}>
+    <a href={SUPPORT_URL}>
+      <CoffeeIcon />
+      <span className="sr-only">Ko-fi: </span>
+      {useUiText().support}
+    </a>
+  </p>
+);
 
 /** The new tab page: the live weather scene, weather and search over it, and the debug menu on F7. */
 const App = (): React.ReactElement => {
@@ -155,13 +166,7 @@ const App = (): React.ReactElement => {
               </Isolated>
             )}
           </footer>
-          <p className="page-source" data-backdrop="source" data-tone={startTone("source")}>
-            <a href={SOURCE_URL}>
-              <GitHubIcon />
-              <span className="sr-only">GitHub: </span>
-              SkorczanFFF
-            </a>
-          </p>
+          <SupportLink />
           <p className="page-credits" data-backdrop="credits" data-tone={startTone("credits")}>
             <a href={FORECAST_SOURCE.href}>{WEATHER_TEXT[lang].credits.weather}</a>
             <a href={PLACE_NAMES_SOURCE.href}>{WEATHER_TEXT[lang].credits.places}</a>

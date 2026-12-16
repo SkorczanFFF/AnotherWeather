@@ -4,6 +4,7 @@ export const ar: UiText = {
   close: "إغلاق",
   or: "أو",
   privacy: "سياسة الخصوصية",
+  support: "اشترِ لي فنجان قهوة",
   place: {
     useLocation: "استخدام موقعي",
     locating: "جارٍ تحديد الموقع…",

@@ -4,6 +4,7 @@ export const cs: UiText = {
   close: "Zavřít",
   or: "nebo",
   privacy: "Zásady ochrany osobních údajů",
+  support: "Kupte mi kávu",
   place: {
     useLocation: "Použít moji polohu",
     locating: "Zjišťování polohy…",

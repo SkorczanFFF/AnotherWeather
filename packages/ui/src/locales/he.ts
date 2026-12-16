@@ -4,6 +4,7 @@ export const he: UiText = {
   close: "סגירה",
   or: "או",
   privacy: "מדיניות פרטיות",
+  support: "לקנות לי קפה",
   place: {
     useLocation: "שימוש במיקום שלי",
     locating: "מאתר את המיקום…",

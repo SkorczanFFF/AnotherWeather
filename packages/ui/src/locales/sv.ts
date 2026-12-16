@@ -4,6 +4,7 @@ export const sv: UiText = {
   close: "Stäng",
   or: "eller",
   privacy: "Integritetspolicy",
+  support: "Bjud mig på en kaffe",
   place: {
     useLocation: "Använd min plats",
     locating: "Hämtar plats…",

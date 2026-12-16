@@ -1,7 +1,7 @@
 import { useMinute } from "@aw/ui/hooks/useMinute";
 import { GitHubIcon, RefreshIcon } from "@aw/ui/icons";
 import { startTone } from "@aw/ui/last-sky";
-import { PRIVACY_PATH, SOURCE_URL } from "@aw/ui/source";
+import { PRIVACY_PATH, SOURCE_URL, SUPPORT_URL } from "@aw/ui/source";
 import { useLang, useUiText } from "@aw/ui/text";
 import { Ticker } from "@aw/ui/ticker";
 import { formatDecimal, formatFetchTime, formatGmtOffset, type TimeFormat } from "@aw/weather/format";
@@ -76,7 +76,7 @@ export const Footer = ({
 }: FooterProps): React.ReactElement => {
   const lang = useLang();
   const t = useText().footer;
-  const { privacy } = useUiText();
+  const { privacy, support } = useUiText();
   const gmtOffset = formatGmtOffset(weather.timezone);
   return (
     <div className="footer" data-backdrop="footer" data-tone={startTone("footer")}>
@@ -101,8 +101,11 @@ export const Footer = ({
       <Credits />
       <div className="footer-links">
         <SourceLink />
-        <a className="privacy-link" href={PRIVACY_PATH}>
+        <a className="footer-link" href={PRIVACY_PATH}>
           {privacy}
+        </a>
+        <a className="footer-link" href={SUPPORT_URL} target="_blank" rel="noreferrer">
+          {support}
         </a>
       </div>
     </div>

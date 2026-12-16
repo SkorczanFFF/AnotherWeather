@@ -4,6 +4,7 @@ export const zhCN: UiText = {
   close: "关闭",
   or: "或",
   privacy: "隐私政策",
+  support: "请我喝杯咖啡",
   place: {
     useLocation: "使用我的位置",
     locating: "正在定位…",

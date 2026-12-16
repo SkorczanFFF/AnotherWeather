@@ -63,7 +63,7 @@ html::before {
   .now,
   .corner,
   .corner-settings,
-  .page-source,
+  .page-support,
   .page-credits {
     animation: page-in 0.5s $ease-out backwards;
   }
@@ -71,7 +71,7 @@ html::before {
   .now,
   .corner,
   .corner-settings,
-  .page-source,
+  .page-support,
   .page-credits {
     animation-delay: 0.15s;
   }
@@ -108,10 +108,10 @@ html::before {
 // The widest credits (Spanish, 306 px, measured 12.12) and a gap.
 $corner-room: 330px;
 
-// The bottom corners beside the strip: the source on the gear's side, the data credits on the side of Google's links
+// The bottom corners beside the strip: the author's Ko-fi on the gear's side, the data credits on the side of Google's links
 // (right, unless right to left); under the strip at those edges, in one row, once the centred strip leaves no room
 // (`$corner-room`) beside it.
-.page-source,
+.page-support,
 .page-credits {
   position: absolute;
   bottom: 16px;
@@ -142,7 +142,7 @@ $corner-room: 330px;
   }
 }
 
-.page-source {
+.page-support {
   inset-inline-start: $page-pad;
 
   @include below($strip-width + 2 * ($page-pad-max + $corner-room)) {
@@ -169,10 +169,10 @@ $corner-room: 330px;
   @include below($strip-width + 2 * ($page-pad-max + $corner-room)) {
     justify-self: end;
     flex-direction: row;
-    // Clear of the source link at the cell's other end (the author's name and GitHub's mark), wrapping when narrow.
+    // Clear of the Ko-fi link at the cell's other end (its widest, Turkish, 181 px, measured 16.12), wrapping when narrow.
     flex-wrap: wrap;
     justify-content: flex-end;
     row-gap: 4px;
-    max-width: calc(100% - 140px);
+    max-width: calc(100% - 200px);
   }
 }

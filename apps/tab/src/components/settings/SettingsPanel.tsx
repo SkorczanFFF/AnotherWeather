@@ -4,7 +4,7 @@ import { GlassDialog } from "@aw/ui/glass-dialog";
 import { PlacePicker } from "@aw/ui/place-picker";
 import { LocaleRows, LookRows, SceneRows, TimeFormatRow } from "@aw/ui/settings/rows";
 import { SettingsTabs } from "@aw/ui/settings/tabs";
-import { PRIVACY_URL, SOURCE_URL } from "@aw/ui/source";
+import { PRIVACY_URL, SOURCE_URL, SUPPORT_URL } from "@aw/ui/source";
 import { useLang, useUiText } from "@aw/ui/text";
 import { formatCountry } from "@aw/weather/format";
 import type { Place } from "@aw/weather/types";
@@ -17,6 +17,7 @@ import { allowSuggest, canSuggest, enginesFor, isSuggestEngine } from "../../pla
 import { SUGGEST_ENGINES, type SuggestEngine } from "../../platform/suggestEngines";
 import { SOURCES } from "../../sources";
 import { useText } from "../../text";
+import { CoffeeIcon } from "../icons";
 import "./SettingsPanel.scss";
 
 /** How long the suggestion engine's select rests on a choice before the browser asks for it, ms. */
@@ -36,7 +37,7 @@ export function SettingsPanel({
 }): React.ReactElement {
   const lang = useLang();
   const t = useText().settings;
-  const { settings: ui, privacy } = useUiText();
+  const { settings: ui, privacy, support } = useUiText();
   const [tab, setTab] = useState<Tab>("general");
   // Shown at once; storage confirms each value a moment later, in every tab.
   const [pending, setPending] = useState<Partial<Settings>>({});
@@ -223,6 +224,15 @@ export function SettingsPanel({
                   <span className="control-label">{t.source}</span>
                   <span className="settings-links">
                     <a href={SOURCE_URL}>GitHub</a>
+                  </span>
+                </div>
+                <div className="control-row">
+                  <span className="control-label">{support}</span>
+                  <span className="settings-links">
+                    <a href={SUPPORT_URL}>
+                      <CoffeeIcon />
+                      Ko-fi
+                    </a>
                   </span>
                 </div>
                 {SOURCES.map((source) => (

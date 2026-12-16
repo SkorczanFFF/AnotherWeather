@@ -42,7 +42,12 @@ function firefoxBuild(): Plugin {
 export default defineConfig({
   // Relative URLs: the extension serves the build from chrome-extension://<id>/ (moz-extension:// in Firefox).
   base: "./",
-  plugins: [react(), skyScript(), thirdPartyLicences(), firefoxBuild()],
+  plugins: [
+    react(),
+    skyScript(),
+    thirdPartyLicences([{ name: "Tabler Icons: the coffee cup", identifier: "MIT", file: "tabler-icons.txt" }]),
+    firefoxBuild(),
+  ],
   define: { __WEATHER_SHAPE__: weatherShape(), __EXTENSION__: JSON.stringify({ name, version }) },
   server: {
     port: 5174,

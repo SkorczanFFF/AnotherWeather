@@ -10,6 +10,8 @@ export const en = {
   or: "or",
   /** The link to both apps' privacy policy. */
   privacy: "Privacy policy",
+  /** The link to the author's Ko-fi page: a tip, not help. */
+  support: "Buy me a coffee",
   place: {
     useLocation: "Use my location",
     locating: "Locating…",

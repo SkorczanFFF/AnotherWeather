@@ -4,6 +4,7 @@ export const de: UiText = {
   close: "Schließen",
   or: "oder",
   privacy: "Datenschutzerklärung",
+  support: "Kaffee spendieren",
   place: {
     useLocation: "Meinen Standort verwenden",
     locating: "Standort wird ermittelt…",

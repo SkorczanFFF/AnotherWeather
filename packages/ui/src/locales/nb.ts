@@ -4,6 +4,7 @@ export const nb: UiText = {
   close: "Lukk",
   or: "eller",
   privacy: "Personvernerklæring",
+  support: "Spander en kaffe på meg",
   place: {
     useLocation: "Bruk posisjonen min",
     locating: "Henter posisjon…",

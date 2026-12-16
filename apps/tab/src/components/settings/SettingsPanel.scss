@@ -32,6 +32,13 @@
     @include mono-label(11px, 0.02em, false);
     color: var(--fg-dim);
   }
+
+  svg {
+    width: 1.1em;
+    height: 1.1em;
+    margin-inline-end: 0.4em;
+    vertical-align: -0.2em;
+  }
 }
 
 .settings-links,

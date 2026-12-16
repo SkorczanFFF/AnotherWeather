@@ -4,6 +4,7 @@ export const th: UiText = {
   close: "ปิด",
   or: "หรือ",
   privacy: "นโยบายความเป็นส่วนตัว",
+  support: "เลี้ยงกาแฟสักแก้ว",
   place: {
     useLocation: "ใช้ตำแหน่งของฉัน",
     locating: "กำลังหาตำแหน่ง…",

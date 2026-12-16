@@ -4,6 +4,7 @@ export const da: UiText = {
   close: "Luk",
   or: "eller",
   privacy: "Privatlivspolitik",
+  support: "Køb mig en kop kaffe",
   place: {
     useLocation: "Brug min placering",
     locating: "Finder placering…",

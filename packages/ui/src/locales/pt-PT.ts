@@ -4,6 +4,7 @@ export const ptPT: UiText = {
   close: "Fechar",
   or: "ou",
   privacy: "Política de privacidade",
+  support: "Pague-me um café",
   place: {
     useLocation: "Usar a minha localização",
     locating: "A localizar…",

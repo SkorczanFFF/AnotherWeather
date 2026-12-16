@@ -4,6 +4,7 @@ export const ms: UiText = {
   close: "Tutup",
   or: "atau",
   privacy: "Dasar privasi",
+  support: "Belanja saya kopi",
   place: {
     useLocation: "Gunakan lokasi saya",
     locating: "Mengesan lokasi…",

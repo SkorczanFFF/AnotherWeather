@@ -4,6 +4,7 @@ export const hu: UiText = {
   close: "Bezárás",
   or: "vagy",
   privacy: "Adatvédelmi irányelvek",
+  support: "Hívjon meg egy kávéra",
   place: {
     useLocation: "Saját hely használata",
     locating: "Hely meghatározása…",

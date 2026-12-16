@@ -4,6 +4,7 @@ export const tr: UiText = {
   close: "Kapat",
   or: "veya",
   privacy: "Gizlilik politikası",
+  support: "Bana bir kahve ısmarlayın",
   place: {
     useLocation: "Konumumu kullan",
     locating: "Konum bulunuyor…",

@@ -4,6 +4,7 @@ export const fi: UiText = {
   close: "Sulje",
   or: "tai",
   privacy: "Tietosuojakäytäntö",
+  support: "Tarjoa minulle kahvit",
   place: {
     useLocation: "Käytä sijaintiani",
     locating: "Paikannetaan…",

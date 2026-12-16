@@ -14,6 +14,8 @@ What is allowed without it:
 Third-party material keeps its own terms, and this notice does not cover it:
 - the packages and fonts bundled in each build, listed with their licences in that build's
   third-party-licences.md;
+- the coffee cup icon on the extension's page (apps/tab/src/components/icons.tsx), from Tabler Icons
+  (https://tabler.io/icons), MIT, its notice in the extension's third-party-licences.md;
 - the moon's map (packages/scene/src/assets/moon.jpg), from NASA's Scientific Visualization
   Studio, CGI Moon Kit (https://svs.gsfc.nasa.gov/4720), in the public domain;
 - the data fetched at run time: weather by Open-Meteo.com (CC BY 4.0), place names by
