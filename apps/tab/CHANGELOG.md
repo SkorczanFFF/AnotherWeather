@@ -2,14 +2,12 @@
 
 Notable changes to the extension, newest first. Versions follow the stores, the Chrome Web Store and Edge Add-ons (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@aw/scene`.
 
-## Unreleased
+## 1.0.2 — 2026-12-16
 
 - The bottom-left corner links the author's Ko-fi page, "Buy me a coffee" in all 33 languages beside a coffee cup (Tabler Icons, MIT, its notice in `third-party-licences.md`), where the source on GitHub was: few who open a new tab know what GitHub is, and the source stays in About. Turkish's is the widest, 181 px, so where the window is too narrow for the corners beside the strip the credits under it keep 200 px clear of it (they kept 140 for the author's GitHub name; at 640 px Ukrainian, Dutch, Turkish and Vietnamese ran into it). Measured 16.12 in all 33 languages, 480 to 1920 px wide.
 - About links the same page under the source code, beside the same cup, as the web app's footer does. The row fits on one line in every language and About stays the shortest panel, so the dialog keeps its height (measured 16.12).
-
-## 1.0.2 — 2026-12-16
-
 - Snowflakes turn and sway visibly ([the web app's changelog](../web/CHANGELOG.md)): each spins at 2–5 rad/s either way and wobbles up to 75° from facing the eye, so it narrows as it turns but never vanishes edge-on. In 1.0.1 a quarter of them turned too slowly to see and the wobble, within 45°, hardly showed. Nothing costs more: quarks' update and the frame's GPU time as before, and on SwiftShader the snow draws cheaper.
+- A Firefox build from the same code, for Firefox Add-ons, where it hasn't gone yet: `pnpm build:tab` makes `build/firefox` beside `build/chrome`, the same files with Firefox's manifest (the add-on's id, Firefox 140 at least and the data it sends, which AMO asks of new add-ons) and without Chrome's logo. `pnpm zip:tab` packs every store's upload from the last commit, never from uncommitted files, in a checkout of its own with LF line endings, as AMO's review rebuilds the add-on from its sources: Chrome's and Edge's, Firefox's and the sources. Two runs give the same bytes, and the sources built from scratch give Firefox's 131 files exactly (measured 16.12 on Windows).
 
 ## 1.0.1 — 2026-12-15
 
