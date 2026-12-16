@@ -2,6 +2,10 @@
 
 Notable changes to the extension, newest first. Versions follow the stores, the Chrome Web Store and Edge Add-ons (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@aw/scene`.
 
+## 1.0.2 — 2026-12-16
+
+- Snowflakes turn and sway visibly ([the web app's changelog](../web/CHANGELOG.md)): each spins at 2–5 rad/s either way and wobbles up to 75° from facing the eye, so it narrows as it turns but never vanishes edge-on. In 1.0.1 a quarter of them turned too slowly to see and the wobble, within 45°, hardly showed. Nothing costs more: quarks' update and the frame's GPU time as before, and on SwiftShader the snow draws cheaper.
+
 ## 1.0.1 — 2026-12-15
 
 For Microsoft Edge Add-ons, and for Brave, Vivaldi and the other browsers built on Chromium that install from the Chrome Web Store: the page names the browser, not Chrome.
