@@ -2,6 +2,10 @@
 
 Notable changes to the extension, newest first. Versions follow the stores, the Chrome Web Store and Edge Add-ons (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@aw/scene`.
 
+## 1.0.3 — 2026-12-17
+
+- Google Lens and AI Mode, which always search with Google, are left out of the search box beside another search engine: the one chosen for the suggestions (which names the engine the browser searches with) or, with none chosen, the browser's own default, Bing in Microsoft Edge and Brave Search in Brave. Chrome's default is Google, so there both stay until another engine is chosen.
+
 ## 1.0.2 — 2026-12-16
 
 - The bottom-left corner links the author's Ko-fi page, "Buy me a coffee" in all 33 languages beside a coffee cup (Tabler Icons, MIT, its notice in `third-party-licences.md`), where the source on GitHub was: few who open a new tab know what GitHub is, and the source stays in About. Turkish's is the widest, 181 px, so where the window is too narrow for the corners beside the strip the credits under it keep 200 px clear of it (they kept 140 for the author's GitHub name; at 640 px Ukrainian, Dutch, Turkish and Vietnamese ran into it). Measured 16.12 in all 33 languages, 480 to 1920 px wide.
