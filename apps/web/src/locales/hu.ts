@@ -21,6 +21,7 @@ export const hu: WebText = {
     submit: "Keresés",
     clear: "Törlés",
     map: "Hely kiválasztása a térképen",
+    tab: "Bővítmény: az ég az új lapon",
   },
   toasts: {
     invalidCity: "Adjon meg egy érvényes városnevet.",

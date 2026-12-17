@@ -22,6 +22,7 @@ export const da: WebText = {
     submit: "Søg",
     clear: "Ryd",
     map: "Vælg sted på kortet",
+    tab: "Udvidelse: himlen i en ny fane",
   },
   toasts: {
     invalidCity: "Indtast et gyldigt bynavn.",

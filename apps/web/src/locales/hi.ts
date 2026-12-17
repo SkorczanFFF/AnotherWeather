@@ -22,6 +22,7 @@ export const hi: WebText = {
     submit: "खोजें",
     clear: "साफ़ करें",
     map: "मैप से जगह चुनें",
+    tab: "एक्सटेंशन: नए टैब में आसमान",
   },
   toasts: {
     invalidCity: "कृपया शहर का सही नाम डालें।",

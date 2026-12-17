@@ -21,6 +21,7 @@ export const vi: WebText = {
     submit: "Tìm kiếm",
     clear: "Xóa",
     map: "Chọn vị trí trên bản đồ",
+    tab: "Tiện ích: bầu trời trong thẻ mới",
   },
   toasts: {
     invalidCity: "Hãy nhập tên thành phố hợp lệ.",

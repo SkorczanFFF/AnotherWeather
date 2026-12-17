@@ -5,6 +5,7 @@ import { locateError } from "@aw/ui/place-picker";
 import { CityMatches, enterMatches } from "@aw/ui/place-picker/city-matches";
 import { useCitySearch } from "@aw/ui/place-picker/city-search";
 import { Presence, useLeaving } from "@aw/ui/presence";
+import { TAB_STORE_URL } from "@aw/ui/source";
 import { useLang, useUiText } from "@aw/ui/text";
 import { type CityMatch, MIN_QUERY, placeOf } from "@aw/weather/services/geocoder";
 import { locateCoords } from "@aw/weather/services/locate";
@@ -45,6 +46,30 @@ const MatchesPanel = ({ children }: { children: React.ReactNode }): React.ReactE
     </div>
   );
 };
+
+/** Only Chromium on a computer installs from the Chrome Web Store: Firefox and Safari have no `userAgentData`. */
+const CAN_INSTALL_TAB = ((): boolean => {
+  const ua = (navigator as Navigator & { userAgentData?: { mobile: boolean; platform: string } }).userAgentData;
+  return !!ua && !ua.mobile && ua.platform !== "Android";
+})();
+
+/** The same sky as a new tab page: the extension in the Chrome Web Store. */
+const TabLink = ({ label }: { label: string }): React.ReactElement => (
+  <a
+    className="tab-link"
+    href={TAB_STORE_URL}
+    target="_blank"
+    rel="noreferrer"
+    title="Not Another Weather Tab, Chrome Web Store"
+  >
+    <LineIcon strokeWidth={1.6}>
+      <rect x="3" y="4" width="18" height="16" rx="3" />
+      <path d="M3 9h18" />
+      <circle cx="12" cy="14.5" r="2.5" />
+    </LineIcon>
+    <span className="tab-link-text">{label}</span>
+  </a>
+);
 
 /** Letters, spaces, hyphens, apostrophes and dots; 2–100 characters (already trimmed). */
 const isValidCityName = (name: string): boolean =>
@@ -219,6 +244,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
       </form>
 
       <div className="tools">
+        {CAN_INSTALL_TAB && <TabLink label={t.tab} />}
         <button
           type="button"
           className="icon-btn"

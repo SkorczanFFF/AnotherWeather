@@ -21,6 +21,7 @@ export const ja: WebText = {
     submit: "検索",
     clear: "クリア",
     map: "地図から場所を選択",
+    tab: "拡張機能：新しいタブに空を",
   },
   toasts: {
     invalidCity: "有効な都市名を入力してください。",

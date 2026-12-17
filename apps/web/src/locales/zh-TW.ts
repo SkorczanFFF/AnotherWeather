@@ -21,6 +21,7 @@ export const zhTW: WebText = {
     submit: "搜尋",
     clear: "清除",
     map: "從地圖選擇位置",
+    tab: "擴充功能：新分頁裡的天空",
   },
   toasts: {
     invalidCity: "請輸入有效的城市名稱。",

@@ -22,6 +22,7 @@ export const pl: WebText = {
     submit: "Szukaj",
     clear: "Wyczyść",
     map: "Wybierz miejsce na mapie",
+    tab: "Rozszerzenie: niebo w nowej karcie",
   },
   toasts: {
     invalidCity: "Wpisz poprawną nazwę miasta.",

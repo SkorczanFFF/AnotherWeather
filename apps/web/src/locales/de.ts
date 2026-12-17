@@ -22,6 +22,7 @@ export const de: WebText = {
     submit: "Suchen",
     clear: "Löschen",
     map: "Ort auf der Karte wählen",
+    tab: "Erweiterung: der Himmel im neuen Tab",
   },
   toasts: {
     invalidCity: "Geben Sie einen gültigen Städtenamen ein.",

@@ -21,6 +21,7 @@ export const zhCN: WebText = {
     submit: "搜索",
     clear: "清除",
     map: "在地图上选择位置",
+    tab: "扩展程序：新标签页里的天空",
   },
   toasts: {
     invalidCity: "请输入有效的城市名称。",

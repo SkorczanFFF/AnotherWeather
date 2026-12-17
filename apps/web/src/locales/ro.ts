@@ -22,6 +22,7 @@ export const ro: WebText = {
     submit: "Caută",
     clear: "Șterge",
     map: "Alege locul pe hartă",
+    tab: "Extensie: cerul într-o filă nouă",
   },
   toasts: {
     invalidCity: "Introdu un nume de oraș valid.",

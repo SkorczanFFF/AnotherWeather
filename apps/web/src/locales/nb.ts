@@ -22,6 +22,7 @@ export const nb: WebText = {
     submit: "Søk",
     clear: "Tøm",
     map: "Velg sted på kartet",
+    tab: "Utvidelse: himmelen i en ny fane",
   },
   toasts: {
     invalidCity: "Skriv inn et gyldig bynavn.",

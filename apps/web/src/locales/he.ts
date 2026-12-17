@@ -22,6 +22,7 @@ export const he: WebText = {
     submit: "חיפוש",
     clear: "ניקוי",
     map: "בחירת מיקום מהמפה",
+    tab: "תוסף: השמיים בכרטיסייה חדשה",
   },
   toasts: {
     invalidCity: "יש להזין שם עיר תקין.",

@@ -22,6 +22,7 @@ export const ar: WebText = {
     submit: "بحث",
     clear: "مسح",
     map: "اختيار موقع من الخريطة",
+    tab: "إضافة: السماء في علامة تبويب جديدة",
   },
   toasts: {
     invalidCity: "أدخل اسم مدينة صالحًا.",

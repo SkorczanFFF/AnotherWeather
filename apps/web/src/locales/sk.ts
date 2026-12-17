@@ -22,6 +22,7 @@ export const sk: WebText = {
     submit: "Hľadať",
     clear: "Vymazať",
     map: "Vybrať miesto na mape",
+    tab: "Rozšírenie: obloha na novej karte",
   },
   toasts: {
     invalidCity: "Zadajte platný názov mesta.",

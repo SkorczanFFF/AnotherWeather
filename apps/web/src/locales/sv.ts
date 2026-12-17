@@ -22,6 +22,7 @@ export const sv: WebText = {
     submit: "Sök",
     clear: "Rensa",
     map: "Välj plats på kartan",
+    tab: "Tillägg: himlen i en ny flik",
   },
   toasts: {
     invalidCity: "Ange ett giltigt stadsnamn.",

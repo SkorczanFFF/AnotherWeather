@@ -22,6 +22,7 @@ export const es419: WebText = {
     submit: "Buscar",
     clear: "Borrar",
     map: "Elegir ubicación en el mapa",
+    tab: "Extensión: el cielo en una pestaña nueva",
   },
   toasts: {
     invalidCity: "Ingresa un nombre de ciudad válido.",

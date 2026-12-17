@@ -22,6 +22,7 @@ export const ptPT: WebText = {
     submit: "Pesquisar",
     clear: "Limpar",
     map: "Escolher local no mapa",
+    tab: "Extensão: o céu num novo separador",
   },
   toasts: {
     invalidCity: "Introduza um nome de cidade válido.",

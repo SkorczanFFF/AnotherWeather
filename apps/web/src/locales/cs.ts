@@ -22,6 +22,7 @@ export const cs: WebText = {
     submit: "Hledat",
     clear: "Vymazat",
     map: "Vybrat místo na mapě",
+    tab: "Rozšíření: obloha na nové kartě",
   },
   toasts: {
     invalidCity: "Zadejte platný název města.",

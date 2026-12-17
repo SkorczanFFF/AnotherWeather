@@ -20,6 +20,8 @@ export const en = {
     submit: "Search",
     clear: "Clear",
     map: "Pick location from map",
+    /** The extension, on a computer whose browser installs from the Chrome Web Store. */
+    tab: "Extension: the sky in a new tab",
   },
   toasts: {
     invalidCity: "Please enter a valid city name.",

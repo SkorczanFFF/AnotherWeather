@@ -22,6 +22,7 @@ export const nl: WebText = {
     submit: "Zoeken",
     clear: "Wissen",
     map: "Locatie kiezen op de kaart",
+    tab: "Extensie: de lucht in een nieuw tabblad",
   },
   toasts: {
     invalidCity: "Voer een geldige plaatsnaam in.",

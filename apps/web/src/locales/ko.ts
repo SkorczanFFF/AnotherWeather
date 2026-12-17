@@ -21,6 +21,7 @@ export const ko: WebText = {
     submit: "검색",
     clear: "지우기",
     map: "지도에서 위치 선택",
+    tab: "확장 프로그램: 새 탭에 하늘을",
   },
   toasts: {
     invalidCity: "올바른 도시 이름을 입력하세요.",

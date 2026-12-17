@@ -22,6 +22,7 @@ export const fi: WebText = {
     submit: "Hae",
     clear: "Tyhjennä",
     map: "Valitse sijainti kartalta",
+    tab: "Laajennus: taivas uudelle välilehdelle",
   },
   toasts: {
     invalidCity: "Anna kelvollinen kaupungin nimi.",

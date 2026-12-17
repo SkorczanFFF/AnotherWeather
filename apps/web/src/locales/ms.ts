@@ -21,6 +21,7 @@ export const ms: WebText = {
     submit: "Cari",
     clear: "Kosongkan",
     map: "Pilih lokasi daripada peta",
+    tab: "Sambungan: langit dalam tab baharu",
   },
   toasts: {
     invalidCity: "Sila masukkan nama bandar yang sah.",

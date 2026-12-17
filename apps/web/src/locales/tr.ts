@@ -21,6 +21,7 @@ export const tr: WebText = {
     submit: "Ara",
     clear: "Temizle",
     map: "Haritadan konum seç",
+    tab: "Uzantı: yeni sekmede gökyüzü",
   },
   toasts: {
     invalidCity: "Geçerli bir şehir adı girin.",
