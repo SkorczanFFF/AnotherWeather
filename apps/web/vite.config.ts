@@ -6,7 +6,11 @@ import { skyScript } from "../../packages/ui/skyScript.ts";
 import { weatherShape } from "../../packages/weather/shape.ts";
 
 export default defineConfig({
-  plugins: [react(), skyScript(), thirdPartyLicences()],
+  plugins: [
+    react(),
+    skyScript(),
+    thirdPartyLicences([{ name: "Tabler Icons: the coffee cup", identifier: "MIT", file: "tabler-icons.txt" }]),
+  ],
   define: { __WEATHER_SHAPE__: weatherShape() },
   server: {
     port: 5173,

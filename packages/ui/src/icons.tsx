@@ -44,6 +44,17 @@ export const GitHubIcon = (): React.ReactElement => (
   </svg>
 );
 
+/** The Ko-fi link's cup: Tabler Icons' coffee (MIT, its notice in each build's third-party-licences.md). */
+export const CoffeeIcon = (): React.ReactElement => (
+  <LineIcon strokeWidth={2}>
+    <path d="M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1" />
+    <path d="M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" />
+    <path d="M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" />
+    <path d="M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5" />
+    <path d="M16.746 16.726a3 3 0 1 0 .252 -5.555" />
+  </LineIcon>
+);
+
 /** Map pin outline in a 24×24 viewBox. */
 export const PIN_PATH = "M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13Z";
 

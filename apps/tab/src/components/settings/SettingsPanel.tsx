@@ -1,6 +1,7 @@
 import type { QualityTier } from "@aw/scene/core/quality";
 import { Choice, Select, Toggle } from "@aw/ui/controls";
 import { GlassDialog } from "@aw/ui/glass-dialog";
+import { CoffeeIcon } from "@aw/ui/icons";
 import { PlacePicker } from "@aw/ui/place-picker";
 import { LocaleRows, LookRows, SceneRows, TimeFormatRow } from "@aw/ui/settings/rows";
 import { SettingsTabs } from "@aw/ui/settings/tabs";
@@ -17,7 +18,6 @@ import { allowSuggest, canSuggest, enginesFor, isSuggestEngine } from "../../pla
 import { SUGGEST_ENGINES, type SuggestEngine } from "../../platform/suggestEngines";
 import { SOURCES } from "../../sources";
 import { useText } from "../../text";
-import { CoffeeIcon } from "../icons";
 import "./SettingsPanel.scss";
 
 /** How long the suggestion engine's select rests on a choice before the browser asks for it, ms. */

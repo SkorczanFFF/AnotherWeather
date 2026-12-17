@@ -1,5 +1,5 @@
 import { useMinute } from "@aw/ui/hooks/useMinute";
-import { GitHubIcon, RefreshIcon } from "@aw/ui/icons";
+import { CoffeeIcon, GitHubIcon, RefreshIcon } from "@aw/ui/icons";
 import { startTone } from "@aw/ui/last-sky";
 import { PRIVACY_PATH, SOURCE_URL, SUPPORT_URL } from "@aw/ui/source";
 import { useLang, useUiText } from "@aw/ui/text";
@@ -45,16 +45,25 @@ export const Credits = (): React.ReactElement => {
   );
 };
 
-/** The source on GitHub. */
+/** The source on GitHub: the privacy page's, where it backs what the page says. */
 export const SourceLink = (): React.ReactElement => {
   const t = useText().footer;
   return (
-    <a className="git-link" href={SOURCE_URL} target="_blank" rel="noreferrer" aria-label={t.source}>
+    <a className="pill-link" href={SOURCE_URL} target="_blank" rel="noreferrer" aria-label={t.source}>
       <GitHubIcon />
       <span>SkorczanFFF</span>
     </a>
   );
 };
+
+/** The author's Ko-fi. */
+const SupportLink = (): React.ReactElement => (
+  <a className="pill-link" href={SUPPORT_URL} target="_blank" rel="noreferrer">
+    <CoffeeIcon />
+    <span className="sr-only">Ko-fi: </span>
+    <span>{useUiText().support}</span>
+  </a>
+);
 
 interface FooterProps {
   weather: WeatherData;
@@ -76,7 +85,7 @@ export const Footer = ({
 }: FooterProps): React.ReactElement => {
   const lang = useLang();
   const t = useText().footer;
-  const { privacy, support } = useUiText();
+  const { privacy } = useUiText();
   const gmtOffset = formatGmtOffset(weather.timezone);
   return (
     <div className="footer" data-backdrop="footer" data-tone={startTone("footer")}>
@@ -100,12 +109,9 @@ export const Footer = ({
       </div>
       <Credits />
       <div className="footer-links">
-        <SourceLink />
+        <SupportLink />
         <a className="footer-link" href={PRIVACY_PATH}>
           {privacy}
-        </a>
-        <a className="footer-link" href={SUPPORT_URL} target="_blank" rel="noreferrer">
-          {support}
         </a>
       </div>
     </div>
