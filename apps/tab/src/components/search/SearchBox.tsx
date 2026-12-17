@@ -5,7 +5,7 @@ import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { TabText } from "../../locales/en";
 import { aiModeUrl } from "../../platform/google";
-import { canOpenEngineSettings, openEngineSettings, searchWeb } from "../../platform/search";
+import { canOpenEngineSettings, googleByDefault, openEngineSettings, searchWeb } from "../../platform/search";
 import { allowSuggest, canSuggest, enginesFor, isSuggestEngine, keepOnly } from "../../platform/suggest";
 import { SUGGEST_ENGINES, type SuggestEngine } from "../../platform/suggestEngines";
 import { canListen, listen } from "../../platform/voice";
@@ -65,7 +65,8 @@ const completed = (suggestion: string, typed: string): React.ReactNode => {
 
 /**
  * The page's search box, as on Chrome's new tab: the browser's default search engine in the
- * current tab, suggestions as you type, voice search, Google Lens and Google's AI Mode.
+ * current tab, suggestions as you type, voice search, and Google Lens and Google's AI Mode unless the browser's engine is
+ * another.
  */
 export const SearchBox = ({
   suggest,
@@ -215,6 +216,9 @@ export const SearchBox = ({
 
   const asking = focused && !dismissed && !listening && typed.trim() !== "";
   const engine = isSuggestEngine(suggest) ? suggest : null;
+  // Lens and AI Mode always go to Google: hidden beside another engine, the one the suggestions' choice names or, with
+  // none named, the browser's own default.
+  const googleTools = engine === null ? googleByDefault : engine === "google";
   const { allowed, suggestions: shown } = useSuggestions(asking ? typed : "", engine, lang);
   // A new list while ↑ or ↓ had put a row in the box: back to what was typed, rather than point at another row.
   const [listed, setListed] = useState(shown);
@@ -312,26 +316,30 @@ export const SearchBox = ({
                 <MicIcon />
               </button>
             )}
-            <button
-              type="button"
-              className="search-tool"
-              aria-label={t.image}
-              aria-haspopup="dialog"
-              aria-expanded={lensAnchor !== null}
-              onClick={() => bar.current && setLensAnchor(bar.current.getBoundingClientRect())}
-            >
-              <LensIcon />
-            </button>
-            {/* Named for the phone layout, where only the spark shows. */}
-            <button
-              type="button"
-              className="search-ai"
-              aria-label={t.aiMode}
-              onClick={() => window.location.assign(aiModeUrl(text.trim()))}
-            >
-              <SparkIcon />
-              <span>{t.aiMode}</span>
-            </button>
+            {googleTools && (
+              <>
+                <button
+                  type="button"
+                  className="search-tool"
+                  aria-label={t.image}
+                  aria-haspopup="dialog"
+                  aria-expanded={lensAnchor !== null}
+                  onClick={() => bar.current && setLensAnchor(bar.current.getBoundingClientRect())}
+                >
+                  <LensIcon />
+                </button>
+                {/* Named for the phone layout, where only the spark shows. */}
+                <button
+                  type="button"
+                  className="search-ai"
+                  aria-label={t.aiMode}
+                  onClick={() => window.location.assign(aiModeUrl(text.trim()))}
+                >
+                  <SparkIcon />
+                  <span>{t.aiMode}</span>
+                </button>
+              </>
+            )}
           </div>
           <Presence>
             {shown.length > 0 && (

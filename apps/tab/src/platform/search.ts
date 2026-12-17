@@ -1,4 +1,5 @@
 /// <reference types="chrome" />
+import { isBrand } from "./brand";
 import { searchUrl } from "./google";
 
 /**
@@ -17,6 +18,9 @@ export function searchWeb(text: string): void {
   }
   window.location.assign(searchUrl(text));
 }
+
+/** Whether the browser's own default engine is Google: Edge's is Bing, Brave's Brave Search. */
+export const googleByDefault = !isBrand("Microsoft Edge") && !isBrand("Brave");
 
 /** Under `pnpm dev` a plain page can't open the browser's settings. */
 export const canOpenEngineSettings = tabs !== undefined;
