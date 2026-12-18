@@ -4,8 +4,6 @@
 .topbar {
   --search-h: 42px;
 
-  // Sticky where it sits; once the page scrolls, its controls float over the cards on a deeper shadow, the name
-  // condensed to its mark (bare text would lie on the cards' own). Only the controls take the pointer.
   position: sticky;
   top: $shell-pad;
   z-index: $z-topbar;
@@ -23,8 +21,7 @@
     width: min(560px, 100%);
   }
 
-  // A width of its own (the middle column is as wide as what is in it: the clear button would widen it), wider while
-  // in use, growing as an arriving thing does and going back quicker.
+  // A width of its own (the middle column is as wide as what is in it: the clear button would widen it).
   .search-field {
     position: relative;
     flex: none;
@@ -124,8 +121,8 @@
     }
   }
 
-  // Under the field, over the cards, as wide as the group: a sibling of the field's glass, as glass inside glass blurs
-  // only its parent. Nearly opaque where glass can't blur, as a dialog.
+  // A sibling of the field's glass, as glass inside glass blurs only its parent. Nearly opaque where glass can't blur,
+  // as a dialog.
   .search-matches {
     @include liquid-glass;
     --glass-flat-tint: 0.85;
@@ -214,8 +211,6 @@
     gap: 10px;
   }
 
-  // The gear's glass stretched round a label; its icon alone, as round as the gear, where the label would crowd the
-  // search (the longest, Finnish, ~300 px).
   .tab-link {
     height: var(--search-h);
     display: inline-flex;
@@ -254,6 +249,7 @@
       @include focus-ring;
     }
 
+    // Its icon alone where the label would crowd the search (the longest, Finnish, ~300 px).
     @include below(1279px) {
       width: var(--search-h);
       padding: 0;
@@ -277,7 +273,7 @@
     --glass-drop: 0 2px 4px oklch(0 0 0 / 0.22), 0 12px 28px -6px oklch(0 0 0 / 0.5);
   }
 
-  // A phone's brand scrolls away instead.
+  // The name condensed to its mark (bare text would lie on the cards' own); a phone's brand scrolls away instead.
   @media (min-width: #{$bp-tablet + 1px}) {
     &.is-scrolled {
       .brand {
@@ -307,7 +303,7 @@
   .topbar {
     --search-h: 44px;
 
-    // Only the search row stays: the brand and the gear (the first row, as tall as a button) scroll away with the page.
+    // The brand and the gear (the first row, as tall as a button) scroll away with the page.
     top: calc(-1 * var(--search-h));
 
     grid-template-columns: 1fr auto;

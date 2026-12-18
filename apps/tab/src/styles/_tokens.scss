@@ -1,10 +1,9 @@
 @forward "@aw/ui/styles/tokens";
 @use "@aw/ui/styles/tokens" as *;
 
-// The page's side padding, which the top corners keep too, and the forecast strip's width.
+// The page's side padding, which the top corners keep too.
 $page-pad-max: 48px;
 $page-pad: clamp(16px, 4vw, $page-pad-max);
 $strip-width: 1080px;
-// The top corners' row: how far down it sits and its buttons' size.
 $corner-top: 14px;
 $corner-size: 40px;

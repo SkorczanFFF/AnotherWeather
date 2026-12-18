@@ -38,7 +38,6 @@ interface Stat {
   lead?: string;
 }
 
-/** A percentage as the language writes it, its sign (and space) as the unit on whichever side it goes. */
 const percent = (n: number, lang: Lang): Pick<Stat, "value" | "unit" | "lead"> => {
   const whole = formatPercent(n, lang);
   const value = formatDecimal(n, 0, lang);

@@ -10,9 +10,7 @@ const NONE: string[] = [];
 const DEBOUNCE_MS = 60;
 
 /**
- * Suggestions for what is typed, from `engine` while the page may reach it (`allowed`; null before it is known): each
- * text asked once per engine and language, the newest text's only. The last list stays until the next one is in, so
- * it doesn't blink between keys.
+ * `allowed`: null before it is known. The last list stays until the next one is in, so it doesn't blink between keys.
  */
 export function useSuggestions(
   text: string,

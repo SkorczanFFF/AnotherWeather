@@ -1,5 +1,3 @@
-/** Precipitation in the scene: rates from the gauge (code-typical ones when it reads 0) and the code's flags. */
-
 import { type CodeInfo, fallsLiquid, type Intensity } from "@aw/weather/codes";
 import type { WeatherData } from "@aw/weather/types";
 
@@ -8,19 +6,18 @@ export interface PrecipState {
   rainMmH: number;
   /** Snowfall, cm/h. Both > 0 = sleet. */
   snowCmH: number;
-  /** WMO 51–57 — small, slow, dense drops. */
+  /** WMO 51–57. */
   drizzle: boolean;
   /** WMO 56/57/66/67, or liquid below 0 °C — glaze. */
   freezing: boolean;
-  /** Convective (WMO 80–86, 95–99) — towering cumulus, pulsing intensity. */
+  /** Convective (WMO 80–86, 95–99). */
   showers: boolean;
   /** WMO 96, 99. */
   hail: boolean;
-  /** WMO 77 — snow grains instead of flakes. */
+  /** WMO 77. */
   grains: boolean;
 }
 
-/** Rain or snow falls, at any rate. */
 export const falls = (p: PrecipState): boolean => p.rainMmH > 0 || p.snowCmH > 0;
 
 export const DRY: PrecipState = {
@@ -38,7 +35,6 @@ export const DRY: PrecipState = {
 export const freezesOnContact = (coded: boolean | undefined, temperatureC: number, snowCmH: number): boolean =>
   !!coded || (temperatureC < 0 && snowCmH === 0);
 
-/** The rates, and each flag only where something falls to carry it (drizzle and glaze are liquid, grains are snow). */
 export function finalizePrecip(
   rainMmH: number,
   snowCmH: number,
@@ -55,7 +51,6 @@ export function finalizePrecip(
   };
 }
 
-/** Fallbacks when the code says it's precipitating but the gauge reads 0. */
 const FALLBACK_RAIN_MM_H: Record<Intensity, number> = {
   light: 0.8,
   moderate: 3,
@@ -84,7 +79,7 @@ export function precipFromWeather(weather: WeatherData, info: CodeInfo, temperat
   let rainMmH = hasSplit ? Math.max(0, (weather.rain ?? 0) + (weather.showers ?? 0)) : liquid ? gaugeTotal : 0;
   let snowCmH = hasSplit ? Math.max(0, weather.snowfall ?? 0) : frozen ? gaugeTotal * SNOW_CM_PER_MM : 0;
 
-  // Code says it's falling but the gauge rounded to 0 — use typical rates.
+  // Code says it's falling but the gauge rounded to 0.
   if (liquid && rainMmH === 0 && snowCmH === 0) {
     rainMmH = (drizzle ? FALLBACK_DRIZZLE_MM_H : FALLBACK_RAIN_MM_H)[info.intensity];
   }

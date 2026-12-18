@@ -10,10 +10,6 @@ interface LocationPromptProps {
   onPick: (place: Place) => Promise<void>;
 }
 
-/**
- * In the weather's place while no place is chosen: asks for the device's location once on opening, and offers a
- * city search that works without it. The search under it works meanwhile.
- */
 export const LocationPrompt = ({ onPick }: LocationPromptProps): React.ReactElement => {
   const t = useText().prompt;
   const titleId = useId();

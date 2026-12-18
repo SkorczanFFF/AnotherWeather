@@ -33,7 +33,7 @@ interface ListenHandlers {
 /** Listens for one sentence in the page's language (only where `canListen`); returns a function that stops it. */
 export function listen(lang: Lang, { onText, onError, onEnd }: ListenHandlers): () => void {
   const recognizer = new (Speech as RecognizerClass)();
-  // A plain language-region tag (Arabic's Latin digits off); Latin America's Spanish as Mexico's, as it was.
+  // A plain language-region tag (Arabic's Latin digits off); Latin America's Spanish as Mexico's.
   recognizer.lang = new Intl.Locale(intlLocale(lang)).baseName.replace(/^es-419$/, "es-MX");
   recognizer.interimResults = true;
   recognizer.onresult = (event) => {

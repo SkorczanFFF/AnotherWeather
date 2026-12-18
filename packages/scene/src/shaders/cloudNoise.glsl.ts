@@ -1,12 +1,5 @@
-// One-off generator for the volumetric cloud noise: a tileable RGBA 3D
-// texture rendered slice by slice into a WebGL3DRenderTarget at startup.
-//   R — Perlin-Worley (Perlin fbm remapped by low-frequency Worley fbm):
-//       the billowy base shape of cumulus.
-//   G, B, A — Worley fbm at 4, 8, 16 cells per tile: shape fbm (low-res
-//       sampling) and the high-frequency detail used to erode edges.
-// Everything wraps with the tile period, so wind can scroll it forever.
-// Changing it shifts the noise statistics: re-measure COVER_NOISE,
-// COVER_NOISE_LOW (clouds/density.glsl.ts) and CIRRUS_NOISE (clouds/layers.glsl.ts) — the coverage calibration.
+// Everything wraps with the tile period, so wind can scroll it forever. Changing it shifts the noise statistics:
+// re-measure COVER_NOISE, COVER_NOISE_LOW (clouds/density.glsl.ts) and CIRRUS_NOISE (clouds/layers.glsl.ts).
 
 import { FBM_WEIGHTS, REMAP } from "./chunks.glsl";
 
@@ -50,7 +43,7 @@ vec3 grad(vec3 cell, float freq) {
   return normalize(hash33(mod(cell, freq)) * 2.0 - 1.0);
 }
 
-// Tileable gradient (Perlin) noise, -1..1.
+// Tileable, -1..1.
 float perlin(vec3 p, float freq) {
   vec3 x = p * freq;
   vec3 i = floor(x);

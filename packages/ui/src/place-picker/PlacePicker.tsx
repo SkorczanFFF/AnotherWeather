@@ -21,12 +21,10 @@ export const locateError = (err: unknown, t: UiText["place"]): string => {
 interface PlacePickerProps {
   /** Saves the place; the picker accepts no other pick unless saving fails. */
   onPick: (place: Place) => Promise<void>;
-  /** Ask for the device's location as soon as the picker opens (the first run). */
   locateOnOpen?: boolean;
   inputRef?: RefObject<HTMLInputElement | null>;
 }
 
-/** The device's location, or a city search that works without it. */
 export const PlacePicker = ({ onPick, locateOnOpen = false, inputRef }: PlacePickerProps): React.ReactElement => {
   const lang = useLang();
   const ui = useUiText();

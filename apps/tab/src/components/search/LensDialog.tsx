@@ -6,7 +6,6 @@ import { LENS_IMAGE_FIELD, LENS_UPLOAD_URL, lensByUrl } from "../../platform/goo
 import { useText } from "../../text";
 import { LensIcon } from "../icons";
 
-/** Google Lens as on Chrome's new tab, over the search box: drop or upload an image, or paste its link. */
 export const LensDialog = ({ anchor, onClose }: { anchor: DOMRect; onClose: () => void }): React.ReactElement => {
   const t = useText().lens;
   const ui = useUiText();
@@ -16,7 +15,6 @@ export const LensDialog = ({ anchor, onClose }: { anchor: DOMRect; onClose: () =
   const [link, setLink] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
 
-  /** Posts the first image, and only it, to Lens: the tab goes to its results, as a search does. */
   const send = (files: FileList) => {
     const image = files[0];
     if (!file.current) return;

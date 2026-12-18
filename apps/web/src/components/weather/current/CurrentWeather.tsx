@@ -25,7 +25,6 @@ interface CurrentWeatherProps {
   weather: WeatherData;
   units: Units;
   wind: WindUnit;
-  /** The shown place's; without one the place stands alone. */
   countryCode?: string;
   timeFormat: TimeFormat;
 }

@@ -51,7 +51,7 @@ const loadingLabel = (source: LoadSource, query: WeatherQuery, units: Units, t: 
 
 const App = (): React.ReactElement => {
   useGlassSpotlight();
-  // A first visit asks for no location: the city of the browser's time zone.
+  // A first visit asks for no location.
   const [query, setQuery] = useState<WeatherQuery>(() => lastQuery() ?? { zone: browserTimezone() });
   const { settings, save } = useSettings();
   const { units } = settings;
@@ -62,8 +62,7 @@ const App = (): React.ReactElement => {
   useEffect(() => applyLook({ accent, glass }), [accent, glass]);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [sceneFps, setSceneFps] = useState<number | null>(null);
-  // The day whose hours the hourly card shows, by its start (a refetch or another place keeps no index); null: the
-  // coming hours.
+  // By its start (a refetch or another place keeps no index); null: the coming hours.
   const [pickedDay, setPickedDay] = useState<number | null>(null);
   const {
     weather,
@@ -97,7 +96,6 @@ const App = (): React.ReactElement => {
     setLoadSource(source);
     setQuery(next);
   };
-  // The forecast comes again in the new units or language: the pill says which.
   const changeSettings = (patch: Partial<WebSettings>): void => {
     if (patch.units && patch.units !== units) setLoadSource("units");
     else if (patch.lang && chosenLang(patch.lang) !== lang) setLoadSource("language");
@@ -125,12 +123,7 @@ const App = (): React.ReactElement => {
             settingsOpen={settingsOpen}
           />
           <main className="main">
-            <div
-              className={`stack${refreshing ? " is-refreshing" : ""}`}
-              aria-busy={loading}
-              // The scene keeps the sun and moon out from behind this column.
-              data-scene-cover
-            >
+            <div className={`stack${refreshing ? " is-refreshing" : ""}`} aria-busy={loading} data-scene-cover>
               {initialLoading && (
                 <div className="loading" data-backdrop="loading" data-tone={startTone("loading")}>
                   <LoaderPanel label={t.loading.first} detail={describeQuery(query)} />

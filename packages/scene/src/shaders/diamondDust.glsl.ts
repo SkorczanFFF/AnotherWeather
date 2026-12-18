@@ -1,13 +1,11 @@
-// Diamond dust (layers/DiamondDust.tsx): crystals through the frame's whole depth, each seen only in its glints.
-
 import { DIAMOND_DUST } from "../core/palette";
 import { CAMERA_PITCH, PARALLAX_RANGE } from "../core/worldFrame";
 import { glslColor, glslFloat } from "./chunks.glsl";
 
-/** A glint's 1/e half-width, s, seen for about a tenth of a second: the real one lasts milliseconds (a turning face
- * sweeps the sun's half-degree image past the eye at twice its turn), which the eye takes in as such a blink. */
+/** A glint's 1/e half-width, s, seen for about a tenth of a second: the real one lasts milliseconds, which the eye
+ * takes in as such a blink. */
 const GLINT_WIDTH = 0.04;
-/** A glint's size 1 unit away, px, shrinking with distance down to MIN_PX. */
+/** A glint's size 1 unit away, px. */
 const GLINT_PX = 30;
 const MIN_PX = 2;
 /** Units: nearer, a glint is brighter than the screen's white; further, it dims as a point of light does, with the
@@ -49,15 +47,14 @@ float halfWidth(float d, float y) {
 
 void main() {
   float flash = glint();
-  // Between its glints outside the frame (a point size of 0 still draws a pixel), and nothing more to work out.
+  // Between its glints outside the frame: a point size of 0 still draws a pixel.
   if (flash < 0.01) {
     gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
     gl_PointSize = 1.0;
     return;
   }
   // position: where in the frame (0..1 across, 0..1 up) at its horizontal distance (z). The drift wraps within the
-  // frame at that distance, so a far crystal crosses the screen slowly; along the view it would only change the
-  // distance a little. Widened by the parallax's reach, which near the eye is much of the frame.
+  // frame at that distance; along the view it would only change the distance a little. Widened by the parallax's reach.
   float d = position.z;
   float bottom = d * uFrame.x - ${glslFloat(PARALLAX_RANGE)};
   float top = d * uFrame.y + ${glslFloat(PARALLAX_RANGE)};

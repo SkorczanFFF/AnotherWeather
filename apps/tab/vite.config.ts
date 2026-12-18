@@ -6,7 +6,7 @@ import { thirdPartyLicences } from "../../packages/ui/licences.ts";
 import { skyScript } from "../../packages/ui/skyScript.ts";
 import { weatherShape } from "../../packages/weather/shape.ts";
 
-// The About tab's name and version, from the manifest: under `pnpm dev` there is no extension to ask.
+// Name and version from the manifest: under `pnpm dev` there is no extension to ask.
 const { name, version } = JSON.parse(readFileSync(new URL("./public/manifest.json", import.meta.url), "utf8"));
 
 /** Firefox's keys: the add-on's id, fixed for good, and the data it sends, which AMO asks of new add-ons (Firefox 140). */

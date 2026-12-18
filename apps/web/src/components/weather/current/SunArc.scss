@@ -98,7 +98,6 @@
 
 @include below($bp-phone) {
   .hero {
-    // Arc on its own row, both times under its ends.
     .sun-bar {
       grid-template-columns: 1fr 1fr;
       grid-template-areas:

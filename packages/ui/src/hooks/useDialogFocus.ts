@@ -13,7 +13,6 @@ const isRadioStop = (radio: HTMLInputElement): boolean => {
   return radio.checked || (!group.some((r) => r.checked) && group[0] === radio);
 };
 
-/** What Tab reaches: nothing inert (a hidden tab's panel), out of the order or a radio its group skips. */
 const focusables = (panel: HTMLElement): HTMLElement[] =>
   [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
     (el) =>
@@ -22,15 +21,9 @@ const focusables = (panel: HTMLElement): HTMLElement[] =>
       !(el instanceof HTMLInputElement && el.type === "radio" && el.name && !isRadioStop(el)),
   );
 
-/** Open dialogs, newest last: only the top one handles Tab and Escape. */
+/** Newest last: only the top one handles Tab and Escape. */
 const openDialogs: HTMLElement[] = [];
 
-/**
- * Keyboard behaviour of a modal panel while `open`: focus moves to
- * `initialFocus` (else the first focusable element, else the panel), Tab cycles inside the
- * panel, Escape calls `onClose`, and closing gives focus back to whatever had
- * it before.
- */
 export function useDialogFocus(
   open: boolean,
   panelRef: RefObject<HTMLElement | null>,

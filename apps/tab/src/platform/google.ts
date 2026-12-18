@@ -1,7 +1,4 @@
-/**
- * Google's own destinations, as on Chrome's new tab: the corner links, the app launcher,
- * AI Mode and Lens. Web search itself goes through chrome.search (platform/search.ts).
- */
+/** Web search itself goes through chrome.search (platform/search.ts). */
 
 import type { TabText } from "../locales/en";
 
@@ -25,7 +22,6 @@ export const aiModeUrl = (text: string): string =>
 const icon = (product: string) => `https://www.gstatic.com/images/branding/product/2x/${product}_48dp.png`;
 
 interface GoogleApp {
-  /** Its name in the page's texts (`apps`). */
   id: keyof TabText["apps"];
   url: string;
   icon: string;

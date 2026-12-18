@@ -6,7 +6,6 @@ import { useUiText } from "../text";
 import type { CitySearch } from "./useCitySearch";
 import "./CityMatches.scss";
 
-/** ↓ in the search field goes to the first match, if there is one. */
 export const enterMatches = (event: React.KeyboardEvent, matches: RefObject<HTMLElement | null>): void => {
   if (event.key !== "ArrowDown") return;
   const first = matches.current?.querySelector("button");
@@ -15,10 +14,6 @@ export const enterMatches = (event: React.KeyboardEvent, matches: RefObject<HTML
   first.focus();
 };
 
-/**
- * What a city search found, each with what tells same-named places apart, or why there is nothing. ↑ and ↓ move
- * between the matches, ↑ from the first back to `field`.
- */
 export const CityMatches = ({
   search,
   onPick,

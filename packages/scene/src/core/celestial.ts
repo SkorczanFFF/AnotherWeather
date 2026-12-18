@@ -4,9 +4,6 @@ import { CELESTIAL_DISTANCE } from "./constants";
 import type { ViewFrame } from "./viewVolume";
 import { CAMERA_PITCH, directionFromRelative } from "./worldFrame";
 
-// Sun and moon on screen: real altitude/azimuth → the display direction
-// squeezed into the frame, and the screen position of a direction.
-
 /** Any azimuth up to ±135° from straight ahead is squeezed into 80 % of the half-frame. */
 const AZ_SQUEEZE_RANGE = 135 * MathUtils.DEG2RAD;
 /** The zenith maps this far under the frame's top edge, and no body comes nearer it where it is (lower to the sides). */
@@ -18,7 +15,6 @@ const ZENITH_MARGIN = 5 * MathUtils.DEG2RAD;
 const FOLD_FROM_DEG = 35;
 const FOLD_FULL_DEG = 55;
 
-/** Relative azimuth past ±90° (behind the camera) → its mirror in front, eased in by altitude (rad). */
 function foldedAzimuth(rel: number, alt: number): number {
   if (Math.abs(rel) <= Math.PI / 2) return rel;
   const mirrored = Math.sign(rel) * (Math.PI - Math.abs(rel));
@@ -26,10 +22,9 @@ function foldedAzimuth(rel: number, alt: number): number {
 }
 
 /**
- * Real altitude → on-screen altitude, zenith at `top`. sin() lifts the mid-sky
- * body towards the frame's centre (45° → ~30°, not ~21° as a linear squeeze
- * would). Below the horizon it stays linear: Preetham's sky dies at −2.3°
- * display, and a steeper slope would end dusk early.
+ * Zenith at `top`. sin() lifts the mid-sky body towards the frame's centre (45° → ~30°, not ~21° as a linear squeeze
+ * would). Below the horizon it stays linear: Preetham's sky dies at −2.3° display, and a steeper slope would end dusk
+ * early.
  */
 function displayAltitude(alt: number, top: number): number {
   return alt >= 0 ? top * Math.sin(alt) : alt * (top / (Math.PI / 2));
@@ -57,13 +52,12 @@ function topElevationAt(x: number, frame: ViewFrame): number {
   return Math.atan2(y, Math.hypot(x * Math.tan(frame.hHalfRaw), z));
 }
 
-/** NDC x of relative azimuth `az` at elevation `e` in the pitched base camera. */
 function ndcX(az: number, e: number, frame: ViewFrame): number {
   const depth = Math.cos(az) * Math.cos(e) * Math.cos(CAMERA_PITCH) + Math.sin(e) * Math.sin(CAMERA_PITCH);
   return (Math.sin(az) * Math.cos(e)) / (Math.tan(frame.hHalfRaw) * depth);
 }
 
-/** Where a body is shown: azimuth relative to the facing direction and altitude (rad). */
+/** Azimuth relative to the facing direction and altitude, rad. */
 interface Placement {
   az: number;
   alt: number;
@@ -72,10 +66,8 @@ const sunPlace: Placement = { az: 0, alt: 0 };
 const moonPlace: Placement = { az: 0, alt: 0 };
 
 /**
- * Relative azimuth and real altitude → on screen. With side gutters next to the content column the body runs in them
- * (morning left, afternoon right, a quick crossing around noon) instead of behind the cards; the azimuth is solved for
- * the pitched base camera so a high body lands on the same screen x as a low one. No gutters: ±135° → 80 % of the
- * half-frame.
+ * With side gutters next to the content column the body runs in them instead of behind the cards; the azimuth is
+ * solved for the pitched base camera so a high body lands on the same screen x as a low one.
  */
 function placeOnScreen(rel: number, alt: number, frame: ViewFrame, crossShare: number, out: Placement): Placement {
   const altD = displayAltitude(alt, frame.topElevRaw - ZENITH_MARGIN);
@@ -108,7 +100,6 @@ function placeOnScreen(rel: number, alt: number, frame: ViewFrame, crossShare: n
 const MIN_GAP = 8 * MathUtils.DEG2RAD;
 const away = new Vector3();
 
-/** Moves the moon's display direction away from the sun's, along the great circle through both, to keep MIN_GAP. */
 function keepApart(moon: Vector3, sun: Vector3): void {
   const cos = clamp(moon.dot(sun), -1, 1);
   const gap = Math.acos(cos);
@@ -130,10 +121,8 @@ interface CelestialDirections {
 }
 
 /**
- * Display directions (unit vectors) of the sun and moon from their real
- * altitudes and azimuths relative to the facing direction (radians), and the
- * clouds' light directions: the same azimuth at the real altitude — the
- * squeezed one would light every cloud almost horizontally and outline it.
+ * Altitudes and azimuths relative to the facing direction, radians. The clouds' light directions take the same azimuth
+ * at the real altitude: the squeezed one would light every cloud almost horizontally and outline it.
  */
 export function displayDirections(
   frame: ViewFrame,
@@ -162,7 +151,6 @@ export interface ScreenPoint {
   offFrame: number;
 }
 
-/** Puts a camera-facing quad (sun glow, moon) at CELESTIAL_DISTANCE along `dir`. */
 export function placeBillboard(mesh: Object3D, camera: Camera, dir: Vector3): void {
   mesh.position.copy(camera.position).addScaledVector(dir, CELESTIAL_DISTANCE);
   mesh.quaternion.copy(camera.quaternion);
@@ -170,7 +158,7 @@ export function placeBillboard(mesh: Object3D, camera: Camera, dir: Vector3): vo
 
 const clip = new Vector4();
 
-/** Where a direction at infinity (the sun, the moon, the horizon) lands on screen. */
+/** Where a direction at infinity lands on screen. */
 export function projectToScreen(dir: Vector3, camera: Camera, out: ScreenPoint): ScreenPoint {
   clip.set(dir.x, dir.y, dir.z, 0).applyMatrix4(camera.matrixWorldInverse).applyMatrix4(camera.projectionMatrix);
   out.u = (clip.x / clip.w) * 0.5 + 0.5;

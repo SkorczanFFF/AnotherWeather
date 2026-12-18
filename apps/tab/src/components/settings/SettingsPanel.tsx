@@ -32,9 +32,7 @@ export function SettingsPanel({
   onClose,
 }: {
   settings: Settings;
-  /** The scene's auto tier now, shown under the quality while it is auto. */
   autoTier: QualityTier | null;
-  /** The scene's frame rate now, shown under the smoothness while it is auto. */
   sceneFps: number | null;
   onClose: () => void;
 }): React.ReactElement {

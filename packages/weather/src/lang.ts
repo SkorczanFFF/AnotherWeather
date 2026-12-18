@@ -1,4 +1,4 @@
-/** The languages both apps speak, by BCP 47 tag. English is the source of every text. */
+/** BCP 47 tags. */
 export const LANGS = [
   "en",
   "pl",
@@ -36,7 +36,7 @@ export const LANGS = [
 ] as const;
 export type Lang = (typeof LANGS)[number];
 
-/** Each language named in itself; a language's variants as "Language (variant)", so they sort side by side. */
+/** A language's variants as "Language (variant)", so they sort side by side. */
 export const LANG_NAMES: Record<Lang, string> = {
   en: "English",
   pl: "Polski",
@@ -73,13 +73,8 @@ export const LANG_NAMES: Record<Lang, string> = {
   he: "עברית",
 };
 
-/** Written right to left: the page mirrors its layout, its time axes included. */
 export const langDir = (lang: Lang): "rtl" | "ltr" => (lang === "ar" || lang === "he" ? "rtl" : "ltr");
 
-/**
- * A browser's language tag as one of ours: Spanish outside Spain reads Latin America's, Portuguese outside Brazil
- * Portugal's, Chinese its script's, every Norwegian bokmål.
- */
 function langOf(tag: string): Lang | undefined {
   let locale: Intl.Locale;
   try {
@@ -104,18 +99,15 @@ function langOf(tag: string): Lang | undefined {
 
 const browserTags = (): readonly string[] => (navigator.languages?.length ? navigator.languages : [navigator.language]);
 
-/** The browser's languages that are ours, in its order, each once. */
 export const browserLangs = (): Lang[] => [...new Set(browserTags().flatMap((tag) => langOf(tag) ?? []))];
 
-/** The first of the browser's languages that is one of ours; English when none is. */
 export const browserLang = (): Lang => browserLangs()[0] ?? "en";
 
-/** A language picked, or the browser's own. */
 export type LangChoice = Lang | "auto";
 
 export const chosenLang = (choice: LangChoice): Lang => (choice === "auto" ? browserLang() : choice);
 
-/** Intl's locale for `lang`: the browser's own tag when it is that language (en-GB keeps its dates and clock). */
+/** The browser's own tag when it is that language (en-GB keeps its dates and clock). */
 export const intlLocale = (lang: Lang): string => {
   const tag = browserTags().find((tag) => langOf(tag) === lang) ?? lang;
   // Latin digits, as the page writes its temperatures and speeds: Intl gives ar-SA's or ar-EG's times in Arabic ones.
@@ -124,6 +116,5 @@ export const intlLocale = (lang: Lang): string => {
 
 type PluralForms = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 
-/** The form that goes with `n` in `lang`: Polish, Czech or Russian have three or four. */
 export const plural = (lang: Lang, n: number, forms: PluralForms): string =>
   forms[new Intl.PluralRules(lang).select(n)] ?? forms.other;

@@ -25,8 +25,7 @@ export const googleByDefault = !isBrand("Microsoft Edge") && !isBrand("Brave");
 /** Under `pnpm dev` a plain page can't open the browser's settings. */
 export const canOpenEngineSettings = tabs !== undefined;
 
-/** Chrome's search engine settings, in this tab: the engine chosen there is the one the box searches with. A link
- * can't open a chrome:// page. */
+/** Chrome's search engine settings, in this tab. A link can't open a chrome:// page. */
 export function openEngineSettings(): void {
   tabs?.update({ url: "chrome://settings/search" }).catch((err) => console.error("Settings not opened:", err));
 }

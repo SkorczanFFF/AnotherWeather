@@ -1,5 +1,3 @@
-// Helpers shared by the cloud march and resolve passes.
-
 /** Which pixel of each 2×2 block is marched on a given frame. */
 export const BLOCK_OFFSET = /* glsl */ `
 ivec2 blockOffset(float frame) {
@@ -9,7 +7,7 @@ ivec2 blockOffset(float frame) {
 }
 `;
 
-/** World ray direction for a UV of the full cloud target (needs uInvProj, uCamWorld). */
+/** Needs uInvProj, uCamWorld. */
 export const VIEW_RAY = /* glsl */ `
 vec3 viewRay(vec2 uv) {
   vec4 v = uInvProj * vec4(uv * 2.0 - 1.0, 1.0, 1.0);

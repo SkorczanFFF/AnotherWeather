@@ -17,19 +17,16 @@ import { useText } from "../../text";
 import { Brand } from "../brand/Brand";
 import "./Navbar.scss";
 
-/** What started the current weather fetch — picks the loader, its label and which control spins. */
 export type LoadSource = "initial" | "search" | "location" | "map" | "units" | "language";
 
 interface NavbarProps {
   setQuery: (query: WeatherQuery, source: LoadSource) => void;
   onOpenMapPicker: () => void;
-  /** Source of the weather fetch in flight, if any. */
   pending: LoadSource | null;
   onOpenSettings: () => void;
   settingsOpen: boolean;
 }
 
-/** Under the field, over the cards; it fades as it goes. */
 const MatchesPanel = ({ children }: { children: React.ReactNode }): React.ReactElement => {
   const box = useRef<HTMLDivElement>(null);
   const leaving = useLeaving(box);
@@ -53,7 +50,6 @@ const CAN_INSTALL_TAB = ((): boolean => {
   return !!ua && !ua.mobile && ua.platform !== "Android";
 })();
 
-/** The same sky as a new tab page: the extension in the Chrome Web Store. */
 const TabLink = ({ label }: { label: string }): React.ReactElement => (
   <a
     className="tab-link"
@@ -71,7 +67,6 @@ const TabLink = ({ label }: { label: string }): React.ReactElement => (
   </a>
 );
 
-/** Letters, spaces, hyphens, apostrophes and dots; 2–100 characters (already trimmed). */
 const isValidCityName = (name: string): boolean =>
   name.length >= 2 && name.length <= 100 && /^[\p{L}\s\-'.]+$/u.test(name);
 
@@ -81,7 +76,6 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
   const ui = useUiText();
   const [city, setCity] = useState<string>("");
   const search = useCitySearch(city, useLang());
-  /** Put away by Escape, a pick or the focus leaving; brought back by the field's focus or a key. */
   const [listOpen, setListOpen] = useState(false);
   const field = useRef<HTMLInputElement>(null);
   /** The match whose name the field shows: searched again by name, Enter could find another place of that name. */
@@ -92,7 +86,6 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
   const locBusy = locating || pending === "location";
   const bar = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
-  // Sticky: its controls lifted once the page scrolls, and where it ends when stuck for the page's scroll padding.
   useEffect(() => {
     const el = bar.current;
     if (!el) return;
@@ -137,7 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({ setQuery, onOpenMapPicker, pendi
       toast.error(text.toasts.invalidCity);
       return;
     }
-    // The first match, as the list shows it; none found (or the search down), the name as typed, which says why.
+    // None found (or the search down), the name as typed, which says why.
     search.takeFirst((match) => (match ? pick(match) : setQuery({ q: trimmedCity }, "search")));
   };
 

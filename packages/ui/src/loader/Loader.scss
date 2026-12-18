@@ -3,8 +3,7 @@
 
 @mixin loader-glass {
   @include liquid-glass;
-  // Loaders float over the (blurred) cards, so they must never read as the same grey: a deeper tint (light under dark
-  // ink, as the region's text is dark), a rim and a slowly breathing glow in the accent.
+  // Loaders float over the (blurred) cards, so they must never read as the same grey.
   background:
     linear-gradient(
       135deg,
@@ -28,7 +27,6 @@
   isolation: isolate;
   overflow: hidden;
 
-  // Specular sheen drifting across the glass.
   &::before {
     content: "";
     position: absolute;
@@ -57,7 +55,6 @@
   width: var(--spinner-size);
   height: var(--spinner-size);
   border-radius: 50%;
-  // Comet over a faint glass track.
   background:
     conic-gradient(
       from 0deg,
@@ -200,7 +197,6 @@
   }
 }
 
-// A size up, for the refetch pill centred in the viewport (App).
 .loader-pill--lg {
   gap: 12px;
   padding-block: 12px;

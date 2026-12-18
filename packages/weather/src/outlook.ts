@@ -20,7 +20,6 @@ const LIKELY = 50;
 
 const wetKind = (info: CodeInfo): WetKind | null => (info.kind === "clear" || info.kind === "fog" ? null : info.kind);
 
-/** A code at an hour: wet from its hour's chance (`hour` absent: no chance given). */
 const hourWet = (hour: HourlyForecast | undefined, code: number): WetKind | null =>
   (hour?.precip_prob ?? 100) >= LIKELY ? wetKind(codeInfo(code)) : null;
 
@@ -30,9 +29,8 @@ const startIn = (kind: WetKind, at: number, nowSeconds: number): Outlook => {
 };
 
 /**
- * From the current weather code (the quarter hour just past) and the forecast: the quarter hours first (`quarters`,
- * as long as they reach), then the hours after them; null without coming hours. Hours are told by their time, as the
- * strip shows them.
+ * The current weather code is the quarter hour just past; null without coming hours. Hours are told by their time,
+ * as the strip shows them.
  */
 export function outlook(
   nowCode: number,

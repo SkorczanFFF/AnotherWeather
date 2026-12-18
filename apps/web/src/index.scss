@@ -5,18 +5,18 @@
 :root {
   // A see-through panel blurs this hard, or the cards under it read through.
   --panel-blur: 32px;
-  // Dialogs open under the navbar's right corner: the shell's padding, the navbar's height and a gap.
+  // The shell's padding, the navbar's height and a gap.
   --dialog-top: 68px;
   --dialog-side: 16px;
 }
 
-// Focus scrolled into view clears the sticky navbar (where it ends, from `Navbar`).
+// Focus scrolled into view clears the sticky navbar.
 html {
   scroll-padding-top: var(--topbar-bottom, 0px);
 }
 
-// Small text that carries information (a reading's name, an hour, a date): --fg-dim under light ink, where --fg-faint
-// and --fg-mute read 1.9–4.3:1 over the night sky; as they were under dark ink, which passes.
+// Small text that carries information: --fg-dim under light ink, where --fg-faint and --fg-mute read 1.9–4.3:1 over
+// the night sky; as they were under dark ink, which passes.
 :root,
 [data-backdrop] {
   --fg-info-faint: color-mix(in oklch, var(--fg-dim) calc((1 - var(--ink)) * 100%), var(--fg-faint));
@@ -89,7 +89,7 @@ html {
   pointer-events: none;
 }
 
-// The first load's panel keeps its own width, centred, as it had straight in the column.
+// The first load's panel keeps its own width, centred.
 .loading {
   align-self: center;
 }

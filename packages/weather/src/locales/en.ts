@@ -5,7 +5,6 @@ import type { WindUnit } from "../units";
 
 const WET: Record<WetKind, string> = { drizzle: "Drizzle", rain: "Rain", snow: "Snow", thunder: "Storms" };
 
-/** The source: every other language has the same keys, or the build fails. */
 export const en = {
   /** Sentence case: a label starts a line. */
   codes: {
@@ -69,7 +68,7 @@ export const en = {
   measures: { feels: "Feels", wind: "Wind", humidity: "Humidity" },
   speed: { kmh: "km/h", ms: "m/s", mph: "mph" } satisfies Record<WindUnit, string>,
   precip: { metric: "mm", imperial: "in" } as Record<Units, string>,
-  /** The data's short credits, which link to their sources (`sources.ts`); OpenStreetMap's own words stay English. */
+  /** OpenStreetMap's own words stay English. */
   credits: {
     weather: "Weather data by Open-Meteo",
     places: "Place names © OpenStreetMap contributors",

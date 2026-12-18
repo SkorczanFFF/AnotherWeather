@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 /** Set to 1 (non-inherited, see _base.scss) by the glass-reveal mixin. */
 const SPOT_VAR = "--glass-spot";
-/** A subtree with no glass that changes all the time (the web app's map tiles): never scanned, its changes ignored. */
+/** A subtree with no glass that changes all the time: never scanned, its changes ignored. */
 const SKIP = "[data-glass-skip]";
 const SCAN = `body *:not(canvas, ${SKIP} *)`;
 const OFF = "-999px";
@@ -18,19 +18,16 @@ function isGlass(el: Element): boolean {
   return glass;
 }
 
-/** Distance from a point to a rect, 0 inside it. */
 function distanceTo(rect: DOMRect, x: number, y: number): number {
   const dx = Math.max(rect.left - x, 0, x - rect.right);
   const dy = Math.max(rect.top - y, 0, y - rect.bottom);
   return Math.hypot(dx, dy);
 }
 
-/** The cursor (`--mx` / `--my`, px in each box) for every glass-reveal element within reach, once a frame at most;
- * mouse only, touch has no cursor to follow. */
+/** Mouse only: touch has no cursor to follow. */
 export function useGlassSpotlight(): void {
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    // `--glass-reveal` (_base.scss): past this distance an element's edge is dark.
     const reach = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--glass-reveal"));
 
     let frame = 0;
@@ -41,8 +38,6 @@ export function useGlassSpotlight(): void {
     let dirty = true;
     const lit = new Set<HTMLElement>();
 
-    // Cards, the map drawer and the debug menu come and go; rescan lazily
-    // after a DOM change. Leaflet's tile/marker churn never holds any.
     const observer = new MutationObserver((records) => {
       if (records.some((r) => !(r.target as Element).closest?.(SKIP))) dirty = true;
     });
@@ -87,7 +82,7 @@ export function useGlassSpotlight(): void {
       schedule();
     };
 
-    // Cursor left the window: every edge goes dark.
+    // Cursor left the window.
     const onOut = (e: PointerEvent) => {
       if (e.relatedTarget) return;
       active = false;

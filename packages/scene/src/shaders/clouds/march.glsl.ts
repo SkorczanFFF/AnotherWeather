@@ -1,6 +1,5 @@
-// A half × half target, each texel one pixel of its 2×2 block per frame: a frame costs ~1/4 of the cloud target.
-// Output is premultiplied, which the resolve and the composite expect: rgb = in-scattered radiance (pre-tonemap),
-// a = 1 − transmittance.
+// A half × half target, each texel one pixel of its 2×2 block per frame. Premultiplied, which the resolve and the
+// composite expect: rgb = in-scattered radiance (pre-tonemap), a = 1 − transmittance.
 
 import { CLOUD_LIGHTNING } from "../../core/palette";
 import { EARTH_RADIUS_M } from "../../core/worldFrame";
@@ -25,24 +24,24 @@ uniform vec3 uCamPos;        // metres
 const float EARTH_R = ${glslFloat(EARTH_RADIUS_M)};   // m
 const float GOLDEN = 0.618034;   // the golden ratio's fraction: a jitter stepped by it spreads evenly
 uniform float uBase;         // cloud base altitude, m
-uniform float uThickness;    // shell thickness, m
+uniform float uThickness;    // m
 uniform float uCoverage;     // 0..1
 uniform float uType;         // 0 stratus · 0.3 altocumulus · 0.5 cumulus · 1 cumulonimbus
 uniform float uDensity;      // extinction per metre at density 1
-uniform float uDeckTau;      // optical depth of the whole deck
-uniform float uFeatureScale; // noise size multiplier, ≤ 1 — a low deck gets smaller cells
-// Accumulated drifts, wrapped by the tiles of the lookups that read them (cloudDrift.ts):
-uniform vec2 uWind;          // low/mid layer (850 hPa), noise space (xz) — cover and shape
+uniform float uDeckTau;
+uniform float uFeatureScale; // ≤ 1
+// Accumulated drifts, wrapped by the tiles of the lookups that read them:
+uniform vec2 uWind;          // low/mid layer (850 hPa), noise space (xz)
 uniform vec2 uWindDetail;    // the same, for the detail noise
-uniform vec2 uMidDrift;      // thin mid layer, half the 300 hPa drift, m (xz)
-uniform vec4 uCirrusDrift;   // cirrus (300 hPa), in tiles of its two lookups
-uniform vec2 uHighWindDir;   // unit, xz — cirrus streaks stretch along it
+uniform vec2 uMidDrift;      // half the 300 hPa drift, m (xz)
+uniform vec4 uCirrusDrift;   // 300 hPa, in tiles of its two lookups
+uniform vec2 uHighWindDir;   // unit, xz
 uniform float uCirrusAlt;    // m above ground
-uniform float uFreezeAlt;    // 0 °C level above ground, m — ice above it
+uniform float uFreezeAlt;    // 0 °C level above ground, m
 uniform vec2 uEvolve;        // the low/mid noise's morph, m: wrapped by the cover/shape period (x), the detail tile (y)
 uniform vec2 uCirrusEvolve;  // the cirrus lookups' morph, in tiles
 uniform float uHigh;         // cirrus cover 0..1
-uniform float uMid;          // cover of the thin mid layer above a low deck, 0..1
+uniform float uMid;          // cover of the thin mid layer, 0..1
 uniform float uMidAlt;       // its height above ground, m
 
 uniform vec3 uLightDir;      // light march: real altitude
@@ -72,8 +71,8 @@ ${CLOUD_LAYERS}
 // The step grows with distance (a far sample covers more per pixel); uSteps caps the lit samples, not the iterations.
 // The same step through empty air: a longer one skips thin cloud in some pixels only (dots on rims, stripes far off).
 const int MAX_ITERATIONS = 256;      // from the nearest base to uMaxDist: ~250 steps at most
-const float STEP_PER_METRE = 0.02;   // step ≈ 2 % of the distance…
-const float MAX_STEP = 900.0;        // …up to this, m
+const float STEP_PER_METRE = 0.02;
+const float MAX_STEP = 900.0;        // m
 
 float marchStep(float t, float minStep) {
   return clamp(t * STEP_PER_METRE, minStep, max(minStep, MAX_STEP));
@@ -118,7 +117,6 @@ vec4 march(vec3 ro, vec3 rd, float jitter) {
           float od = lightOpticalDepth(p, fract(jitter + float(lit) * GOLDEN));
           L += uLightColor * max(sunEnergy(od, phase, cosTheta), diffuseLight(od, hl, column));
         }
-        // Lightning lights the cloud from inside.
         L += ${glslColor(CLOUD_LIGHTNING)} * uFlash * 6.0 * exp(-distance(p, uFlashPos) / 1800.0);
         float tr = exp(-sigma * dt);
         scat += T * L * (1.0 - tr);
@@ -147,12 +145,10 @@ vec4 march(vec3 ro, vec3 rd, float jitter) {
 }
 
 void main() {
-  // This texel stands for one pixel of its 2×2 block of the full target.
   ivec2 b = ivec2(gl_FragCoord.xy);
   ivec2 px = b * 2 + blockOffset(uFrame);
   vec3 rd = viewRay((vec2(px) + 0.5) / uFullSize);
-  // Interleaved gradient noise across the march texels, rotated by the golden
-  // ratio each time this pixel's turn comes round: stratified in space and time.
+  // Rotated by the golden ratio each time this pixel's turn comes round: stratified in space and time.
   float jitter = fract(ign(vec2(b)) + floor(uFrame / 4.0) * GOLDEN);
   gl_FragColor = march(uCamPos, rd, jitter);
 }

@@ -1,6 +1,3 @@
-// Full-screen composite in the main scene: the resolved clouds over the sky,
-// plus the god rays and their shadow lanes.
-
 export const CLOUD_COMPOSITE_FRAG = /* glsl */ `
 uniform sampler2D uClouds;
 uniform sampler2D uRays;
@@ -11,16 +8,13 @@ varying vec2 vUv;
 void main() {
   vec4 c = texture2D(uClouds, vUv);
   float a = c.a;
-  // Shafts are lit air in front of the sky and, more faintly, of the clouds.
-  // Soft cap: faint shafts keep their slope, bright ones saturate at RAY_MAX
-  // instead of whiting out the sky they cross.
+  // Shafts are lit air in front of the sky and, more faintly, of the clouds. Soft cap: faint shafts keep their slope,
+  // bright ones saturate at RAY_MAX instead of whiting out the sky they cross.
   const float RAY_MAX = 0.35;
-  // Shadow lanes dim the sky behind (not the clouds casting them) through the
-  // output alpha, at most by SHADOW_MAX.
+  // Shadow lanes dim the sky behind (not the clouds casting them) through the output alpha.
   const float SHADOW_MAX = 0.25;
   vec3 rays = vec3(0.0);
   float shadow = 0.0;
-  // drawRays() zeroes uRayShadow while there are no shafts (night, fog): no taps then.
   if (uRayShadow > 0.0) {
     // 4 bilinear taps half a texel out: a tent over the rays target that hides
     // the march's per-pixel jitter (it shows as dots in contrasty lanes).
@@ -38,10 +32,8 @@ void main() {
   cloud = toneMapping(cloud);
   #endif
   cloud = linearToOutputTexel(vec4(cloud, 1.0)).rgb;
-  // Premultiplied output (blend ONE, ONE_MINUS_SRC_ALPHA): the encoded cloud
-  // over the sky, plus the shafts added in display space —
-  // encoding them would lift every faint value by the sRGB toe — and the
-  // shadow lanes taken out of the sky by the extra alpha.
+  // Premultiplied (blend ONE, ONE_MINUS_SRC_ALPHA). The shafts stay in display space: encoding them would lift every
+  // faint value by the sRGB toe.
   gl_FragColor = vec4(cloud * a + rays, a + shadow);
 }
 `;

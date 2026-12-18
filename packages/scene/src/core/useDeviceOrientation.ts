@@ -12,10 +12,7 @@ interface DeviceOrientationState {
   available: boolean;
 }
 
-/**
- * The device's tilt, −1..1, for parallax; nothing is listened to (or asked on iOS) while `enabled` is false. iOS asks
- * on the first tap: Safari grants it only from a user's act.
- */
+/** The device's tilt, −1..1. iOS asks on the first tap: Safari grants it only from a user's act. */
 export function useDeviceOrientation(enabled: boolean): React.MutableRefObject<DeviceOrientationState> {
   const orientation = useRef<DeviceOrientationState>({
     x: 0,
@@ -89,7 +86,6 @@ export function useDeviceOrientation(enabled: boolean): React.MutableRefObject<D
       document.removeEventListener("click", onFirstInteraction);
       document.removeEventListener("touchend", onFirstInteraction);
       window.removeEventListener("deviceorientation", handleOrientation);
-      // Off, the pointer drives the parallax again.
       Object.assign(orientation.current, { x: 0, y: 0, available: false });
     };
   }, [enabled]);

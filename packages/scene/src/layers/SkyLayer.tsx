@@ -17,10 +17,7 @@ const HELD_SUN_DEG = 6;
 const HELD_SUN_COS = Math.sin(HELD_SUN_DEG * MathUtils.DEG2RAD).toFixed(6);
 const HELD_SUN_GLSL = `max( sunIntensity( dot( vSunDirection, up ) ), uSunHeld * sunIntensity( ${HELD_SUN_COS} ) )`;
 
-/**
- * drei <Sky> (Preetham) at the displayed sun; haze/overcast raise turbidity, warmth rayleigh.
- * Hidden at full night and in dense fog (haze 1), where SkyGrade covers it anyway.
- */
+/** Hidden at full night and in dense fog (haze 1), where SkyGrade covers it anyway. */
 export function SkyLayer() {
   const s = useSceneSignals();
   const ref = useRef<ComponentRef<typeof Sky>>(null);

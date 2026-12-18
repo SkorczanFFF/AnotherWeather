@@ -1,16 +1,9 @@
-/**
- * Debug weather presets — the weather catalogue: one per kind of sky the scene
- * draws, each with what it should show (the button's tooltip in the menu).
- */
-
 import { CLEAR_VISIBILITY_M } from "./fog";
 import type { SceneOverrides } from "./overrides";
 
 /**
- * Every weather-describing override key; presets pin all of them so live data
- * can't leak in. Cloud base/top/CAPE are pinned too — the optical depth stays
- * "auto": with the clouds pinned it is estimated from thickness and
- * precipitation instead of the live radiation.
+ * Every weather-describing override key; presets pin all of them so live data can't leak in. The optical depth stays
+ * "auto": with the clouds pinned it is estimated from thickness and precipitation instead of the live radiation.
  */
 const CALM: Required<Omit<SceneOverrides, "hour" | "date" | "opticalDepth" | "parallax" | "quality">> = {
   cloudLow: 0,

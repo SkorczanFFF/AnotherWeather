@@ -36,7 +36,7 @@ interface NumericFieldProps {
   step: number;
   min?: number;
   max?: number;
-  /** The auto value, shown as a hint. */
+  /** The auto value. */
   current: string;
 }
 
@@ -65,11 +65,9 @@ export function NumericField({ label, field, step, min, max, current }: NumericF
 interface FlagChipProps {
   label: string;
   field: BoolOverrideKey;
-  /** The value in effect, shown while auto. */
   effective: boolean;
 }
 
-/** Tri-state chip: auto → on → off → auto. */
 export function FlagChip({ label, field, effective }: FlagChipProps) {
   const { o, set } = useDebug();
   const raw = o[field];

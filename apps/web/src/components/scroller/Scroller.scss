@@ -15,7 +15,6 @@
     @include focus-ring(-2px);
   }
 
-  // A mouse drags it too.
   @media (hover: hover) and (pointer: fine) {
     [data-overflow] > & {
       cursor: grab;
@@ -42,7 +41,6 @@
   }
 }
 
-// More beyond an edge: it fades out there.
 .scroller[data-fade] {
   --fade: 32px;
   --fade-to: to right;
@@ -88,12 +86,10 @@
     height: 18px;
   }
 
-  // Start and end turn round right to left.
   &:dir(rtl) svg {
     scale: -1 1;
   }
 
-  // Nothing more that way.
   [data-start] .scroller-bar &.is-start,
   [data-end] .scroller-bar &.is-end {
     opacity: 0.3;

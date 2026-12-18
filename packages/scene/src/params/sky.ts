@@ -13,8 +13,8 @@ export const sunAltitudeDeg = (ms: number, lat: number, lon: number): number =>
   SunCalc.getPosition(new Date(ms), lat, lon).altitude;
 
 /**
- * The held instant (unix ms) on the place's calendar day, from the sun the scene itself
- * follows (suncalc): noon, the given sunset (its colours at their fullest), the sun at its lowest.
+ * The held instant (unix ms) on the place's calendar day, from the sun the scene itself follows (suncalc). The given
+ * sunset: its colours at their fullest.
  */
 export function skyTime(sky: Exclude<Sky, "live">, lat: number, lon: number, timezone: string): number {
   const offset = DateTime.now().setZone(timezone).offset;

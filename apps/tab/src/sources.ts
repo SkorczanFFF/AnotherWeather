@@ -1,6 +1,6 @@
 import { CITY_SEARCH_SOURCE, FORECAST_SOURCE, PLACE_NAMES_SOURCE } from "@aw/weather/sources";
 
-/** Where the page's data and the moon's map come from, with each licence in full (settings); the page's own credits are the short form. */
+/** Where the page's data and the moon's map come from, with each licence in full. */
 export const SOURCES = [
   FORECAST_SOURCE,
   PLACE_NAMES_SOURCE,

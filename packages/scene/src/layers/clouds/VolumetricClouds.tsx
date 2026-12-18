@@ -25,8 +25,7 @@ import { SHELL_KEYS, type ShellTargets, shellTargets, withDerived } from "./shel
 
 /**
  * How fast the clouds change shape, m/s, time-lapsed as the drift: their noise moves through its third axis at this
- * speed, so a cell turns over in about its size ÷ the speed, the small ones first. Stratus to a storm by the shell's
- * type; the cirrus its own.
+ * speed, so a cell turns over in about its size ÷ the speed, the small ones first.
  */
 const EVOLVE_STRATUS = 0.3;
 const EVOLVE_STORM = 2;
@@ -41,10 +40,6 @@ interface VolumetricCloudsProps {
 
 const EYE_OFFSET = new Vector3(0, CAMERA_ALTITUDE_M, 0);
 
-/**
- * Low-res raymarch + temporal resolve into ping-pong targets, then one full-screen
- * composite in the main scene.
- */
 export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsProps) {
   const s = useSceneSignals();
   const gl = useThree((state) => state.gl);
@@ -129,7 +124,6 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
     /** Targets the history belongs to; new targets have none to reuse. */
     historyOf: null as object | null,
     prevViewProj: new Matrix4(),
-    /** The shell actually drawn: eases towards targetsWanted. */
     shell: null as ShellTargets | null,
   });
 

@@ -1,7 +1,6 @@
 @use "@aw/ui/styles/glass" as *;
 @use "../../styles/tokens" as *;
 
-// First run: one glass card in the weather's place, over the search.
 .location-prompt {
   @include liquid-glass;
   width: min(420px, 100%);

@@ -7,11 +7,7 @@ import { inSunlight } from "../../core/skyLight";
 import { deckClosing, TWO_STREAM_K } from "../../params/cloudPhysics";
 import type { ShellTargets } from "./shellTargets";
 
-// The clouds' light for this frame: key light (sun ↔ moon crossfade), its
-// march and phase directions, ambient, adaptation and aerial-perspective haze.
-// Pure: reads the signals and the eased shell, writes into `out`.
-
-/** The march's lighting inputs; the march material's uniforms hold these same objects. */
+/** The march material's uniforms hold these same objects. */
 export interface CloudLight {
   lightColor: Color;
   /** Light march: display azimuth, real altitude. */
@@ -35,10 +31,8 @@ export function createCloudLight(): CloudLight {
 }
 
 /**
- * Under a closed deck the eye adapts: by day the cloud light is raised by
- * (1 + TWO_STREAM_K·τ)^ADAPT_POWER, at most ADAPT_MAX — thick decks stay darker
- * than thin ones, but grey, not black. The horizon haze isn't raised, so the
- * deck overhead ends up brighter than at the horizon, as a real overcast sky.
+ * Under a closed deck the eye adapts: thick decks stay darker than thin ones, but grey, not black. The horizon haze
+ * isn't raised, so the deck overhead ends up brighter than at the horizon, as a real overcast sky.
  */
 const ADAPT_POWER = 0.35;
 const ADAPT_MAX = 2.2;
@@ -75,8 +69,8 @@ function untoneFit(y: number): number {
 
 /**
  * The haze in the cloud composite's units: the horizon's colour (`<SkyGrade>` draws it untone-mapped) scaled to the
- * luminance three's ACES at TONE_EXPOSURE (WeatherScene) maps back to it. A plain scale: the exact inverse per
- * channel would match a fully hazed cloud's hue too, but tint partly hazed ones past the horizon's (bluer by day).
+ * luminance three's ACES at TONE_EXPOSURE maps back to it. A plain scale: the exact inverse per channel would tint
+ * partly hazed clouds past the horizon's (bluer by day).
  */
 function hazeRadiance(out: Color, horizon: Color): Color {
   const y = luminance(horizon.r, horizon.g, horizon.b);
@@ -92,7 +86,7 @@ export function cloudLighting(
   shell: Pick<ShellTargets, "coverage" | "opticalDepth" | "gloom">,
   out: CloudLight,
 ): void {
-  // Key light: the low sun lights the deck's base (red) until Earth's shadow reaches it; light through a deck fades
+  // The low sun lights the deck's base (red) until Earth's shadow reaches it; light through a deck fades
   // with the daylight (the twilight sky's blue in that shadow), light through mist with the sun.
   const under = s.underLit * s.sunOnDeck;
   const sunVis = under + (1 - s.underDeck) * s.daylight + s.underDeck * (1 - s.air) * s.sunDisc;
@@ -123,12 +117,10 @@ export function cloudLighting(
     .addScaledVector(s.moonDir, moonEnergy);
   if (phaseDir.lengthSq() < 1e-8) phaseDir.copy(s.sunDir);
   phaseDir.normalize();
-  // Daylight adaptation under a closed deck (see ADAPT_POWER).
   const closed = deckClosing(shell.coverage);
   const adapt =
     1 + closed * s.daylight * (Math.min(ADAPT_MAX, (1 + TWO_STREAM_K * shell.opticalDepth) ** ADAPT_POWER) - 1);
   lightColor.multiplyScalar(adapt);
-  // Thick storm and rain clouds starve their own bases of light.
   const gloom = shell.gloom;
   out.ambientTop.copy(s.hemiSky).multiplyScalar(1.35 * (1 - gloom) * adapt);
   const ambientBottom = out.ambientBottom
@@ -136,7 +128,6 @@ export function cloudLighting(
     .multiplyScalar(0.45)
     .lerp(s.hemiSky, 0.4)
     .multiplyScalar((1 - gloom) * adapt);
-  // Night: undersides pick up a faint warm glow from towns below.
   ambientBottom.r += CLOUD_NIGHT_GLOW.r * s.night;
   ambientBottom.g += CLOUD_NIGHT_GLOW.g * s.night;
   ambientBottom.b += CLOUD_NIGHT_GLOW.b * s.night;

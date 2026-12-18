@@ -14,14 +14,11 @@ interface FrostGlassProps {
   params: SceneParams;
 }
 
-/** Growth / melt speed of the frost, amount per second. */
+/** Growth / melt speed, amount per second. */
 const GROW_RATE = 0.12;
 const MELT_RATE = 0.25;
 
-/**
- * Procedural frosted pane over the scene (under the UI, so cards stay readable), easing
- * towards getFrostAmount() instead of snapping.
- */
+/** Procedural frosted pane over the scene (under the UI, so cards stay readable). */
 export function FrostGlass({ params }: FrostGlassProps) {
   const s = useSceneSignals();
   const ref = useRef<Mesh>(null);
@@ -53,7 +50,6 @@ export function FrostGlass({ params }: FrostGlassProps) {
   useFrame(() => {
     const mesh = ref.current;
     if (!mesh) return;
-    // Frost creeps over the pane, except in a still scene.
     const diff = target - amount.current;
     const step = s.still ? Number.POSITIVE_INFINITY : (diff > 0 ? GROW_RATE : MELT_RATE) * s.dt;
     amount.current += Math.sign(diff) * Math.min(Math.abs(diff), step);

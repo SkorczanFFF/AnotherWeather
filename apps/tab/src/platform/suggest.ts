@@ -30,7 +30,6 @@ const extension = typeof chrome !== "undefined" ? chrome.permissions : undefined
 /** Under `pnpm dev` (a plain page) no engine can be reached: its answers carry no CORS headers. */
 export const canSuggest = extension !== undefined;
 
-/** Whether the page may reach the engine. */
 export const suggestAllowed = (engine: SuggestEngine): Promise<boolean> =>
   extension ? extension.contains({ origins: origins(engine) }) : Promise.resolve(false);
 
@@ -80,7 +79,6 @@ const listed = (data: unknown, format: SuggestEngineInfo["format"]): unknown[] =
   return (data[1] as unknown[]).filter((_, i) => types?.[i] !== "NAVIGATION");
 };
 
-/** The engine's suggestions for `text` in `lang`, at most MAX_SUGGESTIONS, the typed text itself left out. */
 export async function fetchSuggestions(
   engine: SuggestEngine,
   text: string,

@@ -1,8 +1,6 @@
 @use "../styles/glass" as *;
 @use "../styles/tokens" as *;
 
-// A labelled row with one of a few options (Choice), one of many (Select), an on/off switch (Toggle) or a colour
-// (Swatches).
 .control-row {
   display: flex;
   align-items: center;
@@ -83,7 +81,6 @@
   }
 }
 
-// The chosen swatch is ringed; the ring slides to the next one.
 .control-swatches {
   @include thumb;
   display: flex;
@@ -157,7 +154,6 @@
   }
 }
 
-// A setting another one leaves nothing to do.
 .control-row[aria-disabled] {
   opacity: 0.45;
 
@@ -196,7 +192,6 @@
       background 0.2s;
   }
 
-  // In the accent: on is the lit state.
   &:checked {
     border-color: transparent;
     background: color-mix(in oklch, var(--accent) 75%, transparent);

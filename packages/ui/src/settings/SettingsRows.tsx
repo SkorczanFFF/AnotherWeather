@@ -17,7 +17,6 @@ import {
   type SceneSettings,
 } from "./model";
 
-/** Each accent as the panel shows it: every accent's lightness and chroma, with the choice's hue. */
 const ACCENT_COLORS = {
   none: "linear-gradient(135deg, white 50%, black 50%)",
   ...Object.fromEntries(
@@ -28,12 +27,11 @@ const ACCENT_COLORS = {
 const ROOT_ORDER = new Intl.Collator("und");
 
 /**
- * Every language by its own name, in one order whatever the page's language: Latin script first, then each other script
- * (Unicode's root collation), so a page switched by mistake into an unread script still has the way back where it was.
+ * In one order whatever the page's language (Unicode's root collation), so a page switched by mistake into an unread
+ * script still has the way back where it was.
  */
 const BY_NAME = [...LANGS].sort((a, b) => ROOT_ORDER.compare(LANG_NAMES[a], LANG_NAMES[b]));
 
-/** The units (each named by its temperature and precipitation), the wind's unit and the language. */
 export function LocaleRows({
   value,
   onChange,
@@ -87,7 +85,6 @@ export function TimeFormatRow({
   return <Choice label={t.time} value={value} labels={t.timeFormats} onChange={onChange} />;
 }
 
-/** The accent and the glass. */
 export function LookRows({
   value,
   onChange,
@@ -95,7 +92,6 @@ export function LookRows({
 }: {
   value: LookSettings;
   onChange: (patch: Partial<LookSettings>) => void;
-  /** What the glass covers in this page. */
   glassHint: string;
 }): React.ReactElement {
   const t = useUiText().settings;
@@ -120,7 +116,6 @@ export function LookRows({
   );
 }
 
-/** The sky, the scene's quality, its smoothness and parallax. */
 export function SceneRows({
   value,
   onChange,
@@ -130,11 +125,8 @@ export function SceneRows({
 }: {
   value: SceneSettings;
   onChange: (patch: Partial<SceneSettings>) => void;
-  /** How this page's auto quality behaves. */
   qualityHint: string;
-  /** The scene's tier now, named after the hint while the quality is auto. */
   tier?: QualityTier | null;
-  /** The scene's frame rate now (`onFrameRate`), named after the hint while the smoothness is auto. */
   fps?: number | null;
 }): React.ReactElement {
   const t = useUiText().settings;

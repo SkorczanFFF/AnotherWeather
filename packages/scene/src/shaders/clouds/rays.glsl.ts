@@ -1,7 +1,5 @@
-// God rays: a radial march from each pixel towards the on-screen sun over the
-// resolved clouds' transmittance (Mitchell, GPU Gems 3 ch. 13). The source is
-// open sky near the disc, so gaps by the sun cast streaks outwards and the
-// clouds' shadows cut dark lanes between them. Half × half target, like the march.
+// God rays: a radial march towards the on-screen sun over the resolved clouds' transmittance (Mitchell, GPU Gems 3
+// ch. 13). The source is open sky near the disc.
 
 import { MAX_RAY_SAMPLES } from "../../core/quality";
 import { IGN } from "../chunks.glsl";
@@ -11,7 +9,7 @@ precision highp float;
 
 uniform sampler2D uClouds;    // resolved cloud target, a = 1 − transmittance
 uniform vec2 uSunUv;          // on-screen sun; may lie off the frame
-uniform float uAspect;        // width / height
+uniform float uAspect;
 uniform float uHorizonV;      // screen v of the horizon — the ground occludes below
 uniform int uSamples;
 uniform bool uCloudy;         // false: a clear sky, nothing to read
@@ -33,17 +31,15 @@ const vec2 OCCLUDER = vec2(0.5, 0.9);
 // An open sun gives more glare than shafts (they peak when it hides behind a
 // cloud): the added light scales from this up to 1 with the disc's cover.
 const float OPEN_SUN = 0.15;
-const float DISC_TAP = 0.02;      // frame heights — taps around the disc for its cover
-// The sky by the disc is already bright: added light fades in out to here
-// (frame heights) instead of piling onto it; a shorter ramp shows as a dim
-// ring. Shadow lanes start a little out too, or a small cloud by the disc
-// cuts dark blades into the glare.
+const float DISC_TAP = 0.02;      // frame heights
+// The sky by the disc is already bright: added light fades in out to here (frame heights) instead of piling onto it;
+// a shorter ramp shows as a dim ring. Shadow lanes start a little out too, or a small cloud by the disc cuts dark
+// blades into the glare.
 const vec2 SHAFT_START = vec2(0.0, 0.35);
 const vec2 SHADOW_START = vec2(0.03, 0.2);
 
 ${IGN}
 
-// Light the sun puts into the air at this point of the frame, before clouds.
 float glow(vec2 uv, float falloff) {
   float sky = smoothstep(uHorizonV - 0.01, uHorizonV + 0.02, uv.y);
   float d = length((uv - uSunUv) * vec2(uAspect, 1.0));

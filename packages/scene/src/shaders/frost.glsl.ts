@@ -1,10 +1,9 @@
-// Frosted glass creeping in from the edges: uAmount (0..1) drives reach and opacity, a translucent frame round a clear
-// centre even at 1. Shapes from the shared FBM texture, mip-biased for a soft look.
+// uAmount (0..1) drives reach and opacity: a translucent frame round a clear centre even at 1.
 
 export const FROST_FRAG = /* glsl */ `
 uniform sampler2D uNoise;
 uniform float uAmount;
-uniform float uAspect;   // width / height
+uniform float uAspect;
 uniform vec3 uTint;
 
 varying vec2 vUv;
@@ -15,22 +14,19 @@ mat2 rot(float a) {
   return mat2(c, -s, s, c);
 }
 
-// Furthest the frost grows at uAmount 1, in units of the shorter screen side.
+// At uAmount 1, in units of the shorter screen side.
 const float MAX_REACH = 0.32;
 // How much shorter it reaches along a corner's diagonal, at any amount: the frost keeps to the edges, the corners no
 // deeper than the edges beside them. More dents the inner corner between two lobes.
 const float CORNER_TRIM = 0.4;
 
 void main() {
-  // Work in units of the shorter screen side so the frost isn't stretched.
   vec2 size = uAspect >= 1.0 ? vec2(uAspect, 1.0) : vec2(1.0, 1.0 / uAspect);
   vec2 p = vUv * size;
   vec2 e = min(p, size - p);
-  // Geometric mean of the edge distances: the corners frost first, the middle
-  // of each edge only once the frost is well established.
+  // The corners frost first, the middle of each edge only once the frost is well established.
   float d = sqrt(e.x * e.y);
 
-  // Reach grows roughly linearly with the frost, opacity follows below.
   float reach = MAX_REACH * pow(uAmount, 0.7);
   // Blurred, coarse noise for a wavy front instead of a jagged one.
   float nA = texture2D(uNoise, p * 0.9, 2.0).r;
@@ -45,18 +41,14 @@ void main() {
   // 0 at the growth front, 1 at the frame — older ice is thicker.
   float depth = clamp((front - d) / max(front, 1e-3), 0.0, 1.0);
 
-  // Soft crystal ferns: ridged noise on domain-warped coordinates (so the
-  // 256² tile never visibly repeats), mip-biased so the ridges stay blurry.
+  // Domain-warped so the 256² tile never visibly repeats, mip-biased so the ridges stay blurry.
   vec2 w = p + (vec2(nA, nB) - 0.5) * 0.35;
   float r1 = 1.0 - abs(2.0 * texture2D(uNoise, rot(0.6) * w * 3.1 + vec2(0.13, 0.71), 1.0).r - 1.0);
   float r2 = 1.0 - abs(2.0 * texture2D(uNoise, rot(-1.1) * w * 7.3 + vec2(0.52, 0.08), 0.5).r - 1.0);
   float ferns = (pow(r1, 4.0) * 0.6 + pow(r2, 6.0) * 0.4) * (0.5 + nB);
 
-  // Sparse, faint glints on the crystals.
   float glint = smoothstep(0.86, 0.95, texture2D(uNoise, rot(0.3) * w * 23.0).r) * ferns;
 
-  // Translucent everywhere: the opacity at the frame rises with the amount
-  // and thins out towards the front.
   float peak = mix(0.18, 0.55, uAmount);
   float alpha = mask * peak * (0.3 + 0.7 * depth) * (0.75 + 0.5 * ferns);
   vec3 color = uTint * (0.85 + 0.25 * ferns) + glint * 0.25;

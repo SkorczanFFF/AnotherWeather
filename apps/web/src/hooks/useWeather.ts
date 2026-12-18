@@ -8,10 +8,8 @@ import { resolvePlace, type WeatherQuery } from "../services/place";
 
 /** Loaders stay up at least this long, so a fast fetch doesn't flash them. */
 const MIN_LOADING_MS = 500;
-/** The last forecast: a reload within REFRESH_MS shows it at once, and the page opens on its place. */
 const CACHE_KEY = "weather";
 
-/** What went wrong, as the page says it (`errors` in its texts). */
 type WeatherProblem = keyof WebText["errors"];
 
 const problem = (err: unknown): WeatherProblem => {
@@ -21,7 +19,6 @@ const problem = (err: unknown): WeatherProblem => {
   return "network";
 };
 
-/** What a forecast answers. */
 interface WeatherView {
   query: WeatherQuery;
   units: Units;
@@ -56,7 +53,6 @@ const writeCache = (entry: Cached): void => {
   } catch {}
 };
 
-/** The place the stored forecast answers, for the page to open on; null when there is none. */
 export const lastQuery = (): WeatherQuery | null => {
   const query = readEntry()?.view?.query;
   const { q, lat, lon, place: picked } = query ?? {};
@@ -67,32 +63,26 @@ export const lastQuery = (): WeatherQuery | null => {
   return query && place ? query : null;
 };
 
-/** °F in the stored forecast, picked before the units were a setting: the page started in °C for everyone. */
+/** °F in the stored forecast, picked before the units were a setting. */
 export const pickedFahrenheit = (): boolean => readEntry()?.view?.units === "imperial";
 
 interface WeatherState {
   weather: WeatherData | null;
-  /** The place the shown data is for. */
   place: Place | null;
   /**
    * Units the shown data was fetched in — the toggle flips `units` before the
    * new data arrives, and Open-Meteo returns °F/mph in imperial mode.
    */
   weatherUnits: Units;
-  /** When the shown data was fetched, ms; 0 before any. */
+  /** ms; 0 before any. */
   fetchedAt: number;
   loading: boolean;
   /** A silent refetch of the shown forecast is running (the timed one or `refresh`). */
   refreshing: boolean;
   error: WeatherProblem | null;
-  /** Fetches the shown forecast again now, silently. */
   refresh: () => void;
 }
 
-/**
- * Fetches on every query, units or language change (a superseded request's result is dropped), unless the cache
- * answers it, and refetches the shown forecast silently once it is REFRESH_MS old.
- */
 export function useWeather(query: WeatherQuery, units: Units, lang: Lang): WeatherState {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [place, setPlace] = useState<Place | null>(null);
@@ -106,7 +96,6 @@ export function useWeather(query: WeatherQuery, units: Units, lang: Lang): Weath
   const shown = useRef<{ view: WeatherView; at: number } | null>(null);
 
   useEffect(() => {
-    // A superseded request's late result and loading-finished must not touch the state.
     let cancelled = false;
     let timer: number | undefined;
     let busy = false;
@@ -135,7 +124,6 @@ export function useWeather(query: WeatherQuery, units: Units, lang: Lang): Weath
       return { place, data, at };
     };
 
-    // Silent: no loader, and a failure keeps the shown data and tries again later.
     async function refresh() {
       if (cancelled || busy) return;
       // A place that wasn't found isn't asked again; a network or server failure is.

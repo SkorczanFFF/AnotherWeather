@@ -1,5 +1,4 @@
-// The drawn frame's pixels for the page (UiBacklight): reading an image back waits for the GPU, a whole frame on a weak
-// one, so it waits here rather than on the page's thread.
+// Reading an image back waits for the GPU, a whole frame on a weak one, so it waits here, not on the page's thread.
 let context: OffscreenCanvasRenderingContext2D | null = null;
 
 const read = (bitmap: ImageBitmap) => {

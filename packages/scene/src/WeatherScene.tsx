@@ -39,56 +39,46 @@ import { falls } from "./params/precip";
 import type { SceneParams } from "./params/sceneParams";
 
 // R3F 9 makes a THREE.Clock for each canvas, which three (r183+) reports as deprecated in every page's console and
-// an extension's list of errors; everything else three says still gets through.
+// an extension's list of errors.
 setConsoleFunction((type, message, ...params) => {
   if (!message.startsWith("THREE.Clock:")) console[type](message, ...params);
 });
 
 /** Frames drawn before the scene is shown: the clouds' history builds over the first ones. */
 const DRAWN_FRAMES = 3;
-/** A tier steps down when it holds less than this share of its frame rate. */
 const DECLINE_SHARE = 0.75;
-/** A page left this long without focus or the pointer over it draws as a still scene, ms. */
 const UNATTENDED_MS = 30_000;
 
-/** How the scene is viewed (not the weather): tier, parallax, debug tools. */
 export interface WeatherSceneViewProps {
-  /** Pinned quality tier; null = auto (device + PerformanceMonitor decide). */
+  /** null = auto (device + PerformanceMonitor decide). */
   quality: QualityTier | null;
-  /** The auto tier to start at, read at mount (a page that remembers its measured one); default by device. */
+  /** The auto tier to start at, read at mount; default by device. */
   startTier?: QualityTier;
-  /** The auto tier stepped down to `tier`: frames dropped under 75 % of the rate it draws at. */
   onTierDecline?: (tier: QualityTier) => void;
-  /** The rate the scene draws at, on every change; null: still, or gone. */
+  /** On every change; null: still, or gone. */
   onFrameRate?: (fps: number | null) => void;
-  /** Camera parallax amount, 0..1 (none when still). */
+  /** 0..1 (none when still). */
   parallax: number;
-  /** Default "auto": CALM_FPS, or the tier's rate while rain or snow falls. */
   frameRate?: FrameRate;
-  /** fps graph + renderer.info probe. */
   showPerf: boolean;
   /** Increment to force a lightning strike. */
   lightningNonce: number;
-  /** Given the drawn sky every few seconds (core/UiBacklight), for the page to start the next visit in it. */
+  /** Given the drawn sky every few seconds. */
   onSkySample?: (colors: string[]) => void;
 }
 
 interface WeatherSceneProps extends WeatherSceneViewProps {
   params: SceneParams;
-  /** Once the first frames are drawn: the page shows the scene then, not as it mounts. */
   onDrawn: () => void;
 }
 
 interface SceneRootProps extends Omit<WeatherSceneProps, "quality" | "frameRate"> {
   budget: QualityBudget;
-  /** The fps cap; null: still. */
+  /** null: still. */
   fps: number | null;
-  /** The frame rate under which the tier steps down. */
   minFps: number;
   isMobile: boolean;
-  /** Once every program has linked and the clouds have their noise: no frame is drawn before. */
   onReady: () => void;
-  /** A still scene's settle ran under `minFps`. */
   onSlow: () => void;
 }
 
@@ -262,9 +252,9 @@ export function WeatherScene({
           far: CAMERA_FAR,
         }}
         dpr={[Math.min(1, budget.dprMax), budget.dprMax]}
-        // R3F asks for MSAA and the high-performance GPU. Nothing here has an edge MSAA smooths (the moon's rim is cut in
-        // its shader, unsmoothed either way, and a bolt's glow hides its steps), and on a GPU that draws a frame at a time
-        // it costs 10–40 %. With two GPUs the integrated one keeps a laptop quiet; a tier steps down if it can't keep up.
+        // R3F asks for MSAA and the high-performance GPU. Nothing here has an edge MSAA smooths, and on a GPU that
+        // draws a frame at a time it costs 10–40 %. With two GPUs the integrated one keeps a laptop quiet; a tier steps
+        // down if it can't keep up.
         gl={{ alpha: false, antialias: false, powerPreference: "default" }}
         onCreated={({ gl }) => {
           gl.toneMappingExposure = TONE_EXPOSURE;

@@ -1,8 +1,7 @@
 import { DataTexture, LinearFilter, RGBAFormat } from "three";
 
-// White-RGB + alpha DataTextures, not canvas textures: some GPU paths upload canvas
-// pixels premultiplied (grey edges). quarks' shader has no colour-space conversion,
-// so they stay in "no colour space".
+// White-RGB + alpha DataTextures, not canvas textures: some GPU paths upload canvas pixels premultiplied (grey edges).
+// quarks' shader has no colour-space conversion, so they stay in "no colour space".
 
 function makeAlphaTexture(width: number, height: number, alpha: Uint8Array): DataTexture {
   const data = new Uint8Array(width * height * 4);
@@ -24,7 +23,6 @@ const TILE = 64;
 
 let dot: DataTexture | null = null;
 
-/** Soft round dot — stretched into rain streaks, used as-is for hail and snow grains. */
 export function getDotTexture(): DataTexture {
   if (dot) return dot;
   const alpha = new Uint8Array(TILE * TILE);
@@ -52,7 +50,6 @@ interface Flake {
   branchWidth: number;
 }
 
-/** Three stellar dendrites: a dense, feathery one, one with leaf-shaped arms, and one in between. */
 const FLAKES: readonly Flake[] = [
   {
     arm: 0.84,
@@ -150,7 +147,7 @@ function drawFlake({ arm, width, branches, branchWidth }: Flake): Uint8Array {
 let snow: DataTexture | null = null;
 export const SNOW_TILES = FLAKES.length;
 
-/** 3×1 atlas of the FLAKES (alpha only), symmetric, so the DataTexture's bottom-up rows need no flip. */
+/** The flakes are symmetric, so the DataTexture's bottom-up rows need no flip. */
 export function getSnowAtlas(): DataTexture {
   if (snow) return snow;
   const width = TILE * SNOW_TILES;

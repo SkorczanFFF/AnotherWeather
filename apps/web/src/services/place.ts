@@ -1,8 +1,3 @@
-/**
- * What the app asks the weather for (a searched name, a picked match, a point on the map, or before any of them the
- * browser's time zone) → a named place.
- */
-
 import type { Lang } from "@aw/weather/lang";
 import { DEFAULT_LOCATION } from "@aw/weather/place";
 import { WeatherError } from "@aw/weather/services/errors";
@@ -20,14 +15,12 @@ export interface WeatherQuery {
 }
 
 /**
- * Resolved places per query, and their names per language: a name's coordinates and a point's name don't
- * change, so the silent refresh and a units switch go straight to the forecast. Only named places are
- * kept — a failed lookup is retried next time.
+ * A name's coordinates and a point's name don't change. Only named places are kept — a failed lookup is retried
+ * next time.
  */
 const places = new Map<string, Place>();
 const names = new Map<string, string>();
 
-/** The name searched for, unless the query has a point too. */
 const searchedName = ({ q, lat, lon }: WeatherQuery): string | undefined =>
   lat == null || lon == null ? q : undefined;
 
@@ -56,7 +49,7 @@ export async function resolvePlace(query: WeatherQuery, lang: Lang): Promise<Pla
   const searched = searchedName(query);
   if (query.zone) {
     const found = await timezoneCity(query.zone, lang);
-    // A zone named after no city (UTC) asks for the default place by name, as the first visit did before.
+    // A zone named after no city (UTC) asks for the default place by name.
     if (!found) return resolvePlace({ q: DEFAULT_LOCATION.name }, lang);
     place = found;
   } else if (query.place) {

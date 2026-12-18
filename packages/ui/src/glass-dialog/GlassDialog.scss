@@ -1,8 +1,8 @@
 @use "../styles/glass" as *;
 @use "../styles/tokens" as *;
 
-// Under the top corner, or over an anchor box; the app sets --dialog-top and --dialog-side to clear its corners.
-// The overlay scrolls, not the glass: a scrolling glass box would carry its edge ring away.
+// The app sets --dialog-top and --dialog-side to clear its corners. The overlay scrolls, not the glass: a scrolling
+// glass box would carry its edge ring away.
 .glass-dialog {
   position: fixed;
   inset: 0;
@@ -25,7 +25,7 @@
   outline: none;
   transform-origin: top right;
 
-  // It unfolds from its corner or anchor and settles; transitions, so a dialog closed while it opens turns back.
+  // Transitions, so a dialog closed while it opens turns back.
   @media (prefers-reduced-motion: no-preference) {
     transition:
       opacity 0.25s $ease-out,
@@ -41,7 +41,6 @@
   }
 }
 
-// Leaving (Presence): quicker than it came.
 .glass-dialog[data-leaving] .glass-dialog-panel {
   opacity: 0;
   scale: 0.96;
@@ -50,18 +49,17 @@
   transition-timing-function: $ease-in;
 }
 
-// Under the top-left corner (the settings).
 .glass-dialog--start {
   justify-content: flex-start;
 }
 
-// It unfolds from the corner it is under, left or right: the start's or the end's, in the page's direction.
+// It unfolds from the corner it is under: the start's or the end's, in the page's direction.
 .glass-dialog--start .glass-dialog-panel:dir(ltr),
 .glass-dialog:not(.glass-dialog--start) .glass-dialog-panel:not(.glass-dialog-panel--anchored):dir(rtl) {
   transform-origin: top left;
 }
 
-// Over its anchor, at the anchor's place and width (inline style).
+// At the anchor's place and width (inline style).
 .glass-dialog-panel--anchored {
   position: absolute;
   transform-origin: top center;

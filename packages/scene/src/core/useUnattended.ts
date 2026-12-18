@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 /**
  * True once the page has gone `ms` without focus and without the pointer moving over it: a window left in view beside
- * or behind the one in use. Focus or a move over the page ends it.
+ * or behind the one in use.
  */
 export function useUnattended(ms: number): boolean {
   const [unattended, setUnattended] = useState(false);

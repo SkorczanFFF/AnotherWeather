@@ -1,6 +1,3 @@
-// Precipitation kinds: what each particle system is built from (fixed) and
-// what the weather sets on it (rates, fall speeds, colour, sway). Pure.
-
 import { clamp01 } from "@aw/weather/math";
 import type { Color, Texture } from "three";
 import { RenderMode } from "three.quarks";
@@ -12,7 +9,6 @@ import { getDotTexture, getSnowAtlas, SNOW_TILES } from "./textures";
 
 export type Kind = "drizzle" | "rain" | "grains" | "snow" | "wet-snow" | "hail";
 
-/** What a particle system is built from — fixed per kind. */
 interface KindDef {
   mode: RenderMode;
   texture: () => Texture;
@@ -20,12 +16,12 @@ interface KindDef {
   windFactor: number;
   sizeMin: number;
   sizeMax: number;
-  /** Fall speed range, scene units/s (rain raises it with the rate). */
+  /** Fall speed range, scene units/s. */
   fall: [number, number];
   /** Stretched billboards: streak length = |velocity| × stretch × size. */
   stretch?: number;
   tiles?: number;
-  /** A flake's spin in its own plane, rad/s: each its own rate in this range, either way; it wobbles too (Flutter). */
+  /** A flake's spin in its own plane, rad/s: each its own rate in this range, either way. */
   spin?: readonly [number, number];
 }
 
@@ -56,7 +52,6 @@ export const KINDS: Record<Kind, KindDef> = {
     mode: RenderMode.Mesh, texture: getSnowAtlas, volume: SNOW_VOLUME,
     windFactor: 0.55, sizeMin: 0.16, sizeMax: 0.3, fall: [1.1, 2], tiles: SNOW_TILES, spin: SNOW_SPIN,
   },
-  // Wet flakes: smaller and faster.
   "wet-snow": {
     mode: RenderMode.Mesh, texture: getSnowAtlas, volume: SNOW_VOLUME,
     windFactor: 0.55, sizeMin: 0.12, sizeMax: 0.2, fall: [2.6, 3.6], tiles: SNOW_TILES, spin: SNOW_SPIN,
@@ -68,7 +63,6 @@ export const KINDS: Record<Kind, KindDef> = {
   },
 };
 
-/** What changes with the weather — applied to the live system every frame. */
 interface SystemSpec {
   kind: Kind;
   /** Simultaneous particles at full intensity. */
@@ -110,7 +104,6 @@ export function buildSpecs(params: SceneParams, budget: QualityBudget): SystemSp
             kind: "rain",
             max: budget.rain,
             intensity: clamp01((r / 10) ** 0.6 + 0.06) * (sleet ? 0.6 : 1),
-            // Heavier rain, bigger and faster drops.
             fallMin: KINDS.rain.fall[0] + Math.min(r, 20) * 0.2,
             fallMax: KINDS.rain.fall[1] + Math.min(r, 20) * 0.25,
             color,

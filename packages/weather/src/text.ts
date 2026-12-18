@@ -70,7 +70,6 @@ export const WEATHER_TEXT: Record<Lang, WeatherText> = {
   he,
 };
 
-/** A WMO code's label, e.g. "Partly cloudy". */
 export const codeLabel = (code: number, lang: Lang): string => {
   const text = WEATHER_TEXT[lang];
   return text.codes[Math.floor(code) as WmoCode] ?? text.unknown;

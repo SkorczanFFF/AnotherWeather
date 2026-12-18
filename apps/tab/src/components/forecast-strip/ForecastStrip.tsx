@@ -40,11 +40,11 @@ interface Column {
   sky?: string[];
   /** Hours: a sunrise or sunset inside the column, `x` 0–1 across it. */
   sun?: { kind: "sunrise" | "sunset"; x: number; time: string };
-  /** Today: the temperature now, marked on its bar. */
+  /** Today: the temperature now. */
   now?: number;
-  /** The hour now, or today: written in full. */
+  /** The hour now, or today. */
   current: boolean;
-  /** Hours: the one before or after those shown, its line and sky only, fading out beside the strip. */
+  /** Hours: the one before or after those shown, its line and sky only. */
   edge?: boolean;
 }
 
@@ -52,7 +52,7 @@ interface Column {
 const SHOW_PRECIP = 30;
 /** Smaller daily sums are a trace, mm. */
 const SHOW_SUM = 0.2;
-/** The plot under the icons, px: hours draw a temperature line in it, days a low–high bar. */
+/** The plot under the icons, px. */
 const PLOT_H = 84;
 /** Where the plotted temperatures may sit in it (the numbers need room above and below). */
 const PLOT_TOP = 22;
@@ -116,7 +116,7 @@ const hourColumns = (
 const dayColumns = (
   weather: WeatherData,
   nowSeconds: number,
-  /** The temperature now (`readingAt`), marked on the day it was fetched. */
+  /** The temperature now (`readingAt`). */
   nowTemp: number | undefined,
   units: Units,
   lang: Lang,
@@ -144,13 +144,12 @@ interface ForecastStripProps {
   /** The ones the weather was fetched in. */
   units: Units;
   timeFormat: TimeFormat;
-  /** When the forecast was fetched, ms. */
+  /** ms. */
   fetchedAt: number;
   refreshing: boolean;
   onRefresh: () => void;
 }
 
-/** Along the bottom of the page: the coming hours (a temperature line over the sky) or days (low–high bars). */
 export const ForecastStrip = ({
   weather,
   units,
@@ -292,7 +291,6 @@ const HourPlot = ({ column, ys, i, text }: { column: Column; ys: number[]; i: nu
   );
 };
 
-/** A day's high over its low, the bar between them; today marks the temperature now on it. */
 const DayBar = ({ column, top, y }: { column: Column; top: number; y: (t: number) => number }) => {
   const low = column.low ?? column.temp;
   // Swapped or equal values still draw a bar down from the high, the low under it.

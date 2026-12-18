@@ -3,7 +3,6 @@ import type { SceneOverrides } from "@aw/scene/params/overrides";
 import type { SceneParams } from "@aw/scene/params/sceneParams";
 import { createContext, useContext } from "react";
 
-/** Which way a wind from `fromDeg` drifts the clouds on screen, e.g. "leftwards + away to the horizon". */
 export function describeScreenDrift(fromDeg: number, facing: Facing): string {
   const v = windVelocity(fromDeg, 1, facing);
   const parts: string[] = [];
@@ -14,7 +13,6 @@ export function describeScreenDrift(fromDeg: number, facing: Facing): string {
   return parts.join(" + ") || "—";
 }
 
-/** A number for the readouts, trailing ".0" dropped. */
 export const fmt = (v: number, digits = 1) => v.toFixed(digits).replace(/\.0+$/, "");
 
 export function moonPhaseName(phase: number): string {
@@ -33,11 +31,10 @@ export function moonPhaseName(phase: number): string {
 
 type SetOverride = <K extends keyof SceneOverrides>(key: K, value: SceneOverrides[K]) => void;
 
-/** What every debug field reads: the pins, how to change one, and the params with and without them. */
 export interface DebugState {
   o: SceneOverrides;
   set: SetOverride;
-  /** Weather-driven values (no overrides) — shown as the "auto" hint. */
+  /** Weather-driven values (no overrides). */
   current: SceneParams;
   /** What the scene is actually rendering. */
   effective: SceneParams;

@@ -1,18 +1,16 @@
 import type React from "react";
 import "./Loader.scss";
 
-/** Glass ring with a comet in the accent; sized by `--spinner-size` (default 1em). */
+/** Sized by `--spinner-size` (default 1em). */
 export const Spinner = (): React.ReactElement => <span className="loader-spinner" aria-hidden="true" />;
 
 interface LoaderPillProps {
   label: string;
   /** Kept mounted while hidden so it can fade out with its last label. */
   visible: boolean;
-  /** A size up (the refetch pill centred in the viewport). */
   large?: boolean;
 }
 
-/** A short status over data already on screen. */
 export const LoaderPill = ({ label, visible, large = false }: LoaderPillProps): React.ReactElement => (
   <div
     className={`loader-pill${large ? " loader-pill--lg" : ""}`}
@@ -34,7 +32,6 @@ interface LoaderPanelProps {
   detail?: string;
 }
 
-/** Larger glass card for the first load, when there is no data to show yet. */
 export const LoaderPanel = ({ label, detail }: LoaderPanelProps): React.ReactElement => (
   <div className="loader-panel" role="status" aria-live="polite" aria-busy="true">
     <Spinner />

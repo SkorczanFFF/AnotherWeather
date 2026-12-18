@@ -37,7 +37,6 @@ interface LensFlareProps {
   source: "sun" | "moon";
 }
 
-/** Lens flare of the sun (by day) or the moon (by night); clouds over the source put it out. */
 export function LensFlare({ source }: LensFlareProps) {
   const s = useSceneSignals();
   const ref = useRef<Mesh>(null);

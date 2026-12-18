@@ -6,14 +6,14 @@ import { useSceneSignals } from "./sceneSignals";
 import { COVER_SELECTOR } from "./useCoverColumn";
 
 const VAR = "--scene-light";
-/** Approach rate towards the measured light, 1/s — slow enough to never flicker. */
+/** 1/s: slow enough to never flicker. */
 const EASE = 1.2;
 /** Only touch the DOM when a value moved this much: each change restyles and repaints the page's text and glass. */
 const LIGHT_STEP = 0.05;
 const HALO_STEP = 0.1;
 /** A read costs a weak GPU a frame now and then, and the sky changes slowly, ms. */
 const EVERY_MS = 1_000;
-/** The frame's copy, pixels across: each the mean of its block. */
+/** The frame's copy, pixels across. */
 const WIDTH = 160;
 /** The clouds' history builds over a few frames before the first sky sample, ms from the first read. */
 const SKY_FIRST_MS = 2_000;
@@ -26,9 +26,8 @@ interface Sample {
 }
 
 /**
- * The drawn frame, measured for the page's text and glass (`--scene-light`, each region's tone and halo, the sky's
- * colours): copied small after a render and read in a worker, so the page never waits for the GPU. Mount after
- * <SceneDriver>.
+ * The drawn frame is copied small after a render and read in a worker, so the page never waits for the GPU. Mount
+ * after <SceneDriver>.
  */
 export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) => void }) {
   const s = useSceneSignals();
@@ -58,7 +57,6 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
     if (!(light >= 0)) light = -1;
     s.measuredLight = light;
     let written = -1;
-    /** The light the frame being read was drawn with. */
     let drawnWith = -1;
     /** The still scene is settling again for a new light: that settle's measure doesn't ask once more. */
     let relit = false;
@@ -73,7 +71,6 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
       return r.width > 0 && r.height > 0 && area.right > 0 && area.left < 1 && area.bottom > 0 && area.top < 1;
     };
 
-    /** The last frame read, measured where the page's column and regions are now. */
     const apply = (dt: number) => {
       const frame = canvas.getBoundingClientRect();
       const column = document.querySelector(COVER_SELECTOR);
@@ -130,8 +127,7 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
     };
 
     const remove = addAfterEffect((now) => {
-      // A lightning flash would light the page's text for a frame it is already gone from. A still scene is read once
-      // per settle, on its last frame, and the page takes that measure as it is, sky sample included.
+      // A lightning flash would light the page's text for a frame it is already gone from.
       if (busy && s.still && s.settled) missed = true;
       if (stopped || busy || (s.still ? !s.settled : now < next) || s.flash > 0.01 || !canvas.width || !canvas.height)
         return;

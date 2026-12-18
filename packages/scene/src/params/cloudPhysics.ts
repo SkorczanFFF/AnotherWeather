@@ -1,8 +1,4 @@
-/**
- * Cloud base/top/optical depth/convection/winds aloft from Open-Meteo's upper-air,
- * stability and radiation fields. Pure, SI, heights in metres ABOVE GROUND; every
- * estimate has a fallback for missing model fields.
- */
+/** Pure, SI, heights in metres ABOVE GROUND; every estimate has a fallback for missing model fields. */
 
 import { clamp, lerp, smoothstep } from "@aw/weather/math";
 import type { AtmosphereData, Units } from "@aw/weather/types";
@@ -18,7 +14,7 @@ interface WindVector {
 }
 
 export interface CloudPhysics {
-  /** Low-cloud base above ground (LCL, inversion, fog), m. */
+  /** Low-cloud base above ground, m. */
   baseM: number;
   /** Low-cloud top above ground, m. */
   topM: number;
@@ -33,16 +29,14 @@ export interface CloudPhysics {
   midLayer: boolean;
   /** Cirrus level above ground, m. */
   highAltM: number;
-  /** Optical depth of the low layer. */
   opticalDepth: number;
   /** τ came from measured-in-model radiation (true) or was estimated. */
   opticalDepthMeasured: boolean;
-  /** Direct / global shortwave (debug readout: how much sun gets through); null at night. */
+  /** Direct / global shortwave; null at night. */
   directFraction: number | null;
   /** 0 stable … 1 deep convection. */
   convection: number;
   cape: number;
-  /** The model's inputs, echoed for the debug readout. */
   liftedIndex: number | null;
   boundaryLayerM: number | null;
   /** 0 °C level above ground, m (standard lapse rate when the model has none); under ground (< 0) where it freezes
@@ -53,7 +47,6 @@ export interface CloudPhysics {
 }
 
 interface CloudPhysicsInput {
-  /** Atmosphere in SI (see toAtmosphereSI). */
   atmosphere: AtmosphereSI | null;
   temperatureC: number;
   dewPointC: number;
@@ -65,13 +58,12 @@ interface CloudPhysicsInput {
   fog: boolean;
   /** The model's sky: radiation and pressure levels describe it — not once the debug menu changed the clouds. */
   measuredSky: boolean;
-  /** Debug overrides (undefined = derive). */
   override?: CloudPhysicsOverride;
 }
 
 type CloudPhysicsOverride = { baseM?: number; topM?: number; cape?: number; opticalDepth?: number };
 
-/** The physics of a scene's weather — the one place a scene becomes CloudPhysicsInput. */
+/** The one place a scene becomes CloudPhysicsInput. */
 export function physicsFor(
   scene: Omit<SceneParams, "cloudPhysics">,
   measuredSky: boolean,
@@ -92,7 +84,7 @@ export function physicsFor(
   });
 }
 
-/** AtmosphereData converted to SI with heights above ground. */
+/** SI, heights above ground. */
 export interface AtmosphereSI {
   boundaryLayerM?: number;
   cape?: number;
@@ -130,7 +122,7 @@ export function toAtmosphereSI(data: AtmosphereData | undefined, units: Units): 
   };
 }
 
-/** Dew point from temperature and relative humidity (Magnus), °C. */
+/** Magnus, °C. */
 export function dewPointFromHumidity(temperatureC: number, humidity01: number): number {
   const a = 17.62;
   const b = 243.12;
@@ -146,9 +138,7 @@ interface Band {
   topM: number;
 }
 
-/** Pressure-level cover that counts towards a layer's height… */
 const BAND_MIN_COVER = 0.15;
-/** …and below which a level is clear. */
 const CLEAR_LEVEL_COVER = 0.05;
 
 function band(levels: AtmosphereSI["levels"], lo: number, hi: number): Band | null {
@@ -164,43 +154,34 @@ function band(levels: AtmosphereSI["levels"], lo: number, hi: number): Band | nu
   return weight > 0 ? { meanM: sum / weight, topM: top } : null;
 }
 
-/** Highest level below `belowM` with at least `minCover` cloud, m above ground (0 when none). */
 function highestCloud(levels: AtmosphereSI["levels"], minCover: number, belowM: number): number {
   let top = 0;
   for (const l of levels) if (l.cover >= minCover && l.heightM < belowM) top = Math.max(top, l.heightM);
   return top;
 }
 
-/** Lowest level above `minM` with (almost) no cloud, m above ground; null when none. */
 function lowestClearAbove(levels: AtmosphereSI["levels"], minM: number): number | null {
   for (const l of levels) if (l.heightM >= minM && l.cover < CLEAR_LEVEL_COVER) return l.heightM;
   return null;
 }
 
-/** A deck under an inversion right above its base (lifting fog, thin stratus), m. */
 const THIN_DECK_M = 100;
-/** Cover of the one low/mid shell the scene draws (high cover is the cirrus; mid weighted 0.85), 0..1. */
+/** Cover of the one low/mid shell the scene draws (high cover is the cirrus), 0..1. */
 export const deckCover = (clouds: { low: number; mid: number }) => Math.max(clouds.low, clouds.mid * 0.85);
 /** How much of the sky low/mid cloud closes, unweighted — what dims the sun and greys the sky, 0..1. */
 export const skyClosure = (clouds: { low: number; mid: number }) => Math.max(clouds.low, clouds.mid);
-/** 0 → 1 as a cover closes into a deck (80 → 100 %). */
 export const deckClosing = (cover: number) => smoothstep(cover, 0.8, 1);
-/** How dark storms and precipitation make the clouds, 0..1: a storm 1, heavy rain or snow up to 0.6. */
+/** How dark storms and precipitation make the clouds, 0..1. */
 export const stormDim = (params: SceneParams): number =>
   params.thunder ? 1 : Math.min(0.6, params.precip.rainMmH / 12 + params.precip.snowCmH / 6);
 
-/** Mid cover from which a low deck gets a mid layer above it, 0..1. */
 const MID_LAYER_MIN = 0.1;
-/** A deck drawn in the mid band (altocumulus) spans this far below and above its centre, m. */
 const MID_DECK_BELOW_M = 350;
 const MID_DECK_ABOVE_M = 450;
-/** Pressure levels below this count as the low band, m above ground. */
 const LOW_BAND_M = 2500;
 /** Standard-atmosphere temperature lapse rate. */
 const LAPSE_K_PER_M = 0.0065;
-/** Pressure levels from here up count as the cirrus band, m above ground. */
 const HIGH_BAND_M = 6500;
-/** Convection without showers or a storm: cumulus, never a cumulonimbus. */
 const SHALLOW_CONVECTION = 0.6;
 
 /** Clear-sky clearness index (global / top-of-atmosphere) with the sun overhead. */
@@ -210,9 +191,9 @@ const CLEAR_SKY_AIRMASS_K = 0.09;
 const MAX_AIRMASS = 6;
 /** W/m² — top-of-atmosphere on a horizontal surface ÷ this ≈ μ0, the sine of the sun's altitude. */
 const SOLAR_CONSTANT = 1361;
-/** Cloud droplet asymmetry parameter (Eddington two-stream below). */
+/** Cloud droplet asymmetry parameter. */
 const ASYMMETRY = 0.85;
-/** Two-stream diffusion coefficient, (1 − g)·¾ — the clouds' diffuse light and exposure use it too. */
+/** Two-stream diffusion coefficient. */
 export const TWO_STREAM_K = (1 - ASYMMETRY) * 0.75;
 /** Thinnest low/mid cloud we draw — a fair-weather cumulus is τ ≈ 5… */
 const MIN_OPTICAL_DEPTH = 3;
@@ -232,9 +213,7 @@ type Levels = AtmosphereSI["levels"];
 interface Convection {
   cape: number;
   liftedIndex: number | null;
-  /** 0 stable … 1 deep convection. */
   convection: number;
-  /** Showers or a storm: towers may grow past the shallow cap. */
   deep: boolean;
 }
 
@@ -258,7 +237,7 @@ function estimateConvection(input: CloudPhysicsInput): Convection {
   return { cape, liftedIndex: li, convection, deep };
 }
 
-/** Low-cloud base above ground, m: the LCL, lowered under an inversion or in fog. */
+/** Low-cloud base above ground, m: the LCL. */
 function estimateBase(input: CloudPhysicsInput, convection: number): number {
   const blh = input.atmosphere?.boundaryLayerM ?? null;
   const spread = Math.max(0, input.temperatureC - input.dewPointC);
@@ -271,7 +250,6 @@ function estimateBase(input: CloudPhysicsInput, convection: number): number {
   return input.override?.baseM ?? baseM;
 }
 
-/** Low-cloud top above ground, m: the inversion and the column for a stable deck, CAPE for towers. */
 function estimateTop(input: CloudPhysicsInput, levels: Levels, baseM: number, c: Convection): number {
   const blh = input.atmosphere?.boundaryLayerM ?? null;
   const lowBand = band(levels, 0, LOW_BAND_M);
@@ -299,7 +277,6 @@ function estimateTop(input: CloudPhysicsInput, levels: Levels, baseM: number, c:
 
 type Layers = Pick<CloudPhysics, "midAltM" | "highAltM" | "midDeck" | "midLayer" | "deckBaseM" | "deckTopM">;
 
-/** Mid and cirrus heights, and where the one drawn deck sits. */
 function layerHeights(
   input: CloudPhysicsInput,
   levels: Levels,
@@ -333,7 +310,6 @@ function layerHeights(
 
 type OpticalDepth = Pick<CloudPhysics, "opticalDepth" | "opticalDepthMeasured" | "directFraction">;
 
-/** τ of the drawn deck: estimated from its thickness, blended towards the radiation's by day. */
 function estimateOpticalDepth(input: CloudPhysicsInput, deckBaseM: number, deckTopM: number): OpticalDepth {
   const atm = input.atmosphere;
   const thicknessKm = (deckTopM - deckBaseM) / 1000;

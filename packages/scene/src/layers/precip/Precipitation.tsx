@@ -23,7 +23,7 @@ import type { SceneParams } from "../../params/sceneParams";
 import { buildSpecs, initialMeanLife, KINDS, type Kind } from "./kinds";
 import { ViewVolumeEmitter } from "./ViewVolumeEmitter";
 
-/** The measured light (`measuredLight`) over which dark rain reads better than light: the sky past ~66 % sRGB. */
+/** The measured light over which dark rain reads better than light: the sky past ~66 % sRGB. */
 const DARK_RAIN_FROM = 0.82;
 const DARK_RAIN_FULL = 0.92;
 const dayColor = new Vector4();
@@ -67,8 +67,7 @@ interface Eye {
 
 /**
  * A flake's turn, set from its age (so it holds in a still scene): facing the eye (off the frame's middle the screen's
- * plane is up to 40° from it, which a tilt would add to), spinning in its own plane at a rate within `spin` rad/s either
- * way, and wobbling out of it about the screen's two axes, never past MAX_TILT.
+ * plane is up to 40° from it, which a tilt would add to).
  */
 class Flutter implements Behavior {
   type = "Flutter";
@@ -118,10 +117,8 @@ const rateOf = (spec: { max: number; intensity: number }, meanLife: number, puls
   (spec.max * spec.intensity * pulse) / Math.max(0.2, meanLife);
 
 /**
- * All precipitation kinds on one quarks BatchedRenderer, a ViewVolumeEmitter system each. Systems rebuild when the set
- * of kinds changes (a rebuild starts with the frame full), in a still scene also when a rate, budget, frame or the
- * wind does (its particles keep their velocities); otherwise the frame, rate, fall speed, colour and sway update live,
- * so a resize or a changing rate never pops.
+ * Systems rebuild when the set of kinds changes, in a still scene also when a rate, budget, frame or the wind does (its
+ * particles keep their velocities); otherwise they update live, so a resize or a changing rate never pops.
  */
 export function Precipitation({ params, frame, budget, still }: PrecipitationProps) {
   const s = useSceneSignals();

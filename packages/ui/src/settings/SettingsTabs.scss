@@ -1,15 +1,12 @@
 @use "../styles/tokens" as *;
 
-// A dialog's tabs (SettingsTabs) and their panels.
 .settings-tabs {
   position: relative;
-  // Each tab as wide as its word, the room left between them.
   display: flex;
   justify-content: space-between;
   margin-top: 6px;
   border-bottom: 1px solid var(--stroke);
 
-  // The chosen tab's mark (useThumb), sliding over to the next one.
   &::after {
     content: "";
     position: absolute;
@@ -91,7 +88,6 @@
       translate 0.5s $ease-spring,
       visibility 0.25s;
 
-    // The panel opens with its rows coming down one after another.
     > * {
       animation: rise-in 0.45s $ease-spring backwards;
       @include stagger(30ms, 8);
@@ -99,7 +95,6 @@
   }
 }
 
-// General's own rows over the look's.
 .settings-rule {
   margin: 0;
   border: 0;

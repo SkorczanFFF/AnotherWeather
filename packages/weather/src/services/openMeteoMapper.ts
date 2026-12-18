@@ -87,7 +87,6 @@ export const mapCurrent = (
 const wind = (speed?: number, direction?: number) =>
   speed != null && direction != null ? { speed, direction } : undefined;
 
-/** Upper-air column for the scene's cloud physics; every field optional (model gaps). */
 const mapAtmosphere = (data: OpenMeteoResponse): AtmosphereData => {
   const c = data.current;
   const levels: AtmosphereLevel[] = [];
@@ -128,11 +127,10 @@ export const mapForecast = (
     sunrise: localSeconds(daily.sunrise[i], timezone),
     sunset: localSeconds(daily.sunset[i], timezone),
   });
-  // Day 0 is today; the rest is the forecast.
   const weeklyData = daily.time.slice(1).map((_, index) => day(index + 1));
 
-  // A missing series drops the hourly forecast (the page falls back to days) rather than
-  // inventing clear skies or daylight; an hour without a temperature is left out.
+  // A missing series drops the hourly forecast rather than inventing clear skies or daylight; an hour without a
+  // temperature is left out.
   const { temperature_2m: temps, weather_code: codes, is_day: days } = hourly ?? {};
   const hourlyData: HourlyForecast[] =
     temps && codes && days

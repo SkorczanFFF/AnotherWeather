@@ -70,7 +70,6 @@
     background: inherit;
   }
 
-  // Leaves quicker than it springs in.
   @media (prefers-reduced-motion: no-preference) {
     transition:
       transform 0.22s $ease-in,
@@ -214,7 +213,7 @@
   }
 }
 
-// Tile loading indicator, over Leaflet's panes and controls.
+// Over Leaflet's panes and controls.
 .map-picker-loading {
   position: absolute;
   top: 14px;
@@ -350,7 +349,6 @@
   background: var(--accent);
   border-color: var(--accent);
 
-  // An arrow onwards: right to left it points left.
   svg {
     width: 14px;
     height: 14px;
@@ -384,7 +382,7 @@
   }
 }
 
-// Custom divIcon pin; Leaflet sizes it from `iconSize`.
+// Leaflet sizes it from `iconSize`.
 .map-picker-marker {
   filter: drop-shadow(0 4px 8px oklch(0 0 0 / 0.45));
 

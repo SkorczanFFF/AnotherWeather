@@ -11,19 +11,13 @@ import { AccountIcon, AppsIcon, SettingsIcon } from "../icons";
 import { SettingsPanel } from "../settings/SettingsPanel";
 import "./Corner.scss";
 
-/**
- * The top corners: Google's links on the right, as on Chrome's own new tab (Gmail, Images, the
- * apps, the account), and this page's settings on the left.
- */
 export const Corner = ({
   settings,
   autoTier,
   sceneFps,
 }: {
   settings: Settings;
-  /** The scene's auto tier now, for the settings. */
   autoTier: QualityTier | null;
-  /** The scene's frame rate now, for the settings. */
   sceneFps: number | null;
 }): React.ReactElement => {
   const text = useText();

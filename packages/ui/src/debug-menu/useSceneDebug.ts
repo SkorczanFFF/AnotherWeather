@@ -11,7 +11,6 @@ interface View {
   parallax: number;
 }
 
-/** The F7 debug menu wired to the scene: props for <WeatherSceneContainer> and for <DebugMenu>. */
 export function useSceneDebug(weather: WeatherData | null, units: Units, view: View, heldTime: number | null = null) {
   const { open, setOpen, onTap } = useDebugToggle();
   const [overrides, setOverrides] = useState<SceneOverrides | null>(null);

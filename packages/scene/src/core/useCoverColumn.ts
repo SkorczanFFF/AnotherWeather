@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
 
-/** The page marks its centred content column with this attribute. */
 export const COVER_SELECTOR = "[data-scene-cover]";
 
 /**
- * Half-width of the centred content column as a share of the canvas'
- * half-width (0 = nothing covers the scene, ≥ 1 = it spans the canvas), so
- * the sun and moon can stay in the side gutters (SceneDriver).
+ * Half-width of the centred content column ÷ the canvas' half-width: 0 = nothing covers the scene, ≥ 1 = it spans
+ * the canvas.
  */
 export function useCoverColumn(canvasWidth: number): number {
   const [cover, setCover] = useState(0);

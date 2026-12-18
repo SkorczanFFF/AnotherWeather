@@ -56,14 +56,12 @@
   }
 }
 
-// Chrome's gear, alone in the top-left corner (right to left, the top-right), coloured as the links on the other side.
 .corner-settings {
   position: absolute;
   top: $corner-top;
   inset-inline-start: $page-pad;
 }
 
-// The launcher: Google's product icons, three across, as in Chrome's.
 .apps {
   width: min(328px, 100%);
   padding: 12px;
@@ -85,7 +83,7 @@
     }
   }
 
-  // A tile: an inset edge on hover, not a border, so it keeps its size.
+  // An inset edge on hover, not a border, so it keeps its size.
   a {
     @include glass-reveal-lit;
     display: flex;

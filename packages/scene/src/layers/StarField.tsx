@@ -24,14 +24,14 @@ function seededRandom(seed: number) {
   };
 }
 
-/**
- * Stars only inside the frame's patch of sky, with continuous opacity — drei <Stars>
- * fills a whole sphere and can't fade.
- */
-/** Stars come out as the twilight sky darkens, by the sun's altitude: the first past civil dusk, all by nautical dusk. */
+/** Stars come out by the sun's altitude: the first past civil dusk, all by nautical dusk. */
 const STARS_FROM_DEG = -5;
 const STARS_ALL_DEG = -12;
 
+/**
+ * Stars only inside the frame's patch of sky, with continuous opacity — drei <Stars> fills a whole sphere and can't
+ * fade.
+ */
 export function StarField({ frame, count }: StarFieldProps) {
   const s = useSceneSignals();
   const ref = useRef<Points>(null);

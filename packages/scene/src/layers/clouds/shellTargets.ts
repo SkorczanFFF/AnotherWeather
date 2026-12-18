@@ -3,15 +3,12 @@ import { effectiveVisibilityM } from "../../core/worldFrame";
 import { deckCover, stormDim } from "../../params/cloudPhysics";
 import type { SceneParams } from "../../params/sceneParams";
 
-// Weather → shell parameters, from the cloud physics (params/cloudPhysics.ts), plus how storms and visibility dim
-// the clouds.
 export interface ShellTargets {
   coverage: number;
   /** 0 stratus · 0.3 altocumulus · 0.5 cumulus · 1 cumulonimbus. */
   type: number;
   thickness: number;
   base: number;
-  /** Optical depth of the whole deck (cloudPhysics) — diffuse light and exposure. */
   opticalDepth: number;
   /** Cover of the thin mid layer above a low deck (0 when the shell is the mid deck). */
   midLayer: number;
@@ -23,9 +20,9 @@ export interface ShellTargets {
   gloom: number;
   /** e-folding distance of the clouds' aerial perspective, m. */
   hazeDist: number;
-  /** Extinction per metre at noise density 1 — derived (see withDerived). */
+  /** Extinction per metre at noise density 1. */
   density: number;
-  /** Noise size multiplier, ≤ 1: cells shrink with a low deck's height — derived. */
+  /** Noise size multiplier, ≤ 1: cells shrink with a low deck's height. */
   featureScale: number;
 }
 
@@ -42,7 +39,7 @@ const FEATURE_REF_M = 1200;
 const MIN_FEATURE_SCALE = 0.2;
 /** Shell base floor, m: a debug base of 0 would put the camera inside the shell. */
 const MIN_BASE_M = 30;
-/** Ambient lost under a storm (stormDim 1); heavy rain or snow (0.6) lose 0.3. */
+/** Ambient lost under a storm (stormDim 1). */
 const STORM_GLOOM = 0.5;
 /** Eased fields; one missing here would silently freeze, so the Record makes it a type error. */
 const SHELL_KEY_SET = {
@@ -61,7 +58,6 @@ const SHELL_KEY_SET = {
 } satisfies Record<Exclude<keyof ShellTargets, DerivedKey>, 1>;
 export const SHELL_KEYS = Object.keys(SHELL_KEY_SET) as Exclude<keyof ShellTargets, DerivedKey>[];
 
-/** Fills in the derived fields from the eased ones (in place). */
 export function withDerived(sh: ShellTargets): ShellTargets {
   sh.density = MathUtils.clamp(sh.opticalDepth / (sh.thickness * SHELL_FILL), 0.004, 0.15);
   sh.featureScale = MathUtils.clamp((sh.base + sh.thickness * 0.5) / FEATURE_REF_M, MIN_FEATURE_SCALE, 1);
@@ -82,9 +78,7 @@ export function shellTargets(params: SceneParams): ShellTargets {
         ? 0.06 + 0.2 * conv
         : MathUtils.clamp(0.35 + 0.65 * conv, 0, 1);
   return withDerived({
-    // The shell is the low/mid cloud — low alone when the mid cover has its
-    // own layer; high cover is the cirrus layer, not cumulus. Total cover
-    // only stands in when no layer explains it.
+    // High cover is the cirrus layer, not cumulus; total cover only stands in when no layer explains it.
     coverage: MathUtils.clamp(
       Math.max(p.midLayer ? low : deckCover(params.clouds), low + mid + high < 0.05 ? total : 0),
       0,

@@ -19,13 +19,11 @@ const RAY_GAIN = 2.6;
 const RAY_SHADOW_GAIN = 1.6;
 /** Share of RAY_GAIN left as glare around the disc in a sky without shafts. */
 const RAY_CLEAR_FLOOR = 0.25;
-/** Straight ahead at elevation 0. */
 const HORIZON_DIR = new Vector3(0, 0, -1);
 
 const sun: ScreenPoint = { u: 0, v: 0, w: 0, offFrame: 0 };
 const horizon: ScreenPoint = { u: 0, v: 0, w: 0, offFrame: 0 };
 
-/** 0 = no rays: the sun up and near the frame, cloud to cut shafts, haze to show them, no fog. */
 function rayStrength(s: SceneSignals, sunOnScreen: ScreenPoint, coverage: number): number {
   return sunOnScreen.w > 0
     ? MathUtils.smoothstep(s.sunAltDeg, -1, 6) *
@@ -44,10 +42,8 @@ interface RayPasses {
 }
 
 /**
- * God rays into the rays target and the composite's ray uniforms. Without
- * clouds to cut them into shafts the same pass is a soft glare around the disc
- * (a floor of RAY_CLEAR_FLOOR) — the bare Preetham disc read as a flat white
- * dot. Returns whether the composite has rays to draw. Runs inside useFrame.
+ * Without clouds to cut them into shafts the same pass is a soft glare around the disc: the bare Preetham disc read as
+ * a flat white dot. Returns whether the composite has rays to draw.
  */
 export function drawRays(
   gl: WebGLRenderer,

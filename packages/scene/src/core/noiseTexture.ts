@@ -8,8 +8,7 @@ import {
   UnsignedByteType,
 } from "three";
 
-// Tileable 256×256 FBM (one channel), baked once on the CPU (~30 ms) for the frost glass.
-// Never pass it through UniformsUtils.merge, which would clone it.
+// Baked once on the CPU (~30 ms). Never pass it through UniformsUtils.merge, which would clone it.
 
 const TEX_SIZE = 256;
 const OCTAVES = 5;

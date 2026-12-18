@@ -10,20 +10,16 @@ import {
   WEEK_HOURLY_FIELDS,
 } from "./weatherApi";
 
-/** Current conditions and the hourly chart's "now" go stale without a refetch. */
 export const REFRESH_MS = 15 * 60_000;
 
 declare const __WEATHER_SHAPE__: string;
-/** Tags a stored forecast, so a changed WeatherData drops it: each app's vite `define` (packages/weather/shape.ts: same sources, same
- * tag, so builds stay reproducible). */
+/** Tags a stored forecast, so a changed WeatherData drops it: each app's vite `define` (packages/weather/shape.ts). */
 export const WEATHER_SHAPE = __WEATHER_SHAPE__;
-/** Hours ahead the hourly forecast shows (the tab's strip, the outlook). */
 export const FORECAST_HOURS = 12;
 /** Days after today. */
 const FORECAST_DAYS = 6;
 
-/** `week`: the web app's hours, every day's from today's midnight, with what falls and the wind; the tab's strip takes
- * only the hours it shows. */
+/** `week`: every day's hours from today's midnight, with what falls and the wind. */
 export const fetchWeather = async (place: Place, units: Units, { week = false } = {}): Promise<WeatherData> => {
   const { temperatureApi, windApi } = UNITS[units];
   const data = await getForecast({

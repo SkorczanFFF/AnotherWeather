@@ -10,7 +10,6 @@ import "./SunArc.scss";
 
 const DAY_SECONDS = 24 * 60 * 60;
 
-// Sun/moon arc: a quadratic Bézier from (ARC_X0, ARC_Y) over ARC_PEAK_Y to (ARC_X1, ARC_Y).
 const ARC_VB_W = 200;
 const ARC_VB_H = 40;
 const ARC_X0 = 4;
@@ -35,7 +34,7 @@ interface ArcWindow {
   progress: number;
 }
 
-/** Sunrise → sunset by day; sunset → sunrise by night (Unix seconds). */
+/** Unix seconds. */
 function arcWindow(now: number, sunrise: number, sunset: number, nextSunrise?: number): ArcWindow {
   if (now >= sunrise && now < sunset) {
     return {
@@ -67,7 +66,6 @@ interface SunArcProps {
   timeFormat: TimeFormat;
 }
 
-/** The day's (or night's) arc with the sun or moon on it and the times at both ends. */
 export const SunArc: React.FC<SunArcProps> = ({ weather, nowSeconds, timeFormat }) => {
   const lang = useLang();
   const t = useText().sun;

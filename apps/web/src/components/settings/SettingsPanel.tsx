@@ -15,7 +15,6 @@ export function SettingsPanel({
   onClose,
 }: {
   settings: WebSettings;
-  /** The scene's frame rate now, shown under the smoothness while it is auto. */
   fps: number | null;
   onChange: (patch: Partial<WebSettings>) => void;
   onClose: () => void;

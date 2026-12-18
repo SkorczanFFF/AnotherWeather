@@ -1,29 +1,20 @@
 import { MathUtils } from "three";
 import { CAMERA_FOV, CAMERA_PITCH, LOOK_DISTANCE, PARALLAX_RANGE } from "./worldFrame";
 
-// "Only where the camera looks": every layer spawns into a volume derived
-// from the BASE camera frustum (static position + pitch), padded by a small
-// angular margin that covers the parallax rig. Anything outside never exists.
-//
-// Geometry: the camera sits at the origin looking down -Z, pitched up. For a
-// point at horizontal distance d (along -Z) and height y:
-//   depth along the view axis = d·cos(pitch) + y·sin(pitch)
-//   visible half-width        = depth · tan(horizontal half-FOV)
-//   visible height range      = [d·tan(bottomElev), d·tan(topElev)]
-// The vertical range uses the frame's centre column, which holds the extreme
-// elevations — corners sit lower/higher only by less — so it's a superset.
+// Every layer spawns into a volume derived from the BASE camera frustum, padded by a small angular margin that covers
+// the parallax rig. The vertical range uses the frame's centre column, which holds the extreme elevations: a superset.
 
 export interface ViewFrame {
-  /** Raw (unpadded) angles — used for celestial compression. */
+  /** Unpadded angles. */
   hHalfRaw: number;
   topElevRaw: number;
-  /** Padded angles — used for spawn volumes. */
+  /** Padded angles. */
   topElev: number;
   bottomElev: number;
   tanTop: number;
   tanBottom: number;
   tanH: number;
-  /** Half-width of the page's content column ÷ the canvas half-width (0 = none) — celestial placement. */
+  /** Half-width of the page's content column ÷ the canvas half-width (0 = none). */
   coverHalf: number;
 }
 
@@ -53,7 +44,6 @@ export function halfWidthAt(f: ViewFrame, d: number, y: number): number {
   return Math.max(0, depth) * f.tanH;
 }
 
-/** Near-field volume for precipitation particles. */
 export interface PrecipVolume {
   dNear: number;
   dFar: number;
@@ -76,7 +66,6 @@ export function sampleDistance(dNear: number, dFar: number): number {
   return Math.sqrt(a + (b - a) * Math.random());
 }
 
-/** Star patch: angular bounds of the frame on the sky sphere. */
 interface SkyPatch {
   relAzMax: number;
   elevMin: number;

@@ -3,9 +3,8 @@ import { useEffect, useRef } from "react";
 import { perfStats } from "./perfStats";
 
 /**
- * Samples renderer.info every frame and fps twice a second. gl.render() inside
- * useFrame (cloud passes) would reset the counters mid-frame, so auto-reset is off
- * and the probe resets once per frame: a reading = last main render + this frame's passes.
+ * gl.render() inside useFrame (cloud passes) would reset the counters mid-frame, so auto-reset is off and the probe
+ * resets once per frame: a reading = last main render + this frame's passes.
  */
 export function PerfProbe() {
   const gl = useThree((state) => state.gl);
