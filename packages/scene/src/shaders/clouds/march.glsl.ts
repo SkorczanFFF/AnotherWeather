@@ -6,7 +6,7 @@ import { CLOUD_LIGHTNING } from "../../core/palette";
 import { EARTH_RADIUS_M } from "../../core/worldFrame";
 import { FBM_WEIGHTS, glslColor, glslFloat, IGN, NOISE_RANK, REMAP } from "../chunks.glsl";
 import { BLOCK_OFFSET, VIEW_RAY } from "./common.glsl";
-import { CLOUD_DENSITY } from "./density.glsl";
+import { CLOUD_DENSITY, COVER_SKIP } from "./density.glsl";
 import { CLOUD_LAYERS, LAYER_MIN } from "./layers.glsl";
 import { CLOUD_LIGHTING } from "./lighting.glsl";
 
@@ -91,7 +91,8 @@ vec4 march(vec3 ro, vec3 rd, float jitter) {
   float tFirst = -1.0;
   float cosTheta = dot(rd, uPhaseDir);
 
-  if (tStart < tEnd) {
+  // Under COVER_SKIP the march would cross the shell's empty air alone, half of a clear night's frame.
+  if (tStart < tEnd && uCoverage >= ${glslFloat(COVER_SKIP)}) {
     vec3 phase = octavePhases(cosTheta);
     // No key light (the sun in Earth's shadow and no moon up): its march would add nothing.
     bool lightOn = max(uLightColor.r, max(uLightColor.g, uLightColor.b)) > 0.0;

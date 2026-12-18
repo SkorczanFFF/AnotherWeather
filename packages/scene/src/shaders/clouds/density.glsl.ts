@@ -10,8 +10,10 @@ export const DETAIL_TILE_M = 520;
 export const COVER_TILE_M = 10000;
 /** The cover field's lookups, × the cover tile's scale: large cells, their mid part, the fine rims. */
 export const COVER_OCTAVES = [1, 0.43, 2.3] as const;
-/** The shell's cover fades in over 0..this (VolumetricClouds skips the march well inside it). */
+/** The shell's cover fades in over 0..this. */
 export const COVER_FADE_IN = 0.05;
+/** Shell cover under which the shell isn't marched (nor the pass, without sheets): a cell draws next to nothing. */
+export const COVER_SKIP = 0.3 * COVER_FADE_IN;
 
 export const CLOUD_DENSITY = /* glsl */ `
 const float SHAPE_SCALE = 1.0 / ${glslFloat(SHAPE_TILE_M)};

@@ -6,7 +6,7 @@ import type { VolumetricBudget } from "../../core/quality";
 import { NO_CLOUD_COVER, useSceneSignals } from "../../core/sceneSignals";
 import { CAMERA_ALTITUDE_M, CLOUD_TIMELAPSE, METRES_PER_UNIT } from "../../core/worldFrame";
 import type { SceneParams } from "../../params/sceneParams";
-import { COVER_FADE_IN } from "../../shaders/clouds/density.glsl";
+import { COVER_SKIP } from "../../shaders/clouds/density.glsl";
 import { LAYER_MIN } from "../../shaders/clouds/layers.glsl";
 import { cirrusEvolve, highDrift, lowDrift, lowEvolve } from "./cloudDrift";
 import { cloudLighting, createCloudLight } from "./cloudLighting";
@@ -23,8 +23,6 @@ import {
 import { drawRays } from "./godRays";
 import { SHELL_KEYS, type ShellTargets, shellTargets, withDerived } from "./shellTargets";
 
-/** Shell cover under which the march is skipped: well inside its fade-in (COVER_FADE_IN), a cell draws next to nothing. */
-const COVER_SKIP = 0.3 * COVER_FADE_IN;
 /**
  * How fast the clouds change shape, m/s, time-lapsed as the drift: their noise moves through its third axis at this
  * speed, so a cell turns over in about its size ÷ the speed, the small ones first. Stratus to a storm by the shell's
