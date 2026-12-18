@@ -83,9 +83,10 @@ float coverMask(vec2 ranks, float c) {
     * smoothstep(1.0 - c - ISLAND_REACH - 0.1, 1.0 - c - ISLAND_REACH, ranks.y);
 }
 
-// A closing deck fills the gaps between its cells.
+// A closing deck fills the gaps between its cells, from DECK_CLOSING cover.
+const float DECK_CLOSING = 0.85;
 float closeGaps(float cov, float c) {
-  return clamp(cov + smoothstep(0.85, 1.0, c), 0.0, 1.0);
+  return clamp(cov + smoothstep(DECK_CLOSING, 1.0, c), 0.0, 1.0);
 }
 
 // Rank (0..1) of the slowly scrolling weather noise (the top uCoverage share is cloud), (y) the rank of its

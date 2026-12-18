@@ -27,6 +27,8 @@ float hg(float c, float g) {
 // the view march is) so a low sun draws no stripes; the resolve averages it.
 const float LIGHT_CONE_M = 1000.0;
 const float LIGHT_SPAN = 0.45;   // × thickness: the near steps' reach, and the far step's unit
+// From where a deck closes its gaps (DECK_CLOSING) its light crosses dense cloud, which the detail hardly erodes:
+// skipped there, an overcast noon's pixels stay as they were and its march takes a third less.
 float lightOpticalDepth(vec3 p, float jitter) {
   float stepLen = min(uThickness * LIGHT_SPAN, LIGHT_CONE_M) / float(uLightSteps);
   float t = stepLen * (jitter - 0.5);
@@ -38,7 +40,7 @@ float lightOpticalDepth(vec3 p, float jitter) {
     vec3 q = p + uLightDir * (t - s * 0.5);
     float hf = heightFraction(q);
     if (hf > 1.0 || hf < 0.0) break;
-    od += density(q, hf, i < 2) * s;
+    od += density(q, hf, i < 2 && uCoverage < DECK_CLOSING) * s;
   }
   // The far step covers the rest of the reach (1.24 × thickness at 6 steps).
   float far = uThickness * LIGHT_SPAN * (1.0 + 0.35 * float(uLightSteps - 1)) - t;
