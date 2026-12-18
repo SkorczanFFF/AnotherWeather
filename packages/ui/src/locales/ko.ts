@@ -43,10 +43,11 @@ export const ko: UiText = {
     skyHint: "‘실시간’은 시계를 따라갑니다. 나머지는 실시간 날씨와 함께 오늘 그 시각의 하늘을 유지합니다.",
     skies: { live: "실시간", day: "낮", sunset: "일몰", night: "밤" },
     quality: "장면 품질",
-    qualityNow: (tier) => `현재: ${tier}`,
+    now: (value) => `현재: ${value}`,
     qualities: { auto: "자동", potato: "감자", lite: "라이트", low: "낮음", medium: "보통", high: "높음" },
     frameRate: "부드러움",
-    frameRateHint: "자동은 품질에 따릅니다. 정지: 하늘이 움직이지 않고 1분마다 업데이트됩니다.",
+    frameRateHint:
+      "자동: 30fps, 품질 ‘높음’에서는 비나 눈이 올 때 60fps. 정지: 하늘이 움직이지 않고 1분마다 업데이트됩니다.",
     frameRates: { auto: "자동", "30fps": "30fps", "60fps": "60fps", still: "정지" },
     parallax: "시차 효과",
     parallaxHint: "커서를 따라 하늘이 살짝 움직입니다.",

@@ -43,10 +43,11 @@ export const es419: UiText = {
     skyHint: "En vivo sigue el reloj. Las demás opciones fijan el cielo de hoy en ese momento, con el clima actual.",
     skies: { live: "En vivo", day: "Día", sunset: "Atardecer", night: "Noche" },
     quality: "Calidad de la escena",
-    qualityNow: (tier) => `Ahora: ${tier}.`,
+    now: (value) => `Ahora: ${value}.`,
     qualities: { auto: "Auto", potato: "Papa", lite: "Ligera", low: "Baja", medium: "Media", high: "Alta" },
     frameRate: "Fluidez",
-    frameRateHint: "Auto depende de la calidad. Estático: el cielo no se mueve y se actualiza cada minuto.",
+    frameRateHint:
+      "Auto: 30 fps, 60 con calidad Alta mientras llueve o nieva. Estático: el cielo no se mueve y se actualiza cada minuto.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Estático" },
     parallax: "Paralaje",
     parallaxHint: "El cielo se mueve un poco con el cursor.",

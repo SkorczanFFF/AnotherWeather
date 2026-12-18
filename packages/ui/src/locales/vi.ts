@@ -44,7 +44,7 @@ export const vi: UiText = {
       "Trực tiếp đi theo đồng hồ. Các lựa chọn khác giữ bầu trời hôm nay ở thời điểm đó, với thời tiết hiện tại.",
     skies: { live: "Trực tiếp", day: "Ngày", sunset: "Hoàng hôn", night: "Đêm" },
     quality: "Chất lượng khung cảnh",
-    qualityNow: (tier) => `Hiện tại: ${tier}.`,
+    now: (value) => `Hiện tại: ${value}.`,
     qualities: {
       auto: "Tự động",
       potato: "Khoai tây",
@@ -54,7 +54,8 @@ export const vi: UiText = {
       high: "Cao",
     },
     frameRate: "Độ mượt",
-    frameRateHint: "Tự động tùy theo chất lượng. Tĩnh: bầu trời đứng yên và được cập nhật mỗi phút.",
+    frameRateHint:
+      "Tự động: 30 fps, 60 ở chất lượng Cao khi có mưa hoặc tuyết. Tĩnh: bầu trời đứng yên và được cập nhật mỗi phút.",
     frameRates: { auto: "Tự động", "30fps": "30 fps", "60fps": "60 fps", still: "Tĩnh" },
     parallax: "Hiệu ứng thị sai",
     parallaxHint: "Bầu trời dịch chuyển nhẹ theo con trỏ.",

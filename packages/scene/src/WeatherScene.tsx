@@ -5,7 +5,15 @@ import { setConsoleFunction } from "three";
 import { CameraRig } from "./core/CameraRig";
 import { TONE_EXPOSURE } from "./core/constants";
 import { FrameRateGate, StillGate } from "./core/FrameRateGate";
-import { type FrameRate, initialTier, lowerTier, QUALITY, type QualityBudget, type QualityTier } from "./core/quality";
+import {
+  CALM_FPS,
+  type FrameRate,
+  initialTier,
+  lowerTier,
+  QUALITY,
+  type QualityBudget,
+  type QualityTier,
+} from "./core/quality";
 import { SceneDriver } from "./core/SceneDriver";
 import { createSceneSignals, SceneSignalsProvider } from "./core/sceneSignals";
 import { UiBacklight } from "./core/UiBacklight";
@@ -26,6 +34,7 @@ import { SkyLayer } from "./layers/SkyLayer";
 import { StarField } from "./layers/StarField";
 import { SunGlow } from "./layers/SunGlow";
 import { Thunder } from "./layers/Thunder";
+import { falls } from "./params/precip";
 import type { SceneParams } from "./params/sceneParams";
 
 // R3F 9 makes a THREE.Clock for each canvas, which three (r183+) reports as deprecated in every page's console and
@@ -45,11 +54,13 @@ export interface WeatherSceneViewProps {
   quality: QualityTier | null;
   /** The auto tier to start at, read at mount (a page that remembers its measured one); default by device. */
   startTier?: QualityTier;
-  /** The auto tier stepped down to `tier`: frames dropped under 75 % of its cap. */
+  /** The auto tier stepped down to `tier`: frames dropped under 75 % of the rate it draws at. */
   onTierDecline?: (tier: QualityTier) => void;
+  /** The rate the scene draws at, on every change; null: still, or gone. */
+  onFrameRate?: (fps: number | null) => void;
   /** Camera parallax amount, 0..1 (none when still). */
   parallax: number;
-  /** Default "auto": the tier's cap. */
+  /** Default "auto": CALM_FPS, or the tier's rate while rain or snow falls. */
   frameRate?: FrameRate;
   /** fps graph + renderer.info probe. */
   showPerf: boolean;
@@ -69,10 +80,12 @@ interface SceneRootProps extends Omit<WeatherSceneProps, "quality" | "frameRate"
   budget: QualityBudget;
   /** The fps cap; null: still. */
   fps: number | null;
+  /** The frame rate under which the tier steps down. */
+  minFps: number;
   isMobile: boolean;
   /** Once every program has linked and the clouds have their noise: no frame is drawn before. */
   onReady: () => void;
-  /** A still scene's settle ran under the tier's frame rate. */
+  /** A still scene's settle ran under `minFps`. */
   onSlow: () => void;
 }
 
@@ -98,6 +111,7 @@ function SceneRoot({
   params,
   budget,
   fps,
+  minFps,
   isMobile,
   parallax,
   showPerf,
@@ -138,11 +152,7 @@ function SceneRoot({
   return (
     <SceneSignalsProvider value={signals}>
       {fps === null ? (
-        <StillGate
-          inputs={[params, budget, size, celestialFrame]}
-          minFps={budget.fps * DECLINE_SHARE}
-          onSlow={onSlow}
-        />
+        <StillGate inputs={[params, budget, size, celestialFrame]} minFps={minFps} onSlow={onSlow} />
       ) : (
         <FrameRateGate fps={fps} />
       )}
@@ -191,13 +201,22 @@ export function WeatherScene({
   startTier,
   onTierDecline,
   frameRate = "auto",
+  onFrameRate,
   ...view
 }: WeatherSceneProps) {
   const isMobile = useIsMobile();
   const [autoTier, setAutoTier] = useState<QualityTier>(() => startTier ?? initialTier(isMobile));
   const tier = quality ?? autoTier;
   const budget = QUALITY[tier];
-  const fps = frameRate === "still" ? null : frameRate === "auto" ? budget.fps : frameRate;
+  const autoFps = falls(params.precip) ? budget.fps : CALM_FPS;
+  const rate = frameRate === "auto" ? autoFps : frameRate;
+  const fps = rate === "still" ? null : rate;
+  useEffect(() => {
+    onFrameRate?.(fps);
+    return () => onFrameRate?.(null);
+  }, [fps, onFrameRate]);
+  // A tier is judged at its own rate or the lower one asked for: a rate it doesn't draw says nothing.
+  const minFps = Math.min(rate === "still" ? budget.fps : rate, budget.fps) * DECLINE_SHARE;
   const decline = () => {
     // A pinned tier's fps says nothing about the auto one.
     const lower = lowerTier(autoTier);
@@ -246,19 +265,15 @@ export function WeatherScene({
         eventPrefix="client"
         style={{ display: "block" }}
       >
-        {/* A still scene draws in bursts (StillGate measures them). A tier is judged at its own rate or the lower
-            one asked for: a rate it doesn't draw says nothing. */}
+        {/* A still scene draws in bursts (StillGate measures them); a new rate starts the judging anew. */}
         {fps !== null && (
-          <PerformanceMonitor
-            bounds={() => [Math.min(fps, budget.fps) * DECLINE_SHARE, 10_000]}
-            flipflops={3}
-            onDecline={decline}
-          />
+          <PerformanceMonitor key={fps} bounds={() => [minFps, 10_000]} flipflops={3} onDecline={decline} />
         )}
         <SceneRoot
           params={params}
           budget={budget}
           fps={fps}
+          minFps={minFps}
           isMobile={isMobile}
           onReady={isReady}
           onSlow={decline}

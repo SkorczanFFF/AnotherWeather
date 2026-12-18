@@ -43,10 +43,11 @@ export const da: UiText = {
     skyHint: "Live følger uret. De andre viser dagens himmel på det tidspunkt, med det aktuelle vejr.",
     skies: { live: "Live", day: "Dag", sunset: "Solnedgang", night: "Nat" },
     quality: "Scenekvalitet",
-    qualityNow: (tier) => `Nu: ${tier}.`,
+    now: (value) => `Nu: ${value}.`,
     qualities: { auto: "Auto", potato: "Kartoffel", lite: "Let", low: "Lav", medium: "Middel", high: "Høj" },
     frameRate: "Billedhastighed",
-    frameRateHint: "Auto følger kvaliteten. Stillbillede: himlen står stille og opdateres hvert minut.",
+    frameRateHint:
+      "Auto: 30 fps, 60 med kvaliteten Høj når det regner eller sner. Stillbillede: himlen står stille og opdateres hvert minut.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Stillbillede" },
     parallax: "Parallakse",
     parallaxHint: "Himlen flytter sig lidt med markøren.",

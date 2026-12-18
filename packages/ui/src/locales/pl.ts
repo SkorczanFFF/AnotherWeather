@@ -43,10 +43,11 @@ export const pl: UiText = {
     skyHint: "Na żywo idzie za zegarem. Pozostałe trzymają dzisiejsze niebo w tej chwili, z bieżącą pogodą.",
     skies: { live: "Na żywo", day: "Dzień", sunset: "Zachód", night: "Noc" },
     quality: "Jakość sceny",
-    qualityNow: (tier) => `Teraz: ${tier}.`,
+    now: (value) => `Teraz: ${value}.`,
     qualities: { auto: "Auto", potato: "Ziemniak", lite: "Lekka", low: "Niska", medium: "Średnia", high: "Wysoka" },
     frameRate: "Płynność",
-    frameRateHint: "Auto zależy od jakości. Bez animacji: niebo stoi i odświeża się co minutę.",
+    frameRateHint:
+      "Auto: 30 kl./s, przy jakości „Wysoka” 60, gdy pada deszcz lub śnieg. Bez animacji: niebo stoi i odświeża się co minutę.",
     frameRates: { auto: "Auto", "30fps": "30 kl./s", "60fps": "60 kl./s", still: "Bez animacji" },
     parallax: "Paralaksa",
     parallaxHint: "Niebo przesuwa się lekko za kursorem.",

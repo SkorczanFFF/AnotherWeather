@@ -104,6 +104,7 @@ const App = (): React.ReactElement => {
     settings !== null && ready && sceneWeather !== null && (pinnedQuality !== undefined || autoTier.tier !== null),
   );
   const parked = useHiddenFor(PARK_AFTER_MS);
+  const [sceneFps, setSceneFps] = useState<number | null>(null);
 
   return (
     <LangProvider value={lang}>
@@ -114,6 +115,7 @@ const App = (): React.ReactElement => {
             frameRate={FRAME_RATES[settings?.frameRate ?? "auto"]}
             startTier={autoTier.tier ?? undefined}
             onTierDecline={autoTier.onDecline}
+            onFrameRate={setSceneFps}
             onSkySample={(colors) => rememberSky(colors, pinnedQuality ?? autoTier.remembered() ?? undefined)}
           />
         )}
@@ -171,7 +173,7 @@ const App = (): React.ReactElement => {
             <a href={FORECAST_SOURCE.href}>{WEATHER_TEXT[lang].credits.weather}</a>
             <a href={PLACE_NAMES_SOURCE.href}>{WEATHER_TEXT[lang].credits.places}</a>
           </p>
-          {settings && <Corner settings={settings} autoTier={autoTier.tier} />}
+          {settings && <Corner settings={settings} autoTier={autoTier.tier} sceneFps={sceneFps} />}
         </main>
         {debug.menu.open && (
           <Isolated>

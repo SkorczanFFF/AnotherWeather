@@ -325,15 +325,16 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 | | high | medium | low | lite | potato |
 |---|---|---|---|---|---|
 | Canvas pixels per CSS pixel, at most | 1.5 | 1.25 | 1 | 0.75 | 0.5 |
-| Frame rate cap (fps) | 60 | 60 | 30 | 30 | 30 |
+| Frame rate with rain or snow (fps) | 60 | 30 | 30 | 30 | 30 |
 | Cloud target (share of the canvas) / lit steps / light steps | 0.5 / 64 / 6 | 0.4 / 48 / 5 | 0.33 / 32 / 4 | 0.33 / 32 / 4 | 0.33 / 24 / 2 |
 | Cloud noise / farthest cloud | 128³ / 60 km | 96³ / 50 km | 64³ / 40 km | 64³ / 40 km | 64³ / 30 km |
 | God-ray samples | 32 | 24 | 16 | 16 | 8 |
 | Rain / snow / hail particles | 1800 / 1100 / 260 | 1000 / 650 / 150 | 450 / 300 / 80 | 380 / 250 / 70 | 300 / 200 / 60 |
 | Stars / diamond dust crystals | 1600 / 8000 | 1000 / 6000 | 500 / 4000 | 450 / 3000 | 400 / 1500 |
 
+- `frameRate="auto"` draws 30 fps under a calm sky, whose clouds drift too slowly to show more, and the tier's rate while rain or snow falls.
 - Phones start on `low`, desktops on `high`, unless the page passes the tier it measured last (`startTier`).
-- When the frame rate falls under 75 % of the tier's cap, the scene steps down a tier and reports it (`onTierDecline`).
+- When the frame rate falls under 75 % of the rate it draws at, the scene steps down a tier and reports it (`onTierDecline`).
 - On the two lowest tiers the scene renders below the screen's pixel size and the browser scales it up.
 - The page's glass can drop its backdrop blur there (`data-scene-tier`): the browser would otherwise re-blur the moving scene every frame.
 - On a software renderer at 1280×720 with the sun in the frame, a frame took 233 ms on `high`, 146 on `low`, 85 on `lite` and 37 on `potato`.

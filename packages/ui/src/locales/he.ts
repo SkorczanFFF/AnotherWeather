@@ -43,7 +43,7 @@ export const he: UiText = {
     skyHint: "בזמן אמת – לפי השעון. האפשרויות האחרות מקבעות את השמיים של היום ברגע ההוא, עם מזג האוויר העדכני.",
     skies: { live: "בזמן אמת", day: "יום", sunset: "שקיעה", night: "לילה" },
     quality: "איכות הסצנה",
-    qualityNow: (tier) => `כרגע: ${tier}.`,
+    now: (value) => `כרגע: ${value}.`,
     qualities: {
       auto: "אוטומטית",
       potato: "תפוח אדמה",
@@ -53,7 +53,7 @@ export const he: UiText = {
       high: "גבוהה",
     },
     frameRate: "חלקות התנועה",
-    frameRateHint: "אוטומטי – לפי האיכות. סטטי – השמיים עומדים במקום ומתעדכנים מדי דקה.",
+    frameRateHint: "אוטומטי – 30 fps, ו־60 באיכות גבוהה בזמן גשם או שלג. סטטי – השמיים עומדים במקום ומתעדכנים מדי דקה.",
     frameRates: { auto: "אוטומטי", "30fps": "30 fps", "60fps": "60 fps", still: "סטטי" },
     parallax: "פרלקסה",
     parallaxHint: "השמיים זזים מעט עם הסמן.",

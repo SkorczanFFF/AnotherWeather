@@ -43,7 +43,7 @@ export const tr: UiText = {
     skyHint: "Canlı, saati izler. Diğerleri bugünün gökyüzünü o anda sabit tutar; hava durumu canlı kalır.",
     skies: { live: "Canlı", day: "Gündüz", sunset: "Gün batımı", night: "Gece" },
     quality: "Sahne kalitesi",
-    qualityNow: (tier) => `Şu an: ${tier}.`,
+    now: (value) => `Şu an: ${value}.`,
     qualities: {
       auto: "Otomatik",
       potato: "Patates",
@@ -53,7 +53,8 @@ export const tr: UiText = {
       high: "Yüksek",
     },
     frameRate: "Akıcılık",
-    frameRateHint: "Otomatik, kaliteye göre ayarlanır. Durağan: gökyüzü hareket etmez ve her dakika güncellenir.",
+    frameRateHint:
+      "Otomatik: 30 fps, Yüksek kalitede yağmur veya kar yağarken 60. Durağan: gökyüzü hareket etmez ve her dakika güncellenir.",
     frameRates: { auto: "Otomatik", "30fps": "30 fps", "60fps": "60 fps", still: "Durağan" },
     parallax: "Paralaks",
     parallaxHint: "Gökyüzü imleçle birlikte hafifçe kayar.",

@@ -7,7 +7,15 @@ import type { WindUnit } from "@aw/weather/units";
 import type React from "react";
 import { Choice, Select, type SelectItem, Swatches, Toggle } from "../controls/Controls";
 import { useLang, useUiText } from "../text";
-import { ACCENT_HUES, type Accent, type LocaleSettings, type LookSettings, type SceneSettings } from "./model";
+import {
+  ACCENT_HUES,
+  type Accent,
+  FRAME_RATES,
+  type FrameRateChoice,
+  type LocaleSettings,
+  type LookSettings,
+  type SceneSettings,
+} from "./model";
 
 /** Each accent as the panel shows it: every accent's lightness and chroma, with the choice's hue. */
 const ACCENT_COLORS = {
@@ -118,6 +126,7 @@ export function SceneRows({
   onChange,
   qualityHint,
   tier,
+  fps,
 }: {
   value: SceneSettings;
   onChange: (patch: Partial<SceneSettings>) => void;
@@ -125,8 +134,11 @@ export function SceneRows({
   qualityHint: string;
   /** The scene's tier now, named after the hint while the quality is auto. */
   tier?: QualityTier | null;
+  /** The scene's frame rate now (`onFrameRate`), named after the hint while the smoothness is auto. */
+  fps?: number | null;
 }): React.ReactElement {
   const t = useUiText().settings;
+  const rate = (Object.keys(FRAME_RATES) as FrameRateChoice[]).find((choice) => FRAME_RATES[choice] === fps);
   return (
     <>
       <Choice
@@ -139,7 +151,7 @@ export function SceneRows({
       />
       <Choice
         label={t.quality}
-        hint={value.quality === "auto" && tier ? `${qualityHint} ${t.qualityNow(t.qualities[tier])}` : qualityHint}
+        hint={value.quality === "auto" && tier ? `${qualityHint} ${t.now(t.qualities[tier])}` : qualityHint}
         value={value.quality}
         labels={t.qualities}
         onChange={(quality) => onChange({ quality })}
@@ -147,7 +159,7 @@ export function SceneRows({
       />
       <Choice
         label={t.frameRate}
-        hint={t.frameRateHint}
+        hint={value.frameRate === "auto" && rate ? `${t.frameRateHint} ${t.now(t.frameRates[rate])}` : t.frameRateHint}
         value={value.frameRate}
         labels={t.frameRates}
         onChange={(frameRate) => onChange({ frameRate })}

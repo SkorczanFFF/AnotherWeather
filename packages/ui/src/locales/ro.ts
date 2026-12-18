@@ -43,7 +43,7 @@ export const ro: UiText = {
     skyHint: "În direct urmează ceasul. Celelalte păstrează cerul de azi din acel moment, cu vremea în timp real.",
     skies: { live: "În direct", day: "Zi", sunset: "Apus", night: "Noapte" },
     quality: "Calitatea scenei",
-    qualityNow: (tier) => `Acum: ${tier}.`,
+    now: (value) => `Acum: ${value}.`,
     qualities: {
       auto: "Auto",
       potato: "Cartof",
@@ -53,7 +53,8 @@ export const ro: UiText = {
       high: "Ridicată",
     },
     frameRate: "Fluiditate",
-    frameRateHint: "Auto se ghidează după calitate. Static ține cerul nemișcat și îl actualizează în fiecare minut.",
+    frameRateHint:
+      "Auto: 30 fps, 60 la calitatea „Ridicată” cât timp plouă sau ninge. Static ține cerul nemișcat și îl actualizează în fiecare minut.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Static" },
     parallax: "Paralaxă",
     parallaxHint: "Cerul se mișcă ușor odată cu cursorul.",

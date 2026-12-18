@@ -43,7 +43,7 @@ export const hu: UiText = {
     skyHint: "Az Élő az órát követi. A többi a mai eget mutatja abban a pillanatban, az aktuális időjárással.",
     skies: { live: "Élő", day: "Nappal", sunset: "Napnyugta", night: "Éjszaka" },
     quality: "Jelenet minősége",
-    qualityNow: (tier) => `Most: ${tier}.`,
+    now: (value) => `Most: ${value}.`,
     qualities: {
       auto: "Auto",
       potato: "Krumpli",
@@ -53,7 +53,8 @@ export const hu: UiText = {
       high: "Magas",
     },
     frameRate: "Gördülékenység",
-    frameRateHint: "Az Auto a minőséghez igazodik. Állókép: az ég nem mozog, és percenként frissül.",
+    frameRateHint:
+      "Auto: 30 fps, „Magas” minőségen esőben és havazásban 60. Állókép: az ég nem mozog, és percenként frissül.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Állókép" },
     parallax: "Parallaxis",
     parallaxHint: "Az ég kissé elmozdul a kurzorral.",

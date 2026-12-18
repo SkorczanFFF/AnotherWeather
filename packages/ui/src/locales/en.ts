@@ -52,7 +52,7 @@ export const en = {
     skies: { live: "Live", day: "Day", sunset: "Sunset", night: "Night" } satisfies Record<Sky, string>,
     quality: "Scene quality",
     /** The auto tier now, after the app's own hint on the quality. */
-    qualityNow: (tier: string): string => `Now: ${tier}.`,
+    now: (value: string): string => `Now: ${value}.`,
     qualities: {
       auto: "Auto",
       potato: "Potato",
@@ -62,7 +62,8 @@ export const en = {
       high: "High",
     } satisfies Record<QualityTier | "auto", string>,
     frameRate: "Smoothness",
-    frameRateHint: "Auto goes by the quality. Still keeps the sky motionless and updates it every minute.",
+    frameRateHint:
+      "Auto: 30 fps, 60 at High quality while rain or snow falls. Still keeps the sky motionless and updates it every minute.",
     frameRates: {
       auto: "Auto",
       "30fps": "30 fps",

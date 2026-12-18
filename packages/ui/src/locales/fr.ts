@@ -43,10 +43,11 @@ export const fr: UiText = {
     skyHint: "En direct suit l’heure. Les autres figent le ciel du jour à ce moment-là, avec la météo en direct.",
     skies: { live: "En direct", day: "Jour", sunset: "Coucher", night: "Nuit" },
     quality: "Qualité de la scène",
-    qualityNow: (tier) => `Actuellement : ${tier}.`,
+    now: (value) => `Actuellement : ${value}.`,
     qualities: { auto: "Auto", potato: "Patate", lite: "Légère", low: "Basse", medium: "Moyenne", high: "Haute" },
     frameRate: "Fluidité",
-    frameRateHint: "Auto suit la qualité. Fixe : le ciel ne bouge pas et se met à jour chaque minute.",
+    frameRateHint:
+      "Auto : 30 i/s, 60 en qualité « Haute » quand il pleut ou neige. Fixe : le ciel ne bouge pas et se met à jour chaque minute.",
     frameRates: { auto: "Auto", "30fps": "30 i/s", "60fps": "60 i/s", still: "Fixe" },
     parallax: "Parallaxe",
     parallaxHint: "Le ciel bouge légèrement avec le curseur.",

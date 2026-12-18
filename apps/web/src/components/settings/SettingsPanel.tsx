@@ -10,10 +10,13 @@ import "./SettingsPanel.scss";
 
 export function SettingsPanel({
   settings,
+  fps,
   onChange,
   onClose,
 }: {
   settings: WebSettings;
+  /** The scene's frame rate now, shown under the smoothness while it is auto. */
+  fps: number | null;
   onChange: (patch: Partial<WebSettings>) => void;
   onClose: () => void;
 }): React.ReactElement {
@@ -40,7 +43,7 @@ export function SettingsPanel({
           },
           scene: {
             label: ui.scene,
-            panel: <SceneRows value={settings} onChange={onChange} qualityHint={t.qualityHint} />,
+            panel: <SceneRows value={settings} onChange={onChange} qualityHint={t.qualityHint} fps={fps} />,
           },
         }}
       />

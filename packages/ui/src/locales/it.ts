@@ -43,10 +43,11 @@ export const it: UiText = {
     skyHint: "In diretta segue l'orologio. Le altre fissano il cielo di oggi in quel momento, con il meteo in diretta.",
     skies: { live: "In diretta", day: "Giorno", sunset: "Tramonto", night: "Notte" },
     quality: "Qualità della scena",
-    qualityNow: (tier) => `Ora: ${tier}.`,
+    now: (value) => `Ora: ${value}.`,
     qualities: { auto: "Auto", potato: "Patata", lite: "Leggera", low: "Bassa", medium: "Media", high: "Alta" },
     frameRate: "Fluidità",
-    frameRateHint: "Auto segue la qualità. Fermo: il cielo non si muove e si aggiorna ogni minuto.",
+    frameRateHint:
+      "Auto: 30 fps, 60 con qualità Alta quando piove o nevica. Fermo: il cielo non si muove e si aggiorna ogni minuto.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Fermo" },
     parallax: "Parallasse",
     parallaxHint: "Il cielo si sposta leggermente con il cursore.",

@@ -43,7 +43,7 @@ export const fi: UiText = {
     skyHint: "Live seuraa kelloa. Muut näyttävät tämän päivän taivaan kyseisellä hetkellä, ja sää pysyy ajantasaisena.",
     skies: { live: "Live", day: "Päivä", sunset: "Auringonlasku", night: "Yö" },
     quality: "Näkymän laatu",
-    qualityNow: (tier) => `Nyt: ${tier}.`,
+    now: (value) => `Nyt: ${value}.`,
     qualities: {
       auto: "Auto",
       potato: "Peruna",
@@ -53,7 +53,8 @@ export const fi: UiText = {
       high: "Korkea",
     },
     frameRate: "Sujuvuus",
-    frameRateHint: "Auto määräytyy laadun mukaan. Pysäytetty: taivas ei liiku ja päivittyy minuutin välein.",
+    frameRateHint:
+      "Auto: 30 fps, sateella ja lumisateella 60, kun laatu on Korkea. Pysäytetty: taivas ei liiku ja päivittyy minuutin välein.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Pysäytetty" },
     parallax: "Parallaksi",
     parallaxHint: "Taivas siirtyy hieman osoittimen mukana.",
