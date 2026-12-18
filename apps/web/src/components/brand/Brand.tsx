@@ -2,7 +2,6 @@ import appIcon from "@aw/ui/assets/icon.svg";
 import type React from "react";
 import "./Brand.scss";
 
-/** The apps' icon and the app's name in two lines: a link to the app's start. */
 export const Brand = (): React.ReactElement => (
   <a className="brand" href="/" aria-label="Not Another Weather App">
     <img className="logo-mark" src={appIcon} alt="" />

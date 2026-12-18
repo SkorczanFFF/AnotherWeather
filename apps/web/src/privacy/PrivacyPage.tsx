@@ -1,8 +1,4 @@
-/**
- * Both apps' privacy policy (PRIVACY.md and PRIVACY.pl.md at the repository's root, read at build time) over the scene:
- * the weather of the place last shown in the app in this browser, else of the city of the browser's time zone. It asks
- * for no location.
- */
+/** Both apps' privacy policy. It asks for no location. */
 
 import { DEFAULT_PARALLAX } from "@aw/scene/core/quality";
 import { mapToSceneParams } from "@aw/scene/params/sceneParams";
@@ -30,7 +26,6 @@ import "./PrivacyPage.scss";
 type PolicyLang = "en" | "pl";
 const LANGS: PolicyLang[] = ["en", "pl"];
 
-/** The policy's head (its title, date and introduction) and its numbered parts, each a card. */
 const cards = (md: string): Block[][] => {
   const parts: Block[][] = [[]];
   for (const block of parseMarkdown(md).filter((b) => !isLanguageLink(b))) {
@@ -41,7 +36,6 @@ const cards = (md: string): Block[][] => {
 };
 const POLICY: Record<PolicyLang, Block[][]> = { en: cards(policyEn), pl: cards(policyPl) };
 
-/** Why the sky behind is where it is. */
 type SkyFrom = "last" | "zone" | "other";
 
 const PAGE_TEXT: Record<PolicyLang, { languages: string; sky: Record<SkyFrom, string>; noLocation: string }> = {
@@ -65,7 +59,6 @@ const PAGE_TEXT: Record<PolicyLang, { languages: string; sky: Record<SkyFrom, st
   },
 };
 
-/** `?lang=` (the extension's link), else Polish for a Polish app, English for any other. */
 const startLang = (appLang: string): PolicyLang => {
   const asked = new URLSearchParams(window.location.search).get("lang");
   if (asked === "en" || asked === "pl") return asked;

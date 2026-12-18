@@ -3,7 +3,6 @@
 
 // The stagger between columns, and each line segment's draw time: the line draws on as one stroke.
 $step: 35ms;
-// A column's rows: the label and precipitation, the icon, their gap and the padding above.
 $text-row: 14px;
 $icon-size: 24px;
 $row-gap: 8px;
@@ -148,7 +147,6 @@ $sun-halo: 5px;
   }
 }
 
-// The plot: numbers sit on the temperature line (hours) or at the ends of a low–high bar (days).
 .strip-plot {
   position: relative;
   align-self: stretch;

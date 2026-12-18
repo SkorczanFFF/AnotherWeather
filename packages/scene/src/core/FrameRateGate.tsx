@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { useSceneSignals } from "./sceneSignals";
 
 interface FrameRateGateProps {
-  /** Target fps cap; Infinity: every frame the display shows. */
   fps: number;
 }
 
@@ -11,30 +10,32 @@ interface FrameRateGateProps {
 const MAX_SAMPLE_MS = 100;
 
 /**
- * Caps the render rate; pairs with `frameloop="demand"` (without it the scene
- * renders at monitor rate). Invalidates every N-th rAF tick, N from the measured
- * display interval, so pacing stays even. Never gate on elapsed ≥ 1000/fps: rAF
- * jitter drops random frames and PerformanceMonitor then lowers the tier.
+ * Pairs with `frameloop="demand"` (without it the scene renders at monitor rate). The cap's slots are kept on one
+ * timeline, so the cap holds on a display whose rate isn't a multiple of it (60 at 75 or 144 Hz). Never gate on
+ * elapsed ≥ 1000/fps: rAF jitter drops random frames and PerformanceMonitor then lowers the tier.
  */
 export function FrameRateGate({ fps }: FrameRateGateProps) {
   const invalidate = useThree((s) => s.invalidate);
 
   useEffect(() => {
-    const capInterval = 1000 / fps;
+    const interval = 1000 / fps;
     let raf = 0;
     let prev = 0;
-    // Start from the common 60 Hz assumption; converges within a few frames.
     let frameMs = 1000 / 60;
-    let counter = 0;
+    let next = 0;
     const tick = (t: number) => {
       if (prev !== 0) {
         const dt = t - prev;
         if (dt > 0 && dt < MAX_SAMPLE_MS) frameMs += (dt - frameMs) * 0.05;
       }
       prev = t;
-      const every = Math.max(1, Math.round(capInterval / frameMs));
-      if (counter % every === 0) invalidate();
-      counter++;
+      const slack = frameMs / 2;
+      if (t >= next - slack) {
+        invalidate();
+        // A draw over ¾ of a frame past its slot came after a lost frame or a stall: the timeline starts again from
+        // it, on the display's frames, with no burst to catch up. Timestamp jitter, under that, keeps the timeline.
+        next = t > next + frameMs * 0.75 ? t + interval : next + interval;
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -50,10 +51,8 @@ const SETTLE_FRAMES = 48;
 const STILL_REFRESH_MS = 60_000;
 
 /**
- * The gate of a still scene (FrameRate "still"): it draws SETTLE_FRAMES frames, one per display frame, whenever one
- * of `inputs` changes, as the canvas starts, every STILL_REFRESH_MS, and after any frame it didn't ask for (a texture
- * or noise come in, React changed the scene); then none. The last frame of each settle is marked `signals.settled`.
- * A settle whose median frame rate is under `minFps` calls `onSlow`.
+ * Draws SETTLE_FRAMES frames, one per display frame, whenever one of `inputs` changes, as the canvas starts, every
+ * STILL_REFRESH_MS, and after any frame it didn't ask for (a texture or noise come in, React changed the scene).
  */
 export function StillGate({
   inputs,

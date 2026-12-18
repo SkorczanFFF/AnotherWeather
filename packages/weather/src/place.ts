@@ -1,6 +1,6 @@
 import type { Place } from "./types";
 
-/** The app's initial location; the scene uses it before the first fetch lands, not (0, 0). */
+/** The scene uses it before the first fetch lands, not (0, 0). */
 export const DEFAULT_LOCATION: Place = { name: "Katowice", lat: 50.26, lon: 19.02, countryCode: "PL" };
 
 export function browserTimezone(): string {
@@ -28,7 +28,7 @@ const RENAMED: Record<string, string> = {
   "Ulan Bator": "Ulaanbaatar",
 };
 
-/** The city a time zone is named after (Europe/Warsaw: Warsaw), in English; null for UTC and the Etc/ zones. */
+/** In English; null for UTC and the Etc/ zones. */
 export function timezoneCityName(zone: string): string | null {
   const parts = zone.split("/");
   if (parts.length < 2 || parts[0] === "Etc") return null;

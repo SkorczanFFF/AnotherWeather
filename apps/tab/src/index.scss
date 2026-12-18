@@ -44,7 +44,6 @@ html::before {
   }
 }
 
-// The page over the scene: weather and search in the middle, the forecast along the bottom.
 .page {
   position: relative;
   z-index: 1;
@@ -56,8 +55,7 @@ html::before {
   padding: 24px $page-pad 16px;
 }
 
-// A new tab comes in with its sky: the search first, the weather and the corners a beat later (the strip draws itself
-// in). Each fades on its own: opacity on a parent would cut the search box's backdrop blur.
+// Each fades on its own: opacity on a parent would cut the search box's backdrop blur.
 @media (prefers-reduced-motion: no-preference) {
   .search,
   .now,
@@ -108,9 +106,7 @@ html::before {
 // The widest credits (Spanish, 306 px, measured 12.12) and a gap.
 $corner-room: 330px;
 
-// The bottom corners beside the strip: the author's Ko-fi on the gear's side, the data credits on the side of Google's links
-// (right, unless right to left); under the strip at those edges, in one row, once the centred strip leaves no room
-// (`$corner-room`) beside it.
+// The bottom corners beside the strip; under it, in one row, once the centred strip leaves no room (`$corner-room`).
 .page-support,
 .page-credits {
   position: absolute;

@@ -14,7 +14,6 @@ import { useDrawerResize, useSlowTileLoading } from "./hooks";
 import "./MapPicker.scss";
 
 const PIN_SIZE = 36;
-/** Outline and dot of the map pin (its fill is the accent). */
 const PIN_INK = "oklch(0.34 0.06 240)";
 
 const MARKER_ICON = L.divIcon({
@@ -72,7 +71,6 @@ export function MapPicker({ open, onClose, onPickLocation, initialCenter }: MapP
   const centerRef = useRef(initialCenter);
   centerRef.current = initialCenter;
 
-  // Opening pre-picks the current location; closing forgets the pick.
   // Each opening gets a new map at `center`, even one reopened while the last slides away.
   const [opening, setOpening] = useState(0);
   useEffect(() => {

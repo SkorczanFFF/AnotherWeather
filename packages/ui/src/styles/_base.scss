@@ -5,21 +5,18 @@
   --font-sans: "Chakra Petch", "Exo 2", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  // 0 at night … 1 in full daylight, as <UiBacklight> measures it behind the page's column (inline);
-  // this is the fallback without a scene.
+  // 0 at night … 1 in full daylight, measured by the scene (inline); this is the fallback without one.
   --scene-light: 0.4;
-  // The sun's hue (OKLCH), and the accent's unless the tab's setting writes another inline.
   --sun-h: 62;
-  // The sun's warm (sunrise and sunset), one colour over any sky: what is drawn in it brings its own halo.
+  // The sun's warm, one colour over any sky: what is drawn in it brings its own halo.
   --sun-l: 0.82;
   --sun: oklch(var(--sun-l) 0.14 var(--sun-h));
   --accent-h: var(--sun-h);
   --accent-c: 0.12;
-  // The glass's tint (_glass.scss): a faint cool grey, unless the page tints it with its accent.
   --glass-h: 250;
   --glass-c: 0.025;
 
-  // Opaque base of the dark panels (the debug menu, the web app's map drawer); tint with color-mix.
+  // Opaque base of the dark panels; tint with color-mix.
   --panel: oklch(0.18 0.02 240);
 
   --pad: 28px;
@@ -47,12 +44,11 @@
 }
 
 // The ink, again on each region of the page over the scene (`[data-backdrop]`): light over a dark scene, dark over a
-// light one (`--ink` 1, the region's `data-tone="light"`, measured by the scene). Secondary text and hairlines firm up
-// as the sky behind them brightens, and with the halo where neither ink reads well (`--halo`).
+// light one (`--ink` 1, the region's `data-tone="light"`, measured by the scene).
 :root,
 [data-backdrop] {
   --ink-l: calc(0.985 - var(--ink) * 0.735);
-  // The other ink's lightness: what reads on the ink (the black-and-white accent's switch knob).
+  // The other ink's lightness: what reads on the ink.
   --ink-other-l: calc(0.25 + var(--ink) * 0.735);
   --ink-c: calc(0.005 + var(--ink) * 0.015);
   --ink-h: calc(95 + var(--ink) * 155);
@@ -75,17 +71,13 @@
   --fill-strong: oklch(var(--ink-l) 0 0 / 0.1);
   --fill-hover: oklch(var(--ink-l) 0 0 / 0.14);
 
-  // The accent's lightness: the sun's under light ink, dark under dark ink.
   --accent-l: calc(var(--sun-l) - var(--ink) * 0.5);
-  // The accent marks what the page does (a switch on, a pin, loading); the sun's warm keeps its own colour.
+  // The accent marks what the page does; the sun's warm keeps its own colour.
   --accent: oklch(var(--accent-l) var(--accent-c) var(--accent-h));
   --accent-hover: oklch(calc(0.86 - var(--ink) * 0.48) 0.14 var(--accent-h));
-  // The sun's warm as a mark in the ink (the tab's sunrise and sunset arrows): darker under dark ink, with less chroma
-  // there, or it turns maroon.
+  // The sun's warm as a mark in the ink: darker under dark ink, with less chroma there, or it turns maroon.
   --sun-ink: oklch(calc(var(--sun-l) - var(--ink) * 0.37) calc(0.14 - var(--ink) * 0.03) var(--sun-h));
-  // What may fall, in the hours and days of a forecast.
   --rain: oklch(calc(0.84 - var(--ink) * 0.56) calc(0.08 + var(--ink) * 0.04) 230);
-  // What is drawn on the accent (a switch's knob).
   --on-accent: var(--fg);
   --danger: oklch(calc(0.78 - var(--ink) * 0.46) 0.14 30);
 }
@@ -96,7 +88,7 @@
   initial-value: 0;
 }
 
-// How much the region's halo must add (from the scene): dark under light ink, light under dark; its glass thickens too.
+// How much the region's halo must add (from the scene): dark under light ink, light under dark.
 @property --halo {
   syntax: "<number>";
   inherits: true;
@@ -139,14 +131,14 @@
   initial-value: 0;
 }
 
-// Set on glass over other UI, for its own surface only (_glass.scss).
+// Set on glass over other UI, for its own surface only.
 @property --glass-flat-tint {
   syntax: "<number>";
   inherits: false;
   initial-value: 0.3;
 }
 
-// Glass without its backdrop filter (_glass.scss, flat-glass): a still grain stands in for the blur's texture.
+// Glass without its backdrop filter: a still grain stands in for the blur's texture.
 #{$flat-glass} {
   --glass-flat: 1;
   --glass-grain: url(
@@ -154,7 +146,6 @@
   );
 }
 
-// The glass setting (`data-glass`): less blur and a thinner tint, or more of both.
 :root[data-glass="clear"] {
   --glass-blur-scale: 0.35;
   --glass-density: 0.35;
@@ -171,7 +162,7 @@
   --glass-density: 1;
 }
 
-// Black and white (the accent setting's none): the accent is the ink, a switch's knob the other ink.
+// Black and white (the accent setting's none).
 :root[data-accent="none"],
 :root[data-accent="none"] [data-backdrop] {
   --accent: var(--fg);
@@ -237,14 +228,12 @@ textarea {
       opacity: 1;
     }
 
-    // The sky comes up out of what was there rather than popping in.
     @media (prefers-reduced-motion: no-preference) {
       transition: opacity 1.2s ease-out;
     }
   }
 }
 
-// Rows of a panel as it opens (`stagger`).
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -252,8 +241,8 @@ textarea {
   }
 }
 
-// A forecast drawing itself along its time axis (right to left, the axis is mirrored with `scale`). The end is spelled
-// out: from an inset to no clip-path the shape can't interpolate, it would jump.
+// Right to left, the axis is mirrored with `scale`. The end is spelled out: from an inset to no clip-path the shape
+// can't interpolate, it would jump.
 @keyframes draw-in {
   from {
     clip-path: inset(0 100% 0 0);
@@ -263,7 +252,7 @@ textarea {
   }
 }
 
-// A forecast's bar growing out of its base (the caller's `transform-origin`).
+// Out of the caller's `transform-origin`.
 @keyframes grow-in {
   from {
     scale: 1 0;
@@ -285,7 +274,6 @@ textarea {
   }
 }
 
-// "or" between two ways of doing one thing (place picker, Lens), on a hairline.
 .or-rule {
   @include mono-label(10px, 0.14em);
   display: flex;

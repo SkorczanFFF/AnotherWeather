@@ -20,7 +20,6 @@ export default defineConfig({
   build: {
     outDir: "build",
     sourcemap: true,
-    // The app and its privacy page (/privacy/), one build.
     rolldownOptions: {
       input: {
         app: fileURLToPath(new URL("./index.html", import.meta.url)),

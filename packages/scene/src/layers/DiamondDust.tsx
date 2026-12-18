@@ -28,7 +28,6 @@ const WIND_FACTOR = 0.55;
 const DRIFT_WRAP = 10000;
 const GLINT_WRAP_S = 3600;
 
-/** Ice crystals through the frame's whole depth, each seen only in its glints of sunlight. */
 export function DiamondDust({ params, frame, count }: DiamondDustProps) {
   return hasDiamondDust(params) ? <DustPoints frame={frame} count={count} /> : null;
 }

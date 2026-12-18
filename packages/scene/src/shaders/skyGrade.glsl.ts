@@ -1,6 +1,3 @@
-// Sky grade, one draw over drei <Sky>, back to front: blue hour / night gradient, overcast grey, horizon haze / fog,
-// ground haze, lightning flash. z = w pins it to the far plane.
-
 import {
   SKY_FLASH,
   SKY_GROUND,
@@ -16,6 +13,7 @@ varying vec3 vDir;
 void main() {
   vDir = position;
   vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  // z = w pins it to the far plane.
   gl_Position = p.xyww;
 }
 `;
@@ -50,8 +48,7 @@ void main() {
   vec3 oc = uOvercastColor * (0.92 + 0.14 * (1.0 - smoothstep(0.0, 0.5, h)));
   acc = over(vec4(oc, uOvercast), acc);
 
-  // Haze hugs the horizon (a little is always there — it softens Preetham's
-  // dark extinction band); dense fog (uHaze → 1) swallows the whole sky.
+  // A little haze is always there: it softens Preetham's dark extinction band.
   float band = 1.0 - smoothstep(-0.02, 0.18 + 0.5 * uHaze, h);
   float hazeA = max(uHaze, 0.22) * band + smoothstep(0.65, 1.0, uHaze) * (1.0 - band);
   acc = over(vec4(uHazeColor, clamp(hazeA, 0.0, 1.0)), acc);

@@ -81,8 +81,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ weather, picked, units
   );
   const ref = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
-  // A day picked in the week below draws its hours in and brings them into sight where the page has scrolled them off.
-  // Only a pick: midnight or another place may change the day shown, never `picked`.
+  // Only a pick draws in: midnight or another place may change the day shown, never `picked`.
   const [view, setView] = useState({ picked, drawIn: false });
   if (view.picked !== picked) setView({ picked, drawIn: true });
   useEffect(() => {
@@ -136,7 +135,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ weather, picked, units
   const sky = Array.from({ length: columns.length * SKY_STEPS + 1 }, (_, k) =>
     skyTint(sunAltitudeDeg((first + (k * 3600) / SKY_STEPS) * 1000, weather.lat, weather.lon)),
   );
-  // Open-Meteo's times, as the card's arc gives them; none in a polar day or night, where they sit on midnight.
+  // None in a polar day or night, where they sit on midnight.
   const suns = days.flatMap((d, i) => {
     const next = days[i + 1]?.time ?? d.time + DAY_S;
     return (["sunrise", "sunset"] as const).flatMap((kind) => {

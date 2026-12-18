@@ -1,9 +1,6 @@
 import { type RefObject, useLayoutEffect } from "react";
 
-/**
- * Measures `box`'s child matching `chosen` into --thumb-x/y/w/h on `box` (the `thumb` mixin), again when `value`
- * changes or a size does. The mark only slides once it has been placed, so it doesn't fly in from the corner.
- */
+/** The mark only slides once it has been placed, so it doesn't fly in from the corner. */
 export function useThumb(box: RefObject<HTMLElement | null>, chosen: string, value: unknown): void {
   useLayoutEffect(() => {
     const el = box.current;

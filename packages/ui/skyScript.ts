@@ -1,10 +1,7 @@
 import { readFileSync } from "node:fs";
 import type { Plugin } from "vite";
 
-/**
- * Both apps' start script (sky.js: the last sky, its light and each region's ink, before the first paint), served and
- * built from this package and put in <head> as a file, never inline: an extension's CSP runs only files.
- */
+/** sky.js, put in <head> as a file, never inline: an extension's CSP runs only files. */
 export function skyScript(): Plugin {
   const read = () => readFileSync(new URL("./sky.js", import.meta.url), "utf8");
   let base = "/";

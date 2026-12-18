@@ -15,7 +15,6 @@ import { LensDialog } from "./LensDialog";
 import { useSuggestions } from "./useSuggestions";
 import "./SearchBox.scss";
 
-/** What a failed voice search says, by SpeechRecognitionErrorEvent code. */
 const voiceProblem = (code: string, t: TabText["search"]): string => {
   if (code === "not-allowed" || code === "service-not-allowed") return t.micBlocked;
   if (code === "no-speech") return t.noSpeech;
@@ -23,10 +22,6 @@ const voiceProblem = (code: string, t: TabText["search"]): string => {
   return t.voiceUnavailable;
 };
 
-/**
- * Under the bar, inside Presence: it unfolds as it comes and folds away as it goes, handing the focus back to
- * `field`. Once its rows have risen in (`data-settled`), rows added later just show.
- */
 const Unfold = ({
   field,
   ...props
@@ -50,7 +45,6 @@ const Unfold = ({
   );
 };
 
-/** The suggestion with what was typed plain and the rest bold, as Chrome shows it. */
 const completed = (suggestion: string, typed: string): React.ReactNode => {
   const start = typed.trim();
   return suggestion.toLowerCase().startsWith(start.toLowerCase()) ? (
@@ -63,11 +57,6 @@ const completed = (suggestion: string, typed: string): React.ReactNode => {
   );
 };
 
-/**
- * The page's search box, as on Chrome's new tab: the browser's default search engine in the
- * current tab, suggestions as you type, voice search, and Google Lens and Google's AI Mode unless the browser's engine is
- * another.
- */
 export const SearchBox = ({
   suggest,
   region,
@@ -76,7 +65,7 @@ export const SearchBox = ({
   /** Where suggestions come from; null until the user takes or turns down the box's offer; none until read (or in the
    * page's fallback). */
   suggest?: SuggestEngine | "off" | null;
-  /** The country whose engines Chrome offers: the box offers the same. */
+  /** The country whose engines Chrome offers. */
   region?: string;
   onSuggestChange?: (suggest: SuggestEngine | "off") => void;
 }): React.ReactElement => {
@@ -115,7 +104,6 @@ export const SearchBox = ({
       // "Process": the first key of an IME composition.
       if (event.key.length !== 1 && event.key !== "Process") return;
       const active = document.activeElement as HTMLElement | null;
-      // Fields keep their keys.
       if (active?.isContentEditable || active?.matches("input, textarea, select")) return;
       // Space presses a focused button or link (on keyup, so focus must stay on it).
       if (event.key === " " && active?.matches("button, a[href], [role=button], summary")) return;
@@ -287,9 +275,7 @@ export const SearchBox = ({
               name="q"
               value={text}
               onChange={(e) => {
-                // Undo or redo may bring back a voice search's words.
                 typeIn(e.target.value, false, (e.nativeEvent as InputEvent).inputType?.startsWith("history"));
-                // Typing takes the box back from a voice search still listening.
                 if (listening) stopListening.current?.();
                 else setStatus(null);
               }}

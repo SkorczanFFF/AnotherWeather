@@ -28,9 +28,7 @@ import {
 import type { SceneSignals } from "./sceneSignals";
 import { EARTH_RADIUS_M, effectiveVisibilityM, heatShimmer } from "./worldFrame";
 
-// Light and colour of the sky from the REAL sun altitude and the weather:
-// day/night factors, how far the deck greys the sky, haze, the horizon colour
-// and the light colours the clouds use. Pure: writes only into the signals.
+// Light and colour of the sky from the REAL sun altitude and the weather. Pure: writes only into the signals.
 
 const smoothstep = MathUtils.smoothstep;
 const scratch = new Color();
@@ -42,13 +40,12 @@ const SHADOW_SLACK_DEG = 1;
 /** suncalc's altitude carries the horizon's refraction below it; twilight is reckoned by the true depression. */
 const HORIZON_REFRACTION_DEG = 0.48;
 /**
- * An eye adapted through the day takes ~250 lx and more for daylight, whatever the sky. By ~2 lx, a clear sky's a few
- * minutes after civil dusk (3 lx at −6°, when outdoor work needs lamps), it is night: in Poland 35–40 minutes after a
- * December sunset (seen 11.12). log10 lux.
+ * log10 lux. An eye adapted through the day takes ~250 lx and more for daylight, whatever the sky. By ~2 lx, a clear
+ * sky's a few minutes after civil dusk (3 lx at −6°), it is night: in Poland 35–40 minutes after a December sunset.
  */
 const DAYLIGHT_LOG_LUX = 2.4;
 const NIGHT_LOG_LUX = Math.log10(2);
-/** Night comes in as the clear sky's light falls under this share: the stars, the moon's light, night's colours. */
+/** Night comes in as the clear sky's light falls under this share. */
 const NIGHT_FROM_DAY = 0.5;
 /** The overcast's tint is `dim` at this daylight and turns to night's under it. */
 const NIGHT_TINT_LIGHT = 0.3;
@@ -56,7 +53,7 @@ const NIGHT_TINT_LIGHT = 0.3;
 const GAP_SUN_DEG = 2;
 /**
  * Sunset's colours build from this sun (degrees) to just after the given sunset, then fade with the light. The sky
- * where the sun sets shows no pink with it 3° up, half an hour before (seen in Poland, 11.12).
+ * where the sun sets shows no pink with it 3° up, half an hour before (seen in Poland).
  */
 const GLOW_FROM_DEG = 2;
 const GLOW_FULL_DEG = -0.5;
@@ -66,20 +63,19 @@ const SUN_TAU_B = 0.2;
 /** An eye adapted through the day takes the sun for white this high, degrees, and higher. */
 const SUN_WHITE_DEG = 25;
 
-/** The air mass towards a sun `altDeg` up (Kasten & Young 1989): 1 at the zenith, ~38 at the horizon. */
+/** Kasten & Young 1989: 1 at the zenith, ~38 at the horizon. */
 function airMass(altDeg: number): number {
   const a = Math.max(altDeg, 0);
   return 1 / (Math.sin(a * MathUtils.DEG2RAD) + 0.50572 * (a + 6.07995) ** -1.6364);
 }
 const WHITE_AIR_MASS = airMass(SUN_WHITE_DEG);
 
-/** `white` in `sunlight` (signals.sunlight), never deeper than `deepest`: the sun low or set, a cloud base at dusk. */
 export function inSunlight(out: Color, white: Color, deepest: Color, sunlight: Color): Color {
   out.copy(white).multiply(sunlight);
   return out.setRGB(Math.max(out.r, deepest.r), Math.max(out.g, deepest.g), Math.max(out.b, deepest.b));
 }
 
-/** The sky's light signals, from this frame's sunAltDeg, moonAltDeg and moonFraction: SceneDriver writes those first. */
+/** Reads this frame's sunAltDeg, moonAltDeg and moonFraction: SceneDriver writes those first. */
 export function updateSkyLight(s: SceneSignals, params: SceneParams, dt: number): void {
   const a = s.sunAltDeg;
   const clearLux = clearSkyLux(a - HORIZON_REFRACTION_DEG * (1 - smoothstep(a, -1, 1)));
@@ -95,7 +91,7 @@ export function updateSkyLight(s: SceneSignals, params: SceneParams, dt: number)
 /** How light the world looks, 0..1: the light under the sky, lux, to an eye adapted to the day. */
 const adapted = (lux: number) => smoothstep(Math.log10(Math.max(lux, 1e-6)), NIGHT_LOG_LUX, DAYLIGHT_LOG_LUX);
 
-/** Day / night factors and the sun's light from the real sun altitude (degrees) and the clear sky's light (lux). */
+/** From the real sun altitude (degrees) and the clear sky's light (lux). */
 function sunFactors(s: SceneSignals, a: number, clearLux: number): void {
   s.day = adapted(clearLux);
   s.night = 1 - smoothstep(s.day, 0, NIGHT_FROM_DAY);
@@ -110,8 +106,8 @@ function sunFactors(s: SceneSignals, a: number, clearLux: number): void {
 }
 
 /**
- * Ground illuminance under a clear sky, lux, by the sun's altitude in degrees, twilight included (USNO Circular 171,
- * Janiczek & DeYoung 1987): 757 lx at 0°, 3 lx at −6°, 0.004 lx at −12°.
+ * Lux by the sun's altitude in degrees, twilight included (USNO Circular 171, Janiczek & DeYoung 1987): 757 lx at 0°,
+ * 3 lx at −6°, 0.004 lx at −12°.
  */
 function clearSkyLux(altDeg: number): number {
   const x = 753.66156;
@@ -123,7 +119,6 @@ function clearSkyLux(altDeg: number): number {
   );
 }
 
-/** How light the world looks under this sky: the clear sky's light through the deck's two-stream transmission. */
 function adaptedDaylight(s: SceneSignals, params: SceneParams, clearLux: number, dt: number): void {
   const deckT = 1 / (1 + TWO_STREAM_K * params.cloudPhysics.opticalDepth);
   s.daylight = ease(s.daylight, adapted(clearLux * MathUtils.lerp(1, deckT, s.overcast)), dt);
@@ -160,7 +155,6 @@ function hazeAndHorizon(s: SceneSignals, params: SceneParams, a: number, dt: num
   s.underLit = s.underDeck * s.air;
   s.hiddenDusk = s.warmth * (1 - s.underLit);
 
-  // Warm with sunset's glow, dimming with the light until night takes over.
   const horizon = s.horizonColor
     .copy(DAY_HAZE)
     .lerp(TWILIGHT, s.warmth * (0.3 + 0.7 * s.air))
@@ -171,14 +165,9 @@ function hazeAndHorizon(s: SceneSignals, params: SceneParams, a: number, dt: num
   // At dusk the clear-sky glow left in the remaining 15 % needs the sun under the deck too.
   horizon.lerp(tint, s.overcast * (0.85 + 0.15 * s.hiddenDusk));
   if (fog.rime) horizon.lerp(RIME_FOG, 0.6 * (1 - s.night * 0.85));
-  // Under a storm the light at the horizon is dim too.
   if (params.thunder) horizon.multiplyScalar(0.72);
 }
 
-/**
- * An overcast's tint: by day; `dim` as the daylight fails after sunset, then night's; `dusk` where the low sun
- * lights the deck's base from under it, until Earth's shadow reaches it.
- */
 function overcastTint(out: Color, s: SceneSignals, day: Color, dim: Color, dusk: Color, night: Color): Color {
   const toNight = Math.max(s.night, 1 - smoothstep(s.daylight, 0, NIGHT_TINT_LIGHT));
   return out
@@ -188,7 +177,6 @@ function overcastTint(out: Color, s: SceneSignals, day: Color, dim: Color, dusk:
     .lerp(night, toNight);
 }
 
-/** Light colours for the clouds, and the overcast's grey. */
 function lightColours(s: SceneSignals, params: SceneParams): void {
   overcastTint(s.overcastColor, s, SKY_OVERCAST_DAY, SKY_OVERCAST_DIM, SKY_OVERCAST_DUSK, SKY_OVERCAST_NIGHT);
   inSunlight(s.sunColorDisplay, SUN_HIGH, SUN_LOW, s.sunlight).convertLinearToSRGB();

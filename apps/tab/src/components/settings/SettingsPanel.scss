@@ -1,7 +1,6 @@
 @use "@aw/ui/styles/glass" as *;
 @use "../../styles/tokens" as *;
 
-// The settings panel (in a GlassDialog under the corner).
 .settings-panel {
   width: min(380px, 100%);
   padding: 6px 20px 18px;

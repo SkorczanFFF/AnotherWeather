@@ -1,11 +1,11 @@
-/** A place the weather is shown for, named when it was chosen (no geocoding per fetch). */
+/** Named when it was chosen (no geocoding per fetch). */
 export interface Place {
   name: string;
   lat: number;
   lon: number;
   /** ISO 3166-1 alpha-2, upper case. */
   countryCode?: string;
-  /** A searched place's GeoNames id: its name in another language is looked up by it. */
+  /** A searched place's GeoNames id. */
   id?: number;
 }
 
@@ -33,13 +33,12 @@ export interface HourlyForecast {
   /** Unix seconds */
   time: number;
   temp: number;
-  /** WMO weather code. */
   code: number;
   /** %, 0–100; absent where the model gives none. */
   precip_prob?: number;
   is_day: number;
-  /** The web app's alone (`fetchWeather`'s `week`): what falls in the hour, mm (never inches), and the wind, in the
-   * same unit as `speed`, from (degrees). */
+  /** Only with `fetchWeather`'s `week`: what falls in the hour, mm (never inches), and the wind, in the same unit as
+   * `speed`, from (degrees). */
   precip?: number;
   wind?: number;
   wind_dir?: number;
@@ -49,7 +48,6 @@ export interface HourlyForecast {
 export interface QuarterForecast {
   /** Unix seconds: the quarter hour's end. */
   time: number;
-  /** WMO weather code. */
   code: number;
 }
 
@@ -71,7 +69,6 @@ export interface WeatherData {
   speed: number;
   /** From tomorrow on. */
   daily: DailyWeather[];
-  /** Today as a whole (code: the day's worst). */
   today?: DailyWeather;
   hourly: HourlyForecast[];
   /** The coming two hours or so; empty where the response has none. */
@@ -81,54 +78,51 @@ export interface WeatherData {
   wind_direction?: number;
   /** Cloud cover %, 0–100. */
   cloud_cover?: number;
-  /** Visibility in metres. */
+  /** Metres. */
   visibility?: number;
-  /** UV index (current). */
   uv_index?: number;
-  /** Dew point in the same temp unit as `temp`. */
+  /** In the same unit as `temp`. */
   dew_point?: number;
-  /** Current precipitation, mm per hour (never inches: only temperature/wind units are requested). */
+  /** mm per hour (never inches: only temperature/wind units are requested). */
   precipitation?: number;
-  /** Cloud cover per altitude band, %, 0–100. */
+  /** %, 0–100. */
   cloud_cover_low?: number;
   cloud_cover_mid?: number;
   cloud_cover_high?: number;
-  /** Wind gusts in the same speed unit as `speed`. */
+  /** In the same unit as `speed`. */
   wind_gusts?: number;
-  /** Liquid precipitation split, mm per hour. */
+  /** mm per hour. */
   rain?: number;
   showers?: number;
-  /** Snowfall, cm per hour. */
+  /** cm per hour. */
   snowfall?: number;
-  /** Vertical structure of the atmosphere — drives the cloud physics in the scene. */
   atmosphere?: AtmosphereData;
 }
 
-/** One pressure level of the model column. */
 export interface AtmosphereLevel {
   /** Geopotential height above sea level, m. */
   heightM: number;
-  /** Cloud cover at this level, %, 0–100. */
+  /** %, 0–100. */
   cover: number;
 }
 
-/** Raw upper-air / radiation readings from Open-Meteo (model values, not observations). */
+/** Open-Meteo's model values, not observations. */
 export interface AtmosphereData {
   /** Grid-cell elevation above sea level, m. */
   elevationM?: number;
-  /** Boundary layer height above ground, m. */
+  /** Above ground, m. */
   boundaryLayerM?: number;
-  /** Convective available potential energy, J/kg. */
+  /** J/kg. */
   cape?: number;
-  /** Lifted index (negative = unstable). */
+  /** Negative = unstable. */
   liftedIndex?: number;
-  /** 0 °C level above sea level, m. */
+  /** Above sea level, m. */
   freezingLevelM?: number;
   /** Global and direct shortwave on a horizontal surface, and top-of-atmosphere, W/m². */
   shortwave?: number;
   direct?: number;
   topOfAtmosphere?: number;
-  /** Winds aloft in the same speed unit as `speed`; direction = from, degrees. */
+  /** In the same unit as `speed`; direction = from, degrees. */
   wind850?: { speed: number; direction: number };
   wind300?: { speed: number; direction: number };
   levels: AtmosphereLevel[];

@@ -1,6 +1,4 @@
-// Cloud lighting: phase function, the light march towards the sun/moon, the
-// scattering octaves and the two-stream diffuse floor. Interpolated into
-// CLOUD_MARCH_FRAG after CLOUD_DENSITY.
+// Interpolated into CLOUD_MARCH_FRAG after CLOUD_DENSITY.
 
 import { MAX_LIGHT_STEPS } from "../../core/quality";
 import { TWO_STREAM_K } from "../../params/cloudPhysics";
@@ -21,12 +19,12 @@ float hg(float c, float g) {
   return (1.0 - g2) / pow(1.0 + g2 - 2.0 * g * c, 1.5); // ×4π-normalised
 }
 
-// Optical depth towards the light: growing steps through a near cone, then
-// one long step for the bulk of a tall cell — fine steps where the light ray
-// leaves the cloud, or the lit flanks show terraces. The start is jittered (as
-// the view march is) so a low sun draws no stripes; the resolve averages it.
+// Growing steps through a near cone, then one long step for the bulk of a tall cell — fine steps where the light ray
+// leaves the cloud, or the lit flanks show terraces. The start is jittered so a low sun draws no stripes.
 const float LIGHT_CONE_M = 1000.0;
 const float LIGHT_SPAN = 0.45;   // × thickness: the near steps' reach, and the far step's unit
+// From where a deck closes its gaps (DECK_CLOSING) its light crosses dense cloud, which the detail hardly erodes:
+// skipped there, its march takes a third less.
 float lightOpticalDepth(vec3 p, float jitter) {
   float stepLen = min(uThickness * LIGHT_SPAN, LIGHT_CONE_M) / float(uLightSteps);
   float t = stepLen * (jitter - 0.5);
@@ -38,7 +36,7 @@ float lightOpticalDepth(vec3 p, float jitter) {
     vec3 q = p + uLightDir * (t - s * 0.5);
     float hf = heightFraction(q);
     if (hf > 1.0 || hf < 0.0) break;
-    od += density(q, hf, i < 2) * s;
+    od += density(q, hf, i < 2 && uCoverage < DECK_CLOSING) * s;
   }
   // The far step covers the rest of the reach (1.24 × thickness at 6 steps).
   float far = uThickness * LIGHT_SPAN * (1.0 + 0.35 * float(uLightSteps - 1)) - t;
@@ -50,8 +48,8 @@ float lightOpticalDepth(vec3 p, float jitter) {
   return od * uDensity;
 }
 
-// The phase of each scattering octave, once per ray (the angle to the light doesn't change along it):
-// a narrow forward lobe (silver lining only close to the sun), a broad main lobe, a little back-scatter.
+// Once per ray: the angle to the light doesn't change along it. A narrow forward lobe (silver lining only close to
+// the sun), a broad main lobe, a little back-scatter.
 vec3 octavePhases(float cosTheta) {
   vec3 phase;
   float c = 1.0;
@@ -80,12 +78,9 @@ float sunEnergy(float od, vec3 phase, float cosTheta) {
   return sum * mix(1.0, powder, 0.5 * (0.5 - 0.5 * cosTheta));
 }
 
-// Sunlight diffused down through a thick deck. Two-stream transmission falls
-// as 1/τ, the octaves above exponentially — this floor keeps an overcast base
-// grey, not black. Through a horizontal deck light forgets its slant, so the
-// depth is the deck's τ above the sample (at most the march's); it needs medium
-// to build up (no white rims) and scales with the irradiance of a low sun.
-const float TWO_STREAM_K = ${glslFloat(TWO_STREAM_K)};   // cloudPhysics.ts
+// Two-stream transmission falls as 1/τ, the octaves above exponentially: this floor keeps an overcast base grey,
+// not black. Through a horizontal deck light forgets its slant, so the depth is the deck's τ above the sample.
+const float TWO_STREAM_K = ${glslFloat(TWO_STREAM_K)};
 const float DIFFUSE_GAIN = 1.1;
 float diffuseLight(float od, float hf, float column) {
   // Thinner patches of a closed deck let more light through: seen from below

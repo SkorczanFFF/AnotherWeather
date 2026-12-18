@@ -4,8 +4,8 @@ import { useEffect } from "react";
 import { namePlace, placeName, type SavedPlace } from "./useSettings";
 
 /**
- * The saved place's name in the page's language. A language it has no name in yet is looked up once and
- * kept with the place, so every tab and computer has it from then on.
+ * A language the place has no name in yet is looked up once and kept with the place, so every tab and computer has it
+ * from then on.
  */
 export function usePlaceName(place: SavedPlace | null, lang: Lang): string | null {
   const known = place?.names?.[lang] !== undefined;

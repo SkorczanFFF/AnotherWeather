@@ -1,6 +1,3 @@
-// Temporal resolve: history reprojected by view direction and clipped to the freshly marched neighbourhood's
-// variance; the march is upsampled into it.
-
 import { BLOCK_OFFSET, VIEW_RAY } from "./common.glsl";
 
 export const CLOUD_RESOLVE_FRAG = /* glsl */ `
@@ -14,7 +11,7 @@ uniform float uFrame;
 uniform vec2 uMarchSize;
 uniform mat4 uInvProj;
 uniform mat4 uCamWorld;
-uniform mat4 uPrevViewProj;   // previous frame, for reprojecting history
+uniform mat4 uPrevViewProj;
 
 varying vec2 vUv;
 
@@ -24,8 +21,7 @@ ${VIEW_RAY}
 // How far history may stray outside the fresh neighbourhood's spread, in
 // standard deviations: lower ghosts less but lets the jitter noise through.
 const float CLIP_GAMMA = 1.5;
-// Blend towards this frame (marched pixel, upsampled one): a freshly marched pixel brings real information,
-// elsewhere the upsampled march only nudges the history. A moving scene averages longer, or a thin rim's samples
+// Blend towards this frame (marched pixel, upsampled one). A moving scene averages longer, or a thin rim's samples
 // shimmer from frame to frame; a still one must converge within its short settle.
 const vec2 ALPHA_MOVING = vec2(0.1, 0.02);
 const vec2 ALPHA_STILL = vec2(0.3, 0.06);

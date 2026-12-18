@@ -1,6 +1,5 @@
 import type { Layout } from "../hooks/useSettings";
 
-/** The source: every other language has the same keys, or the build fails. */
 export const en = {
   /** As Chrome titles its own new tab. */
   title: "New Tab",
@@ -8,11 +7,8 @@ export const en = {
     label: "Weather now",
     /** Where "in {place}" would need the place's name inflected, the two are joined without it. */
     condition: (condition: string, place: string): string => `${condition} in ${place}`,
-    /** Until the first forecast is in. */
     loading: "Loading the weather…",
-    /** No forecast yet, and the browser is offline. */
     offline: "The weather will show once you're online.",
-    /** No forecast yet: the fetch failed while online. */
     failed: "The weather couldn't be loaded. Trying again soon.",
   },
   strip: {
@@ -38,7 +34,7 @@ export const en = {
     noMic: "No microphone found",
     voiceUnavailable: "Voice search is unavailable",
     suggestions: "Suggestions",
-    /** Over the engines offered once, under what was typed first (each under its own name). */
+    /** Over the engines offered once (each under its own name). */
     suggestAsk: "Suggestions as you type, from the search engine you use in this browser:",
     engineSettings: "Change the browser's search engine",
     suggestDecline: "No thanks",

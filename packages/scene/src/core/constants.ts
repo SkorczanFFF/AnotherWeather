@@ -1,8 +1,5 @@
-/** Scene-wide constants shared by several layers. */
-
 import { AdditiveBlending } from "three";
 
-/** Draw order of the layers, back to front (the composite and particles are transparent). */
 export const RENDER_ORDER = {
   sky: -2,
   skyGrade: -1,
@@ -23,20 +20,16 @@ export const TONE_EXPOSURE = 0.5;
 /** Frame delta cap, s — a tab switch or hitch must not jump the simulation. */
 export const MAX_DT = 0.1;
 
-/** How weather changes ease, 1/s (MathUtils.damp): ~95 % of the way in a second — the cloud shell and the dusk light alike, so a refetch snaps neither. */
+/** 1/s (MathUtils.damp): ~95 % of the way in a second, so a refetch snaps neither the cloud shell nor the dusk light. */
 export const WEATHER_EASE = 3;
 
-/** The sun glow and moon billboards sit this far out along their display direction (inside the sky box). */
+/** Billboards sit this far out along their display direction, inside the sky box. */
 export const CELESTIAL_DISTANCE = 1400;
 
-/** Sun disc radius, degrees (drei <Sky> is patched to it; the glow hugs it). Preetham's real ~0.53° is a dot at FOV 50 on a phone. */
+/** Radius, degrees (drei <Sky> is patched to it). Preetham's real ~0.53° is a dot at FOV 50 on a phone. */
 export const SUN_DISC_DEG = 1.4;
 
-/**
- * Material flags of a light added in display space (sun glow, lens flare):
- * over everything drawn so far, never tone-mapped or encoded — sRGB's toe
- * would lift its faint falloff into a blob.
- */
+/** Light added in display space, never tone-mapped or encoded: sRGB's toe would lift its faint falloff into a blob. */
 export const DISPLAY_OVERLAY = {
   transparent: true,
   depthTest: false,

@@ -308,5 +308,4 @@ export const ENGINES_BY_REGION: Record<string, SuggestEngine[]> = {
   ZZ: ["google", "bing", "yahoo"],
 };
 
-/** For a country Chrome has no list for. */
 export const FALLBACK_REGION = "US";

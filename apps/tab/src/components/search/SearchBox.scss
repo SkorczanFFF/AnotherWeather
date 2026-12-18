@@ -8,7 +8,7 @@
   height: 60px;
 }
 
-// The one glass element on the page: the thing you came to use. With suggestions, one card round the bar and the list.
+// The one glass element on the page: the thing you came to use.
 .search {
   @include liquid-glass;
   position: absolute;
@@ -70,7 +70,6 @@
   }
 }
 
-// What opens under the bar (Presence) unfolds on a spring and folds away quicker; the card's edge follows it.
 @mixin unfold {
   overflow: hidden;
 
@@ -102,8 +101,6 @@
   }
 }
 
-// As on Chrome's new tab: what was typed plain, the rest bold; a hairline under the bar. The rows rise in as the list
-// opens (the place picker's matches); a new list while typing changes their words, and rows it adds just show.
 .search-suggestions {
   padding: 6px 0 10px;
   border-top: 1px solid var(--stroke);
@@ -151,7 +148,6 @@
   }
 }
 
-// The one offer of suggestions, under what was typed: the engines Chrome offers, as pills.
 .search-offer {
   display: flex;
   flex-wrap: wrap;
@@ -197,7 +193,6 @@
   }
 }
 
-// Voice, Lens and AI Mode at the box's end, as on Chrome's.
 .search-tool,
 .search-ai {
   flex: none;
@@ -228,7 +223,7 @@
 .search-tool {
   width: 40px;
 
-  // Listening: the mic in the accent, breathing, on a fill (the black-and-white accent is the ink, motion may be off).
+  // Listening: on a fill (the black-and-white accent is the ink, motion may be off).
   &[aria-pressed="true"] {
     color: var(--accent);
     background: var(--fill-strong);
@@ -240,7 +235,6 @@
   }
 }
 
-// AI Mode: Chrome's chip at the end of the box.
 .search-ai {
   @include glass-reveal;
   @include press(0.97);
@@ -278,7 +272,6 @@
   }
 }
 
-// Lens, over the search box (a GlassDialog anchored to it).
 .lens {
   min-width: min(360px, calc(100vw - 32px));
   gap: 14px;

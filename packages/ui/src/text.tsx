@@ -1,5 +1,3 @@
-/** The page's language for everything under it, and this package's own words in it. */
-
 import type { Lang } from "@aw/weather/lang";
 import { createContext, useContext } from "react";
 import { ar } from "./locales/ar";
@@ -38,7 +36,6 @@ import { zhTW } from "./locales/zh-TW";
 
 const LangContext = createContext<Lang>("en");
 
-/** Each app wraps its page in one, with the language it chose. */
 export const LangProvider = LangContext.Provider;
 
 export const useLang = (): Lang => useContext(LangContext);

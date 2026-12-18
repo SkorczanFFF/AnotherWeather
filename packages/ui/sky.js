@@ -1,5 +1,4 @@
-// Before anything else loads, what src/last-sky.ts keeps: the accent, the glass and the text's direction, and the last
-// page's sky (left out once hours old), its light and each region's ink, so a new page comes up as it is about to look.
+// Before anything else loads, what src/last-sky.ts keeps, so a new page comes up as it is about to look.
 // A file, not inline: the CSP.
 try {
   // A remembered accent takes the place of the page's own (black and white, both apps' index.html).
@@ -13,7 +12,7 @@ try {
   const glass = localStorage.getItem("glass");
   if (glass === "clear" || glass === "frosted") document.documentElement.dataset.glass = glass;
   const sky = JSON.parse(localStorage.getItem("lastSky") ?? "null");
-  // The tier the scene starts at, pinned or remembered, for the glass (flat on the lowest ones): as good after hours.
+  // The tier, for the glass (flat on the lowest ones): as good after hours.
   if (typeof sky?.tier === "string") document.documentElement.dataset.sceneTier = sky.tier;
   const age = sky ? Date.now() - sky.at : -1;
   // A sample "from the future" was written before the clock went back: as old as any.

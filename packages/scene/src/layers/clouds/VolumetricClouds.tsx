@@ -6,7 +6,7 @@ import type { VolumetricBudget } from "../../core/quality";
 import { NO_CLOUD_COVER, useSceneSignals } from "../../core/sceneSignals";
 import { CAMERA_ALTITUDE_M, CLOUD_TIMELAPSE, METRES_PER_UNIT } from "../../core/worldFrame";
 import type { SceneParams } from "../../params/sceneParams";
-import { COVER_FADE_IN } from "../../shaders/clouds/density.glsl";
+import { COVER_SKIP } from "../../shaders/clouds/density.glsl";
 import { LAYER_MIN } from "../../shaders/clouds/layers.glsl";
 import { cirrusEvolve, highDrift, lowDrift, lowEvolve } from "./cloudDrift";
 import { cloudLighting, createCloudLight } from "./cloudLighting";
@@ -23,12 +23,9 @@ import {
 import { drawRays } from "./godRays";
 import { SHELL_KEYS, type ShellTargets, shellTargets, withDerived } from "./shellTargets";
 
-/** Shell cover under which the march is skipped: well inside its fade-in (COVER_FADE_IN), a cell draws next to nothing. */
-const COVER_SKIP = 0.3 * COVER_FADE_IN;
 /**
  * How fast the clouds change shape, m/s, time-lapsed as the drift: their noise moves through its third axis at this
- * speed, so a cell turns over in about its size ÷ the speed, the small ones first. Stratus to a storm by the shell's
- * type; the cirrus its own.
+ * speed, so a cell turns over in about its size ÷ the speed, the small ones first.
  */
 const EVOLVE_STRATUS = 0.3;
 const EVOLVE_STORM = 2;
@@ -43,10 +40,6 @@ interface VolumetricCloudsProps {
 
 const EYE_OFFSET = new Vector3(0, CAMERA_ALTITUDE_M, 0);
 
-/**
- * Low-res raymarch + temporal resolve into ping-pong targets, then one full-screen
- * composite in the main scene.
- */
 export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsProps) {
   const s = useSceneSignals();
   const gl = useThree((state) => state.gl);
@@ -131,7 +124,6 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
     /** Targets the history belongs to; new targets have none to reuse. */
     historyOf: null as object | null,
     prevViewProj: new Matrix4(),
-    /** The shell actually drawn: eases towards targetsWanted. */
     shell: null as ShellTargets | null,
   });
 

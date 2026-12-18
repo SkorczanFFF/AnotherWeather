@@ -38,14 +38,11 @@ interface OpenMeteoCurrentData {
   wind_direction_850hPa?: number;
   wind_speed_300hPa?: number;
   wind_direction_300hPa?: number;
-  /** cloud_cover_{p}hPa / geopotential_height_{p}hPa for every p in PRESSURE_LEVELS. */
   [pressureLevelField: `${"cloud_cover" | "geopotential_height"}_${number}hPa`]: number | undefined;
 }
 
-/** Pressure levels requested for the cloud column, hPa (surface → upper troposphere). */
 export const PRESSURE_LEVELS = [1000, 925, 850, 700, 600, 500, 400, 300, 250] as const;
 
-/** Requested `current` fields; `satisfies` keeps them inside OpenMeteoCurrentData. */
 export const CURRENT_FIELDS = [
   "temperature_2m",
   "apparent_temperature",
@@ -120,7 +117,6 @@ export const HOURLY_FIELDS = [
   "is_day",
 ] satisfies (keyof OpenMeteoHourlyData)[];
 
-/** The web app's hours only (weatherService's `week`). */
 export const WEEK_HOURLY_FIELDS = [
   "precipitation",
   "wind_speed_10m",

@@ -52,7 +52,6 @@
       @include focus-ring;
     }
 
-    // The day whose hours the card above shows.
     &[aria-pressed="true"] {
       --glass-lift: 0.08;
       border-color: var(--accent);
@@ -88,7 +87,6 @@
     filter: drop-shadow(0 2px 6px oklch(0 0 0 / 0.3));
   }
 
-  // Each day's high over its low, on one scale for the week.
   .day-plot {
     position: relative;
     height: 92px;
@@ -159,7 +157,6 @@
   }
 }
 
-// Too narrow for seven days side by side: the week scrolls sideways (Scroller).
 @include below($bp-tablet) {
   .forecast {
     .forecast-days {
@@ -174,7 +171,6 @@
       padding: 4px 4px 36px;
       margin: -4px -4px -36px;
       scroll-padding-inline: 4px;
-      // A swipe settles on a day's start.
       scroll-snap-type: x proximity;
     }
 

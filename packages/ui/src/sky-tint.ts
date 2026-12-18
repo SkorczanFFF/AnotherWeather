@@ -1,8 +1,7 @@
 import { clamp, smoothstep } from "@aw/weather/math";
 
-/** The sky at a sun's altitude (degrees) as a band under the hours: lighter by day than at night (in light ink the day
- * is tinted, in dark ink the night: `--ink`), warm while the sun is near the horizon. Mixed in oklab: in oklch the warm
- * hue would swing through red to dark ink's blue. */
+/** `altitude` in degrees. In light ink the day is tinted, in dark ink the night (`--ink`). Mixed in oklab: in oklch the
+ * warm hue would swing through red to dark ink's blue. */
 export const skyTint = (altitude: number): string => {
   const day = smoothstep(altitude, -6, 6);
   const glow = clamp(1 - Math.abs(altitude + 1) / 7, 0, 1);

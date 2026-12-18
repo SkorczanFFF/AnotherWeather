@@ -13,7 +13,6 @@ const SIZE = 2 * CELESTIAL_DISTANCE * Math.tan(MathUtils.degToRad(HALF_DEG));
 /** Rim + halo gain with a sun high up: its sky is already near white, and more blew the disc out. */
 const HIGH_SUN_SPREAD = 0.3;
 
-/** Rim and halo of light around the displayed sun; overcast and fog put it out. */
 export function SunGlow() {
   const s = useSceneSignals();
   const ref = useRef<Mesh>(null);

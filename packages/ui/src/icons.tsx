@@ -8,7 +8,6 @@ interface LineIconProps {
   children: React.ReactNode;
 }
 
-/** Decorative 24×24 outline icon in `currentColor` with round caps and joins. */
 export const LineIcon = ({ strokeWidth = 1.5, className, children }: LineIconProps): React.ReactElement => (
   <svg
     className={className}
@@ -37,14 +36,13 @@ export const SearchIcon = ({ strokeWidth = 1.8 }: { strokeWidth?: number }): Rea
   </LineIcon>
 );
 
-/** GitHub's mark, in the text's colour: the apps' links to their source. */
 export const GitHubIcon = (): React.ReactElement => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1-.02-1.97-3.2.69-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.9-.39.99 0 1.98.13 2.9.39 2.21-1.49 3.18-1.18 3.18-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.81-.01 3.19 0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z" />
   </svg>
 );
 
-/** The Ko-fi link's cup: Tabler Icons' coffee (MIT, its notice in each build's third-party-licences.md). */
+/** Tabler Icons' coffee (MIT, its notice in each build's third-party-licences.md). */
 export const CoffeeIcon = (): React.ReactElement => (
   <LineIcon strokeWidth={2}>
     <path d="M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1" />
@@ -55,7 +53,7 @@ export const CoffeeIcon = (): React.ReactElement => (
   </LineIcon>
 );
 
-/** Map pin outline in a 24×24 viewBox. */
+/** In a 24×24 viewBox. */
 export const PIN_PATH = "M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13Z";
 
 export const PinIcon = ({ strokeWidth = 1.6 }: { strokeWidth?: number }): React.ReactElement => (
@@ -72,9 +70,9 @@ export const RefreshIcon = ({ className }: { className?: string }): React.ReactE
   </LineIcon>
 );
 
-/** Cloud outline, flat base at y = 18, spanning x 3–21. */
+/** Flat base at y = 18, spanning x 3–21. */
 export const CLOUD_PATH = "M7 18a4 4 0 1 1 0-8 5 5 0 0 1 9.7 1A4 4 0 1 1 17 18H7Z";
-/** Crescent moon, roughly centred on (12, 12). */
+/** Roughly centred on (12, 12). */
 export const MOON_PATH = "M21 13.5A8.5 8.5 0 1 1 10.5 3a6.5 6.5 0 0 0 10.5 10.5Z";
 
 /** A cloud placed by the centre of its base and a scale. */
@@ -119,7 +117,6 @@ const Moon = ({ cx, cy, k, sw, flip = false }: { cx: number; cy: number; k: numb
 
 type Mark = "drop" | "dot" | "flake";
 
-/** Six-armed snowflake centred on (x, y). */
 const flake = (x: number, y: number) =>
   `M${x} ${r2(y - 1.3)}v2.6M${r2(x - 1.1)} ${r2(y - 0.65)}l2.2 1.3M${r2(x - 1.1)} ${r2(y + 0.65)}l2.2-1.3`;
 
@@ -152,7 +149,7 @@ const LEVEL: Record<Intensity, number> = { light: 1, moderate: 2, heavy: 3 };
 
 const repeat = (n: number, cycle: Mark[]): Mark[] => Array.from({ length: n }, (_, i) => cycle[i % cycle.length]);
 
-/** Falling marks for a precipitation code (null when it isn't one); count follows the intensity. */
+/** null for a code that isn't precipitation; count follows the intensity. */
 function precipMarks({ kind, intensity, freezing, grains }: CodeInfo): Mark[] | null {
   const n = LEVEL[intensity] + 1;
   if (kind === "drizzle") return repeat(n, freezing ? ["dot", "flake"] : ["dot"]);
@@ -164,7 +161,6 @@ function precipMarks({ kind, intensity, freezing, grains }: CodeInfo): Mark[] | 
 interface WeatherIconProps {
   /** WMO weather code. */
   code: number;
-  /** Night swaps the sun for the moon. */
   isDay?: boolean;
   className?: string;
   /** The sun and lightning in the sun as a mark in the ink (`--sun-ink`: `--sun` under light ink); the moon and the
@@ -172,8 +168,7 @@ interface WeatherIconProps {
   tinted?: boolean;
 }
 
-/** Line-art icon for every WMO code Open-Meteo returns, in `currentColor`; drops follow the intensity, an unknown
- * code is a cloud. */
+/** An unknown code is a cloud. */
 export const WeatherIcon = ({
   code,
   isDay = true,
@@ -234,7 +229,6 @@ export const WeatherIcon = ({
       </>
     );
   } else if (info.kind === "thunder") {
-    // Hailstones beside the bolt: two with slight hail, three with heavy.
     body = (
       <>
         <Cloud place={{ cx: 12, by: 14.5, s: 0.9 }} sw={strokeWidth} />
@@ -249,7 +243,6 @@ export const WeatherIcon = ({
       </>
     );
   } else if (marks && info.showers) {
-    // Showers: sun or moon in the gaps of a convective cloud.
     body = (
       <>
         {occluded(celestial(17, 6.5, 2.6, true), { cx: 10.5, by: 15, s: 0.85 })}

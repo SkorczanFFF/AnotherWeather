@@ -7,9 +7,16 @@ import type { WindUnit } from "@aw/weather/units";
 import type React from "react";
 import { Choice, Select, type SelectItem, Swatches, Toggle } from "../controls/Controls";
 import { useLang, useUiText } from "../text";
-import { ACCENT_HUES, type Accent, type LocaleSettings, type LookSettings, type SceneSettings } from "./model";
+import {
+  ACCENT_HUES,
+  type Accent,
+  FRAME_RATES,
+  type FrameRateChoice,
+  type LocaleSettings,
+  type LookSettings,
+  type SceneSettings,
+} from "./model";
 
-/** Each accent as the panel shows it: every accent's lightness and chroma, with the choice's hue. */
 const ACCENT_COLORS = {
   none: "linear-gradient(135deg, white 50%, black 50%)",
   ...Object.fromEntries(
@@ -20,12 +27,11 @@ const ACCENT_COLORS = {
 const ROOT_ORDER = new Intl.Collator("und");
 
 /**
- * Every language by its own name, in one order whatever the page's language: Latin script first, then each other script
- * (Unicode's root collation), so a page switched by mistake into an unread script still has the way back where it was.
+ * In one order whatever the page's language (Unicode's root collation), so a page switched by mistake into an unread
+ * script still has the way back where it was.
  */
 const BY_NAME = [...LANGS].sort((a, b) => ROOT_ORDER.compare(LANG_NAMES[a], LANG_NAMES[b]));
 
-/** The units (each named by its temperature and precipitation), the wind's unit and the language. */
 export function LocaleRows({
   value,
   onChange,
@@ -79,7 +85,6 @@ export function TimeFormatRow({
   return <Choice label={t.time} value={value} labels={t.timeFormats} onChange={onChange} />;
 }
 
-/** The accent and the glass. */
 export function LookRows({
   value,
   onChange,
@@ -87,7 +92,6 @@ export function LookRows({
 }: {
   value: LookSettings;
   onChange: (patch: Partial<LookSettings>) => void;
-  /** What the glass covers in this page. */
   glassHint: string;
 }): React.ReactElement {
   const t = useUiText().settings;
@@ -112,21 +116,21 @@ export function LookRows({
   );
 }
 
-/** The sky, the scene's quality, its smoothness and parallax. */
 export function SceneRows({
   value,
   onChange,
   qualityHint,
   tier,
+  fps,
 }: {
   value: SceneSettings;
   onChange: (patch: Partial<SceneSettings>) => void;
-  /** How this page's auto quality behaves. */
   qualityHint: string;
-  /** The scene's tier now, named after the hint while the quality is auto. */
   tier?: QualityTier | null;
+  fps?: number | null;
 }): React.ReactElement {
   const t = useUiText().settings;
+  const rate = (Object.keys(FRAME_RATES) as FrameRateChoice[]).find((choice) => FRAME_RATES[choice] === fps);
   return (
     <>
       <Choice
@@ -139,7 +143,7 @@ export function SceneRows({
       />
       <Choice
         label={t.quality}
-        hint={value.quality === "auto" && tier ? `${qualityHint} ${t.qualityNow(t.qualities[tier])}` : qualityHint}
+        hint={value.quality === "auto" && tier ? `${qualityHint} ${t.now(t.qualities[tier])}` : qualityHint}
         value={value.quality}
         labels={t.qualities}
         onChange={(quality) => onChange({ quality })}
@@ -147,7 +151,7 @@ export function SceneRows({
       />
       <Choice
         label={t.frameRate}
-        hint={t.frameRateHint}
+        hint={value.frameRate === "auto" && rate ? `${t.frameRateHint} ${t.now(t.frameRates[rate])}` : t.frameRateHint}
         value={value.frameRate}
         labels={t.frameRates}
         onChange={(frameRate) => onChange({ frameRate })}

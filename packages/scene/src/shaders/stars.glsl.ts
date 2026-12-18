@@ -13,8 +13,8 @@ varying float vTwinkle;
 void main() {
   vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
   gl_Position = projectionMatrix * mvPosition;
-  // A canvas under the CSS size (the lowest tiers) would ask for points under a
-  // pixel, which the GPU draws as one full pixel: keep one, dimmed by the area lost.
+  // A canvas under the CSS size would ask for points under a pixel, which the GPU draws as one full pixel: keep one,
+  // dimmed by the area lost.
   float px = aSize * uPixelRatio;
   gl_PointSize = max(px, 1.0);
   vTwinkle = (0.75 + 0.25 * sin(uTime * (1.3 + aPhase * 2.0) + aPhase * 40.0)) * min(1.0, px * px);

@@ -1,9 +1,6 @@
 import type { QualityTier } from "../core/quality";
 
-/**
- * Module-level perf readout. <PerfProbe> writes it from inside the Canvas;
- * the debug menu polls it from the DOM side. Not React state on purpose.
- */
+/** Not React state on purpose: written from inside the Canvas, polled from the DOM side. */
 export const perfStats = {
   fps: 0,
   calls: 0,

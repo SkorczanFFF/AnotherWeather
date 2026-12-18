@@ -1,14 +1,12 @@
-// GLSL helpers shared by several shaders, interpolated into their sources.
-
 import type { Color } from "three";
 
-/** A number as a GLSL float literal, at float32 precision (7 significant digits). */
+/** At float32 precision (7 significant digits). */
 export const glslFloat = (v: number) => {
   const n = Number(v.toPrecision(7));
   return Number.isInteger(n) ? n.toFixed(1) : String(n);
 };
 
-/** A palette colour as a GLSL `vec3` literal (its linear components, as stored). */
+/** The colour's linear components, as stored. */
 export const glslColor = (c: Color) => `vec3(${glslFloat(c.r)}, ${glslFloat(c.g)}, ${glslFloat(c.b)})`;
 
 /** Rank (0..1) of a near-normal noise value with stats = (mean, σ), via the logistic CDF: an even share of the area. */
@@ -24,7 +22,7 @@ float remap(float v, float l0, float h0, float l1, float h1) {
 }
 `;
 
-/** Interleaved gradient noise — cheap per-pixel jitter, decorrelated per frame. */
+/** Interleaved gradient noise — cheap per-pixel jitter. */
 export const IGN = /* glsl */ `
 float ign(vec2 p) {
   return fract(52.9829189 * fract(0.06711056 * p.x + 0.00583715 * p.y));
@@ -36,7 +34,6 @@ export const FBM_WEIGHTS = /* glsl */ `
 const vec3 FBM_WEIGHTS = vec3(0.625, 0.25, 0.125);
 `;
 
-/** Vertex shader of a camera-facing quad (sun glow, moon): passes the UV through. */
 export const BILLBOARD_VERT = /* glsl */ `
 varying vec2 vUv;
 void main() {

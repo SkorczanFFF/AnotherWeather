@@ -1,5 +1,4 @@
-// Writes src/platform/suggestEngines.ts and the manifest's optional_host_permissions from Chromium's search engine data:
-// the engines Chrome offers in each country, keeping those whose suggestions answer in a format we read (OpenSearch, Qwant's).
+// Writes src/platform/suggestEngines.ts and the manifest's optional_host_permissions from Chromium's search engine data.
 // `pnpm suggest-engines` in apps/tab, then `pnpm fix`.
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -53,7 +52,7 @@ const suggestions = (body) => {
   throw new Error("neither OpenSearch nor Qwant JSON");
 };
 
-/** Asked as a browser would; a rate limit is waited out a few times. */
+/** Asked as a browser would. */
 async function probe(url) {
   for (let attempt = 0; ; attempt++) {
     const response = await fetch(url, {
@@ -98,7 +97,7 @@ for (const id of [...used].sort()) {
       format = found.format;
       console.log(`+ ${id}: ${found.list.length} for "${PROBE}" (${format})`);
     }
-    // The address alone, asked for once the engine is chosen (the manifest's optional_host_permissions).
+    // The address alone (the manifest's optional_host_permissions).
     kept[id] = {
       name: engine.name,
       url,
@@ -134,7 +133,6 @@ export type SuggestEngine = keyof typeof SUGGEST_ENGINES;
 /** Chrome's engines for each country, in Chrome's order. */
 export const ENGINES_BY_REGION: Record<string, SuggestEngine[]> = ${JSON.stringify(byRegion)};
 
-/** For a country Chrome has no list for. */
 export const FALLBACK_REGION = ${JSON.stringify(FALLBACK_REGION)};
 `;
 // A chosen engine that goes is no longer a valid setting: its users are offered suggestions again.

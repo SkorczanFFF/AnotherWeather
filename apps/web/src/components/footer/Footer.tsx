@@ -26,7 +26,6 @@ const CREDITS = [
   [CITY_SEARCH_SOURCE, "cities"],
 ] as const;
 
-/** Where the data comes from, each with its licence: also on the privacy page, whose sky is drawn from it. */
 export const Credits = (): React.ReactElement => {
   const lang = useLang();
   return (
@@ -45,7 +44,6 @@ export const Credits = (): React.ReactElement => {
   );
 };
 
-/** The source on GitHub: the privacy page's, where it backs what the page says. */
 export const SourceLink = (): React.ReactElement => {
   const t = useText().footer;
   return (
@@ -56,7 +54,6 @@ export const SourceLink = (): React.ReactElement => {
   );
 };
 
-/** The author's Ko-fi. */
 const SupportLink = (): React.ReactElement => (
   <a className="pill-link" href={SUPPORT_URL} target="_blank" rel="noreferrer">
     <CoffeeIcon />
@@ -70,7 +67,6 @@ interface FooterProps {
   fetchedAt: number;
   updating: boolean;
   onRefresh: () => void;
-  /** The phones' hidden way into the debug menu (5 taps). */
   onStatusTap: () => void;
   timeFormat: TimeFormat;
 }

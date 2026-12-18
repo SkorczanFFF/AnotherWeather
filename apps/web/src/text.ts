@@ -1,5 +1,3 @@
-/** The app's own words in every language. */
-
 import { useLang } from "@aw/ui/text";
 import type { Lang } from "@aw/weather/lang";
 import { ar } from "./locales/ar";

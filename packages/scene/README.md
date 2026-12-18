@@ -29,7 +29,7 @@ const params = mapToSceneParams(weather, units, overrides, heldTime);
   params={params}
   quality={null}          // null: auto; or "high" | "medium" | "low" | "lite" | "potato"
   parallax={0.15}         // 0..1 (DEFAULT_PARALLAX)
-  frameRate="auto"        // "auto" | "still" | a cap in fps (Infinity: every display frame)
+  frameRate="auto"        // "auto" | "still" | a cap in fps
   showPerf={false}
   lightningNonce={0}      // increment to force a strike
   startTier={remembered}  // optional: the auto tier to start at
@@ -325,22 +325,23 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 | | high | medium | low | lite | potato |
 |---|---|---|---|---|---|
 | Canvas pixels per CSS pixel, at most | 1.5 | 1.25 | 1 | 0.75 | 0.5 |
-| Frame rate cap (fps) | 60 | 60 | 30 | 30 | 30 |
+| Frame rate with rain or snow (fps) | 60 | 30 | 30 | 30 | 30 |
 | Cloud target (share of the canvas) / lit steps / light steps | 0.5 / 64 / 6 | 0.4 / 48 / 5 | 0.33 / 32 / 4 | 0.33 / 32 / 4 | 0.33 / 24 / 2 |
 | Cloud noise / farthest cloud | 128³ / 60 km | 96³ / 50 km | 64³ / 40 km | 64³ / 40 km | 64³ / 30 km |
 | God-ray samples | 32 | 24 | 16 | 16 | 8 |
 | Rain / snow / hail particles | 1800 / 1100 / 260 | 1000 / 650 / 150 | 450 / 300 / 80 | 380 / 250 / 70 | 300 / 200 / 60 |
 | Stars / diamond dust crystals | 1600 / 8000 | 1000 / 6000 | 500 / 4000 | 450 / 3000 | 400 / 1500 |
 
+- `frameRate="auto"` draws 30 fps under a calm sky, whose clouds drift too slowly to show more, and the tier's rate while rain or snow falls.
 - Phones start on `low`, desktops on `high`, unless the page passes the tier it measured last (`startTier`).
-- When the frame rate falls under 75 % of the tier's cap, the scene steps down a tier and reports it (`onTierDecline`).
+- When the frame rate falls under 75 % of the rate it draws at, the scene steps down a tier and reports it (`onTierDecline`).
 - On the two lowest tiers the scene renders below the screen's pixel size and the browser scales it up.
 - The page's glass can drop its backdrop blur there (`data-scene-tier`): the browser would otherwise re-blur the moving scene every frame.
 - On a software renderer at 1280×720 with the sun in the frame, a frame took 233 ms on `high`, 146 on `low`, 85 on `lite` and 37 on `potato`.
 
 **A frame drawn only when it is due.**
 
-- The canvas renders on demand. A gate asks for a frame every Nth display frame to hold the cap; it never compares timestamps, since timer jitter would drop random frames.
+- The canvas renders on demand. A gate asks for a frame on the display frame nearest each slot of the cap's own timeline, half a frame either way, so the cap holds on any display (60 fps at 144 Hz) and timer jitter drops no frame.
 - Nothing is drawn until every shader program has linked in the background and the cloud noise is ready. A program's first use would otherwise stall the page: on a cold cache the cloud march took ~770 ms.
 
 **Still scene** (`frameRate="still"`): nothing moves.
@@ -349,6 +350,7 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 - The scene draws a short burst (48 frames) after any change of weather, tier, size or layout, and once a minute for the sun and the moon; otherwise it draws nothing.
 - A burst too slow for the tier steps it down.
 - Both apps start in it while the system asks for reduced motion and nothing else is chosen.
+- Any page draws as one once it has gone 30 s without focus and without the pointer moving over it (a window in view beside the one in use), until either comes back.
 
 ## Reading the frame for the page
 

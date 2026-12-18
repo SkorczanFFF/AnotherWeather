@@ -1,7 +1,7 @@
 import type { Vector3 } from "three";
 
-// Each depth of rain or snow drifts a little its own way, most near the window (layers/precip). A particle keeps its
-// birth velocity for life, so the eddies vary only with depth, slowly, and push only across the frame. Pure.
+// A particle keeps its birth velocity for life, so the eddies vary only with depth, slowly, and push only
+// across the frame.
 
 /** An eddy's depth, scene units. */
 const EDDY_DEPTH = 6;

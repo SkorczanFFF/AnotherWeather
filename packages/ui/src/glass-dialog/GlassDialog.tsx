@@ -11,20 +11,15 @@ interface GlassDialogProps {
   /** Its name; with `heading`, also shown as its title next to a close button. */
   label: string;
   heading?: boolean;
-  /** Opens over this box (the search box); otherwise under the top corner on this side of the line. */
+  /** Opens over this box; otherwise under the top corner on this side of the line. */
   anchor?: DOMRect;
   side?: "start" | "end";
   onClose: () => void;
-  /** The panel's own class (width, padding). */
   className: string;
   children: ReactNode;
 }
 
-/**
- * A glass panel over the page: Escape, a press outside or ✕ closes it, Tab stays inside, and
- * focus goes back to what opened it. In a portal on <body>, out of the page's stacking context.
- * Rendered inside `Presence`, it leaves with motion.
- */
+/** In a portal on <body>, out of the page's stacking context. Inside `Presence`, it leaves with motion. */
 export const GlassDialog = ({
   label,
   heading = false,

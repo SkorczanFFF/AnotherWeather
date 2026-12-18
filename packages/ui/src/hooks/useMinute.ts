@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-/** The computer's time, updated on each minute boundary and on coming back to the tab. */
 export function useMinute(): Date {
   const [now, setNow] = useState(() => new Date());
 

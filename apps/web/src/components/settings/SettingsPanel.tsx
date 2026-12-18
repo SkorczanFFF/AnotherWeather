@@ -10,10 +10,12 @@ import "./SettingsPanel.scss";
 
 export function SettingsPanel({
   settings,
+  fps,
   onChange,
   onClose,
 }: {
   settings: WebSettings;
+  fps: number | null;
   onChange: (patch: Partial<WebSettings>) => void;
   onClose: () => void;
 }): React.ReactElement {
@@ -40,7 +42,7 @@ export function SettingsPanel({
           },
           scene: {
             label: ui.scene,
-            panel: <SceneRows value={settings} onChange={onChange} qualityHint={t.qualityHint} />,
+            panel: <SceneRows value={settings} onChange={onChange} qualityHint={t.qualityHint} fps={fps} />,
           },
         }}
       />

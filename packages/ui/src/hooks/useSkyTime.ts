@@ -1,13 +1,9 @@
 import { type Sky, skyTime } from "@aw/scene/params/sky";
 import { useEffect, useState } from "react";
 
-/** How often a held sky checks for a new day (a hidden tab catches up on return). */
 const RECHECK_MS = 60 * 60_000;
 
-/**
- * The scene's held instant for the sky setting, null for "live". It moves to the new day by
- * itself, refetch or not; an unchanged value doesn't re-render.
- */
+/** Moves to the new day by itself, refetch or not. */
 export function useSkyTime(sky: Sky, lat: number, lon: number, timezone: string): number | null {
   const compute = () => (sky === "live" ? null : skyTime(sky, lat, lon, timezone));
   const [held, setHeld] = useState(compute);

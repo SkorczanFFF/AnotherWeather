@@ -33,15 +33,13 @@ const subscribeOnline = (change: () => void): (() => void) => {
 };
 
 interface WeatherNowProps {
-  /** null until the first forecast is in: a line saying why, and the clock. */
+  /** null until the first forecast is in. */
   weather: WeatherData | null;
-  /** When it was fetched, ms. */
+  /** ms. */
   fetchedAt: number;
   /** The cache has been read: until then no line says the weather is missing. */
   ready: boolean;
-  /** The last fetch failed. */
   failed: boolean;
-  /** The saved place's name in the page's language. */
   place: string;
   /** Its country, ISO 3166-1; a place saved without one stands alone. */
   countryCode?: string;
@@ -50,11 +48,9 @@ interface WeatherNowProps {
   timeFormat: TimeFormat;
   /** Beside the weather, or "large": over it, the page's centrepiece (the clock layout). */
   clock: boolean | "large";
-  /** Feels like, wind and humidity under what comes next. */
   details: boolean;
 }
 
-/** Above the search box: the temperature, what it's doing and what comes next, and the clock. */
 export const WeatherNow = ({
   weather,
   fetchedAt,

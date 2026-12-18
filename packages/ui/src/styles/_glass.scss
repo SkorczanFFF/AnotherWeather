@@ -1,13 +1,12 @@
 @use "tokens" as *;
 
-// Liquid glass and its cursor reveal. `--scene-light` darkens the backdrop so white text keeps its contrast over a
-// bright sky; under dark ink (`--ink`, _base.scss) the glass is light instead.
-// Hover/active raise `--glass-lift`; replacing `background` would drop the tint.
-// The reveal glow fades in and out; a component with its own `transition` list adds this to it.
+// `--scene-light` darkens the backdrop so white text keeps its contrast over a bright sky; under dark ink the glass is
+// light instead. Hover/active raise `--glass-lift`: replacing `background` would drop the tint.
+// A component with its own `transition` list adds this to it.
 $glass-glow-transition: --glass-glow 0.35s ease;
 
-// The scene's two lowest tiers (`data-scene-tier` on <html>): no backdrop filter, which would re-blur the moving scene
-// every frame; `--glass-flat` (_base.scss) deepens the tint instead, `--glass-flat-tint` more for glass over other UI.
+// The scene's two lowest tiers: no backdrop filter, which would re-blur the moving scene every frame; `--glass-flat`
+// deepens the tint instead.
 $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
 
 @mixin flat-glass {
@@ -61,11 +60,10 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
     brightness(calc(1 - var(--scene-light) * 0.28 * (1 - var(--ink))));
 }
 
-// The glass's tint, edge and depth; the backdrop filter is set beside it.
 @mixin glass-surface {
-  // Light glass under dark ink (`--ink`), thicker where neither ink reads well (`--halo`). `--glass-density` thins or
-  // thickens the tint, never below what keeps the text (and, flat, the UI under the glass) from reading through. Light
-  // glass is thin, flat too, so the bright sky shows through: its dark text keeps 4.5:1 and more (measured 12.12).
+  // `--glass-density` thins or thickens the tint, never below what keeps the text (and, flat, the UI under the glass)
+  // from reading through. Light glass is thin, flat too, so the bright sky shows through: its dark text keeps 4.5:1 and
+  // more (measured 12.12).
   $tint-l: calc(0.24 + var(--ink) * 0.72);
   $tint-a: calc(
     0.08 * var(--glass-density, 1) +
@@ -75,7 +73,6 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
       ) *
         max(1, var(--glass-density, 1))
   );
-  // Top layer: inner glow under the cursor while hovered.
   background:
     radial-gradient(
       220px circle at var(--mx, -999px) var(--my, -999px),
@@ -103,11 +100,10 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
     inset 0 -1px 1px oklch(1 0 0 / 0.06),
     inset 0 0 16px oklch(1 0 0 / 0.05),
     0 14px 36px -16px oklch(0 0 0 / calc(0.4 + var(--scene-light) * 0.2)),
-    // A further drop shadow for glass floating over other UI (the web app's navbar over the scrolled cards).
+    // A further drop shadow for glass floating over other UI.
     var(--glass-drop, 0 0 transparent);
 }
 
-// The glass's backdrop filter, none on the flat tiers.
 @mixin glass-blur {
   backdrop-filter: glass-backdrop();
 
@@ -122,7 +118,7 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
   @include glass-blur;
 }
 
-// Hovered (by a mouse; a tap leaves :hover behind), focused or open: when a control with no box at rest shows one.
+// Hovered (by a mouse; a tap leaves :hover behind), focused or open.
 @mixin when-lit {
   @media (hover: hover) and (pointer: fine) {
     &:hover:not(:disabled) {
@@ -136,7 +132,6 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
   }
 }
 
-// Pills: a button (a component overrides its colours or size) and a field's box (an input, or a box round one).
 @mixin pill-button($height: 46px, $font: 14px) {
   @include glass-reveal;
   height: $height;
@@ -196,8 +191,7 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
   }
 }
 
-// Text or an icon over the scene with no box at rest: the glass fades in while it is lit. Drawn on
-// `::before`, whose backdrop filter stays `none` until then, so a row of these costs nothing while none is lit.
+// Drawn on `::before`, whose backdrop filter stays `none` until lit, so a row of these costs nothing while none is lit.
 @mixin glass-on-hover {
   @include glass-reveal-lit;
   isolation: isolate;
@@ -232,7 +226,6 @@ $flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
   }
 }
 
-// Text or an icon over the scene, glass only while hovered, focused or open (the tab's corners, both apps' refresh buttons).
 @mixin plain-control {
   @include glass-on-hover;
   border: 0;

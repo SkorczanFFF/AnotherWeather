@@ -16,12 +16,12 @@ import "./WeeklyForecast.scss";
 interface WeeklyForecastProps {
   weather: WeatherData;
   units: Units;
-  /** The start of the day whose hours the card above shows; null: the coming hours, today's. */
+  /** The start of the day; null: the coming hours, today's. */
   picked: number | null;
   onPick: (day: number | null) => void;
 }
 
-/** The plot, px: each day's high over its low on one scale, their numbers above and below the bar. */
+/** The plot, px. */
 const PLOT_TOP = 20;
 const PLOT_BOTTOM = 70;
 const TEMP_ABOVE = 18;

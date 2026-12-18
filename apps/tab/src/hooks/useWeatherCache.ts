@@ -28,11 +28,9 @@ interface WeatherCacheState {
   fetchedAt: number;
   /** This tab is fetching (the timed refetch or `refresh`). */
   refreshing: boolean;
-  /** Fetches the forecast again now, whatever its age. */
   refresh: () => void;
   /** The cache has been read: the scene can start on the cached weather instead of easing into it. */
   ready: boolean;
-  /** The last fetch failed. */
   failed: boolean;
 }
 

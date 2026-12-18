@@ -18,8 +18,7 @@ import type { CloudLight } from "./cloudLighting";
 import { type FullscreenPass, fullscreenPass } from "./fullscreenPass";
 import type { ShellTargets } from "./shellTargets";
 
-// Materials and render targets of the cloud passes. Initial uniform values are placeholders: <VolumetricClouds>
-// writes every one before it renders.
+// Initial uniform values are placeholders: <VolumetricClouds> writes every one before it renders.
 
 /**
  * The march covers one pixel per 2×2 block per frame; the resolve keeps the
@@ -48,7 +47,6 @@ export function disposeCloudTargets(targets: CloudTargets): void {
   for (const t of targets.history) t.dispose();
 }
 
-/** The march's lighting uniforms are `light`'s own objects: cloudLighting() writes them in place. */
 export function createMarchPass(light: CloudLight): FullscreenPass {
   return fullscreenPass(
     new ShaderMaterial({
@@ -99,7 +97,6 @@ export function createMarchPass(light: CloudLight): FullscreenPass {
   );
 }
 
-/** The eased shell → the march's uniforms. */
 export function setShellUniforms(march: FullscreenPass, sh: ShellTargets): void {
   const u = march.material.uniforms;
   u.uBase.value = sh.base;
@@ -116,7 +113,6 @@ export function setShellUniforms(march: FullscreenPass, sh: ShellTargets): void 
   u.uFreezeAlt.value = sh.freezeAlt;
 }
 
-/** The view's uniforms are the march's own objects: written once a frame for both. */
 export function createResolvePass(march: FullscreenPass): FullscreenPass {
   const view = march.material.uniforms;
   return fullscreenPass(
@@ -159,7 +155,6 @@ export function createRaysPass(): FullscreenPass {
   );
 }
 
-/** The full-screen composite in the main scene (its mesh lives in <VolumetricClouds>). */
 export function createCompositeMaterial(): ShaderMaterial {
   return new ShaderMaterial({
     uniforms: {

@@ -1,13 +1,10 @@
 import type { Tone } from "@aw/scene/core/backdrop";
 import type { QualityTier } from "@aw/scene/core/quality";
 
-/**
- * The sky the page last drew, kept for sky.js (skyScript.ts), which paints it behind the next page before anything else
- * loads (it reads the same key and shape). localStorage, as that script must read it before the first paint.
- */
+/** sky.js reads the same key and shape. localStorage, as that script must read it before the first paint. */
 const KEY = "lastSky";
 
-/** `tier`: the one the next tab's scene starts at (pinned or remembered), so its glass starts as the scene will have it. */
+/** `tier`: the one the next tab's scene starts at (pinned or remembered). */
 export const rememberSky = (colors: string[], tier?: QualityTier): void => {
   // Also behind this page's scene, for when it starts again (parked while the tab was hidden).
   document.documentElement.style.setProperty("--last-sky", `linear-gradient(${colors.join(", ")})`);
@@ -32,9 +29,8 @@ export const rememberSky = (colors: string[], tier?: QualityTier): void => {
 };
 
 /**
- * The accent (its hue, or none: black and white), the glass and the text's direction, so sky.js starts the page in them
- * before the settings are read. Kept by this computer's tabs: after a change on another computer the first tab here starts in the
- * one before.
+ * So sky.js starts the page in it before the settings are read. Kept by this computer's tabs: after a change on another
+ * computer the first tab here starts in the one before.
  */
 export const rememberLook = (key: "accent" | "glass" | "dir", value: string): void => {
   try {
@@ -44,6 +40,6 @@ export const rememberLook = (key: "accent" | "glass" | "dir", value: string): vo
   }
 };
 
-/** A region's latest tone, on <html>: the remembered sky's (sky.js), then the scene's as it measures. */
+/** On <html>: the remembered sky's (sky.js), then the scene's as it measures. */
 export const startTone = (region: string): Tone | undefined =>
   (document.documentElement.getAttribute(`data-tone-${region}`) as Tone | null) ?? undefined;

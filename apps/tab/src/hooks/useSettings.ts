@@ -17,34 +17,30 @@ import { type Area, read, subscribe, write } from "../platform/storage";
 import { isSuggestEngine } from "../platform/suggest";
 import type { SuggestEngine } from "../platform/suggestEngines";
 
-/** A chosen place, with its name in each language the page has shown it in. */
 export type SavedPlace = Place & { names?: Partial<Record<Lang, string>> };
 
 /** What the page's column holds: the weather over the search, a large clock over both, or the search alone. */
 const LAYOUTS = ["center", "clock", "minimum"] as const;
 export type Layout = (typeof LAYOUTS)[number];
 
-/** The place's name in `lang`, until it is looked up the one it was chosen with. */
 export const placeName = (place: SavedPlace, lang: Lang): string => place.names?.[lang] ?? place.name;
 
 /**
  * A setting joins when code reads it. A missing or invalid stored value falls back to
- * its default, so adding one needs no migration. The units unless chosen: from the place's country, or the browser's
- * region before there is a place. The language: every text, date and place name on the page.
+ * its default, so adding one needs no migration.
  */
 export interface Settings extends LocaleSettings, LookSettings, SceneSettings {
   /** null until a place is chosen; the page shows DEFAULT_LOCATION meanwhile. */
   location: SavedPlace | null;
-  /** Every time on the page; unless chosen, the language's. */
   timeFormat: TimeFormat;
   layout: Layout;
-  /** The forecast strip along the bottom, whatever the layout. */
+  /** The forecast strip, whatever the layout. */
   strip: boolean;
   /** The clock beside the weather (the clock layout always has one). */
   clock: boolean;
   /** Feels like, wind and humidity under the weather. */
   details: boolean;
-  /** Gmail, Images, the app launcher and the account in the top corner, as on Chrome's own new tab. */
+  /** Gmail, Images, the app launcher and the account. */
   googleLinks: boolean;
   /** Where the search box's suggestions come from; null until the user takes or turns down its offer. */
   suggest: SuggestEngine | "off" | null;
@@ -83,7 +79,6 @@ function browserRegion(): string | undefined {
 
 export const pageLang = chosenLang;
 
-/** The page's country: the place's, or the browser's region before there is a place. */
 export const pageRegion = (location: SavedPlace | null): string | undefined => location?.countryCode ?? browserRegion();
 
 const defaults = (location: SavedPlace | null, lang: Settings["lang"]): Settings => ({
@@ -148,7 +143,6 @@ async function load(): Promise<Settings> {
   return { ...defaults(valid.location ?? null, valid.lang ?? "auto"), ...wind, ...valid };
 }
 
-/** Stores each setting in its area; every open tab picks the change up through useSettings. */
 export async function saveSettings(patch: Partial<Settings>): Promise<void> {
   const byArea: Record<Area, Record<string, unknown>> = { sync: {}, local: {} };
   for (const [key, value] of Object.entries(patch)) byArea[AREA[key as keyof Settings]][key] = value;

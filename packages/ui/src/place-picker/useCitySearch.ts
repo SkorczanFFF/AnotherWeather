@@ -2,10 +2,8 @@ import type { Lang } from "@aw/weather/lang";
 import { type CityMatch, MIN_QUERY, searchCities } from "@aw/weather/services/geocoder";
 import { useEffect, useRef, useState } from "react";
 
-/** Quiet time after the last keystroke before a search goes out. */
 const SEARCH_DELAY_MS = 300;
 
-/** A city search as the user types: what it found, and Enter's pick. */
 export interface CitySearch {
   /** null: nothing searched for (yet). */
   matches: CityMatch[] | null;
@@ -17,7 +15,7 @@ export interface CitySearch {
   dropFirst: () => void;
 }
 
-/** Searches `query` once typing rests; the last matches stay until the next ones are in, so the list doesn't blink. */
+/** The last matches stay until the next ones are in, so the list doesn't blink. */
 export function useCitySearch(query: string, lang: Lang): CitySearch {
   const [matches, setMatches] = useState<CityMatch[] | null>(null);
   const [searching, setSearching] = useState(false);

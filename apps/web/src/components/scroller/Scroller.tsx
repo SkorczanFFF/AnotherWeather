@@ -9,12 +9,11 @@ interface ScrollerProps {
   children: React.ReactNode;
   /** On the view, the element that scrolls. */
   className?: string;
-  /** Fades the edges with more beyond them: the row through one mask, or each of its items that crosses an edge
-   * through its own (glass: a mask on the row would cut the items' blur). */
+  /** The row through one mask, or each of its items that crosses an edge through its own (glass: a mask on the row
+   * would cut the items' blur). */
   fade?: "row" | "items";
 }
 
-/** The row's fade drawn on each item where it crosses it, in the item's own coordinates. */
 function fadeItems(view: HTMLElement, start: boolean, end: boolean, width: number) {
   const rect = view.getBoundingClientRect();
   const left = rect.left + view.clientLeft;
@@ -44,7 +43,7 @@ const DRAG_PX = 6;
 
 /**
  * A row too wide for the page, scrolling sideways under a bar of the app's own (the system's is hidden: a phone's
- * fades away, a desktop's is grey): a thumb to drag or tap along, an arrow a page either way. No bar while it fits.
+ * fades away, a desktop's is grey).
  */
 export const Scroller = ({ children, className, fade }: ScrollerProps): React.ReactElement => {
   const root = useRef<HTMLDivElement>(null);
@@ -93,7 +92,6 @@ export const Scroller = ({ children, className, fade }: ScrollerProps): React.Re
       left: view.current.clientWidth * PAGE * (toEnd ? 1 : -1) * (rtl() ? -1 : 1),
       behavior: reducedMotion ? "auto" : "smooth",
     });
-  // The thumb centred under the pointer.
   const seek = (e: React.PointerEvent<HTMLElement>) => {
     const el = view.current;
     if (!el) return;

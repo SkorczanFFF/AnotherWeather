@@ -9,13 +9,10 @@ export interface CodeInfo {
   freezing?: boolean;
   showers?: boolean;
   hail?: boolean;
-  /** Snow grains (77). */
   grains?: boolean;
-  /** Depositing rime fog (48). */
   rime?: boolean;
 }
 
-/** Cloud cover assumed under any precipitation code. */
 const WET = 0.85;
 
 const CODES = {
@@ -61,21 +58,18 @@ const CODES = {
   },
 } satisfies Record<number, CodeInfo>;
 
-/** A code the table knows: each language labels every one. */
 export type WmoCode = keyof typeof CODES;
 
 const UNKNOWN: CodeInfo = { kind: "clear", intensity: "light", cover: 0.6 };
 
 export const codeInfo = (code: number): CodeInfo => (CODES as Record<number, CodeInfo>)[Math.floor(code)] ?? UNKNOWN;
 
-/** Rain, drizzle and storms fall as liquid (snow codes as snow, the rest not at all). */
 export const fallsLiquid = (info: CodeInfo): boolean =>
   info.kind === "rain" || info.kind === "drizzle" || info.kind === "thunder";
 
 /**
- * The 15-min weather_code is the step of the coming hour while cloud_cover is
- * interpolated, so pure cloud codes 0–3 are re-derived from the shown cover with
- * Open-Meteo's thresholds; fog, precipitation and storm codes stay.
+ * The 15-min weather_code is the step of the coming hour while cloud_cover is interpolated, so pure cloud codes 0–3
+ * are re-derived from the shown cover with Open-Meteo's thresholds.
  */
 export const codeForCover = (code: number, coverPct: number | undefined): number =>
   code > 3 || typeof coverPct !== "number" ? code : coverPct < 20 ? 0 : coverPct < 50 ? 1 : coverPct < 80 ? 2 : 3;

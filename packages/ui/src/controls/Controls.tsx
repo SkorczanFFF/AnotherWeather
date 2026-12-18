@@ -3,7 +3,7 @@ import { useId, useRef } from "react";
 import { useThumb } from "../hooks/useThumb";
 import "./Controls.scss";
 
-/** One of a few, as native radios: the arrow keys move between them. */
+/** One of a few. */
 export function Choice<T extends string>({
   label,
   hint,
@@ -41,7 +41,6 @@ export function Choice<T extends string>({
   );
 }
 
-/** One colour of a few, as native radios shown as swatches, each named for screen readers and on hover. */
 export function Swatches<T extends string>({
   label,
   value,
@@ -82,10 +81,10 @@ export function Swatches<T extends string>({
   );
 }
 
-/** In a select's `order`: an option, or options under a heading (one may be under two). */
+/** An option, or options under a heading (one may be under two). */
 export type SelectItem<T extends string> = T | { group: string; options: readonly T[] };
 
-/** One of many, as a native select. */
+/** One of many. */
 export function Select<T extends string>({
   label,
   hint,
@@ -98,7 +97,6 @@ export function Select<T extends string>({
   hint?: string;
   value: T;
   labels: Record<T, string>;
-  /** The options as listed: the labels' order unless given. */
   order?: readonly SelectItem<T>[];
   onChange: (value: T) => void;
 }): React.ReactElement {

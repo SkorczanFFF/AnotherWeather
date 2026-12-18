@@ -28,11 +28,12 @@ type Tab = "general" | "page" | "scene" | "about";
 export function SettingsPanel({
   settings,
   autoTier,
+  sceneFps,
   onClose,
 }: {
   settings: Settings;
-  /** The scene's auto tier now, shown under the quality while it is auto. */
   autoTier: QualityTier | null;
+  sceneFps: number | null;
   onClose: () => void;
 }): React.ReactElement {
   const lang = useLang();
@@ -214,7 +215,9 @@ export function SettingsPanel({
           },
           scene: {
             label: ui.scene,
-            panel: <SceneRows value={shown} onChange={save} qualityHint={t.qualityHint} tier={autoTier} />,
+            panel: (
+              <SceneRows value={shown} onChange={save} qualityHint={t.qualityHint} tier={autoTier} fps={sceneFps} />
+            ),
           },
           about: {
             label: t.tabs.about,

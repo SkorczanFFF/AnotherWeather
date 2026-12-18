@@ -28,13 +28,12 @@ import { useWeatherCache } from "./hooks/useWeatherCache";
 import { useZonePlace } from "./hooks/useZonePlace";
 import { TAB_TEXT } from "./text";
 
-// The debug menu (F7) in its own chunk: it draws the wind with three.js, which the page loads only with the scene.
+// Its own chunk: it draws the wind with three.js, which the page loads only with the scene.
 const DebugMenu = lazy(() => import("@aw/ui/debug-menu").then((m) => ({ default: m.DebugMenu })));
 
 /** A tab hidden this long lets its scene go (its WebGL context and GPU memory), and starts it again when shown. */
 const PARK_AFTER_MS = 5 * 60_000;
 
-/** The bottom corner on the gear's side: the author's Ko-fi. */
 const SupportLink = (): React.ReactElement => (
   <p className="page-support" data-backdrop="support" data-tone={startTone("support")}>
     <a href={SUPPORT_URL}>
@@ -45,7 +44,6 @@ const SupportLink = (): React.ReactElement => (
   </p>
 );
 
-/** The new tab page: the live weather scene, weather and search over it, and the debug menu on F7. */
 const App = (): React.ReactElement => {
   useGlassSpotlight();
   // three.js and the scene in their own chunk, so the search and the weather don't wait for them; it loads while the
@@ -104,6 +102,7 @@ const App = (): React.ReactElement => {
     settings !== null && ready && sceneWeather !== null && (pinnedQuality !== undefined || autoTier.tier !== null),
   );
   const parked = useHiddenFor(PARK_AFTER_MS);
+  const [sceneFps, setSceneFps] = useState<number | null>(null);
 
   return (
     <LangProvider value={lang}>
@@ -114,11 +113,11 @@ const App = (): React.ReactElement => {
             frameRate={FRAME_RATES[settings?.frameRate ?? "auto"]}
             startTier={autoTier.tier ?? undefined}
             onTierDecline={autoTier.onDecline}
+            onFrameRate={setSceneFps}
             onSkySample={(colors) => rememberSky(colors, pinnedQuality ?? autoTier.remembered() ?? undefined)}
           />
         )}
         <main className="page">
-          {/* The sun and moon keep to the sides of this column (useCoverColumn). */}
           <div className="page-center" data-scene-cover data-backdrop="center" data-tone={startTone("center")}>
             {settings &&
               (settings.location ? (
@@ -171,7 +170,7 @@ const App = (): React.ReactElement => {
             <a href={FORECAST_SOURCE.href}>{WEATHER_TEXT[lang].credits.weather}</a>
             <a href={PLACE_NAMES_SOURCE.href}>{WEATHER_TEXT[lang].credits.places}</a>
           </p>
-          {settings && <Corner settings={settings} autoTier={autoTier.tier} />}
+          {settings && <Corner settings={settings} autoTier={autoTier.tier} sceneFps={sceneFps} />}
         </main>
         {debug.menu.open && (
           <Isolated>

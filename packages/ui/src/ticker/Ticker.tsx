@@ -11,10 +11,7 @@ const CLOCK_SEPARATOR = /(?<=\d)[:.](?=\d\d)/;
 const PIECES =
   /\u2066([^\u2069]*)\u2069|(−?[\p{Script=Latin}\d](?:[\p{Script=Latin}\p{M}\d:.,'’\- °%\u200e]*[\p{Script=Latin}\d°%])?)|[\p{L}\p{M}]+|./gsu;
 
-/**
- * Text whose changed characters rise into place: a clock turning over, a temperature, the update time.
- * With `clock` its hour–minute separator lights up once a second, on the computer's seconds.
- */
+/** With `clock` its hour–minute separator lights up once a second. */
 export const Ticker = ({ text, clock = false }: { text: string; clock?: boolean }): React.ReactElement => {
   const root = useRef<HTMLSpanElement>(null);
   const pulse = useRef<HTMLSpanElement>(null);

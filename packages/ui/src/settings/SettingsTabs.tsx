@@ -4,9 +4,8 @@ import { useThumb } from "../hooks/useThumb";
 import "./SettingsTabs.scss";
 
 /**
- * A dialog's tabs over their panels: arrows, Home and End move between the tabs and open each (the WAI-ARIA tabs
- * pattern). Every panel stays laid out, hidden ones inert, so the dialog keeps the tallest one's height; one that
- * `scrolls` takes the others' instead.
+ * The WAI-ARIA tabs pattern. Every panel stays laid out, hidden ones inert, so the dialog keeps the tallest one's
+ * height; one that `scrolls` takes the others' instead.
  */
 export function SettingsTabs<T extends string>({
   tabs,
@@ -15,7 +14,6 @@ export function SettingsTabs<T extends string>({
   onChange,
 }: {
   tabs: Record<T, { label: string; panel: React.ReactNode; scrolls?: boolean }>;
-  /** The tab list's name. */
   label: string;
   value: T;
   onChange: (tab: T) => void;

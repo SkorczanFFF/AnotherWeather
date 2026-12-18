@@ -1,5 +1,5 @@
-// Moon disc: the quad is the visible hemisphere, moon.jpg sampled by its normal, the lit limb towards the real sun.
-// Additive: only lit surface brightens the sky.
+// The quad is the visible hemisphere, moon.jpg sampled by its normal, the lit limb towards the real sun. Additive:
+// only lit surface brightens the sky.
 
 export const MOON_FRAG = /* glsl */ `
 #define PI 3.141592653589793

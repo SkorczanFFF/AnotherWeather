@@ -11,11 +11,11 @@ interface ViewVolumeEmitterOptions {
   /** Fall speed range, scene units/s. */
   fallMin: number;
   fallMax: number;
-  /** The frame's wind and motion clock, read at spawn: a particle takes the wind at its depth (core/windField). */
+  /** The frame's wind and motion clock, read at spawn: a particle takes the wind at its depth. */
   signals: Pick<SceneSignals, "windVelocity" | "motionTime">;
   /** m/s of wind → scene units/s of drift. */
   windFactor: number;
-  /** Number of texture tiles to pick from at random (snow atlas). */
+  /** Texture tiles to pick from at random. */
   tiles?: number;
 }
 
@@ -36,15 +36,12 @@ function edge(margin: number, rate: number): void {
 }
 
 /**
- * three.quarks emitter that keeps every particle inside the view volume for its whole life:
- * a random visible point is traced back along its velocity to the entry edge (top, far end, or the
- * upwind side in a gale) and lives until the exit edge, so nothing is simulated off-screen.
- * Built-in shapes don't fit: RectangleEmitter emits from the perimeter, GridEmitter along +Z.
+ * A random visible point is traced back along its velocity to the entry edge and lives until the exit edge, so nothing
+ * is simulated off-screen. Built-in shapes don't fit: RectangleEmitter emits from the perimeter, GridEmitter along +Z.
  */
 export class ViewVolumeEmitter implements EmitterShape {
   type = "view-volume";
   options: ViewVolumeEmitterOptions;
-  /** Running mean particle life — turns "particles on screen" into an emission rate. */
   meanLife: number;
 
   constructor(options: ViewVolumeEmitterOptions, initialMeanLife: number) {

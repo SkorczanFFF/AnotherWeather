@@ -7,12 +7,10 @@ const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const GEOCODING_GET_URL = "https://geocoding-api.open-meteo.com/v1/get";
 const NOMINATIM_REVERSE_URL = "https://nominatim.openstreetmap.org/reverse";
 const MAX_MATCHES = 5;
-/** Shorter queries aren't searched. */
 export const MIN_QUERY = 2;
 
-/** A search match, with what tells same-named places apart. */
 export interface CityMatch extends Place {
-  /** Region (state, voivodeship), when it differs from the name. */
+  /** When it differs from the name. */
   region?: string;
   country?: string;
 }
@@ -55,9 +53,8 @@ const byId = async (id: number, language: string, signal: AbortSignal): Promise<
 };
 
 /**
- * Up to 5 places matching `query`, named in `lang` (in English when it knows none). Open-Meteo matches names in
- * the asked language and English only, so the browser's language is searched too: a Pole on a Czech page finds
- * "Warszawa" (as Varšava).
+ * Named in `lang`, in English when it knows none. Open-Meteo matches names in the asked language and English only, so
+ * the browser's language is searched too: a Pole on a Czech page finds "Warszawa" (as Varšava).
  */
 export const searchCities = async (query: string, lang: Lang, signal?: AbortSignal): Promise<CityMatch[]> => {
   const trimmed = query.trim();
@@ -126,9 +123,9 @@ const browserZone = (zone: string): string | null => {
 };
 
 /**
- * The city the time zone `zone` is named after, named in `lang`: a place to show before one is chosen, asking no
- * permission (every page knows the browser's zone). Only a match in that zone counts, so Warsaw is never Indiana's;
- * null for a zone named after no city or when no match is in it; a failed lookup throws, as a search does.
+ * A place to show before one is chosen, asking no permission (every page knows the browser's zone). Only a match in
+ * that zone counts, so Warsaw is never Indiana's; null for a zone named after no city or when no match is in it; a
+ * failed lookup throws, as a search does.
  */
 export const timezoneCity = async (zone: string, lang: Lang): Promise<Place | null> => {
   const city = timezoneCityName(zone);
@@ -157,10 +154,9 @@ export const timezoneCity = async (zone: string, lang: Lang): Promise<Place | nu
     : null;
 };
 
-/** The place itself, without a match's region and country names. */
 export const placeOf = ({ name, lat, lon, countryCode, id }: Place): Place => ({ name, lat, lon, countryCode, id });
 
-/** Nominatim reverse geocode: (lat, lon) → place name, in `lang`, and country; null when none is found or it fails. */
+/** Null when none is found or it fails. */
 export const reverseGeocode = async (
   lat: number,
   lon: number,
@@ -195,8 +191,7 @@ export const reverseGeocode = async (
   return { name: name.split(";")[0], countryCode: addr.country_code?.toUpperCase() || undefined };
 };
 
-/** A chosen place's name in `lang`: a searched one by its id, any other by its coordinates; null if none is found or
- * the lookup fails. */
+/** Null if none is found or the lookup fails. */
 export const placeNameIn = async (place: Place, lang: Lang): Promise<string | null> => {
   if (place.id == null) return (await reverseGeocode(place.lat, place.lon, lang))?.name ?? null;
   return (

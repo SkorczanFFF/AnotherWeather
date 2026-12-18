@@ -4,7 +4,7 @@ import { Component, useCallback, useRef } from "react";
 import type { SceneParams } from "./params/sceneParams";
 import { WeatherScene as Scene3D, type WeatherSceneViewProps } from "./WeatherScene";
 
-/** Renders nothing on a scene error (the UI works without it); the error goes to the console. */
+/** Renders nothing on a scene error: the UI works without it. */
 class SceneErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
   state = { hasError: false };
   static getDerivedStateFromError() {

@@ -1,12 +1,8 @@
 import { clamp } from "@aw/weather/math";
 
-/**
- * What the page reads from the drawn frame (a small copy of it, RGBA rows top first): the luminance (WCAG) its text is
- * read against under each of its regions (`[data-backdrop]`), and the sky's colours for its next start. Pure;
- * `UiBacklight` reads the frame and writes the results.
- */
+/** The drawn frame is read from a small copy of it, RGBA rows top first. */
 
-/** The tone of the scene behind a region: `light` takes the page's dark ink (`@aw/ui`'s `_base.scss`, `--ink`). */
+/** The scene behind a region: `light` takes the page's dark ink. */
 export type Tone = "light" | "dark";
 
 /** Relative luminance of the two inks: oklch(0.985 …) and oklch(0.25 …), as `_base.scss` draws them. */
@@ -18,14 +14,12 @@ const SWITCH = 1.25;
  * contrast at which it is full. */
 const HALO_FROM = 9;
 const HALO_FULL = 1.5;
-/** The column's mean luminance that counts as full daylight for `--scene-light` (a clear or white noon sky). */
+/** The column's mean luminance that counts as full daylight (a clear or white noon sky). */
 const FULL_LIGHT = 0.45;
-/** Shares of a region's texels, darkest first: its dark and its bright end. */
 const LOW = 0.1;
 const HIGH = 0.9;
-/** The sky's bands, top first, and the columns read, shares of the width: the middle, clear of the frost (it grows from
- * the edges). The sun or moon crossing behind the page lights one of them at most, and each band keeps the middle one
- * by brightness. */
+/** The columns read, shares of the width: the middle, clear of the frost (it grows from the edges). The sun or moon
+ * crossing behind the page lights one of them at most, and each band keeps the middle one by brightness. */
 const BANDS = 3;
 const COLUMNS = [0.35, 0.5, 0.65];
 
@@ -58,7 +52,7 @@ export interface Area {
   bottom: number;
 }
 
-/** The luminances of the texels whose centres fall in `area` (the nearest one if none does), into `out`. */
+/** The texels whose centres fall in `area` (the nearest one if none does). */
 export function texelsIn(lum: Float32Array, width: number, height: number, area: Area, out: number[]): number[] {
   out.length = 0;
   const x0 = Math.round(area.left * width);
@@ -70,7 +64,7 @@ export function texelsIn(lum: Float32Array, width: number, height: number, area:
   return out;
 }
 
-/** Each band of the sky's colour, top first, as CSS colours: what a page can paint before the next scene starts. */
+/** Each band of the sky's colour, top first, as CSS colours. */
 export function skyColors(pixels: Uint8ClampedArray, width: number, height: number): string[] {
   return Array.from({ length: BANDS }, (_, band) => {
     const from = Math.floor((band * height) / BANDS);
@@ -86,7 +80,7 @@ export function skyColors(pixels: Uint8ClampedArray, width: number, height: numb
   });
 }
 
-/** `--scene-light`: how bright the scene behind the page's column is, 0 at night … 1 in full daylight. */
+/** 0 at night … 1 in full daylight. */
 export function sceneLight(texels: number[]): number {
   let sum = 0;
   for (const v of texels) sum += v;
@@ -99,7 +93,6 @@ interface Backdrop {
   halo: number;
 }
 
-/** The ink a region's backdrop calls for, keeping `previous` unless the other reads clearly better, and its halo. */
 export function backdropFor(texels: number[], previous: Tone | undefined): Backdrop {
   texels.sort((a, b) => a - b);
   const low = texels[Math.floor((texels.length - 1) * LOW)];

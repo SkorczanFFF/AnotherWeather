@@ -19,7 +19,7 @@ import { pickedFahrenheit } from "./useWeather";
 export type WebSettings = LocaleSettings & LookSettings & SceneSettings & { timeFormat: TimeFormat };
 
 const KEY = "settings";
-/** The language picked before it was a setting, kept under its own key: it stands until another is picked. */
+/** The language picked before it was a setting: it stands until another is picked. */
 const OLD_LANG_KEY = "lang";
 const VALID: Record<keyof WebSettings, (value: unknown) => boolean> = {
   ...VALID_LOCALE,
@@ -28,7 +28,6 @@ const VALID: Record<keyof WebSettings, (value: unknown) => boolean> = {
   timeFormat: validTimeFormat,
 };
 
-/** What this browser keeps: each chosen value still valid, key by key; broken or blocked storage keeps none. */
 function readChosen(): Partial<WebSettings> {
   try {
     const stored: Record<string, unknown> = {
@@ -47,11 +46,6 @@ function readChosen(): Partial<WebSettings> {
   }
 }
 
-/**
- * The settings: each chosen value over its default (the units where the computer is, never the place's, the browser's
- * language, amber, the language's clock, a still scene while the system reduces motion). Kept in this browser; another
- * tab's change follows (the `storage` event).
- */
 export function useSettings(): { settings: WebSettings; save: (patch: Partial<WebSettings>) => void } {
   const reducedMotion = useReducedMotion();
   const [chosen, setChosen] = useState(readChosen);
@@ -73,6 +67,7 @@ export function useSettings(): { settings: WebSettings; save: (patch: Partial<We
     });
   return {
     settings: {
+      // The units where the computer is, never the place's.
       units: browserUnits(browserTimezone()),
       wind: chosen.units ? windOfUnits(chosen.units) : browserWindUnit(browserTimezone()),
       lang: "auto",

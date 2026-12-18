@@ -1,6 +1,5 @@
 import type { DailyWeather, HourlyForecast, WeatherData } from "./types";
 
-/** Seconds: a quarter hour (each of `quarters`) and half an hour (an hour's span either side of its point). */
 export const QUARTER_S = 900;
 export const HALF_HOUR_S = 1800;
 
@@ -17,7 +16,6 @@ export const daysFrom = (weather: WeatherData, nowSeconds: number): DailyWeather
 /** Older than this, a forecast's own reading is an hour gone: now comes from its hours, ms. */
 const READING_MS = 3_600_000;
 
-/** The weather now, as the page shows it. */
 export interface Reading {
   temp: number;
   code: number;
@@ -33,11 +31,7 @@ export interface Reading {
 export const hourFrom = (hourly: HourlyForecast[], nowSeconds: number): number =>
   hourly.findIndex((h) => h.time + HALF_HOUR_S > nowSeconds);
 
-/**
- * Now: the fetch's own reading while it is fresh (or the forecast has no hours), else the hour now with the quarter
- * hour under way while the quarters reach (the code `outlook` reads as now); null once the hours have run out (a
- * laptop waking offline days later).
- */
+/** Null once the hours have run out (a laptop waking offline days later). */
 export function readingAt(weather: WeatherData, fetchedAt: number, nowMs: number): Reading | null {
   // A clock set back since the fetch leaves its reading as old as any.
   const fresh = Math.abs(nowMs - fetchedAt) < READING_MS;

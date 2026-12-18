@@ -10,12 +10,12 @@ import { useSceneSignals } from "../core/sceneSignals";
 import { halfWidthAt, type ViewFrame } from "../core/viewVolume";
 import { METRES_PER_UNIT } from "../core/worldFrame";
 
-/** Bolt top in scene units: just inside the cloud base from the cloud physics. */
+/** Bolt top in scene units: just inside the cloud base. */
 const boltTopY = (cloudBaseM: number) => (Math.max(300, cloudBaseM) * 1.05) / METRES_PER_UNIT;
 
 interface ThunderProps {
   enabled: boolean;
-  /** Low-cloud base above ground, m (params.cloudPhysics.baseM). */
+  /** Low-cloud base above ground, m. */
   cloudBaseM: number;
   /** Increment to force a strike now (debug), even without a storm. */
   nonce: number;
@@ -27,7 +27,6 @@ const MIN_INTERVAL_S = 4;
 const MAX_INTERVAL_S = 12;
 const FLASH_DURATION_S = 0.35;
 const SECOND_BUMP_CHANCE = 0.5;
-/** Bolts strike somewhere between these distances, inside the frame. */
 const STRIKE_NEAR = 120;
 const STRIKE_FAR = 450;
 
@@ -37,7 +36,6 @@ type Bolt = { main: Vector3[]; segments: Vector3[] };
 /** Trunk (2⁶ segments) + up to 3 branches (2⁴ each) fit with room to spare. */
 const MAX_SEGMENTS = 128;
 
-/** Jagged polyline from `a` to `b` by recursive midpoint displacement. */
 function jagged(a: Vector3, b: Vector3, roughness: number, depth: number, out: Vector3[]) {
   if (depth === 0) {
     out.push(b.clone());
@@ -77,12 +75,7 @@ function makeBolt(frame: ViewFrame, topY: number): Bolt {
   return { main, segments };
 }
 
-/**
- * Strikes at random intervals (MIN_INTERVAL_S…MAX_INTERVAL_S):
- * a branching bolt inside the frame, `signals.flash` (sharp attack,
- * exponential decay, optional second pulse) and `signals.flashPosition` for the clouds.
- * Time only from the R3F clock — mixing in performance.now() offsets by the page's age.
- */
+/** Time only from the R3F clock — mixing in performance.now() offsets by the page's age. */
 export function Thunder({ enabled, cloudBaseM, nonce, frame, isMobile }: ThunderProps) {
   const s = useSceneSignals();
   const size = useThree((state) => state.size);

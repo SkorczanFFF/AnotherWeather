@@ -1,4 +1,3 @@
-/** Where both apps' data comes from, and its licence; `text.ts`'s `credits` are their short credits. */
 export const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
 
 export const FORECAST_SOURCE = {

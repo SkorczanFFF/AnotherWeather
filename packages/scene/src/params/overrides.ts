@@ -1,5 +1,3 @@
-/** Debug-menu overrides: the keys and applying them to measured SceneParams. */
-
 import { clamp, clamp01 } from "@aw/weather/math";
 import { DateTime } from "luxon";
 import type { QualityTier } from "../core/quality";
@@ -10,7 +8,7 @@ import type { CloudLayers, SceneParams } from "./sceneParams";
 
 export type Auto<T> = T | "auto";
 
-/** Debug overrides. "auto" (or undefined) = use the weather-driven value. */
+/** "auto" (or undefined) = use the weather-driven value. */
 export interface SceneOverrides {
   /** Local hour at the viewed location, 0..24 (fractional). */
   hour?: Auto<number>;
@@ -46,13 +44,11 @@ export interface SceneOverrides {
   cloudTop?: Auto<number>;
   /** J/kg */
   cape?: Auto<number>;
-  /** Optical depth of the low layer. */
   opticalDepth?: Auto<number>;
   parallax?: Auto<number>;
   quality?: Auto<QualityTier>;
 }
 
-/** Overrides that make it precipitate (they bring a deck to fall from). */
 const PRECIP_KEYS = [
   "rain",
   "snow",
@@ -64,7 +60,6 @@ const PRECIP_KEYS = [
   "grains",
 ] satisfies (keyof SceneOverrides)[];
 
-/** The on/off override keys (debug-menu toggles). */
 export type BoolOverrideKey = {
   [K in keyof SceneOverrides]-?: NonNullable<SceneOverrides[K]> extends Auto<boolean> ? K : never;
 }[keyof SceneOverrides];
@@ -77,12 +72,11 @@ function pick<T>(override: Auto<T> | undefined, base: T): T {
   return isSet(override) ? override : base;
 }
 
-/** A pinned value, or null for "auto" — the view pins (quality, parallax) the scene resolves itself. */
+/** A pinned value, or null for "auto". */
 export function pinned<T>(override: Auto<T> | undefined): T | null {
   return isSet(override) ? override : null;
 }
 
-/** Resolves hour/date overrides to an instant in the location's timezone. */
 function resolveTime(o: SceneOverrides, timezone: string): number | null {
   if (!isSet(o.hour) && !isSet(o.date)) return null;
   let dt = DateTime.now().setZone(timezone);
@@ -99,7 +93,7 @@ function resolveTime(o: SceneOverrides, timezone: string): number | null {
   return dt.toMillis();
 }
 
-/** Rates and flags with the pins applied; a flag pinned on with no rate still shows something. */
+/** A flag pinned on with no rate still shows something. */
 function precipFromOverrides(
   base: SceneParams,
   o: SceneOverrides,
@@ -127,7 +121,6 @@ function precipFromOverrides(
   });
 }
 
-/** Cloud layers with the pins applied; `touched` when they differ from the model's. */
 function cloudsFromOverrides(
   base: SceneParams,
   o: SceneOverrides,

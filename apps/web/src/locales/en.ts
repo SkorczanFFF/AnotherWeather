@@ -1,4 +1,3 @@
-/** The source: every other language has the same keys, or the build fails. */
 export const en = {
   loading: {
     first: "Fetching weather",
@@ -20,7 +19,6 @@ export const en = {
     submit: "Search",
     clear: "Clear",
     map: "Pick location from map",
-    /** The extension, on a computer whose browser installs from the Chrome Web Store. */
     tab: "Extension: the sky in a new tab",
   },
   toasts: {
@@ -67,7 +65,6 @@ export const en = {
   },
   settings: {
     glassHint: "How much of the sky shows through the cards and the panels.",
-    /** Unlike the tab's, auto quality here steps down only. */
     qualityHint: "Auto steps down when frames drop.",
   },
 };

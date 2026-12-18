@@ -43,7 +43,7 @@ export const ms: UiText = {
     skyHint: "Langsung mengikut jam. Pilihan lain memaparkan langit hari ini pada saat itu, dengan cuaca semasa.",
     skies: { live: "Langsung", day: "Siang", sunset: "Senja", night: "Malam" },
     quality: "Kualiti pemandangan",
-    qualityNow: (tier) => `Kini: ${tier}.`,
+    now: (value) => `Kini: ${value}.`,
     qualities: {
       auto: "Auto",
       potato: "Kentang",
@@ -53,8 +53,9 @@ export const ms: UiText = {
       high: "Tinggi",
     },
     frameRate: "Kelancaran",
-    frameRateHint: "Auto mengikut kualiti. Statik membekukan langit dan mengemas kininya setiap minit.",
-    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Maks", still: "Statik" },
+    frameRateHint:
+      "Auto: 30 fps, 60 pada kualiti Tinggi ketika hujan atau salji turun. Statik membekukan langit dan mengemas kininya setiap minit.",
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Statik" },
     parallax: "Paralaks",
     parallaxHint: "Langit beralih sedikit mengikut kursor.",
   },

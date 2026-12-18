@@ -1,4 +1,4 @@
-/** The Markdown the policy is written in (PRIVACY.md): headings, paragraphs, "- " lists and [links](url). */
+/** The Markdown the policy is written in: headings, paragraphs, "- " lists and [links](url). */
 
 import type React from "react";
 
@@ -24,7 +24,6 @@ const LINKS = /(\[[^\]]+\]\([^)]+\))/;
 export const isLanguageLink = (block: Block): boolean =>
   block.kind === "p" && LINK.test(block.text) && block.text.endsWith(".md)");
 
-/** Text with its links. */
 const Inline = ({ text }: { text: string }): React.ReactElement => (
   <>
     {text.split(LINKS).map((part, i) => {
@@ -40,7 +39,6 @@ const Inline = ({ text }: { text: string }): React.ReactElement => (
   </>
 );
 
-/** One block of a policy's text. */
 export const MarkdownBlock = ({ block }: { block: Block }): React.ReactElement => {
   if (block.kind === "ul")
     return (

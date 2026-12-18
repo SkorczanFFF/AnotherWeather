@@ -1,18 +1,18 @@
-/** Quality tiers, lowest first. */
+/** Lowest first. */
 export const QUALITY_TIERS = ["potato", "lite", "low", "medium", "high"] as const;
 export type QualityTier = (typeof QUALITY_TIERS)[number];
 
-/**
- * The default parallax amount (0..1): with the tier, the scene's other view setting. Here, not in
- * worldFrame, so a page can read it without three.js (the tab loads the scene later, in its own chunk).
- */
+/** 0..1. Here, not in worldFrame, so a page can read it without three.js (the tab loads the scene in its own chunk). */
 export const DEFAULT_PARALLAX = 0.15;
 
 /**
- * How often the scene draws: "auto" at its tier's cap, a cap in fps (Infinity: every frame the display shows), or
- * "still": nothing moves, and it draws only to settle after a change and once a minute for the sun and moon.
+ * "auto": CALM_FPS, or its tier's rate while rain or snow falls; a cap in fps; or "still": nothing moves, and it draws
+ * only to settle after a change and once a minute for the sun and moon.
  */
 export type FrameRate = "auto" | "still" | number;
+
+/** Auto's rate under a calm sky: clouds drift too slowly to show more, and the graphics card does half the work. */
+export const CALM_FPS = 30;
 
 // Every tier draws the same sky: the lowest two render under the CSS pixel size, as a frame costs ∝ its pixels.
 // Particle counts are simultaneous maxima at full intensity: emission rate = count × intensity / mean life.
@@ -28,13 +28,14 @@ export interface VolumetricBudget {
   noiseSize: number;
   /** Rays stop here (m); beyond it clouds have faded into the haze. */
   maxDistance: number;
-  /** Samples per pixel of the god-ray pass (radial march towards the sun). */
+  /** Samples per pixel of the god-ray pass. */
   raySamples: number;
 }
 
 export interface QualityBudget {
   /** Canvas pixels per CSS pixel, at most; under 1 the browser scales the canvas up. */
   dprMax: number;
+  /** Auto's rate while rain or snow falls, and what PerformanceMonitor judges a higher cap by. */
   fps: number;
   volumetric: VolumetricBudget;
   rain: number;
@@ -68,7 +69,7 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
   },
   medium: {
     dprMax: 1.25,
-    fps: 60,
+    fps: 30,
     volumetric: { scale: 0.4, steps: 48, lightSteps: 5, noiseSize: 96, maxDistance: 50000, raySamples: 24 },
     rain: 1000,
     snow: 650,
@@ -119,5 +120,4 @@ export function lowerTier(tier: QualityTier): QualityTier {
   return QUALITY_TIERS[Math.max(0, QUALITY_TIERS.indexOf(tier) - 1)];
 }
 
-/** GLSL loop bound for the god-ray march. */
 export const MAX_RAY_SAMPLES = Math.max(...Object.values(QUALITY).map((b) => b.volumetric.raySamples));

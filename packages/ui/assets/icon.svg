@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- The apps' weather icon for a partly cloudy sky (@aw/ui/icons, WMO 2), on a dark glass tile: the sun's glow
-       through it, a sheen and a lit rim. The sun is the apps' amber, oklch(0.82 0.14 62). -->
+  <!-- The apps' weather icon for a partly cloudy sky (@aw/ui/icons, WMO 2). The sun is the apps' amber,
+       oklch(0.82 0.14 62). -->
   <defs>
     <linearGradient id="tile" x1="0" y1="8" x2="0" y2="120" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#2b3446"/>

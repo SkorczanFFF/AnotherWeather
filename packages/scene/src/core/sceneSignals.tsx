@@ -1,18 +1,13 @@
 import { createContext, useContext } from "react";
 import { Color, DataTexture, type Texture, Vector3 } from "three";
 
-// Per-frame shared state. Written once per frame by <SceneDriver> (mounted
-// right after the camera rig) — except `flash` / `flashPosition`, written by
-// <Thunder>, `cloudCover`, written by <VolumetricClouds>, `settled`, by
-// <StillGate>, and `measuredLight`, by <UiBacklight> — and read by every
-// layer inside its own useFrame.
 // Plain mutable objects — never React state — so nothing re-renders at 60 fps.
 
 export interface SceneSignals {
   /** Display directions (compressed into the frame), unit vectors. */
   sunDir: Vector3;
   moonDir: Vector3;
-  /** Light directions for the cloud march: display azimuth, REAL altitude, unit vectors. */
+  /** Display azimuth, REAL altitude, unit vectors. */
   sunLightDir: Vector3;
   moonLightDir: Vector3;
   /** Real altitudes, degrees. */
@@ -38,12 +33,9 @@ export interface SceneSignals {
   overcast: number;
   /** 0 with the sun ≥ 10° … 1 at or below the horizon: a low sun behind a deck lights it from above. */
   lowSun: number;
-  /** The sun's light through the air (linear, red 1): white high up, golden, then orange at the horizon. */
+  /** Linear, red 1: white high up, golden, then orange at the horizon. */
   sunlight: Color;
-  /**
-   * 0..1 how much of a low sun's light reaches the clouds: the red base at dusk.
-   * underDeck × air.
-   */
+  /** 0..1 how much of a low sun's light reaches the clouds: the red base at dusk. */
   underLit: number;
   /**
    * 0..1 the deck's share: a closed deck leaves the low sun only a far gap at the horizon, with the sun within ~2° of
@@ -54,22 +46,22 @@ export interface SceneSignals {
   air: number;
   /** 0..1 sunset's glow, before night, from a sun that can't get under the deck: beside an overcast it's hidden too. */
   hiddenDusk: number;
-  /** Solar depression, degrees, from which Earth's shadow covers the main cloud deck (low decks go dark first). Eased (−1 before the first frame). */
+  /**
+   * Solar depression, degrees, from which Earth's shadow covers the main cloud deck. Eased (−1 before the first frame).
+   */
   cloudShadowDeg: number;
   /** 0..1 the sun still reaches the main deck: gone once Earth's shadow covers it. */
   sunOnDeck: number;
   /** 0..1 the REAL sun's / moon's disc above the horizon — the disc, its glow and its flare fade on it. */
   sunDisc: number;
   moonDisc: number;
-  /** 0..1 horizon haze / fog strength (sky overlay). */
+  /** 0..1 horizon haze / fog strength. */
   haze: number;
   horizonColor: Color;
-  /** The overcast's own grey, by day, dusk and night: the sky's veil. */
   overcastColor: Color;
-  /** The sun's colour sRGB-encoded, for layers that draw in display space (glow, flare, god rays). */
+  /** sRGB-encoded, for layers that draw in display space. */
   sunColorDisplay: Color;
   moonIntensity: number;
-  /** Sky / ground ambient colours (cloud ambient). */
   hemiSky: Color;
   hemiGround: Color;
   /** Gust-modulated surface wind, m/s, world space (y = 0). */
@@ -79,9 +71,9 @@ export interface SceneSignals {
   windVelocityHigh: Vector3;
   /** Accumulated displacement of the 300 hPa air mass (the cirrus), metres. */
   windOffsetHigh: Vector3;
-  /** 0..~0.8 lightning flash envelope (Thunder: double-flash envelope × distance peak ≤ 1). */
+  /** 0..~0.8 lightning flash envelope. */
   flash: number;
-  /** World position of the current bolt (for lighting the right cloud), valid while flash > 0. */
+  /** World position of the current bolt, valid while flash > 0. */
   flashPosition: Vector3;
   /** This frame's resolved cloud target (a = cover over the screen); NO_CLOUD_COVER with a clear sky. */
   cloudCover: Texture;
@@ -92,17 +84,15 @@ export interface SceneSignals {
   /** This frame's step for what moves (drifts, particles), s, and their clock: 0 and stopped when still. */
   motionDt: number;
   motionTime: number;
-  /** A still scene's frame that ends a settle: the page reads it (UiBacklight), and the scene is shown after the first. */
+  /** A still scene's frame that ends a settle. */
   settled: boolean;
   /** The drawn frame's light behind the page (`--scene-light`, eased), 0..1; before the first read the page's own, else −1. */
   measuredLight: number;
 }
 
-/** Transparent 1×1 stand-in for the cloud target: nothing covers the screen. */
 export const NO_CLOUD_COVER = new DataTexture(new Uint8Array(4), 1, 1);
 NO_CLOUD_COVER.needsUpdate = true;
 
-/** Placeholder values: <SceneDriver> overwrites them before any layer reads them. */
 export function createSceneSignals(): SceneSignals {
   return {
     sunDir: new Vector3(0, 0, -1),

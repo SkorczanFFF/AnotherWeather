@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
-/** Phones have no F7: this many quick taps (`onTap`) toggle the debug menu. */
+/** Phones have no F7: this many quick taps toggle the menu. */
 const DEBUG_TAPS = 5;
 const DEBUG_TAP_GAP_MS = 600;
 
-/** Debug menu visibility: F7 toggles it; `onTap` counts quick taps for touch screens; `?debug` in the address opens it. */
 export function useDebugToggle() {
   const [open, setOpen] = useState(() => new URLSearchParams(location.search).has("debug"));
   const taps = useRef({ count: 0, last: 0 });

@@ -1,4 +1,4 @@
-/** WeatherData + units → SceneParams (continuous values, SI units, no React); debug overrides in overrides.ts. */
+/** Continuous values, SI units, no React. */
 
 import { codeInfo, fallsLiquid } from "@aw/weather/codes";
 import { clamp01 } from "@aw/weather/math";
@@ -19,7 +19,7 @@ export interface CloudLayers {
 }
 
 export interface SceneParams {
-  /** A held instant (unix ms): a debug pin or the sky setting's; null = follow the real clock. */
+  /** A held instant (unix ms); null = follow the real clock. */
   time: number | null;
   lat: number;
   lon: number;
@@ -35,14 +35,13 @@ export interface SceneParams {
   thunder: boolean;
   fog: {
     visibilityM: number;
-    /** WMO 48 / freezing fog — rime frost on the "window". */
+    /** WMO 48 / freezing fog. */
     rime: boolean;
   };
   temperatureC: number;
   dewPointC: number;
   /** 0..1 */
   humidity: number;
-  /** Base/top/optical depth/convection/winds aloft — see cloudPhysics.ts. */
   cloudPhysics: CloudPhysics;
   /** Upper-air column the physics was derived from (kept to re-derive under overrides). */
   atmosphere: AtmosphereSI | null;
@@ -124,7 +123,7 @@ export function mapToSceneParams(
   weather: WeatherData | null,
   units: Units,
   overrides: SceneOverrides | null | undefined,
-  /** The sky setting's held instant (useSkyTime), null = the real clock. */
+  /** The sky setting's held instant, null = the real clock. */
   heldTime: number | null = null,
 ): SceneParams {
   const base = weather ? fromWeather(weather, units) : DEFAULT_PARAMS;

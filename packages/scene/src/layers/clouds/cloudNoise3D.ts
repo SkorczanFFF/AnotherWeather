@@ -10,12 +10,10 @@ import { CLOUD_NOISE_FRAG } from "../../shaders/cloudNoise.glsl";
 import { FULLSCREEN_VERT } from "../../shaders/fullscreen.glsl";
 import { fullscreenPass } from "./fullscreenPass";
 
-// 3D noise: generated once per size on the GPU, slice by slice, then cached
-// per renderer for the page's lifetime (the quality tier can come back to it;
-// a remount with a new context must not reuse a dead context's texture).
+// Cached per renderer for the page's lifetime (the quality tier can come back to it; a remount with a new context must
+// not reuse a dead context's texture).
 const noiseCache = new WeakMap<WebGLRenderer, Map<number, Promise<Data3DTexture>>>();
 
-/** The noise of a size, its shader linked in the background first. */
 export function loadCloudNoise3D(gl: WebGLRenderer, size: number): Promise<Data3DTexture> {
   let bySize = noiseCache.get(gl);
   if (!bySize) {
@@ -26,7 +24,6 @@ export function loadCloudNoise3D(gl: WebGLRenderer, size: number): Promise<Data3
   if (cached) return cached;
   const noise = generate(gl, size);
   bySize.set(size, noise);
-  // A failed one isn't kept: the next ask (a tier change) makes it again.
   noise.catch(() => bySize.delete(size));
   return noise;
 }

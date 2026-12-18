@@ -3,9 +3,8 @@
 
 $label-h: 16px;
 $icon-size: 22px;
-// A picked day draws in an hour at a time, at the tab's strip's pace.
+// An hour at a time, at the tab's strip's pace.
 $step: 35ms;
-// The plot's top in a column, under the hour and its icon.
 $plot-at: $label-h + 4px + $icon-size + 6px;
 
 .hourly {
@@ -37,7 +36,7 @@ $plot-at: $label-h + 4px + $icon-size + 6px;
   }
 }
 
-// Too narrow for every hour, they scroll sideways in the card (Scroller), a little wider apart.
+// Too narrow for every hour, they scroll sideways, a little wider apart.
 .hours {
   position: relative;
   min-width: calc(var(--columns) * 34px);
@@ -94,7 +93,6 @@ $plot-at: $label-h + 4px + $icon-size + 6px;
     min-width: 0;
   }
 
-  // Midnight: another day.
   .is-new-day {
     border-inline-start: 1px dashed var(--stroke);
   }
@@ -200,7 +198,7 @@ $plot-at: $label-h + 4px + $icon-size + 6px;
   }
 }
 
-// At the foot of the plot; centred on its moment, or kept inside the card at its ends (--shift).
+// Centred on its moment, or kept inside the card at its ends (--shift).
 .hours-sun {
   position: absolute;
   top: calc(#{$plot-at} + var(--plot-h) - 16px);

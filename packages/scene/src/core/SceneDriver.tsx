@@ -13,7 +13,6 @@ import { azimuthFromCompassDeg, facingFor, MIN_DRIFT_MS, relativeAzimuth, windVe
 interface SceneDriverProps {
   params: SceneParams;
   frame: ViewFrame;
-  /** Nothing moves: see SceneSignals.still. */
   still: boolean;
 }
 
@@ -33,11 +32,7 @@ const GUST_MEAN = (() => {
   return sum / 4000;
 })();
 
-/**
- * Writes the per-frame SceneSignals: clock, sun/moon (real + display
- * direction), light/fog colours, gust-modulated wind. Mount after the camera
- * rig and before every layer — R3F runs useFrame callbacks in mount order.
- */
+/** Mount after the camera rig and before every layer: R3F runs useFrame callbacks in mount order. */
 export function SceneDriver({ params, frame, still }: SceneDriverProps) {
   const s = useSceneSignals();
   const lastCelestial = useRef(-Infinity);
@@ -84,7 +79,6 @@ export function SceneDriver({ params, frame, still }: SceneDriverProps) {
     const speed = Math.max(MIN_DRIFT_MS, speedMs + (gustMs - speedMs) * gust);
     windVelocity(fromDeg, speed, facing, s.windVelocity);
 
-    // Clouds ride the winds aloft, not the surface wind (cloudPhysics.ts).
     const { windLow, windHigh } = params.cloudPhysics;
     windVelocity(windLow.fromDeg, Math.max(MIN_DRIFT_MS, windLow.speedMs), facing, s.windVelocityLow);
     windVelocity(windHigh.fromDeg, Math.max(MIN_DRIFT_MS, windHigh.speedMs), facing, s.windVelocityHigh);
