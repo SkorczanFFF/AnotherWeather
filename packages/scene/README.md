@@ -350,6 +350,7 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 - The scene draws a short burst (48 frames) after any change of weather, tier, size or layout, and once a minute for the sun and the moon; otherwise it draws nothing.
 - A burst too slow for the tier steps it down.
 - Both apps start in it while the system asks for reduced motion and nothing else is chosen.
+- Any page draws as one once it has gone 30 s without focus and without the pointer moving over it (a window in view beside the one in use), until either comes back.
 
 ## Reading the frame for the page
 

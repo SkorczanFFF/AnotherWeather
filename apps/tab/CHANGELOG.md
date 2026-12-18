@@ -4,6 +4,7 @@ Notable changes to the extension, newest first. Versions follow the stores, the 
 
 ## Unreleased
 
+- A tab left in view without focus or the pointer over it for 30 s keeps its sky still until either comes back ([the web app's changelog](../web/CHANGELOG.md)).
 - Auto smoothness draws 30 fps under a calm sky and 60 only at High quality while rain or snow falls: half the graphics card's work most of the time ([the web app's changelog](../web/CHANGELOG.md)). Its hint names the rate the sky draws at now ("Now: 30 fps."), as Quality's names the tier.
 - Smoothness offers auto, 30 fps, 60 fps and still. Max, every frame the display shows (up to 144 or 240 on a fast screen), is gone: past 60 fps this sky shows nothing more for the graphics card's extra work. A stored Max starts at Auto.
 

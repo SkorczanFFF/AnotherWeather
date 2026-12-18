@@ -19,6 +19,7 @@ import { createSceneSignals, SceneSignalsProvider } from "./core/sceneSignals";
 import { UiBacklight } from "./core/UiBacklight";
 import { useCoverColumn } from "./core/useCoverColumn";
 import { useIsMobile } from "./core/useIsMobile";
+import { useUnattended } from "./core/useUnattended";
 import { createViewFrame } from "./core/viewVolume";
 import { CAMERA_FAR, CAMERA_FOV, CAMERA_NEAR } from "./core/worldFrame";
 import { PerfProbe } from "./debug/PerfProbe";
@@ -47,6 +48,8 @@ setConsoleFunction((type, message, ...params) => {
 const DRAWN_FRAMES = 3;
 /** A tier steps down when it holds less than this share of its frame rate. */
 const DECLINE_SHARE = 0.75;
+/** A page left this long without focus or the pointer over it draws as a still scene, ms. */
+const UNATTENDED_MS = 30_000;
 
 /** How the scene is viewed (not the weather): tier, parallax, debug tools. */
 export interface WeatherSceneViewProps {
@@ -208,14 +211,16 @@ export function WeatherScene({
   const [autoTier, setAutoTier] = useState<QualityTier>(() => startTier ?? initialTier(isMobile));
   const tier = quality ?? autoTier;
   const budget = QUALITY[tier];
+  const unattended = useUnattended(UNATTENDED_MS);
   const autoFps = falls(params.precip) ? budget.fps : CALM_FPS;
   const rate = frameRate === "auto" ? autoFps : frameRate;
-  const fps = rate === "still" ? null : rate;
+  const fps = rate === "still" || unattended ? null : rate;
   useEffect(() => {
     onFrameRate?.(fps);
     return () => onFrameRate?.(null);
   }, [fps, onFrameRate]);
-  // A tier is judged at its own rate or the lower one asked for: a rate it doesn't draw says nothing.
+  // A tier is judged at its own rate or the lower one asked for (a rate it doesn't draw says nothing); a page left
+  // unattended at the rate it draws at while someone is there.
   const minFps = Math.min(rate === "still" ? budget.fps : rate, budget.fps) * DECLINE_SHARE;
   const decline = () => {
     // A pinned tier's fps says nothing about the auto one.
