@@ -47,7 +47,7 @@ export const th: UiText = {
     qualities: { auto: "อัตโนมัติ", potato: "มันฝรั่ง", lite: "เบา", low: "ต่ำ", medium: "ปานกลาง", high: "สูง" },
     frameRate: "ความลื่นไหล",
     frameRateHint: "อัตโนมัติจะปรับตามคุณภาพ ภาพนิ่ง: ท้องฟ้าจะหยุดนิ่งและอัปเดตทุกนาที",
-    frameRates: { auto: "อัตโนมัติ", "30fps": "30 fps", "60fps": "60 fps", max: "สูงสุด", still: "ภาพนิ่ง" },
+    frameRates: { auto: "อัตโนมัติ", "30fps": "30 fps", "60fps": "60 fps", still: "ภาพนิ่ง" },
     parallax: "พารัลแลกซ์",
     parallaxHint: "ท้องฟ้าจะเลื่อนเล็กน้อยตามเคอร์เซอร์",
   },

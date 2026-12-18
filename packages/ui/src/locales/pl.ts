@@ -47,7 +47,7 @@ export const pl: UiText = {
     qualities: { auto: "Auto", potato: "Ziemniak", lite: "Lekka", low: "Niska", medium: "Średnia", high: "Wysoka" },
     frameRate: "Płynność",
     frameRateHint: "Auto zależy od jakości. Bez animacji: niebo stoi i odświeża się co minutę.",
-    frameRates: { auto: "Auto", "30fps": "30 kl./s", "60fps": "60 kl./s", max: "Maks.", still: "Bez animacji" },
+    frameRates: { auto: "Auto", "30fps": "30 kl./s", "60fps": "60 kl./s", still: "Bez animacji" },
     parallax: "Paralaksa",
     parallaxHint: "Niebo przesuwa się lekko za kursorem.",
   },

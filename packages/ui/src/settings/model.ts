@@ -28,7 +28,6 @@ export const FRAME_RATES = {
   auto: "auto",
   "30fps": 30,
   "60fps": 60,
-  max: Number.POSITIVE_INFINITY,
   still: "still",
 } as const;
 export type FrameRateChoice = keyof typeof FRAME_RATES;

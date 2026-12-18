@@ -54,7 +54,7 @@ export const he: UiText = {
     },
     frameRate: "חלקות התנועה",
     frameRateHint: "אוטומטי – לפי האיכות. סטטי – השמיים עומדים במקום ומתעדכנים מדי דקה.",
-    frameRates: { auto: "אוטומטי", "30fps": "30 fps", "60fps": "60 fps", max: "מקסימום", still: "סטטי" },
+    frameRates: { auto: "אוטומטי", "30fps": "30 fps", "60fps": "60 fps", still: "סטטי" },
     parallax: "פרלקסה",
     parallaxHint: "השמיים זזים מעט עם הסמן.",
   },

@@ -48,7 +48,7 @@ export const es: UiText = {
     qualities: { auto: "Auto", potato: "Patata", lite: "Ligera", low: "Baja", medium: "Media", high: "Alta" },
     frameRate: "Fluidez",
     frameRateHint: "Auto depende de la calidad. Estático: el cielo no se mueve y se actualiza cada minuto.",
-    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Máx.", still: "Estático" },
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Estático" },
     parallax: "Paralaje",
     parallaxHint: "El cielo se mueve un poco con el cursor.",
   },

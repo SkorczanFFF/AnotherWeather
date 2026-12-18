@@ -67,7 +67,6 @@ export const en = {
       auto: "Auto",
       "30fps": "30 fps",
       "60fps": "60 fps",
-      max: "Max",
       still: "Still",
     } satisfies Record<FrameRateChoice, string>,
     parallax: "Parallax",

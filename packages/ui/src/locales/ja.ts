@@ -47,7 +47,7 @@ export const ja: UiText = {
     qualities: { auto: "自動", potato: "じゃがいも", lite: "軽量", low: "低", medium: "中", high: "高" },
     frameRate: "滑らかさ",
     frameRateHint: "自動は画質に合わせます。静止：空は動かず、1 分ごとに更新されます。",
-    frameRates: { auto: "自動", "30fps": "30 fps", "60fps": "60 fps", max: "最大", still: "静止" },
+    frameRates: { auto: "自動", "30fps": "30 fps", "60fps": "60 fps", still: "静止" },
     parallax: "視差効果",
     parallaxHint: "カーソルに合わせて空が少し動きます。",
   },

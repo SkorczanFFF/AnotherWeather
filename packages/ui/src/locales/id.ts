@@ -54,7 +54,7 @@ export const id: UiText = {
     },
     frameRate: "Kelancaran",
     frameRateHint: "Otomatis mengikuti kualitas. Statis membekukan langit dan memperbaruinya setiap menit.",
-    frameRates: { auto: "Otomatis", "30fps": "30 fps", "60fps": "60 fps", max: "Maks", still: "Statis" },
+    frameRates: { auto: "Otomatis", "30fps": "30 fps", "60fps": "60 fps", still: "Statis" },
     parallax: "Paralaks",
     parallaxHint: "Langit sedikit bergeser mengikuti kursor.",
   },

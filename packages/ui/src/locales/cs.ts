@@ -47,7 +47,7 @@ export const cs: UiText = {
     qualities: { auto: "Auto", potato: "Brambora", lite: "Lehká", low: "Nízká", medium: "Střední", high: "Vysoká" },
     frameRate: "Plynulost",
     frameRateHint: "Auto se řídí kvalitou. Bez animace: obloha stojí a obnovuje se každou minutu.",
-    frameRates: { auto: "Auto", "30fps": "30 sn./s", "60fps": "60 sn./s", max: "Max.", still: "Bez animace" },
+    frameRates: { auto: "Auto", "30fps": "30 sn./s", "60fps": "60 sn./s", still: "Bez animace" },
     parallax: "Paralaxa",
     parallaxHint: "Obloha se mírně posouvá s kurzorem.",
   },

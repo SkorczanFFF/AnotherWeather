@@ -56,7 +56,7 @@ export const el: UiText = {
     frameRate: "Ομαλότητα",
     frameRateHint:
       "Με «Αυτόματα» ακολουθεί την ποιότητα. Με «Ακίνητο» ο ουρανός δεν κινείται και ενημερώνεται κάθε λεπτό.",
-    frameRates: { auto: "Αυτόματα", "30fps": "30 fps", "60fps": "60 fps", max: "Μέγ.", still: "Ακίνητο" },
+    frameRates: { auto: "Αυτόματα", "30fps": "30 fps", "60fps": "60 fps", still: "Ακίνητο" },
     parallax: "Παράλλαξη",
     parallaxHint: "Ο ουρανός μετακινείται ελαφρά μαζί με τον δείκτη.",
   },

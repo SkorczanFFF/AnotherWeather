@@ -39,7 +39,7 @@ export const zhCN: UiText = {
     qualities: { auto: "自动", potato: "土豆", lite: "轻量", low: "低", medium: "中", high: "高" },
     frameRate: "流畅度",
     frameRateHint: "自动会根据画质调整。静止：天空不动，每分钟更新一次。",
-    frameRates: { auto: "自动", "30fps": "30 帧/秒", "60fps": "60 帧/秒", max: "最高", still: "静止" },
+    frameRates: { auto: "自动", "30fps": "30 帧/秒", "60fps": "60 帧/秒", still: "静止" },
     parallax: "视差效果",
     parallaxHint: "天空会随光标轻微移动。",
   },

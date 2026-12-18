@@ -54,7 +54,7 @@ export const ro: UiText = {
     },
     frameRate: "Fluiditate",
     frameRateHint: "Auto se ghidează după calitate. Static ține cerul nemișcat și îl actualizează în fiecare minut.",
-    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Max.", still: "Static" },
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Static" },
     parallax: "Paralaxă",
     parallaxHint: "Cerul se mișcă ușor odată cu cursorul.",
   },

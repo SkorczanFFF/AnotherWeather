@@ -47,7 +47,7 @@ export const nb: UiText = {
     qualities: { auto: "Auto", potato: "Potet", lite: "Lett", low: "Lav", medium: "Middels", high: "Høy" },
     frameRate: "Flyt",
     frameRateHint: "Auto følger kvaliteten. Stillbilde: himmelen står stille og oppdateres hvert minutt.",
-    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Maks", still: "Stillbilde" },
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Stillbilde" },
     parallax: "Parallakse",
     parallaxHint: "Himmelen flytter seg litt med markøren.",
   },

@@ -9,7 +9,7 @@ export type QualityTier = (typeof QUALITY_TIERS)[number];
 export const DEFAULT_PARALLAX = 0.15;
 
 /**
- * How often the scene draws: "auto" at its tier's cap, a cap in fps (Infinity: every frame the display shows), or
+ * How often the scene draws: "auto" at its tier's cap, a cap in fps, or
  * "still": nothing moves, and it draws only to settle after a change and once a minute for the sun and moon.
  */
 export type FrameRate = "auto" | "still" | number;

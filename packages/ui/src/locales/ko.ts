@@ -47,7 +47,7 @@ export const ko: UiText = {
     qualities: { auto: "자동", potato: "감자", lite: "라이트", low: "낮음", medium: "보통", high: "높음" },
     frameRate: "부드러움",
     frameRateHint: "자동은 품질에 따릅니다. 정지: 하늘이 움직이지 않고 1분마다 업데이트됩니다.",
-    frameRates: { auto: "자동", "30fps": "30fps", "60fps": "60fps", max: "최대", still: "정지" },
+    frameRates: { auto: "자동", "30fps": "30fps", "60fps": "60fps", still: "정지" },
     parallax: "시차 효과",
     parallaxHint: "커서를 따라 하늘이 살짝 움직입니다.",
   },

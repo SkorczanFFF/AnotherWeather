@@ -54,7 +54,7 @@ export const ar: UiText = {
     },
     frameRate: "السلاسة",
     frameRateHint: "«تلقائي» يتبع الجودة. «ثابت» يجعل السماء ساكنة ويحدثها كل دقيقة.",
-    frameRates: { auto: "تلقائي", "30fps": "30 إطارًا/ث", "60fps": "60 إطارًا/ث", max: "الأقصى", still: "ثابت" },
+    frameRates: { auto: "تلقائي", "30fps": "30 إطارًا/ث", "60fps": "60 إطارًا/ث", still: "ثابت" },
     parallax: "اختلاف المنظر",
     parallaxHint: "تتحرك السماء قليلًا مع المؤشر.",
   },

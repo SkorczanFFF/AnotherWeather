@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSceneSignals } from "./sceneSignals";
 
 interface FrameRateGateProps {
-  /** Target fps cap; Infinity: every frame the display shows. */
+  /** Target fps cap. */
   fps: number;
 }
 

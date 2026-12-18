@@ -54,7 +54,7 @@ export const tr: UiText = {
     },
     frameRate: "Akıcılık",
     frameRateHint: "Otomatik, kaliteye göre ayarlanır. Durağan: gökyüzü hareket etmez ve her dakika güncellenir.",
-    frameRates: { auto: "Otomatik", "30fps": "30 fps", "60fps": "60 fps", max: "Maks.", still: "Durağan" },
+    frameRates: { auto: "Otomatik", "30fps": "30 fps", "60fps": "60 fps", still: "Durağan" },
     parallax: "Paralaks",
     parallaxHint: "Gökyüzü imleçle birlikte hafifçe kayar.",
   },

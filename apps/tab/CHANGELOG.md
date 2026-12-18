@@ -2,6 +2,10 @@
 
 Notable changes to the extension, newest first. Versions follow the stores, the Chrome Web Store and Edge Add-ons (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@aw/scene`.
 
+## Unreleased
+
+- Smoothness offers auto, 30 fps, 60 fps and still. Max, every frame the display shows (up to 144 or 240 on a fast screen), is gone: past 60 fps this sky shows nothing more for the graphics card's extra work. A stored Max starts at Auto.
+
 ## 1.0.3 — 2026-12-17
 
 - Google Lens and AI Mode, which always search with Google, are left out of the search box beside another search engine: the one chosen for the suggestions (which names the engine the browser searches with) or, with none chosen, the browser's own default, Bing in Microsoft Edge and Brave Search in Brave. Chrome's default is Google, so there both stay until another engine is chosen.

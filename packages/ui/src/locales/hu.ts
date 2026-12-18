@@ -54,7 +54,7 @@ export const hu: UiText = {
     },
     frameRate: "Gördülékenység",
     frameRateHint: "Az Auto a minőséghez igazodik. Állókép: az ég nem mozog, és percenként frissül.",
-    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Max.", still: "Állókép" },
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Állókép" },
     parallax: "Parallaxis",
     parallaxHint: "Az ég kissé elmozdul a kurzorral.",
   },

@@ -47,7 +47,7 @@ export const zhTW: UiText = {
     qualities: { auto: "自動", potato: "馬鈴薯", lite: "精簡", low: "低", medium: "中", high: "高" },
     frameRate: "流暢度",
     frameRateHint: "「自動」會依畫質調整。「靜止」會讓天空保持不動，並每分鐘更新一次。",
-    frameRates: { auto: "自動", "30fps": "30 fps", "60fps": "60 fps", max: "最高", still: "靜止" },
+    frameRates: { auto: "自動", "30fps": "30 fps", "60fps": "60 fps", still: "靜止" },
     parallax: "視差效果",
     parallaxHint: "天空會隨著游標稍微移動。",
   },

@@ -54,7 +54,7 @@ export const fi: UiText = {
     },
     frameRate: "Sujuvuus",
     frameRateHint: "Auto määräytyy laadun mukaan. Pysäytetty: taivas ei liiku ja päivittyy minuutin välein.",
-    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", max: "Maks.", still: "Pysäytetty" },
+    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Pysäytetty" },
     parallax: "Parallaksi",
     parallaxHint: "Taivas siirtyy hieman osoittimen mukana.",
   },
