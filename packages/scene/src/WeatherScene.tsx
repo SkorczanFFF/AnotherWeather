@@ -257,7 +257,9 @@ export function WeatherScene({
           far: CAMERA_FAR,
         }}
         dpr={[Math.min(1, budget.dprMax), budget.dprMax]}
-        gl={{ alpha: false, antialias: !isMobile }}
+        // MSAA is R3F's default: nothing here has an edge it smooths (the moon's rim is cut in its shader, unsmoothed
+        // either way, and a bolt's glow hides its steps), and on a GPU that draws a frame at a time it costs 10–40 %.
+        gl={{ alpha: false, antialias: false }}
         onCreated={({ gl }) => {
           gl.toneMappingExposure = TONE_EXPOSURE;
         }}
