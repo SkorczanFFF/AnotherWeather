@@ -19,8 +19,8 @@ export function useSceneDebug(weather: WeatherData | null, units: Units, view: V
   const [lightningNonce, setLightningNonce] = useState(0);
   const currentParams = useMemo(() => mapToSceneParams(weather, units, null, heldTime), [weather, units, heldTime]);
   const params = useMemo(
-    () => mapToSceneParams(weather, units, overrides, heldTime),
-    [weather, units, overrides, heldTime],
+    () => (overrides ? mapToSceneParams(weather, units, overrides, heldTime) : currentParams),
+    [weather, units, overrides, heldTime, currentParams],
   );
 
   return {
