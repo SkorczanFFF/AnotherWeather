@@ -340,7 +340,7 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 
 **A frame drawn only when it is due.**
 
-- The canvas renders on demand. A gate asks for a frame every Nth display frame to hold the cap; it never compares timestamps, since timer jitter would drop random frames.
+- The canvas renders on demand. A gate asks for a frame on the display frame nearest each slot of the cap's own timeline, half a frame either way, so the cap holds on any display (60 fps at 144 Hz) and timer jitter drops no frame.
 - Nothing is drawn until every shader program has linked in the background and the cloud noise is ready. A program's first use would otherwise stall the page: on a cold cache the cloud march took ~770 ms.
 
 **Still scene** (`frameRate="still"`): nothing moves.
