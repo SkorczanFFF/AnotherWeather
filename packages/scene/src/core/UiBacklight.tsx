@@ -1,6 +1,7 @@
 import { addAfterEffect, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import { MathUtils } from "three";
+import type { SceneParams } from "../params/sceneParams";
 import { type Area, backdropFor, luminances, sceneLight, skyColors, type Tone, texelsIn } from "./backdrop";
 import { useSceneSignals } from "./sceneSignals";
 import { COVER_SELECTOR } from "./useCoverColumn";
@@ -11,13 +12,22 @@ const EASE = 1.2;
 /** Only touch the DOM when a value moved this much: each change restyles and repaints the page's text and glass. */
 const LIGHT_STEP = 0.05;
 const HALO_STEP = 0.1;
-/** A read costs a weak GPU a frame now and then, and the sky changes slowly, ms. */
-const EVERY_MS = 1_000;
+/**
+ * Each copy of the canvas, however it is made, costs a 60 Hz display the next frame: seldom, then. The sky changes by
+ * itself over minutes (dusk, a cloud passing behind the text), ms.
+ */
+const EVERY_MS = 60_000;
+/**
+ * When it is read after a change (the weather, the place, the window's size), ms: as the sky eases into the new one, and
+ * once the frost, which takes up to 8 s, has grown.
+ */
+const READS_MS = [0, 1_000, 2_000, 3_000, 10_000];
+/** No frame for this long: the page was hidden, and comes back to another hour. */
+const HIDDEN_MS = 3_000;
 /** The frame's copy, pixels across. */
 const WIDTH = 160;
-/** The clouds' history builds over a few frames before the first sky sample, ms from the first read. */
-const SKY_FIRST_MS = 2_000;
-const SKY_EVERY_MS = 10_000;
+/** From a change to the first sky sample worth keeping: before it, the sky of before it or clouds still building, ms. */
+const SKY_AFTER_MS = 2_000;
 
 interface Sample {
   data: Uint8ClampedArray;
@@ -29,10 +39,21 @@ interface Sample {
  * The drawn frame is copied small after a render and read in a worker, so the page never waits for the GPU. Mount
  * after <SceneDriver>.
  */
-export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) => void }) {
+export function UiBacklight({
+  params,
+  onSkySample,
+}: {
+  params: SceneParams;
+  onSkySample?: (colors: string[]) => void;
+}) {
   const s = useSceneSignals();
   const gl = useThree((state) => state.gl);
   const invalidate = useThree((state) => state.invalidate);
+  const size = useThree((state) => state.size);
+  const changed = useRef(true);
+  useEffect(() => {
+    changed.current = true;
+  }, [params, size]);
   const skySample = useRef(onSkySample);
   skySample.current = onSkySample;
 
@@ -49,8 +70,11 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
     // A still scene's settled frame came while the worker was busy: another settle is asked for once it answers.
     let missed = false;
     let stopped = false;
+    let changedAt = 0;
+    let reads = 0;
+    let frameAt = 0;
+    let readAt = 0;
     let next = 0;
-    let skyNext = -1;
     let last = -1;
     // The value the page started with (its remembered sky's, from sky.js) until the first measure, else none (−1).
     let light = Number.parseFloat(root.style.getPropertyValue(VAR));
@@ -109,7 +133,7 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
         invalidate();
       }
       const now = performance.now();
-      const dt = last < 0 ? 0 : Math.min((now - last) / 1000, 1);
+      const dt = last < 0 ? 0 : (now - last) / 1000;
       last = now;
       width = sample.width;
       height = sample.height;
@@ -119,19 +143,23 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
       relit = s.still && !relit && Math.abs(light - drawnWith) >= LIGHT_STEP;
       if (relit) invalidate();
 
-      if (skyNext < 0) skyNext = now + SKY_FIRST_MS;
-      if (skySample.current && (now >= skyNext || s.still)) {
-        skyNext = now + SKY_EVERY_MS;
-        skySample.current(skyColors(sample.data, width, height));
-      }
+      if (s.still || readAt - changedAt >= SKY_AFTER_MS) skySample.current?.(skyColors(sample.data, width, height));
     };
 
     const remove = addAfterEffect((now) => {
+      if (changed.current || now - frameAt > HIDDEN_MS) {
+        changed.current = false;
+        changedAt = now;
+        reads = 0;
+        next = now;
+      }
+      frameAt = now;
       // A lightning flash would light the page's text for a frame it is already gone from.
       if (busy && s.still && s.settled) missed = true;
       if (stopped || busy || (s.still ? !s.settled : now < next) || s.flash > 0.01 || !canvas.width || !canvas.height)
         return;
-      next = now + EVERY_MS;
+      next = ++reads < READS_MS.length ? changedAt + READS_MS[reads] : now + EVERY_MS;
+      readAt = now;
       busy = true;
       drawnWith = s.measuredLight;
       const resizeWidth = Math.min(WIDTH, canvas.width);
@@ -145,8 +173,8 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
       );
     });
 
-    // The page scrolls and adds regions while a still scene reads no new frame: the last one is measured again, at most
-    // once a frame. Never a new settle, or each scroll would draw 48 frames; the rain's colour follows at the next.
+    // The page scrolls and adds regions between two reads: the last frame read is measured again, at most once a frame.
+    // Never a new read (or a still scene's settle: each scroll would draw 48 frames); the rain's colour follows at the next.
     let queued = 0;
     const remeasure = () => {
       if (queued || stopped || !lum.length) return;
@@ -159,6 +187,8 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
     const resized = new ResizeObserver(remeasure);
     const column = document.querySelector(COVER_SELECTOR);
     if (column) resized.observe(column);
+    const added = new MutationObserver(remeasure);
+    added.observe(document.body, { childList: true, subtree: true });
 
     // The page keeps the last measure: the sky it remembers is this scene's.
     return () => {
@@ -167,6 +197,7 @@ export function UiBacklight({ onSkySample }: { onSkySample?: (colors: string[]) 
       cancelAnimationFrame(queued);
       window.removeEventListener("scroll", remeasure);
       resized.disconnect();
+      added.disconnect();
     };
   }, [gl, s, invalidate]);
 

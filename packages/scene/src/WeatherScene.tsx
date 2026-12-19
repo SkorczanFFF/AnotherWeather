@@ -158,7 +158,7 @@ function SceneRoot({
         frame={frame}
         isMobile={isMobile}
       />
-      <UiBacklight onSkySample={onSkySample} />
+      <UiBacklight params={params} onSkySample={onSkySample} />
 
       <SkyLayer />
       <SkyGrade />
