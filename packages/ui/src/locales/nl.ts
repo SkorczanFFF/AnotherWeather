@@ -46,8 +46,7 @@ export const nl: UiText = {
     now: (value) => `Nu: ${value}.`,
     qualities: { auto: "Auto", potato: "Aardappel", lite: "Licht", low: "Laag", medium: "Gemiddeld", high: "Hoog" },
     frameRate: "Vloeiendheid",
-    frameRateHint:
-      "Auto: 30 fps, 60 bij kwaliteit Hoog als het regent of sneeuwt. Stilstaand: de lucht beweegt niet en wordt elke minuut bijgewerkt.",
+    frameRateHint: "Auto hangt af van de kwaliteit. Stilstaand: de lucht beweegt niet en wordt elke minuut bijgewerkt.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Stilstaand" },
     parallax: "Parallax",
     parallaxHint: "De lucht verschuift een beetje mee met de cursor.",

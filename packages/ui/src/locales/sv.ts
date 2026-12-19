@@ -46,8 +46,7 @@ export const sv: UiText = {
     now: (value) => `Nu: ${value}.`,
     qualities: { auto: "Auto", potato: "Potatis", lite: "Lätt", low: "Låg", medium: "Medel", high: "Hög" },
     frameRate: "Flyt",
-    frameRateHint:
-      "Auto: 30 fps, 60 med kvaliteten Hög när det regnar eller snöar. Stillbild: himlen står still och uppdateras varje minut.",
+    frameRateHint: "Auto följer kvaliteten. Stillbild: himlen står still och uppdateras varje minut.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Stillbild" },
     parallax: "Parallax",
     parallaxHint: "Himlen rör sig lite med markören.",

@@ -6,13 +6,10 @@ export type QualityTier = (typeof QUALITY_TIERS)[number];
 export const DEFAULT_PARALLAX = 0.15;
 
 /**
- * "auto": CALM_FPS, or its tier's rate while rain or snow falls; a cap in fps; or "still": nothing moves, and it draws
- * only to settle after a change and once a minute for the sun and moon.
+ * "auto": its tier's rate; a cap in fps; or "still": nothing moves, and it draws only to settle after a change and
+ * once a minute for the sun and moon.
  */
 export type FrameRate = "auto" | "still" | number;
-
-/** Auto's rate under a calm sky: clouds drift too slowly to show more, and the graphics card does half the work. */
-export const CALM_FPS = 30;
 
 // Every tier draws the same sky: the lowest two render under the CSS pixel size, as a frame costs ∝ its pixels.
 // Particle counts are simultaneous maxima at full intensity: emission rate = count × intensity / mean life.
@@ -35,7 +32,7 @@ export interface VolumetricBudget {
 export interface QualityBudget {
   /** Canvas pixels per CSS pixel, at most; under 1 the browser scales the canvas up. */
   dprMax: number;
-  /** Auto's rate while rain or snow falls, and what PerformanceMonitor judges a higher cap by. */
+  /** Auto's rate, and what PerformanceMonitor judges a higher cap by. */
   fps: number;
   volumetric: VolumetricBudget;
   rain: number;

@@ -325,14 +325,14 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 | | high | medium | low | lite | potato |
 |---|---|---|---|---|---|
 | Canvas pixels per CSS pixel, at most | 1.5 | 1.25 | 1 | 0.75 | 0.5 |
-| Frame rate with rain or snow (fps) | 60 | 30 | 30 | 30 | 30 |
+| Frame rate (fps) | 60 | 30 | 30 | 30 | 30 |
 | Cloud target (share of the canvas) / lit steps / light steps | 0.5 / 64 / 6 | 0.4 / 48 / 5 | 0.33 / 32 / 4 | 0.33 / 32 / 4 | 0.33 / 24 / 2 |
 | Cloud noise / farthest cloud | 128³ / 60 km | 96³ / 50 km | 64³ / 40 km | 64³ / 40 km | 64³ / 30 km |
 | God-ray samples | 32 | 24 | 16 | 16 | 8 |
 | Rain / snow / hail particles | 1800 / 1100 / 260 | 1000 / 650 / 150 | 450 / 300 / 80 | 380 / 250 / 70 | 300 / 200 / 60 |
 | Stars / diamond dust crystals | 1600 / 8000 | 1000 / 6000 | 500 / 4000 | 450 / 3000 | 400 / 1500 |
 
-- `frameRate="auto"` draws 30 fps under a calm sky, whose clouds drift too slowly to show more, and the tier's rate while rain or snow falls.
+- `frameRate="auto"` draws at the tier's rate.
 - Phones start on `low`, desktops on `high`, unless the page passes the tier it measured last (`startTier`).
 - When the frame rate falls under 75 % of the rate it draws at, the scene steps down a tier and reports it (`onTierDecline`).
 - On the two lowest tiers the scene renders below the screen's pixel size and the browser scales it up.
@@ -341,7 +341,7 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 
 **A frame drawn only when it is due.**
 
-- The canvas renders on demand. A gate asks for a frame on the display frame nearest each slot of the cap's own timeline, half a frame either way, so the cap holds on any display (60 fps at 144 Hz) and timer jitter drops no frame.
+- The canvas renders on demand. A gate asks for a frame every whole number of display frames, the one nearest the cap, so frames come evenly: a cap of 60 draws 66.7 at 200 Hz, 72 at 144 and 55 at 165. Half a display frame of slack keeps timer jitter from dropping one.
 - Nothing is drawn until every shader program has linked in the background and the cloud noise is ready. A program's first use would otherwise stall the page: on a cold cache the cloud march took ~770 ms.
 
 **Still scene** (`frameRate="still"`): nothing moves.
@@ -350,7 +350,6 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 - The scene draws a short burst (48 frames) after any change of weather, tier, size or layout, and once a minute for the sun and the moon; otherwise it draws nothing.
 - A burst too slow for the tier steps it down.
 - Both apps start in it while the system asks for reduced motion and nothing else is chosen.
-- Any page draws as one once it has gone 30 s without focus and without the pointer moving over it (a window in view beside the one in use), until either comes back.
 
 ## Reading the frame for the page
 
@@ -360,7 +359,7 @@ The page's text has to read over whatever sky is drawn. Guessing from the weathe
 
 1. Right after a frame is drawn, it takes a copy of the canvas, shrunk to 160 pixels across (`createImageBitmap`).
 2. A worker reads its pixels, so the page never waits for the GPU.
-3. This happens once a second, or after a still scene's burst.
+3. This happens once a second for three seconds after a change (the weather, the place, the window's size, a return to a hidden page), again at ten seconds, when the frost has grown, then once a minute, or after a still scene's burst. Each copy costs a 60 Hz display a frame, so it is seldom.
 
 **What it writes.**
 
@@ -373,7 +372,7 @@ The page's text has to read over whatever sky is drawn. Guessing from the weathe
   - `--halo` grows as the chosen ink falls short of 9:1 (full at 1.5:1), for a text halo that keeps it readable.
   - The latest tone is also kept on `<html>` as `data-tone-<name>`, for a region that mounts later.
 - **When it measures again.** As the page scrolls or its column changes size, it measures the last frame again where everything now is, without drawing a new one. A region wholly below the fold is left as it was.
-- **The sky's colours.** Two seconds after the first read and every 10 s after, `onSkySample` gets the mean colours of three horizontal bands. The apps keep them so the next visit opens in the sky the last one drew, before the scene has loaded.
+- **The sky's colours.** From two seconds after a change, each read gives `onSkySample` the mean colours of three horizontal bands. The apps keep them so the next visit opens in the sky the last one drew, before the scene has loaded.
 
 ## Debugging
 

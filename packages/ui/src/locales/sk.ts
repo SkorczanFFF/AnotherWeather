@@ -46,8 +46,7 @@ export const sk: UiText = {
     now: (value) => `Teraz: ${value}.`,
     qualities: { auto: "Auto", potato: "Zemiak", lite: "Ľahká", low: "Nízka", medium: "Stredná", high: "Vysoká" },
     frameRate: "Plynulosť",
-    frameRateHint:
-      "Auto: 30 sn./s, pri kvalite „Vysoká“ 60, keď prší alebo sneží. Bez animácie: obloha stojí a obnovuje sa každú minútu.",
+    frameRateHint: "Auto sa riadi kvalitou. Bez animácie: obloha stojí a obnovuje sa každú minútu.",
     frameRates: { auto: "Auto", "30fps": "30 sn./s", "60fps": "60 sn./s", still: "Bez animácie" },
     parallax: "Paralaxa",
     parallaxHint: "Obloha sa mierne posúva s kurzorom.",

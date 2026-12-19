@@ -54,8 +54,7 @@ export const vi: UiText = {
       high: "Cao",
     },
     frameRate: "Độ mượt",
-    frameRateHint:
-      "Tự động: 30 fps, 60 ở chất lượng Cao khi có mưa hoặc tuyết. Tĩnh: bầu trời đứng yên và được cập nhật mỗi phút.",
+    frameRateHint: "Tự động tùy theo chất lượng. Tĩnh: bầu trời đứng yên và được cập nhật mỗi phút.",
     frameRates: { auto: "Tự động", "30fps": "30 fps", "60fps": "60 fps", still: "Tĩnh" },
     parallax: "Hiệu ứng thị sai",
     parallaxHint: "Bầu trời dịch chuyển nhẹ theo con trỏ.",

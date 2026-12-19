@@ -59,8 +59,7 @@ export const en = {
       high: "High",
     } satisfies Record<QualityTier | "auto", string>,
     frameRate: "Smoothness",
-    frameRateHint:
-      "Auto: 30 fps, 60 at High quality while rain or snow falls. Still keeps the sky motionless and updates it every minute.",
+    frameRateHint: "Auto goes by the quality. Still keeps the sky motionless and updates it every minute.",
     frameRates: {
       auto: "Auto",
       "30fps": "30 fps",

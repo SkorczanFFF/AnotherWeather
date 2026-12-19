@@ -53,8 +53,7 @@ export const ms: UiText = {
       high: "Tinggi",
     },
     frameRate: "Kelancaran",
-    frameRateHint:
-      "Auto: 30 fps, 60 pada kualiti Tinggi ketika hujan atau salji turun. Statik membekukan langit dan mengemas kininya setiap minit.",
+    frameRateHint: "Auto mengikut kualiti. Statik membekukan langit dan mengemas kininya setiap minit.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Statik" },
     parallax: "Paralaks",
     parallaxHint: "Langit beralih sedikit mengikut kursor.",

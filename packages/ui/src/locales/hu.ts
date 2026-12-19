@@ -53,8 +53,7 @@ export const hu: UiText = {
       high: "Magas",
     },
     frameRate: "Gördülékenység",
-    frameRateHint:
-      "Auto: 30 fps, „Magas” minőségen esőben és havazásban 60. Állókép: az ég nem mozog, és percenként frissül.",
+    frameRateHint: "Az Auto a minőséghez igazodik. Állókép: az ég nem mozog, és percenként frissül.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Állókép" },
     parallax: "Parallaxis",
     parallaxHint: "Az ég kissé elmozdul a kurzorral.",

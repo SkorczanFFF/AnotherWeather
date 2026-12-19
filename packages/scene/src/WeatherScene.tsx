@@ -5,21 +5,12 @@ import { setConsoleFunction } from "three";
 import { CameraRig } from "./core/CameraRig";
 import { TONE_EXPOSURE } from "./core/constants";
 import { FrameRateGate, StillGate } from "./core/FrameRateGate";
-import {
-  CALM_FPS,
-  type FrameRate,
-  initialTier,
-  lowerTier,
-  QUALITY,
-  type QualityBudget,
-  type QualityTier,
-} from "./core/quality";
+import { type FrameRate, initialTier, lowerTier, QUALITY, type QualityBudget, type QualityTier } from "./core/quality";
 import { SceneDriver } from "./core/SceneDriver";
 import { createSceneSignals, SceneSignalsProvider } from "./core/sceneSignals";
 import { UiBacklight } from "./core/UiBacklight";
 import { useCoverColumn } from "./core/useCoverColumn";
 import { useIsMobile } from "./core/useIsMobile";
-import { useUnattended } from "./core/useUnattended";
 import { createViewFrame } from "./core/viewVolume";
 import { CAMERA_FAR, CAMERA_FOV, CAMERA_NEAR } from "./core/worldFrame";
 import { PerfProbe } from "./debug/PerfProbe";
@@ -35,7 +26,6 @@ import { SkyLayer } from "./layers/SkyLayer";
 import { StarField } from "./layers/StarField";
 import { SunGlow } from "./layers/SunGlow";
 import { Thunder } from "./layers/Thunder";
-import { falls } from "./params/precip";
 import type { SceneParams } from "./params/sceneParams";
 
 // R3F 9 makes a THREE.Clock for each canvas, which three (r183+) reports as deprecated in every page's console and
@@ -47,7 +37,6 @@ setConsoleFunction((type, message, ...params) => {
 /** Frames drawn before the scene is shown: the clouds' history builds over the first ones. */
 const DRAWN_FRAMES = 3;
 const DECLINE_SHARE = 0.75;
-const UNATTENDED_MS = 30_000;
 
 export interface WeatherSceneViewProps {
   /** null = auto (device + PerformanceMonitor decide). */
@@ -201,17 +190,14 @@ export function WeatherScene({
   const [autoTier, setAutoTier] = useState<QualityTier>(() => startTier ?? initialTier(isMobile));
   const tier = quality ?? autoTier;
   const budget = QUALITY[tier];
-  const unattended = useUnattended(UNATTENDED_MS);
-  const autoFps = falls(params.precip) ? budget.fps : CALM_FPS;
-  const rate = frameRate === "auto" ? autoFps : frameRate;
-  const fps = rate === "still" || unattended ? null : rate;
+  const rate = frameRate === "auto" ? budget.fps : frameRate;
+  const fps = rate === "still" ? null : rate;
   useEffect(() => {
     onFrameRate?.(fps);
     return () => onFrameRate?.(null);
   }, [fps, onFrameRate]);
-  // A tier is judged at its own rate or the lower one asked for (a rate it doesn't draw says nothing); a page left
-  // unattended at the rate it draws at while someone is there.
-  const minFps = Math.min(rate === "still" ? budget.fps : rate, budget.fps) * DECLINE_SHARE;
+  // A tier is judged at its own rate or the lower one asked for: a rate it doesn't draw says nothing.
+  const minFps = Math.min(fps ?? budget.fps, budget.fps) * DECLINE_SHARE;
   const decline = () => {
     // A pinned tier's fps says nothing about the auto one.
     const lower = lowerTier(autoTier);

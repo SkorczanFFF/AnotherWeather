@@ -53,8 +53,7 @@ export const fi: UiText = {
       high: "Korkea",
     },
     frameRate: "Sujuvuus",
-    frameRateHint:
-      "Auto: 30 fps, sateella ja lumisateella 60, kun laatu on Korkea. Pysäytetty: taivas ei liiku ja päivittyy minuutin välein.",
+    frameRateHint: "Auto määräytyy laadun mukaan. Pysäytetty: taivas ei liiku ja päivittyy minuutin välein.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Pysäytetty" },
     parallax: "Parallaksi",
     parallaxHint: "Taivas siirtyy hieman osoittimen mukana.",

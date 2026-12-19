@@ -53,8 +53,7 @@ export const ro: UiText = {
       high: "Ridicată",
     },
     frameRate: "Fluiditate",
-    frameRateHint:
-      "Auto: 30 fps, 60 la calitatea „Ridicată” cât timp plouă sau ninge. Static ține cerul nemișcat și îl actualizează în fiecare minut.",
+    frameRateHint: "Auto se ghidează după calitate. Static ține cerul nemișcat și îl actualizează în fiecare minut.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Static" },
     parallax: "Paralaxă",
     parallaxHint: "Cerul se mișcă ușor odată cu cursorul.",

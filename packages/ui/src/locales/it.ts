@@ -46,8 +46,7 @@ export const it: UiText = {
     now: (value) => `Ora: ${value}.`,
     qualities: { auto: "Auto", potato: "Patata", lite: "Leggera", low: "Bassa", medium: "Media", high: "Alta" },
     frameRate: "Fluidità",
-    frameRateHint:
-      "Auto: 30 fps, 60 con qualità Alta quando piove o nevica. Fermo: il cielo non si muove e si aggiorna ogni minuto.",
+    frameRateHint: "Auto segue la qualità. Fermo: il cielo non si muove e si aggiorna ogni minuto.",
     frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Fermo" },
     parallax: "Parallasse",
     parallaxHint: "Il cielo si sposta leggermente con il cursore.",

@@ -46,8 +46,7 @@ export const hi: UiText = {
     now: (value) => `अभी: ${value}।`,
     qualities: { auto: "ऑटो", potato: "आलू", lite: "हल्की", low: "कम", medium: "मध्यम", high: "ज़्यादा" },
     frameRate: "फ़्रेम रेट",
-    frameRateHint:
-      "“ऑटो”: 30 fps, “ज़्यादा” क्वालिटी पर बारिश या बर्फ़ गिरते समय 60। “स्थिर” में आसमान रुका रहता है और हर मिनट अपडेट होता है।",
+    frameRateHint: "“ऑटो” क्वालिटी के हिसाब से चलता है। “स्थिर” में आसमान रुका रहता है और हर मिनट अपडेट होता है।",
     frameRates: { auto: "ऑटो", "30fps": "30 fps", "60fps": "60 fps", still: "स्थिर" },
     parallax: "पैरलैक्स",
     parallaxHint: "आसमान कर्सर के साथ थोड़ा खिसकता है।",

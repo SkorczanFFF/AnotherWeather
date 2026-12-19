@@ -46,7 +46,7 @@ export const th: UiText = {
     now: (value) => `ขณะนี้: ${value}`,
     qualities: { auto: "อัตโนมัติ", potato: "มันฝรั่ง", lite: "เบา", low: "ต่ำ", medium: "ปานกลาง", high: "สูง" },
     frameRate: "ความลื่นไหล",
-    frameRateHint: "อัตโนมัติ: 30 fps และ 60 fps ที่คุณภาพสูงขณะฝนหรือหิมะตก ภาพนิ่ง: ท้องฟ้าจะหยุดนิ่งและอัปเดตทุกนาที",
+    frameRateHint: "อัตโนมัติจะปรับตามคุณภาพ ภาพนิ่ง: ท้องฟ้าจะหยุดนิ่งและอัปเดตทุกนาที",
     frameRates: { auto: "อัตโนมัติ", "30fps": "30 fps", "60fps": "60 fps", still: "ภาพนิ่ง" },
     parallax: "พารัลแลกซ์",
     parallaxHint: "ท้องฟ้าจะเลื่อนเล็กน้อยตามเคอร์เซอร์",
