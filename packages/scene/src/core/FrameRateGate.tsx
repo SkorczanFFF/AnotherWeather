@@ -8,11 +8,18 @@ interface FrameRateGateProps {
 
 /** Ignore rAF gaps longer than this when measuring the display (tab switches, hitches). */
 const MAX_SAMPLE_MS = 100;
+/** Their median is the display's frame: an average grows with the GPU's load, and the cap would let go under it. */
+const SAMPLES = 15;
+
+/** How far, in display frames, the display's rate moves before the spacing changes: a ratio near a half would flip it. */
+const HYSTERESIS = 0.6;
 
 /**
- * Pairs with `frameloop="demand"` (without it the scene renders at monitor rate). The cap's slots are kept on one
- * timeline, so the cap holds on a display whose rate isn't a multiple of it (60 at 75 or 144 Hz). Never gate on
- * elapsed ≥ 1000/fps: rAF jitter drops random frames and PerformanceMonitor then lowers the tier.
+ * Pairs with `frameloop="demand"` (without it the scene renders at monitor rate). Frames are a whole number of display
+ * frames apart, the cap only the rate aimed at (60 draws 66.7 at 200 Hz, 72 at 144): the exact cap there would space
+ * them 3, 3, 4, which shows as stutter. Timed, not counted: a 60 Hz display beside a faster one gets rAFs 5 to 20 ms
+ * apart. Never gate on elapsed ≥ the spacing without the slack: rAF jitter drops random frames and PerformanceMonitor
+ * then lowers the tier.
  */
 export function FrameRateGate({ fps }: FrameRateGateProps) {
   const invalidate = useThree((s) => s.invalidate);
@@ -20,21 +27,28 @@ export function FrameRateGate({ fps }: FrameRateGateProps) {
   useEffect(() => {
     const interval = 1000 / fps;
     let raf = 0;
-    let prev = 0;
+    let prev = Number.NEGATIVE_INFINITY;
+    let drawn = prev;
     let frameMs = 1000 / 60;
-    let next = 0;
+    let every = Math.max(1, Math.round(interval / frameMs));
+    const gaps = new Float32Array(SAMPLES);
+    let sampled = 0;
     const tick = (t: number) => {
-      if (prev !== 0) {
-        const dt = t - prev;
-        if (dt > 0 && dt < MAX_SAMPLE_MS) frameMs += (dt - frameMs) * 0.05;
+      const gap = t - prev;
+      // Only after a drawn frame: beside a faster display, rAFs with nothing drawn come at that one's rate.
+      if (prev === drawn && gap > 0 && gap < MAX_SAMPLE_MS) gaps[sampled++] = gap;
+      if (sampled === SAMPLES) {
+        sampled = 0;
+        frameMs = gaps.sort()[SAMPLES >> 1];
+        const wanted = interval / frameMs;
+        // A tie goes to the faster rate: 30 is 37.5 at 75 Hz, not 25.
+        if (Math.abs(wanted - every) > HYSTERESIS) every = Math.max(1, Math.ceil(wanted - 0.5));
       }
       prev = t;
-      const slack = frameMs / 2;
-      if (t >= next - slack) {
+      // The rAF nearest the spacing.
+      if (every === 1 || t - drawn >= every * frameMs - Math.min(gap, frameMs) / 2) {
+        drawn = t;
         invalidate();
-        // A draw over ¾ of a frame past its slot came after a lost frame or a stall: the timeline starts again from
-        // it, on the display's frames, with no burst to catch up. Timestamp jitter, under that, keeps the timeline.
-        next = t > next + frameMs * 0.75 ? t + interval : next + interval;
       }
       raf = requestAnimationFrame(tick);
     };
