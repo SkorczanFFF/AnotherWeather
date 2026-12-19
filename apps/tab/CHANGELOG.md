@@ -2,6 +2,15 @@
 
 Notable changes to the extension, newest first. Versions follow the stores, the Chrome Web Store and Edge Add-ons (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@aw/scene`.
 
+## 1.0.5 — 2026-12-19
+
+The sky no longer stutters ([the web app's changelog](../web/CHANGELOG.md)).
+
+- Its frames come evenly on any display: 1.0.4 spaced them 30 and 35 ms in turns at 200 Hz, and 5 to 60 ms on a 60 Hz display beside it.
+- The skip about once a second on a 60 Hz display is gone: the page read the sky for its text's colours every second, and each read cost a frame. Now it reads five times in the ten seconds after a change, then once a minute.
+- Auto smoothness draws at the quality's rate again, 60 fps at High, under a calm sky too.
+- A tab nobody touches for 30 s no longer stops its sky, nor jumps as it starts again.
+
 ## 1.0.4 — 2026-12-18
 
 - A tab left in view without focus or the pointer over it for 30 s keeps its sky still until either comes back ([the web app's changelog](../web/CHANGELOG.md)).
