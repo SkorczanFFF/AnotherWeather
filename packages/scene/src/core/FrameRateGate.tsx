@@ -22,9 +22,12 @@ const HYSTERESIS = 0.6;
  * then lowers the tier.
  */
 export function FrameRateGate({ fps }: FrameRateGateProps) {
-  const invalidate = useThree((s) => s.invalidate);
+  const advance = useThree((s) => s.advance);
+  const frameloop = useThree((s) => s.frameloop);
 
   useEffect(() => {
+    // The scene's programs are still linking.
+    if (frameloop === "never") return;
     const interval = 1000 / fps;
     let raf = 0;
     let prev = Number.NEGATIVE_INFINITY;
@@ -34,6 +37,7 @@ export function FrameRateGate({ fps }: FrameRateGateProps) {
     const gaps = new Float32Array(SAMPLES);
     let sampled = 0;
     const tick = (t: number) => {
+      raf = requestAnimationFrame(tick);
       const gap = t - prev;
       // Only after a drawn frame: beside a faster display, rAFs with nothing drawn come at that one's rate.
       if (prev === drawn && gap > 0 && gap < MAX_SAMPLE_MS) gaps[sampled++] = gap;
@@ -45,16 +49,17 @@ export function FrameRateGate({ fps }: FrameRateGateProps) {
         if (Math.abs(wanted - every) > HYSTERESIS) every = Math.max(1, Math.ceil(wanted - 0.5));
       }
       prev = t;
-      // The rAF nearest the spacing.
-      if (every === 1 || t - drawn >= every * frameMs - Math.min(gap, frameMs) / 2) {
+      // The rAF nearest the spacing, by this gap, not frameMs: beside a faster display they turn from its rate to this one's
+      // whenever the page itself animates (the clock's separator, each second).
+      if (every === 1 || t - drawn >= every * frameMs - gap / 2) {
         drawn = t;
-        invalidate();
+        // Not invalidate(): it draws a rAF later, 5 or 20 ms after the one chosen.
+        advance(t);
       }
-      raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [fps, invalidate]);
+  }, [fps, advance, frameloop]);
 
   return null;
 }
