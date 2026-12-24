@@ -22,7 +22,7 @@ An app does six things:
 - **It adapts to the sky behind it.** The scene measures the light behind the page's content column as `--scene-light`, from 0 at night to 1 in full daylight. The brighter it is, the more the glass darkens its backdrop, thickens its tint and firms up the secondary text and edges.
 - **Hover and press** raise a registered `--glass-lift` instead of swapping backgrounds, so they animate.
 - **The blur** is 16 px (12 px on phones), scaled by the glass setting.
-- **On the scene's two lowest tiers** the glass drops its backdrop blur, which would re-blur the moving scene every frame. It takes a deeper tint and a still grain instead. Measured on a software renderer, this took the tab at rest from 19 to 22 fps, and from 13 to 21 with its settings open.
+- **On the scene's three lowest tiers** the glass drops its backdrop blur, which would re-blur the moving scene every frame. It takes a deeper tint and a still grain instead. Measured on a software renderer, this took the tab at rest from 19 to 22 fps, and from 13 to 21 with its settings open.
 
 **Ink by region.** Every region over the scene (the tab's weather, strip and corners; the web app's navbar, cards and footer) takes its ink from what is drawn behind it.
 

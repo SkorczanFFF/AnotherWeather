@@ -5,9 +5,9 @@
 // A component with its own `transition` list adds this to it.
 $glass-glow-transition: --glass-glow 0.35s ease;
 
-// The scene's two lowest tiers: no backdrop filter, which would re-blur the moving scene every frame; `--glass-flat`
+// The scene's three lowest tiers: no backdrop filter, which would re-blur the moving scene every frame; `--glass-flat`
 // deepens the tint instead.
-$flat-glass: ':root:is([data-scene-tier="lite"], [data-scene-tier="potato"])';
+$flat-glass: ':root:is([data-scene-tier="low"], [data-scene-tier="lite"], [data-scene-tier="potato"])';
 
 @mixin flat-glass {
   #{$flat-glass} & {

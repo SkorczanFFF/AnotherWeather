@@ -55,6 +55,7 @@
     transition:
       border-color 0.2s,
       --glass-lift 0.2s,
+      --glass-flat-tint 0.25s,
       box-shadow 0.25s,
       $glass-glow-transition;
     min-width: 0;
@@ -175,6 +176,7 @@
       $glass-glow-transition,
       border-color 0.2s,
       color 0.2s,
+      --glass-flat-tint 0.25s,
       box-shadow 0.25s,
       $press-transition;
     @include press(0.9);
@@ -230,6 +232,7 @@
       $glass-glow-transition,
       border-color 0.2s,
       color 0.2s,
+      --glass-flat-tint 0.25s,
       box-shadow 0.25s;
 
     svg {
@@ -271,6 +274,13 @@
 
   &.is-scrolled {
     --glass-drop: 0 2px 4px oklch(0 0 0 / 0.22), 0 12px 28px -6px oklch(0 0 0 / 0.5);
+
+    // Opaque where glass can't blur, or the cards passing under it read through.
+    .search,
+    .icon-btn,
+    .tab-link {
+      --glass-flat-tint: 1;
+    }
   }
 
   // The name condensed to its mark (bare text would lie on the cards' own); a phone's brand scrolls away instead.

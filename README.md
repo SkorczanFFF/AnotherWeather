@@ -17,7 +17,7 @@ Don't get wet — check the weather first!
 - **Fog and haze**: from the reported visibility: horizon haze, and fog under 1 km.
 - **Frost**: the window frosts from the edges from −1 °C (nothing at 0 °C or 32 °F), gradually from a thin rim to full at −18 °C (more in humid air), and glazes under freezing rain or rime fog.
 - **Diamond dust**: sparkling ice crystals in very cold (≤ −10 °C), mostly clear, humid air with nothing falling.
-- **Quality tiers**: the scene steps down (high → medium → low → lite → potato) when the frame rate can't keep up. Every tier draws the same sky; the two lowest render it below the screen's pixel size, and the glass over it drops its backdrop blur. A still scene draws a short burst after each change and once a minute, then nothing.
+- **Quality tiers**: the scene steps down (high → medium → low → lite → potato) when the frame rate can't keep up. Every tier draws the same sky; the two lowest render it below the screen's pixel size, and over the three lowest the glass drops its backdrop blur. A still scene draws a short burst after each change and once a minute, then nothing.
 
 How each of these is computed, from the forecast's fields to the frame on screen: [packages/scene](packages/scene/README.md).
 

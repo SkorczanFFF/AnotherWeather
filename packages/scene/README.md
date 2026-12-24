@@ -331,7 +331,7 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 | Rain / snow / hail particles | 1800 / 1100 / 260 | 1000 / 650 / 150 | 450 / 300 / 80 | 380 / 250 / 70 | 300 / 200 / 60 |
 | Stars / diamond dust crystals | 1600 / 8000 | 1000 / 6000 | 500 / 4000 | 450 / 3000 | 400 / 1500 |
 
-- Phones start on `low`, desktops on `high`, unless the page passes the tier it measured last (`startTier`).
+- Phones start on `low`, iPhones and iPads on `medium`, desktops on `high`, unless the page passes the tier it measured last (`startTier`).
 - Every tier aims at 60 fps. Under 45 the scene steps down a tier and reports it (`onTierDecline`); where the browser itself holds pages at 30 (Energy Saver, a phone's low power), under 22.5.
 - On the two lowest tiers the scene renders below the screen's pixel size and the browser scales it up.
 - The page's glass can drop its backdrop blur on the lowest tiers (`data-scene-tier`): the browser would otherwise re-blur the moving scene every frame.

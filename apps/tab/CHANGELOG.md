@@ -6,6 +6,7 @@ Notable changes to the extension, newest first. Versions follow the stores, the 
 
 - Smoothness offers 60 fps and still: auto and 30 fps are gone, and every quality draws 60 (Medium, Low, Lite and Potato drew 30). A stored auto or 30 starts at 60, or still where the system reduces motion ([the web app's changelog](../web/CHANGELOG.md)).
 - A better quality isn't tried while the browser holds pages at 30 fps (Energy Saver): any would pass, and be remembered.
+- On Low too the glass goes without its backdrop blur, as on Lite and Potato.
 
 ## 1.0.6 — 2026-12-21
 

@@ -97,7 +97,9 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
 export const MAX_LIGHT_STEPS = Math.max(...Object.values(QUALITY).map((b) => b.volumetric.lightSteps));
 
 export function initialTier(isMobile: boolean): QualityTier {
-  return isMobile ? "low" : "high";
+  if (!isMobile) return "high";
+  // iPhones and iPads ("like Mac OS X", in every browser there) outdraw the phones `low` is for; an old one steps down.
+  return navigator.userAgent.includes("Mac OS X") ? "medium" : "low";
 }
 
 export function lowerTier(tier: QualityTier): QualityTier {
