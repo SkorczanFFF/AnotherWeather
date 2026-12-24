@@ -145,7 +145,6 @@ export function createRaysPass(): FullscreenPass {
         uAspect: { value: 1 },
         uHorizonV: { value: 0 },
         uSamples: { value: 0 },
-        uCloudy: { value: true },
       },
       vertexShader: FULLSCREEN_VERT,
       fragmentShader: CLOUD_RAYS_FRAG,

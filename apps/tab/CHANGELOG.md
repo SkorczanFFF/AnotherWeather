@@ -4,6 +4,7 @@ Notable changes to the extension, newest first. Versions follow the stores, the 
 
 ## Unreleased
 
+- The sun's rays go out as the clouds close, and a closed sky draws none; the dark line they left along the horizon is gone. A clear sky costs a weak graphics card about a third less, its glare drawn with the sky ([the web app's changelog](../web/CHANGELOG.md)).
 - The package is smaller, 2.5 MB unpacked for 3.0: without the fonts' WOFF copies, which no supported browser loads.
 
 ## 1.0.7 — 2026-12-24

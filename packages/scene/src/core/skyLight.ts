@@ -85,6 +85,7 @@ export function updateSkyLight(s: SceneSignals, params: SceneParams, dt: number)
   adaptedDaylight(s, params, clearLux, dt);
   cloudShadow(s, params, dt);
   hazeAndHorizon(s, params, a, dt);
+  sunInAir(s, params, dt);
   lightColours(s, params);
 }
 
@@ -139,6 +140,18 @@ function cloudShadow(s: SceneSignals, params: SceneParams, dt: number): void {
   const shadowDeg = MathUtils.RAD2DEG * Math.sqrt((2 * deckM) / EARTH_RADIUS_M) + SHADOW_SLACK_DEG;
   s.cloudShadowDeg = ease(s.cloudShadowDeg, shadowDeg, dt);
   s.sunOnDeck = smoothstep(s.sunAltDeg, -s.cloudShadowDeg, 1.5 - s.cloudShadowDeg);
+}
+
+/** Shafts need gaps in the low and mid clouds, and a sun no closed high deck has blurred. */
+function sunInAir(s: SceneSignals, params: SceneParams, dt: number): void {
+  const { low, mid, high } = params.clouds;
+  const gaps = (1 - low) * (1 - mid);
+  const cut = 1 - smoothstep(gaps, 0.65, 0.92);
+  const open = smoothstep(gaps * (1 - smoothstep(high, 0.5, 1)), 0.1, 0.3);
+  // Haze makes the light visible; fog swallows it.
+  const lit = smoothstep(s.sunAltDeg, -1, 6) * (0.75 + 0.5 * s.haze) * (1 - smoothstep(s.haze, 0.7, 1));
+  s.shafts = ease(s.shafts, lit * cut * open, dt);
+  s.glare = ease(s.glare, lit * (1 - cut), dt);
 }
 
 function hazeAndHorizon(s: SceneSignals, params: SceneParams, a: number, dt: number): void {

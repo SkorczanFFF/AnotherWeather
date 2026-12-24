@@ -153,12 +153,12 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
     const camera = frameState.camera;
     const gl = frameState.gl;
 
-    // A clear sky skips the march but keeps the glare round the sun.
+    // A clear sky skips the march.
     if (sh.coverage < COVER_SKIP && sh.high < LAYER_MIN && sh.midLayer < LAYER_MIN) {
       st.historyValid = false;
       composite.uniforms.uClouds.value = NO_CLOUD_COVER;
       s.cloudCover = NO_CLOUD_COVER;
-      mesh.visible = drawRays(gl, camera, s, NO_CLOUD_COVER, sh.coverage, budget.raySamples, rayPasses);
+      mesh.visible = false;
       return;
     }
     mesh.visible = true;
@@ -214,7 +214,7 @@ export function VolumetricClouds({ params, budget, onReady }: VolumetricCloudsPr
     gl.render(resolve.scene, resolve.camera);
 
     gl.setRenderTarget(previous);
-    drawRays(gl, camera, s, write.texture, sh.coverage, budget.raySamples, rayPasses);
+    drawRays(gl, camera, s, write.texture, budget.raySamples, rayPasses);
 
     composite.uniforms.uClouds.value = write.texture;
     s.cloudCover = write.texture;

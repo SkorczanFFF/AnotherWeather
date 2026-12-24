@@ -26,6 +26,8 @@ uniform float uNight;
 uniform float uOvercast;
 uniform float uHaze;
 uniform float uFlash;
+uniform vec3 uSunDir;     // display direction
+uniform vec3 uGlare;      // display space, × strength
 
 varying vec3 vDir;
 
@@ -61,5 +63,11 @@ void main() {
 
   gl_FragColor = acc;
   #include <colorspace_fragment>
+
+  // Lit air round the sun. The sky by the disc is already bright: the glare fades in out to ~17°, as the shafts do.
+  float r = length(d - uSunDir);
+  float glare = smoothstep(0.0, 0.3, r) / (1.0 + 2.5 * r + 5.3 * r * r);
+  // Premultiplied by hand: the glare adds light whatever the alpha.
+  gl_FragColor.rgb = gl_FragColor.rgb * acc.a + uGlare * glare;
 }
 `;

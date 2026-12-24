@@ -12,7 +12,6 @@ uniform vec2 uSunUv;          // on-screen sun; may lie off the frame
 uniform float uAspect;
 uniform float uHorizonV;      // screen v of the horizon — the ground occludes below
 uniform int uSamples;
-uniform bool uCloudy;         // false: a clear sky, nothing to read
 
 varying vec2 vUv;
 
@@ -37,6 +36,9 @@ const float DISC_TAP = 0.02;      // frame heights
 // blades into the glare.
 const vec2 SHAFT_START = vec2(0.0, 0.35);
 const vec2 SHADOW_START = vec2(0.03, 0.2);
+// The horizon's haze swallows both, out to here above it (frame heights). Under a deck's far edge every way to the sun
+// crosses the deck: in full, the lanes there join into a dark line.
+const float HORIZON_FADE = 0.05;
 
 ${IGN}
 
@@ -57,7 +59,7 @@ void main() {
   for (int i = 0; i < ${MAX_RAY_SAMPLES}; i++) {
     if (i >= uSamples) break;
     float g = glow(uv, GLOW_FALLOFF) * w;
-    lit += uCloudy ? g * (1.0 - smoothstep(OCCLUDER.x, OCCLUDER.y, texture2D(uClouds, uv).a)) : g;
+    lit += g * (1.0 - smoothstep(OCCLUDER.x, OCCLUDER.y, texture2D(uClouds, uv).a));
     open += g;
     norm += w;
     w *= DECAY;
@@ -65,18 +67,19 @@ void main() {
   }
   float clearShare = lit / max(open, 1e-5);
   vec2 tap = vec2(DISC_TAP / uAspect, DISC_TAP);
-  float hidden = !uCloudy ? 0.0 : (texture2D(uClouds, clamp(uSunUv, 0.0, 1.0)).a
+  float hidden = (texture2D(uClouds, clamp(uSunUv, 0.0, 1.0)).a
     + texture2D(uClouds, clamp(uSunUv + vec2(tap.x, 0.0), 0.0, 1.0)).a
     + texture2D(uClouds, clamp(uSunUv - vec2(tap.x, 0.0), 0.0, 1.0)).a
     + texture2D(uClouds, clamp(uSunUv + vec2(0.0, tap.y), 0.0, 1.0)).a
     + texture2D(uClouds, clamp(uSunUv - vec2(0.0, tap.y), 0.0, 1.0)).a) * 0.2;
   float d = length((vUv - uSunUv) * vec2(uAspect, 1.0));
   float shaft = pow(clearShare, SHAFT_CONTRAST);
+  float air = smoothstep(uHorizonV, uHorizonV + HORIZON_FADE, vUv.y);
   // r: light added along the lit lanes; g: how much the clouds' shadows dim
   // the bright air round the sun (the lanes that make shafts read at all).
   gl_FragColor = vec4(
-    open / norm * shaft * mix(OPEN_SUN, 1.0, hidden) * smoothstep(SHAFT_START.x, SHAFT_START.y, d),
-    glow(vUv, SHADOW_FALLOFF) * (1.0 - shaft) * smoothstep(SHADOW_START.x, SHADOW_START.y, d),
+    open / norm * shaft * mix(OPEN_SUN, 1.0, hidden) * smoothstep(SHAFT_START.x, SHAFT_START.y, d) * air,
+    glow(vUv, SHADOW_FALLOFF) * (1.0 - shaft) * smoothstep(SHADOW_START.x, SHADOW_START.y, d) * air,
     0.0, 1.0);
 }
 `;

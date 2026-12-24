@@ -208,7 +208,7 @@ No post-processing. The only offscreen work is the clouds, and a frame takes abo
 | Order | Layer | What it draws |
 |---|---|---|
 | −2 | `SkyLayer` | drei's Preetham `<Sky>`, driven by the displayed sun, with a 1.4° disc |
-| −1 | `SkyGrade` | one full-screen draw: the night gradient, the overcast's grey, the horizon haze and fog, the ground strip, and a lightning flash |
+| −1 | `SkyGrade` | one full-screen draw: the night gradient, the overcast's grey, the horizon haze and fog, the ground strip, the glare round an open sun, and a lightning flash |
 | −0.5 | `SunGlow` | a rim and halo round the sun, full when it is low, gentle when it is high; off under overcast and fog |
 | 0 | `StarField` | points only inside the frame's sky, twinkling, fading in with the night |
 | 1 | `Moon` | the moon's photo with its real phase |
@@ -266,13 +266,16 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 - Each frame marches one pixel of every 2×2 block.
 - The march's step grows with the distance (2 % of it, at most 900 m), through cloud and empty air alike, capped at a tier's number of lit samples.
 - A temporal resolve reprojects the last frames by view direction, clips them to the fresh neighbourhood (mean ± 1.5σ) and blends 10 % new where marched, 2 % where only upsampled (a still scene 30 % and 6 %, so its short settle converges).
-- A clear sky skips the march altogether.
+- A clear sky draws no clouds at all: no march, no rays, no composite.
 - Cirrus and the thin mid sheet are 2D layers read in the same pass.
 
 **God rays.** A radial march towards the on-screen sun at half resolution over the clouds' transmittance.
 
 - Thick cloud casts shadow lanes into the bright air round the sun, and the gaps carry light.
 - They show with the sun above −1° and near the frame, are raised by haze and are killed by fog.
+- They need gaps in the low and mid clouds together: in full up to about 70 % cover of one of them, gone at 90 %. A closed high deck takes them too, as it blurs the sun; a thin or broken one doesn't.
+- They fade out just above the horizon. Under a deck's far edge every way to the sun crosses the deck, and the lanes there joined into a dark line.
+- With no low or mid clouds there is nothing to cut the light: the sun has a soft glare instead, drawn with the sky's colour in `SkyGrade`.
 
 **Composite.** One full-screen draw. It un-premultiplies the cloud colour before tone mapping and sRGB, so thin edges don't turn into white outlines, then blends the clouds and rays over the sky.
 

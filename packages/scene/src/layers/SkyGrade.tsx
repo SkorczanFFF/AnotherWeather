@@ -1,9 +1,12 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { BackSide, Color, MathUtils, type Mesh, ShaderMaterial } from "three";
+import { BackSide, Color, MathUtils, type Mesh, ShaderMaterial, Vector3 } from "three";
 import { RENDER_ORDER } from "../core/constants";
 import { useSceneSignals } from "../core/sceneSignals";
 import { SKY_GRADE_FRAG, SKY_GRADE_VERT } from "../shaders/skyGrade.glsl";
+
+/** The glare round an open sun, display space (tuned by eye): the bare Preetham disc reads as a flat white dot. */
+const GLARE_GAIN = 0.1;
 
 export function SkyGrade() {
   const s = useSceneSignals();
@@ -20,11 +23,14 @@ export function SkyGrade() {
           uOvercast: { value: 0 },
           uHaze: { value: 0 },
           uFlash: { value: 0 },
+          uSunDir: { value: new Vector3() },
+          uGlare: { value: new Color() },
         },
         vertexShader: SKY_GRADE_VERT,
         fragmentShader: SKY_GRADE_FRAG,
         side: BackSide,
         transparent: true,
+        premultipliedAlpha: true,
         depthTest: false,
         depthWrite: false,
       }),
@@ -46,6 +52,8 @@ export function SkyGrade() {
     u.uFlash.value = s.flash;
     (u.uOvercastColor.value as Color).copy(s.overcastColor);
     (u.uHazeColor.value as Color).copy(s.horizonColor);
+    (u.uSunDir.value as Vector3).copy(s.sunDir);
+    (u.uGlare.value as Color).copy(s.sunColorDisplay).multiplyScalar(s.glare * GLARE_GAIN);
   });
 
   return (

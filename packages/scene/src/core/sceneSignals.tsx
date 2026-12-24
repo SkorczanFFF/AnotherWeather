@@ -55,6 +55,12 @@ export interface SceneSignals {
   /** 0..1 the REAL sun's / moon's disc above the horizon — the disc, its glow and its flare fade on it. */
   sunDisc: number;
   moonDisc: number;
+  /**
+   * The sun's light in the air: the shafts broken clouds cut it into, and the glare round the disc in a clear sky; a
+   * closed sky has neither. Eased (−1 before the first frame).
+   */
+  shafts: number;
+  glare: number;
   /** 0..1 horizon haze / fog strength. */
   haze: number;
   horizonColor: Color;
@@ -119,6 +125,8 @@ export function createSceneSignals(): SceneSignals {
     hiddenDusk: 0,
     cloudShadowDeg: -1,
     sunOnDeck: 0,
+    shafts: -1,
+    glare: -1,
     haze: 0,
     horizonColor: new Color(),
     overcastColor: new Color(),
