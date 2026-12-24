@@ -107,8 +107,8 @@
       opacity 0.25s ease,
       transform 0.25s $ease-in,
       visibility 0s linear 0.25s;
-    animation-play-state: paused;
-
+    &,
+    &::before,
     .loader-spinner {
       animation-play-state: paused;
     }

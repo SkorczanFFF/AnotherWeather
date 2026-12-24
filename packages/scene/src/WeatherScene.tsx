@@ -189,9 +189,14 @@ export function WeatherScene({ params, quality, startTier, onTierDecline, still,
     // For the page's CSS: the lowest tiers' glass goes without its backdrop filter.
     document.documentElement.dataset.sceneTier = tier;
   }, [tier]);
+  useEffect(() => {
+    // Likewise: what the page itself keeps moving stands with the scene.
+    document.documentElement.toggleAttribute("data-scene-still", still);
+  }, [still]);
   useEffect(
     () => () => {
       delete document.documentElement.dataset.sceneTier;
+      document.documentElement.removeAttribute("data-scene-still");
     },
     [],
   );

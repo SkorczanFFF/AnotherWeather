@@ -25,7 +25,7 @@
     }
   }
 
-  .ticker-pulse {
+  :root:not([data-scene-still]) .ticker-pulse {
     animation: ticker-pulse 1s ease-in-out infinite;
   }
 }
