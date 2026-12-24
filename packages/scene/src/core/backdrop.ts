@@ -18,6 +18,10 @@ const HALO_FULL = 1.5;
 const FULL_LIGHT = 0.45;
 const LOW = 0.1;
 const HIGH = 0.9;
+/** The percentiles are read off a histogram, not a sort, as a scroll measures every region in every frame. Its steps are
+ * even in luminance's square root, about as the eye sees them. */
+const STEPS = 255;
+const histogram = new Uint32Array(STEPS + 1);
 /** The columns read, shares of the width: the middle, clear of the frost (it grows from the edges). The sun or moon
  * crossing behind the page lights one of them at most, and each band keeps the middle one by brightness. */
 const BANDS = 3;
@@ -52,16 +56,34 @@ export interface Area {
   bottom: number;
 }
 
-/** The texels whose centres fall in `area` (the nearest one if none does). */
-export function texelsIn(lum: Float32Array, width: number, height: number, area: Area, out: number[]): number[] {
-  out.length = 0;
-  const x0 = Math.round(area.left * width);
-  const x1 = Math.max(Math.round(area.right * width), x0 + 1);
-  const y0 = Math.round(area.top * height);
-  const y1 = Math.max(Math.round(area.bottom * height), y0 + 1);
-  for (let y = clamp(y0, 0, height - 1); y < clamp(y1, 1, height); y++)
-    for (let x = clamp(x0, 0, width - 1); x < clamp(x1, 1, width); x++) out.push(lum[y * width + x]);
-  return out;
+/** Luminances behind an area: the mean, and its dark and bright end. */
+interface Behind {
+  mean: number;
+  low: number;
+  high: number;
+}
+
+/** Of the texels whose centres fall in `area` (the nearest one if none does). */
+export function measure(lum: Float32Array, width: number, height: number, area: Area): Behind {
+  const x0 = clamp(Math.round(area.left * width), 0, width - 1);
+  const x1 = clamp(Math.round(area.right * width), x0 + 1, width);
+  const y0 = clamp(Math.round(area.top * height), 0, height - 1);
+  const y1 = clamp(Math.round(area.bottom * height), y0 + 1, height);
+  histogram.fill(0);
+  let sum = 0;
+  for (let y = y0; y < y1; y++)
+    for (let i = y * width + x0; i < y * width + x1; i++) {
+      sum += lum[i];
+      histogram[Math.round(Math.sqrt(lum[i]) * STEPS)]++;
+    }
+  const count = (x1 - x0) * (y1 - y0);
+  const percentile = (share: number) => {
+    let before = Math.floor((count - 1) * share);
+    let step = 0;
+    while (before >= histogram[step]) before -= histogram[step++];
+    return (step / STEPS) ** 2;
+  };
+  return { mean: sum / count, low: percentile(LOW), high: percentile(HIGH) };
 }
 
 /** Each band of the sky's colour, top first, as CSS colours. */
@@ -81,11 +103,7 @@ export function skyColors(pixels: Uint8ClampedArray, width: number, height: numb
 }
 
 /** 0 at night … 1 in full daylight. */
-export function sceneLight(texels: number[]): number {
-  let sum = 0;
-  for (const v of texels) sum += v;
-  return clamp(sum / Math.max(texels.length, 1) / FULL_LIGHT, 0, 1);
-}
+export const sceneLight = ({ mean }: Behind): number => clamp(mean / FULL_LIGHT, 0, 1);
 
 interface Backdrop {
   tone: Tone;
@@ -93,10 +111,7 @@ interface Backdrop {
   halo: number;
 }
 
-export function backdropFor(texels: number[], previous: Tone | undefined): Backdrop {
-  texels.sort((a, b) => a - b);
-  const low = texels[Math.floor((texels.length - 1) * LOW)];
-  const high = texels[Math.floor((texels.length - 1) * HIGH)];
+export function backdropFor({ low, high }: Behind, previous: Tone | undefined): Backdrop {
   // Each ink's worst case: light ink over the region's bright end, dark ink over its dark end.
   const onDark = contrast(LIGHT_INK, high);
   const onLight = contrast(DARK_INK, low);

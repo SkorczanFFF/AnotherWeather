@@ -2,7 +2,7 @@ import { addAfterEffect, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import { MathUtils } from "three";
 import type { SceneParams } from "../params/sceneParams";
-import { type Area, backdropFor, luminances, sceneLight, skyColors, type Tone, texelsIn } from "./backdrop";
+import { type Area, backdropFor, luminances, measure, sceneLight, skyColors, type Tone } from "./backdrop";
 import { useSceneSignals } from "./sceneSignals";
 import { COVER_SELECTOR } from "./useCoverColumn";
 
@@ -26,6 +26,7 @@ const READS_MS = [0, 1_000, 2_000, 3_000, 10_000];
 const HIDDEN_MS = 3_000;
 /** The frame's copy, pixels across. */
 const WIDTH = 160;
+const WHOLE_FRAME: Area = { left: 0, top: 0, right: 1, bottom: 1 };
 /** From a change to the first sky sample worth keeping: before it, the sky of before it or clouds still building, ms. */
 const SKY_AFTER_MS = 2_000;
 
@@ -61,8 +62,6 @@ export function UiBacklight({
     const root = document.documentElement;
     const canvas = gl.domElement;
     const worker = new Worker(new URL("./frameWorker.ts", import.meta.url), { type: "module" });
-    const texels: number[] = [];
-    const area: Area = { left: 0, top: 0, right: 1, bottom: 1 };
     let lum: Float32Array = new Float32Array(0);
     let width = 0;
     let height = 0;
@@ -85,21 +84,28 @@ export function UiBacklight({
     /** The still scene is settling again for a new light: that settle's measure doesn't ask once more. */
     let relit = false;
 
-    const areaOf = (el: Element, frame: DOMRect) => {
+    /** Null wholly off the frame (below the fold): the clamped texels would be its edge, not what is behind `el`. */
+    const areaOf = (el: Element, frame: DOMRect): Area | null => {
       const r = el.getBoundingClientRect();
-      area.left = (r.left - frame.left) / frame.width;
-      area.right = (r.right - frame.left) / frame.width;
-      area.top = (r.top - frame.top) / frame.height;
-      area.bottom = (r.bottom - frame.top) / frame.height;
-      // Wholly off the frame (below the fold): the clamped texels would be the frame's edge, not what is behind it.
-      return r.width > 0 && r.height > 0 && area.right > 0 && area.left < 1 && area.bottom > 0 && area.top < 1;
+      const left = (r.left - frame.left) / frame.width;
+      const right = (r.right - frame.left) / frame.width;
+      const top = (r.top - frame.top) / frame.height;
+      const bottom = (r.bottom - frame.top) / frame.height;
+      const shown = r.width > 0 && r.height > 0 && right > 0 && left < 1 && bottom > 0 && top < 1;
+      return shown ? { left, top, right, bottom } : null;
     };
 
     const apply = (dt: number) => {
+      // Every place is read before anything is written: read after a write, each would restyle the page there and then.
       const frame = canvas.getBoundingClientRect();
       const column = document.querySelector(COVER_SELECTOR);
-      if (!column || !areaOf(column, frame)) Object.assign(area, { left: 0, top: 0, right: 1, bottom: 1 });
-      const target = sceneLight(texelsIn(lum, width, height, area, texels));
+      const columnArea = column && areaOf(column, frame);
+      const regions = Array.from(document.querySelectorAll<HTMLElement>("[data-backdrop]"), (el) => ({
+        el,
+        area: areaOf(el, frame),
+      }));
+
+      const target = sceneLight(measure(lum, width, height, columnArea ?? WHOLE_FRAME));
       light = light < 0 || s.still ? target : MathUtils.damp(light, target, EASE, dt);
       s.measuredLight = light;
       if (Math.abs(light - written) >= LIGHT_STEP) {
@@ -107,9 +113,9 @@ export function UiBacklight({
         root.style.setProperty(VAR, light.toFixed(2));
       }
 
-      for (const el of document.querySelectorAll<HTMLElement>("[data-backdrop]")) {
-        if (!areaOf(el, frame)) continue;
-        const { tone, halo } = backdropFor(texelsIn(lum, width, height, area, texels), el.dataset.tone as Tone);
+      for (const { el, area } of regions) {
+        if (!area) continue;
+        const { tone, halo } = backdropFor(measure(lum, width, height, area), el.dataset.tone as Tone);
         if (el.dataset.tone !== tone) {
           el.dataset.tone = tone;
           root.setAttribute(`data-tone-${el.dataset.backdrop}`, tone);

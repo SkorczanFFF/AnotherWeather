@@ -131,6 +131,12 @@
   initial-value: 0;
 }
 
+// Written on <html> at every read of the sky: inherited, it would restyle the whole page for the one box that shows it.
+@property --last-sky {
+  syntax: "*";
+  inherits: false;
+}
+
 // Set on glass over other UI, for its own surface only.
 @property --glass-flat-tint {
   syntax: "<number>";

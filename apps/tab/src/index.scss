@@ -37,6 +37,8 @@ html::before {
   content: "";
   position: fixed;
   inset: 0;
+  // Registered as not inherited (@aw/ui's _base).
+  --last-sky: inherit;
   background: var(--last-sky, none);
 
   @media (prefers-reduced-motion: no-preference) {

@@ -28,7 +28,7 @@ An app does six things:
 
 - The scene writes `data-tone` on the region: `light` for a bright sky (dark text, light glass) or `dark` (light text).
 - It also writes `--halo`: how far that ink falls short of reading well. A stronger halo then separates the text and thickens the glass.
-- Both change with a short transition.
+- Both change with a short transition, at once on the scene's three lowest tiers.
 - The next visit starts in the tones the last one measured (`startTone`), so a daytime page doesn't open dark.
 
 **Colours** are OKLCH tokens on `:root`, declared again per region from its ink: `--fg`, `--fg-dim`, `--fg-mute`, `--stroke`, `--fill`, `--accent`, `--danger`, `--panel`.
