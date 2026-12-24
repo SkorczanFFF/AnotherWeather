@@ -77,7 +77,7 @@ export interface SceneSignals {
   flashPosition: Vector3;
   /** This frame's resolved cloud target (a = cover over the screen); NO_CLOUD_COVER with a clear sky. */
   cloudCover: Texture;
-  /** Nothing moves (FrameRate "still"): drifts, falling particles, twinkling and lightning stand, eases end at once. */
+  /** Nothing moves: drifts, falling particles, twinkling and lightning stand, eases end at once. */
   still: boolean;
   /** This frame's step for what eases (weather, light), s: MAX_DT when still, so a settle ends every ease. */
   dt: number;

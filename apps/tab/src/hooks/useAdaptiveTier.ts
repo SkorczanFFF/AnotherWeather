@@ -1,3 +1,4 @@
+import { fpsToKeep, MIN_FPS } from "@aw/scene/core/frameRate";
 import { initialTier, QUALITY_TIERS, type QualityTier } from "@aw/scene/core/quality";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { read, write } from "../platform/storage";
@@ -45,7 +46,7 @@ const load = (): Promise<TierRecord | null> =>
   );
 
 /** The scene's auto tier, remembered per computer: down when frames drop (`onDecline`), a tier up tried once a day but
- * not while `fixed` (a try at a chosen frame rate says nothing of auto's); null while unread. */
+ * not while `fixed` (a still scene's bursts say nothing of a moving one); null while unread. */
 export function useAdaptiveTier(fixed: boolean | null): {
   tier: QualityTier | null;
   onDecline: (tier: QualityTier) => void;
@@ -77,15 +78,20 @@ export function useAdaptiveTier(fixed: boolean | null): {
   useEffect(() => {
     if (fixed === null || record.current) return;
     let live = true;
-    load().then((saved) => {
-      if (!live) return;
+    load().then(async (saved) => {
       const now = Date.now();
       // The first tab starts at the device's tier and tries nothing for a day.
       const base = saved ?? { tier: QUALITY_TIERS[TOP], triedAt: now, failedAt: {} };
       const index = QUALITY_TIERS.indexOf(base.tier);
       const above = index < TOP ? QUALITY_TIERS[index + 1] : null;
       const due =
-        !fixed && above !== null && past(base.triedAt, DAY_MS, now) && past(base.failedAt[above], PAUSE_MS, now);
+        !fixed &&
+        above !== null &&
+        past(base.triedAt, DAY_MS, now) &&
+        past(base.failedAt[above], PAUSE_MS, now) &&
+        // Held at 30 fps by the browser, any tier would hold.
+        (await fpsToKeep()) === MIN_FPS;
+      if (!live) return;
       record.current = base;
       if (due) setTrying(above);
       setTier(due ? above : base.tier);
@@ -95,7 +101,7 @@ export function useAdaptiveTier(fixed: boolean | null): {
     };
   }, [fixed]);
 
-  // A quality pinned or a frame rate chosen meanwhile ends the try unfinished.
+  // A quality pinned or the scene stilled meanwhile ends the try unfinished.
   useEffect(() => {
     if (fixed) setTrying(null);
   }, [fixed]);

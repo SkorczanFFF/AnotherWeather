@@ -75,7 +75,7 @@ export function useSettings(): { settings: WebSettings; save: (patch: Partial<We
       glass: "default",
       sky: "live",
       quality: "auto",
-      frameRate: reducedMotion ? "still" : "auto",
+      frameRate: reducedMotion ? "still" : "60fps",
       parallax: true,
       timeFormat: localeTimeFormat(chosenLang(chosen.lang ?? "auto")),
       ...chosen,

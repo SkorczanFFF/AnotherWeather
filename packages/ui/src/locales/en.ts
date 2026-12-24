@@ -1,7 +1,7 @@
 import type { QualityTier } from "@aw/scene/core/quality";
 import type { Sky } from "@aw/scene/params/sky";
 import type { TimeFormat } from "@aw/weather/format";
-import type { Accent, FrameRateChoice, Glass } from "../settings/model";
+import type { Accent, FrameRate, Glass } from "../settings/model";
 
 export const en = {
   close: "Close",
@@ -59,13 +59,8 @@ export const en = {
       high: "High",
     } satisfies Record<QualityTier | "auto", string>,
     frameRate: "Smoothness",
-    frameRateHint: "Auto goes by the quality. Still keeps the sky motionless and updates it every minute.",
-    frameRates: {
-      auto: "Auto",
-      "30fps": "30 fps",
-      "60fps": "60 fps",
-      still: "Still",
-    } satisfies Record<FrameRateChoice, string>,
+    frameRateHint: "Still keeps the sky motionless and updates it every minute.",
+    frameRates: { "60fps": "60 fps", still: "Still" } satisfies Record<FrameRate, string>,
     parallax: "Parallax",
     parallaxHint: "The sky shifts a little with the cursor.",
   },

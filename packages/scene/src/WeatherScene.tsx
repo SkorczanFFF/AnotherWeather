@@ -1,11 +1,11 @@
-import { PerformanceMonitor, Stats } from "@react-three/drei";
+import { Stats } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { setConsoleFunction } from "three";
 import { CameraRig } from "./core/CameraRig";
 import { TONE_EXPOSURE } from "./core/constants";
 import { FrameRateGate, StillGate } from "./core/FrameRateGate";
-import { type FrameRate, initialTier, lowerTier, QUALITY, type QualityBudget, type QualityTier } from "./core/quality";
+import { initialTier, lowerTier, QUALITY, type QualityBudget, type QualityTier } from "./core/quality";
 import { SceneDriver } from "./core/SceneDriver";
 import { createSceneSignals, SceneSignalsProvider } from "./core/sceneSignals";
 import { UiBacklight } from "./core/UiBacklight";
@@ -36,7 +36,6 @@ setConsoleFunction((type, message, ...params) => {
 
 /** Frames drawn before the scene is shown: the clouds' history builds over the first ones. */
 const DRAWN_FRAMES = 3;
-const DECLINE_SHARE = 0.75;
 
 export interface WeatherSceneViewProps {
   /** null = auto (device + PerformanceMonitor decide). */
@@ -44,11 +43,10 @@ export interface WeatherSceneViewProps {
   /** The auto tier to start at, read at mount; default by device. */
   startTier?: QualityTier;
   onTierDecline?: (tier: QualityTier) => void;
-  /** On every change; null: still, or gone. */
-  onFrameRate?: (fps: number | null) => void;
   /** 0..1 (none when still). */
   parallax: number;
-  frameRate?: FrameRate;
+  /** Nothing moves: it draws only to settle after a change and once a minute, for the sun and the moon. */
+  still: boolean;
   showPerf: boolean;
   /** Increment to force a lightning strike. */
   lightningNonce: number;
@@ -61,14 +59,12 @@ interface WeatherSceneProps extends WeatherSceneViewProps {
   onDrawn: () => void;
 }
 
-interface SceneRootProps extends Omit<WeatherSceneProps, "quality" | "frameRate"> {
+interface SceneRootProps extends Omit<WeatherSceneProps, "quality"> {
   budget: QualityBudget;
-  /** null: still. */
-  fps: number | null;
-  minFps: number;
   isMobile: boolean;
   onReady: () => void;
-  onSlow: () => void;
+  /** The tier is too much for the GPU; null while it is pinned or the lowest. */
+  onSlow: (() => void) | null;
 }
 
 function Drawn({ onDrawn }: { onDrawn: () => void }) {
@@ -92,8 +88,7 @@ function Drawn({ onDrawn }: { onDrawn: () => void }) {
 function SceneRoot({
   params,
   budget,
-  fps,
-  minFps,
+  still,
   isMobile,
   parallax,
   showPerf,
@@ -133,13 +128,13 @@ function SceneRoot({
 
   return (
     <SceneSignalsProvider value={signals}>
-      {fps === null ? (
-        <StillGate inputs={[params, budget, size, celestialFrame]} minFps={minFps} onSlow={onSlow} />
+      {still ? (
+        <StillGate inputs={[params, budget, size, celestialFrame]} onSlow={onSlow} />
       ) : (
-        <FrameRateGate fps={fps} />
+        <FrameRateGate onSlow={onSlow} />
       )}
-      <CameraRig parallaxAmount={fps === null ? 0 : parallax} />
-      <SceneDriver params={params} frame={celestialFrame} still={fps === null} />
+      <CameraRig parallaxAmount={still ? 0 : parallax} />
+      <SceneDriver params={params} frame={celestialFrame} still={still} />
       <Thunder
         enabled={params.thunder}
         cloudBaseM={params.cloudPhysics.baseM}
@@ -158,7 +153,7 @@ function SceneRoot({
       </Suspense>
       <VolumetricClouds params={params} budget={budget.volumetric} onReady={cloudsAreReady} />
 
-      <Precipitation params={params} frame={frame} budget={budget} still={fps === null} />
+      <Precipitation params={params} frame={frame} budget={budget} still={still} />
       <DiamondDust params={params} frame={frame} count={budget.sparkles} />
       <LensFlare source="sun" />
       <LensFlare source="moon" />
@@ -177,31 +172,13 @@ function SceneRoot({
   );
 }
 
-export function WeatherScene({
-  params,
-  quality,
-  startTier,
-  onTierDecline,
-  frameRate = "auto",
-  onFrameRate,
-  ...view
-}: WeatherSceneProps) {
+export function WeatherScene({ params, quality, startTier, onTierDecline, still, ...view }: WeatherSceneProps) {
   const isMobile = useIsMobile();
   const [autoTier, setAutoTier] = useState<QualityTier>(() => startTier ?? initialTier(isMobile));
   const tier = quality ?? autoTier;
   const budget = QUALITY[tier];
-  const rate = frameRate === "auto" ? budget.fps : frameRate;
-  const fps = rate === "still" ? null : rate;
-  useEffect(() => {
-    onFrameRate?.(fps);
-    return () => onFrameRate?.(null);
-  }, [fps, onFrameRate]);
-  // A tier is judged at its own rate or the lower one asked for: a rate it doesn't draw says nothing.
-  const minFps = Math.min(fps ?? budget.fps, budget.fps) * DECLINE_SHARE;
+  const lower = lowerTier(autoTier);
   const decline = () => {
-    // A pinned tier's fps says nothing about the auto one.
-    const lower = lowerTier(autoTier);
-    if (quality || lower === autoTier) return;
     setAutoTier(lower);
     onTierDecline?.(lower);
   };
@@ -249,18 +226,13 @@ export function WeatherScene({
         eventPrefix="client"
         style={{ display: "block" }}
       >
-        {/* A still scene draws in bursts (StillGate measures them); a new rate starts the judging anew. */}
-        {fps !== null && (
-          <PerformanceMonitor key={fps} bounds={() => [minFps, 10_000]} flipflops={3} onDecline={decline} />
-        )}
         <SceneRoot
           params={params}
           budget={budget}
-          fps={fps}
-          minFps={minFps}
+          still={still}
           isMobile={isMobile}
           onReady={isReady}
-          onSlow={decline}
+          onSlow={quality === null && lower !== autoTier ? decline : null}
           {...view}
         />
       </Canvas>

@@ -6,7 +6,7 @@ import { WeatherSceneContainer } from "@aw/scene/WeatherSceneContainer";
 import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
 import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
 import { startTone } from "@aw/ui/last-sky";
-import { applyLook, FRAME_RATES } from "@aw/ui/settings/model";
+import { applyLook } from "@aw/ui/settings/model";
 import { LangProvider } from "@aw/ui/text";
 import { chosenLang, LANG_NAMES } from "@aw/weather/lang";
 import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
@@ -119,7 +119,7 @@ export const PrivacyPage = (): React.ReactElement => {
             params={params}
             quality={settings.quality === "auto" ? null : settings.quality}
             parallax={settings.parallax ? DEFAULT_PARALLAX : 0}
-            frameRate={FRAME_RATES[settings.frameRate]}
+            still={settings.frameRate === "still"}
             showPerf={false}
             lightningNonce={0}
           />

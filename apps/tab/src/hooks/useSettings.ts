@@ -97,7 +97,7 @@ const defaults = (location: SavedPlace | null, lang: Settings["lang"]): Settings
   glass: "default",
   sky: "live",
   quality: "auto",
-  frameRate: matchMedia("(prefers-reduced-motion: reduce)").matches ? "still" : "auto",
+  frameRate: matchMedia("(prefers-reduced-motion: reduce)").matches ? "still" : "60fps",
   parallax: true,
 });
 

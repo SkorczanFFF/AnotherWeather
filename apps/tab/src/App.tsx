@@ -5,7 +5,7 @@ import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
 import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
 import { CoffeeIcon } from "@aw/ui/icons";
 import { rememberSky, startTone } from "@aw/ui/last-sky";
-import { applyLang, applyLook, FRAME_RATES } from "@aw/ui/settings/model";
+import { applyLang, applyLook } from "@aw/ui/settings/model";
 import { SUPPORT_URL } from "@aw/ui/source";
 import { LangProvider, useUiText } from "@aw/ui/text";
 import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
@@ -79,7 +79,7 @@ const App = (): React.ReactElement => {
   // Another place's weather comes in as the page does on opening; a refresh or a new language doesn't.
   const forecastFor = weather ? `${weather.lat} ${weather.lon}` : undefined;
   const pinnedQuality = settings && settings.quality !== "auto" ? settings.quality : undefined;
-  const autoTier = useAdaptiveTier(settings && (pinnedQuality !== undefined || settings.frameRate !== "auto"));
+  const autoTier = useAdaptiveTier(settings && (pinnedQuality !== undefined || settings.frameRate === "still"));
   // For the place the scene shows: the one before, until the new place's forecast is in.
   const heldTime = useSkyTime(
     settings?.sky ?? "live",
@@ -102,7 +102,6 @@ const App = (): React.ReactElement => {
     settings !== null && ready && sceneWeather !== null && (pinnedQuality !== undefined || autoTier.tier !== null),
   );
   const parked = useHiddenFor(PARK_AFTER_MS);
-  const [sceneFps, setSceneFps] = useState<number | null>(null);
 
   return (
     <LangProvider value={lang}>
@@ -110,10 +109,9 @@ const App = (): React.ReactElement => {
         {WeatherScene && sceneMayStart && !parked && (
           <WeatherScene
             {...debug.scene}
-            frameRate={FRAME_RATES[settings?.frameRate ?? "auto"]}
+            still={settings?.frameRate === "still"}
             startTier={autoTier.tier ?? undefined}
             onTierDecline={autoTier.onDecline}
-            onFrameRate={setSceneFps}
             onSkySample={(colors) => rememberSky(colors, pinnedQuality ?? autoTier.remembered() ?? undefined)}
           />
         )}
@@ -170,7 +168,7 @@ const App = (): React.ReactElement => {
             <a href={FORECAST_SOURCE.href}>{WEATHER_TEXT[lang].credits.weather}</a>
             <a href={PLACE_NAMES_SOURCE.href}>{WEATHER_TEXT[lang].credits.places}</a>
           </p>
-          {settings && <Corner settings={settings} autoTier={autoTier.tier} sceneFps={sceneFps} />}
+          {settings && <Corner settings={settings} autoTier={autoTier.tier} />}
         </main>
         {debug.menu.open && (
           <Isolated>

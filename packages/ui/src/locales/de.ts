@@ -55,9 +55,8 @@ export const de: UiText = {
       high: "Hoch",
     },
     frameRate: "Bildrate",
-    frameRateHint:
-      "Auto richtet sich nach der Qualität. Standbild: Der Himmel steht still und wird jede Minute aktualisiert.",
-    frameRates: { auto: "Auto", "30fps": "30 fps", "60fps": "60 fps", still: "Standbild" },
+    frameRateHint: "Standbild: Der Himmel steht still und wird jede Minute aktualisiert.",
+    frameRates: { "60fps": "60 fps", still: "Standbild" },
     parallax: "Parallaxe",
     parallaxHint: "Der Himmel bewegt sich leicht mit dem Cursor.",
   },

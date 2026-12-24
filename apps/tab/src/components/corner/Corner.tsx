@@ -14,11 +14,9 @@ import "./Corner.scss";
 export const Corner = ({
   settings,
   autoTier,
-  sceneFps,
 }: {
   settings: Settings;
   autoTier: QualityTier | null;
-  sceneFps: number | null;
 }): React.ReactElement => {
   const text = useText();
   const t = text.corner;
@@ -81,9 +79,7 @@ export const Corner = ({
         )}
       </Presence>
       <Presence>
-        {open === "settings" && (
-          <SettingsPanel settings={settings} autoTier={autoTier} sceneFps={sceneFps} onClose={close} />
-        )}
+        {open === "settings" && <SettingsPanel settings={settings} autoTier={autoTier} onClose={close} />}
       </Presence>
     </>
   );

@@ -29,7 +29,7 @@ const params = mapToSceneParams(weather, units, overrides, heldTime);
   params={params}
   quality={null}          // null: auto; or "high" | "medium" | "low" | "lite" | "potato"
   parallax={0.15}         // 0..1 (DEFAULT_PARALLAX)
-  frameRate="auto"        // "auto" | "still" | a cap in fps
+  still={false}           // true: nothing moves (see Still scene)
   showPerf={false}
   lightningNonce={0}      // increment to force a strike
   startTier={remembered}  // optional: the auto tier to start at
@@ -320,35 +320,33 @@ Weather changes ease in over about a second, so a refreshed forecast never snaps
 
 ## Performance
 
-**Quality tiers.** Each frame's cost follows its pixel count, so the tiers differ mainly in resolution and frame rate. Every tier draws the same sky.
+**Quality tiers.** Each frame's cost follows its pixel count, so the tiers differ mainly in resolution. Every tier draws the same sky.
 
 | | high | medium | low | lite | potato |
 |---|---|---|---|---|---|
 | Canvas pixels per CSS pixel, at most | 1.5 | 1.25 | 1 | 0.75 | 0.5 |
-| Frame rate (fps) | 60 | 30 | 30 | 30 | 30 |
 | Cloud target (share of the canvas) / lit steps / light steps | 0.5 / 64 / 6 | 0.4 / 48 / 5 | 0.33 / 32 / 4 | 0.33 / 32 / 4 | 0.33 / 24 / 2 |
 | Cloud noise / farthest cloud | 128³ / 60 km | 96³ / 50 km | 64³ / 40 km | 64³ / 40 km | 64³ / 30 km |
 | God-ray samples | 32 | 24 | 16 | 16 | 8 |
 | Rain / snow / hail particles | 1800 / 1100 / 260 | 1000 / 650 / 150 | 450 / 300 / 80 | 380 / 250 / 70 | 300 / 200 / 60 |
 | Stars / diamond dust crystals | 1600 / 8000 | 1000 / 6000 | 500 / 4000 | 450 / 3000 | 400 / 1500 |
 
-- `frameRate="auto"` draws at the tier's rate.
 - Phones start on `low`, desktops on `high`, unless the page passes the tier it measured last (`startTier`).
-- When the frame rate falls under 75 % of the rate it draws at, the scene steps down a tier and reports it (`onTierDecline`).
+- Every tier aims at 60 fps. Under 45 the scene steps down a tier and reports it (`onTierDecline`); where the browser itself holds pages at 30 (Energy Saver, a phone's low power), under 22.5.
 - On the two lowest tiers the scene renders below the screen's pixel size and the browser scales it up.
-- The page's glass can drop its backdrop blur there (`data-scene-tier`): the browser would otherwise re-blur the moving scene every frame.
+- The page's glass can drop its backdrop blur on the lowest tiers (`data-scene-tier`): the browser would otherwise re-blur the moving scene every frame.
 - On a software renderer at 1280×720 with the sun in the frame, a frame took 233 ms on `high`, 146 on `low`, 85 on `lite` and 37 on `potato`.
 
 **A frame drawn only when it is due.**
 
-- The canvas renders on demand. A gate asks for a frame every whole number of display frames, the one nearest the cap, so frames come evenly: a cap of 60 draws 66.7 at 200 Hz, 72 at 144 and 55 at 165. Half a display frame of slack keeps timer jitter from dropping one.
+- The canvas renders on demand. A gate asks for a frame every whole number of display frames, the one nearest 60 fps, so frames come evenly: 66.7 at 200 Hz, 72 at 144 and 55 at 165. Half a display frame of slack keeps timer jitter from dropping one.
 - Nothing is drawn until every shader program has linked in the background and the cloud noise is ready. A program's first use would otherwise stall the page: on a cold cache the cloud march took ~770 ms.
 
-**Still scene** (`frameRate="still"`): nothing moves.
+**Still scene** (`still`): nothing moves.
 
 - The clouds, rain and stars hold, and the wind holds at a moving scene's mean, gusts included, so the rain slants as it does on average. Frost snaps to its amount, and there is no lightning and no parallax.
 - The scene draws a short burst (48 frames) after any change of weather, tier, size or layout, and once a minute for the sun and the moon; otherwise it draws nothing.
-- A burst too slow for the tier steps it down.
+- A burst under 45 fps steps the tier down.
 - Both apps start in it while the system asks for reduced motion and nothing else is chosen.
 
 ## Reading the frame for the page

@@ -7,15 +7,7 @@ import type { WindUnit } from "@aw/weather/units";
 import type React from "react";
 import { Choice, Select, type SelectItem, Swatches, Toggle } from "../controls/Controls";
 import { useLang, useUiText } from "../text";
-import {
-  ACCENT_HUES,
-  type Accent,
-  FRAME_RATES,
-  type FrameRateChoice,
-  type LocaleSettings,
-  type LookSettings,
-  type SceneSettings,
-} from "./model";
+import { ACCENT_HUES, type Accent, type LocaleSettings, type LookSettings, type SceneSettings } from "./model";
 
 const ACCENT_COLORS = {
   none: "linear-gradient(135deg, white 50%, black 50%)",
@@ -121,16 +113,13 @@ export function SceneRows({
   onChange,
   qualityHint,
   tier,
-  fps,
 }: {
   value: SceneSettings;
   onChange: (patch: Partial<SceneSettings>) => void;
   qualityHint: string;
   tier?: QualityTier | null;
-  fps?: number | null;
 }): React.ReactElement {
   const t = useUiText().settings;
-  const rate = (Object.keys(FRAME_RATES) as FrameRateChoice[]).find((choice) => FRAME_RATES[choice] === fps);
   return (
     <>
       <Choice
@@ -151,7 +140,7 @@ export function SceneRows({
       />
       <Choice
         label={t.frameRate}
-        hint={value.frameRate === "auto" && rate ? `${t.frameRateHint} ${t.now(t.frameRates[rate])}` : t.frameRateHint}
+        hint={t.frameRateHint}
         value={value.frameRate}
         labels={t.frameRates}
         onChange={(frameRate) => onChange({ frameRate })}

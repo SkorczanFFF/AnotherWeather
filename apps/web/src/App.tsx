@@ -7,7 +7,7 @@ import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
 import { rememberSky, startTone } from "@aw/ui/last-sky";
 import { LoaderPanel, LoaderPill } from "@aw/ui/loader";
 import { Presence } from "@aw/ui/presence";
-import { applyLang, applyLook, FRAME_RATES } from "@aw/ui/settings/model";
+import { applyLang, applyLook } from "@aw/ui/settings/model";
 import { LangProvider } from "@aw/ui/text";
 import { formatCoords, tempSymbol } from "@aw/weather/format";
 import { chosenLang } from "@aw/weather/lang";
@@ -61,7 +61,6 @@ const App = (): React.ReactElement => {
   const { accent, glass } = settings;
   useEffect(() => applyLook({ accent, glass }), [accent, glass]);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [sceneFps, setSceneFps] = useState<number | null>(null);
   // By its start (a refetch or another place keeps no index); null: the coming hours.
   const [pickedDay, setPickedDay] = useState<number | null>(null);
   const {
@@ -110,8 +109,7 @@ const App = (): React.ReactElement => {
       <div className="App">
         <WeatherSceneContainer
           {...debug.scene}
-          frameRate={FRAME_RATES[settings.frameRate]}
-          onFrameRate={setSceneFps}
+          still={settings.frameRate === "still"}
           onSkySample={(colors) => rememberSky(colors)}
         />
         <div className="shell">
@@ -175,12 +173,7 @@ const App = (): React.ReactElement => {
         />
         <Presence>
           {settingsOpen && (
-            <SettingsPanel
-              settings={settings}
-              fps={sceneFps}
-              onChange={changeSettings}
-              onClose={() => setSettingsOpen(false)}
-            />
+            <SettingsPanel settings={settings} onChange={changeSettings} onClose={() => setSettingsOpen(false)} />
           )}
         </Presence>
         <DebugMenu {...debug.menu} />

@@ -5,12 +5,6 @@ export type QualityTier = (typeof QUALITY_TIERS)[number];
 /** 0..1. Here, not in worldFrame, so a page can read it without three.js (the tab loads the scene in its own chunk). */
 export const DEFAULT_PARALLAX = 0.15;
 
-/**
- * "auto": its tier's rate; a cap in fps; or "still": nothing moves, and it draws only to settle after a change and
- * once a minute for the sun and moon.
- */
-export type FrameRate = "auto" | "still" | number;
-
 // Every tier draws the same sky: the lowest two render under the CSS pixel size, as a frame costs ∝ its pixels.
 // Particle counts are simultaneous maxima at full intensity: emission rate = count × intensity / mean life.
 
@@ -32,8 +26,6 @@ export interface VolumetricBudget {
 export interface QualityBudget {
   /** Canvas pixels per CSS pixel, at most; under 1 the browser scales the canvas up. */
   dprMax: number;
-  /** Auto's rate, and what PerformanceMonitor judges a higher cap by. */
-  fps: number;
   volumetric: VolumetricBudget;
   rain: number;
   snow: number;
@@ -56,7 +48,6 @@ const LOW_CLOUDS: VolumetricBudget = {
 export const QUALITY: Record<QualityTier, QualityBudget> = {
   high: {
     dprMax: 1.5,
-    fps: 60,
     volumetric: { scale: 0.5, steps: 64, lightSteps: 6, noiseSize: 128, maxDistance: 60000, raySamples: 32 },
     rain: 1800,
     snow: 1100,
@@ -66,7 +57,6 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
   },
   medium: {
     dprMax: 1.25,
-    fps: 30,
     volumetric: { scale: 0.4, steps: 48, lightSteps: 5, noiseSize: 96, maxDistance: 50000, raySamples: 24 },
     rain: 1000,
     snow: 650,
@@ -76,7 +66,6 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
   },
   low: {
     dprMax: 1,
-    fps: 30,
     volumetric: LOW_CLOUDS,
     rain: 450,
     snow: 300,
@@ -86,7 +75,6 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
   },
   lite: {
     dprMax: 0.75,
-    fps: 30,
     volumetric: LOW_CLOUDS,
     rain: 380,
     snow: 250,
@@ -96,7 +84,6 @@ export const QUALITY: Record<QualityTier, QualityBudget> = {
   },
   potato: {
     dprMax: 0.5,
-    fps: 30,
     volumetric: { scale: 0.33, steps: 24, lightSteps: 2, noiseSize: 64, maxDistance: 30000, raySamples: 8 },
     rain: 300,
     snow: 200,

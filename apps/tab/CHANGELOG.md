@@ -2,6 +2,11 @@
 
 Notable changes to the extension, newest first. Versions follow the stores, the Chrome Web Store and Edge Add-ons (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@aw/scene`.
 
+## Unreleased
+
+- Smoothness offers 60 fps and still: auto and 30 fps are gone, and every quality draws 60 (Medium, Low, Lite and Potato drew 30). A stored auto or 30 starts at 60, or still where the system reduces motion ([the web app's changelog](../web/CHANGELOG.md)).
+- A better quality isn't tried while the browser holds pages at 30 fps (Energy Saver): any would pass, and be remembered.
+
 ## 1.0.6 — 2026-12-21
 
 - 30 fps no longer slows down every second on a 60 Hz display beside a faster one: while the clock's separator lit up, Chrome gave the page that display's own frames, and the sky drew about 24 fps for a third of each second, its frames 50 ms apart. Now they come 30 to 40 ms apart ([the web app's changelog](../web/CHANGELOG.md)).

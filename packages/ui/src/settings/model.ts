@@ -21,13 +21,8 @@ export type Accent = "none" | keyof typeof ACCENT_HUES;
 export const GLASSES = ["clear", "default", "frosted"] as const;
 export type Glass = (typeof GLASSES)[number];
 
-export const FRAME_RATES = {
-  auto: "auto",
-  "30fps": 30,
-  "60fps": 60,
-  still: "still",
-} as const;
-export type FrameRateChoice = keyof typeof FRAME_RATES;
+export const FRAME_RATES = ["60fps", "still"] as const;
+export type FrameRate = (typeof FRAME_RATES)[number];
 
 export interface LookSettings {
   accent: Accent;
@@ -40,7 +35,7 @@ export interface SceneSettings {
   /** "auto": the device and the PerformanceMonitor decide. */
   quality: QualityTier | "auto";
   /** Unless chosen: still when the system asks for less motion. */
-  frameRate: FrameRateChoice;
+  frameRate: FrameRate;
   parallax: boolean;
 }
 
@@ -53,7 +48,7 @@ export const VALID_LOOK: Record<keyof LookSettings, (value: unknown) => boolean>
 export const VALID_SCENE: Record<keyof SceneSettings, (value: unknown) => boolean> = {
   sky: (v) => SKIES.includes(v as Sky),
   quality: (v) => v === "auto" || QUALITY_TIERS.includes(v as QualityTier),
-  frameRate: (v) => typeof v === "string" && Object.hasOwn(FRAME_RATES, v),
+  frameRate: (v) => FRAME_RATES.includes(v as FrameRate),
   parallax: (v) => typeof v === "boolean",
 };
 
