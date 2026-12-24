@@ -1,8 +1,9 @@
 import { DEFAULT_PARALLAX } from "@aw/scene/core/quality";
-import { WeatherSceneContainer } from "@aw/scene/WeatherSceneContainer";
 import { DebugMenu } from "@aw/ui/debug-menu";
 import { useSceneDebug } from "@aw/ui/debug-menu/useSceneDebug";
+import { useChunk } from "@aw/ui/hooks/useChunk";
 import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
+import { useScene } from "@aw/ui/hooks/useScene";
 import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
 import { rememberSky, startTone } from "@aw/ui/last-sky";
 import { LoaderPanel, LoaderPill } from "@aw/ui/loader";
@@ -18,7 +19,6 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import { Footer } from "./components/footer/Footer";
-import { MapPicker } from "./components/map-picker/MapPicker";
 import { type LoadSource, Navbar } from "./components/navbar/Navbar";
 import { SettingsPanel } from "./components/settings/SettingsPanel";
 import { CurrentWeather } from "./components/weather/current/CurrentWeather";
@@ -48,6 +48,8 @@ const loadingLabel = (source: LoadSource, query: WeatherQuery, units: Units, t: 
       return t.place(describeQuery(query));
   }
 };
+
+const loadMapPicker = () => import("./components/map-picker/MapPicker").then((m) => m.MapPicker);
 
 const App = (): React.ReactElement => {
   useGlassSpotlight();
@@ -89,7 +91,10 @@ const App = (): React.ReactElement => {
     },
     heldTime,
   );
+  const WeatherScene = useScene(weather !== null);
   const [mapPanelOpen, setMapPanelOpen] = useState(false);
+  // In the background once the scene starts, so it opens at once, also offline.
+  const MapPicker = useChunk(loadMapPicker, WeatherScene !== null || mapPanelOpen);
 
   const requestQuery = (next: WeatherQuery, source: LoadSource): void => {
     setLoadSource(source);
@@ -107,11 +112,13 @@ const App = (): React.ReactElement => {
   return (
     <LangProvider value={lang}>
       <div className="App">
-        <WeatherSceneContainer
-          {...debug.scene}
-          still={settings.frameRate === "still"}
-          onSkySample={(colors) => rememberSky(colors)}
-        />
+        {WeatherScene && debug.scene && (
+          <WeatherScene
+            {...debug.scene}
+            still={settings.frameRate === "still"}
+            onSkySample={(colors) => rememberSky(colors)}
+          />
+        )}
         <div className="shell">
           <Navbar
             setQuery={requestQuery}
@@ -121,12 +128,13 @@ const App = (): React.ReactElement => {
             settingsOpen={settingsOpen}
           />
           <main className="main">
+            {/* Not in the stack: its cards would push it, and it them. */}
+            {initialLoading && (
+              <div className="loading" data-backdrop="loading" data-tone={startTone("loading")}>
+                <LoaderPanel label={t.loading.first} detail={describeQuery(query)} />
+              </div>
+            )}
             <div className={`stack${refreshing ? " is-refreshing" : ""}`} aria-busy={loading} data-scene-cover>
-              {initialLoading && (
-                <div className="loading" data-backdrop="loading" data-tone={startTone("loading")}>
-                  <LoaderPanel label={t.loading.first} detail={describeQuery(query)} />
-                </div>
-              )}
               {error && (
                 <p className="error" data-backdrop="error" data-tone={startTone("error")}>
                   {t.errors[error]}
@@ -165,18 +173,20 @@ const App = (): React.ReactElement => {
         <div className="refresh-indicator" data-backdrop="refresh" data-tone={startTone("refresh")}>
           <LoaderPill label={label} visible={refreshing} large />
         </div>
-        <MapPicker
-          open={mapPanelOpen}
-          onClose={() => setMapPanelOpen(false)}
-          onPickLocation={(lat, lon) => requestQuery({ lat, lon }, "map")}
-          initialCenter={weather ? [weather.lat, weather.lon] : undefined}
-        />
+        {MapPicker && (
+          <MapPicker
+            open={mapPanelOpen}
+            onClose={() => setMapPanelOpen(false)}
+            onPickLocation={(lat, lon) => requestQuery({ lat, lon }, "map")}
+            initialCenter={weather ? [weather.lat, weather.lon] : undefined}
+          />
+        )}
         <Presence>
           {settingsOpen && (
             <SettingsPanel settings={settings} onChange={changeSettings} onClose={() => setSettingsOpen(false)} />
           )}
         </Presence>
-        <DebugMenu {...debug.menu} />
+        {debug.menu && <DebugMenu {...debug.menu} />}
         <Analytics />
         <ToastContainer
           position="bottom-right"

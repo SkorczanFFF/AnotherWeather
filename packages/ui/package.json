@@ -7,7 +7,7 @@
     "./fonts": "./src/fonts.ts",
     "./icons": "./src/icons.tsx",
     "./hooks/*": "./src/hooks/*.ts",
-    "./debug-menu": "./src/debug-menu/DebugMenu.tsx",
+    "./debug-menu": "./src/debug-menu/LazyDebugMenu.tsx",
     "./debug-menu/useSceneDebug": "./src/debug-menu/useSceneDebug.ts",
     "./loader": "./src/loader/Loader.tsx",
     "./controls": "./src/controls/Controls.tsx",

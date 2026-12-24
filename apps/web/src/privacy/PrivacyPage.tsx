@@ -2,8 +2,8 @@
 
 import { DEFAULT_PARALLAX } from "@aw/scene/core/quality";
 import { mapToSceneParams } from "@aw/scene/params/sceneParams";
-import { WeatherSceneContainer } from "@aw/scene/WeatherSceneContainer";
 import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
+import { useScene } from "@aw/ui/hooks/useScene";
 import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
 import { startTone } from "@aw/ui/last-sky";
 import { applyLook } from "@aw/ui/settings/model";
@@ -87,9 +87,10 @@ export const PrivacyPage = (): React.ReactElement => {
     weather?.timezone || browserTimezone(),
   );
   const params = useMemo(
-    () => mapToSceneParams(weather, weatherUnits, null, heldTime),
+    () => weather && mapToSceneParams(weather, weatherUnits, null, heldTime),
     [weather, weatherUnits, heldTime],
   );
+  const WeatherScene = useScene(weather !== null);
   const { accent, glass } = settings;
   useEffect(() => applyLook({ accent, glass }), [accent, glass]);
   const [head, ...parts] = POLICY[lang];
@@ -114,8 +115,8 @@ export const PrivacyPage = (): React.ReactElement => {
   return (
     <LangProvider value={lang}>
       <div className="App">
-        {weather && (
-          <WeatherSceneContainer
+        {WeatherScene && params && (
+          <WeatherScene
             params={params}
             quality={settings.quality === "auto" ? null : settings.quality}
             parallax={settings.parallax ? DEFAULT_PARALLAX : 0}

@@ -32,20 +32,6 @@
   --glass-edge-a: calc((1 - var(--ink)) * 0.22);
 }
 
-// The sky the last tab drew (@aw/ui's sky.js) comes up out of the browser's own background, under everything.
-html::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  // Registered as not inherited (@aw/ui's _base).
-  --last-sky: inherit;
-  background: var(--last-sky, none);
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: page-in 0.8s $ease-out backwards;
-  }
-}
-
 .page {
   position: relative;
   z-index: 1;
@@ -74,12 +60,6 @@ html::before {
   .page-support,
   .page-credits {
     animation-delay: 0.15s;
-  }
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
   }
 }
 

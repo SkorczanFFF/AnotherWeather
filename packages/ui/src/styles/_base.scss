@@ -201,6 +201,20 @@ html {
   background: black;
 }
 
+// The sky last drawn here (sky.js) comes up out of the page's background, under everything, until the scene is drawn.
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  // Registered as not inherited.
+  --last-sky: inherit;
+  background: var(--last-sky, none);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: page-in 0.8s $ease-out backwards;
+  }
+}
+
 body {
   min-height: 100vh;
   color: var(--fg);
@@ -237,6 +251,12 @@ textarea {
     @media (prefers-reduced-motion: no-preference) {
       transition: opacity 1.2s ease-out;
     }
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
   }
 }
 

@@ -1,7 +1,8 @@
 import { DEFAULT_PARALLAX } from "@aw/scene/core/quality";
-import type { WeatherSceneContainer } from "@aw/scene/WeatherSceneContainer";
+import { DebugMenu } from "@aw/ui/debug-menu";
 import { useSceneDebug } from "@aw/ui/debug-menu/useSceneDebug";
 import { useGlassSpotlight } from "@aw/ui/hooks/useGlassSpotlight";
+import { useScene } from "@aw/ui/hooks/useScene";
 import { useSkyTime } from "@aw/ui/hooks/useSkyTime";
 import { CoffeeIcon } from "@aw/ui/icons";
 import { rememberSky, startTone } from "@aw/ui/last-sky";
@@ -12,7 +13,7 @@ import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
 import { FORECAST_SOURCE, PLACE_NAMES_SOURCE } from "@aw/weather/sources";
 import { WEATHER_TEXT } from "@aw/weather/text";
 import type React from "react";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Corner } from "./components/corner/Corner";
 import { ForecastStrip } from "./components/forecast-strip/ForecastStrip";
 import { Isolated } from "./components/Isolated";
@@ -20,16 +21,12 @@ import { LocationPrompt } from "./components/location-prompt/LocationPrompt";
 import { SearchBox } from "./components/search/SearchBox";
 import { WeatherNow } from "./components/weather-now/WeatherNow";
 import { useAdaptiveTier } from "./hooks/useAdaptiveTier";
-import { useAfterEntrance } from "./hooks/useAfterEntrance";
 import { useHiddenFor } from "./hooks/useHiddenFor";
 import { usePlaceName } from "./hooks/usePlaceName";
 import { pageLang, pageRegion, savePlace, saveSettings, useSettings } from "./hooks/useSettings";
 import { useWeatherCache } from "./hooks/useWeatherCache";
 import { useZonePlace } from "./hooks/useZonePlace";
 import { TAB_TEXT } from "./text";
-
-// Its own chunk: it draws the wind with three.js, which the page loads only with the scene.
-const DebugMenu = lazy(() => import("@aw/ui/debug-menu").then((m) => ({ default: m.DebugMenu })));
 
 /** A tab hidden this long lets its scene go (its WebGL context and GPU memory), and starts it again when shown. */
 const PARK_AFTER_MS = 5 * 60_000;
@@ -46,15 +43,6 @@ const SupportLink = (): React.ReactElement => (
 
 const App = (): React.ReactElement => {
   useGlassSpotlight();
-  // three.js and the scene in their own chunk, so the search and the weather don't wait for them; it loads while the
-  // page comes in. Not React.lazy: a Suspense boundary shows what it held back 300 ms late at the soonest.
-  const [WeatherScene, setWeatherScene] = useState<typeof WeatherSceneContainer>();
-  useEffect(() => {
-    import("@aw/scene/WeatherSceneContainer").then(
-      (m) => setWeatherScene(() => m.WeatherSceneContainer),
-      (err) => console.warn("Scene not loaded:", err),
-    );
-  }, []);
   const settings = useSettings();
   const lang = pageLang(settings?.lang ?? "auto");
   const t = TAB_TEXT[lang];
@@ -96,9 +84,7 @@ const App = (): React.ReactElement => {
     },
     heldTime,
   );
-  // Once the page has come in with the settings and some weather: the scene's start (WebGL, shaders) holds the main
-  // thread for up to a second when cold, and without weather it would draw a sky made up (the page's background instead).
-  const sceneMayStart = useAfterEntrance(
+  const WeatherScene = useScene(
     settings !== null && ready && sceneWeather !== null && (pinnedQuality !== undefined || autoTier.tier !== null),
   );
   const parked = useHiddenFor(PARK_AFTER_MS);
@@ -106,7 +92,7 @@ const App = (): React.ReactElement => {
   return (
     <LangProvider value={lang}>
       <div className="App">
-        {WeatherScene && sceneMayStart && !parked && (
+        {WeatherScene && debug.scene && !parked && (
           <WeatherScene
             {...debug.scene}
             still={settings?.frameRate === "still"}
@@ -170,13 +156,7 @@ const App = (): React.ReactElement => {
           </p>
           {settings && <Corner settings={settings} autoTier={autoTier.tier} />}
         </main>
-        {debug.menu.open && (
-          <Isolated>
-            <Suspense>
-              <DebugMenu {...debug.menu} />
-            </Suspense>
-          </Isolated>
-        )}
+        <Isolated>{debug.menu && <DebugMenu {...debug.menu} />}</Isolated>
       </div>
     </LangProvider>
   );

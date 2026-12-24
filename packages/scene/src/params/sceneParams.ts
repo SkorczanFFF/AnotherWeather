@@ -2,13 +2,13 @@
 
 import { codeInfo, fallsLiquid } from "@aw/weather/codes";
 import { clamp01 } from "@aw/weather/math";
-import { browserTimezone, DEFAULT_LOCATION } from "@aw/weather/place";
+import { browserTimezone } from "@aw/weather/place";
 import type { Units, WeatherData } from "@aw/weather/types";
 import { UNITS } from "@aw/weather/units";
 import { type AtmosphereSI, type CloudPhysics, dewPointFromHumidity, physicsFor, toAtmosphereSI } from "./cloudPhysics";
 import { CLEAR_VISIBILITY_M, FOG_MAX_VISIBILITY_M } from "./fog";
 import { applyOverrides, type SceneOverrides } from "./overrides";
-import { DRY, type PrecipState, precipFromWeather } from "./precip";
+import { type PrecipState, precipFromWeather } from "./precip";
 
 export interface CloudLayers {
   /** All values 0..1. */
@@ -46,23 +46,6 @@ export interface SceneParams {
   /** Upper-air column the physics was derived from (kept to re-derive under overrides). */
   atmosphere: AtmosphereSI | null;
 }
-
-const DEFAULT_SCENE: Omit<SceneParams, "cloudPhysics"> = {
-  time: null,
-  lat: DEFAULT_LOCATION.lat,
-  lon: DEFAULT_LOCATION.lon,
-  timezone: browserTimezone(),
-  clouds: { total: 0.3, low: 0.2, mid: 0.3, high: 0.2 },
-  wind: { speedMs: 3, gustMs: 5, fromDeg: 270 },
-  precip: DRY,
-  thunder: false,
-  fog: { visibilityM: CLEAR_VISIBILITY_M, rime: false },
-  temperatureC: 12,
-  dewPointC: 4,
-  humidity: 0.6,
-  atmosphere: null,
-};
-const DEFAULT_PARAMS: SceneParams = { ...DEFAULT_SCENE, cloudPhysics: physicsFor(DEFAULT_SCENE, false) };
 
 function fromWeather(weather: WeatherData, units: Units): SceneParams {
   const info = codeInfo(weather.weather_code);
@@ -120,16 +103,14 @@ function fromWeather(weather: WeatherData, units: Units): SceneParams {
 }
 
 export function mapToSceneParams(
-  weather: WeatherData | null,
+  weather: WeatherData,
   units: Units,
   overrides: SceneOverrides | null | undefined,
   /** The sky setting's held instant, null = the real clock. */
   heldTime: number | null = null,
 ): SceneParams {
-  const base = weather ? fromWeather(weather, units) : DEFAULT_PARAMS;
-  const params = overrides
-    ? applyOverrides(base, overrides, !!weather && !!codeInfo(weather.weather_code).freezing)
-    : base;
+  const base = fromWeather(weather, units);
+  const params = overrides ? applyOverrides(base, overrides, !!codeInfo(weather.weather_code).freezing) : base;
   // A debug pin of the hour or date beats the sky setting.
   return params.time !== null || heldTime === null ? params : { ...params, time: heldTime };
 }

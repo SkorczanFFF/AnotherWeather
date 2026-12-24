@@ -18,7 +18,6 @@ import {
 import "./DebugMenu.scss";
 
 interface DebugMenuProps {
-  open: boolean;
   onClose: () => void;
   overrides: SceneOverrides | null;
   /** A state setter: updates go through the latest overrides, so two in one tick both land. */
@@ -34,7 +33,6 @@ interface DebugMenuProps {
 const PRESET_KEYS = Object.keys(WEATHER_PRESETS[0].overrides) as (keyof SceneOverrides)[];
 
 export const DebugMenu = ({
-  open,
   onClose,
   overrides,
   onOverridesChange,
@@ -43,10 +41,10 @@ export const DebugMenu = ({
   showPerf,
   onShowPerfChange,
   onForceLightning,
-}: DebugMenuProps): React.ReactElement | null => {
+}: DebugMenuProps): React.ReactElement => {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  useDialogFocus(open, panelRef, onClose, closeRef);
+  useDialogFocus(true, panelRef, onClose, closeRef);
   const o = useMemo(() => overrides ?? {}, [overrides]);
   const state = useMemo<DebugState>(
     () => ({
@@ -57,8 +55,6 @@ export const DebugMenu = ({
     }),
     [o, onOverridesChange, currentParams, effectiveParams],
   );
-
-  if (!open) return null;
 
   // Derived, so editing any weather field after picking a preset unhighlights it.
   const activePreset = PRESET_KEYS.every((k) => o[k] === undefined || o[k] === "auto")

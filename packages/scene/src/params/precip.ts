@@ -20,16 +20,6 @@ export interface PrecipState {
 
 export const falls = (p: PrecipState): boolean => p.rainMmH > 0 || p.snowCmH > 0;
 
-export const DRY: PrecipState = {
-  rainMmH: 0,
-  snowCmH: 0,
-  drizzle: false,
-  freezing: false,
-  showers: false,
-  hail: false,
-  grains: false,
-};
-
 /** Freezing rain or drizzle: the code's, or rain below 0 °C with no snow in it (with snow it fell through a layer that
  * only half melted it: sleet or wet snow, not the supercooled rain that glazes). */
 export const freezesOnContact = (coded: boolean | undefined, temperatureC: number, snowCmH: number): boolean =>

@@ -65,10 +65,10 @@ An app does six things:
 | `loader` | `Spinner`, `LoaderPill`, `LoaderPanel` |
 | `ticker` | `Ticker` |
 | `presence` | `Presence`, `useLeaving`, `LeavingWith` |
-| `hooks/*` | `useDialogFocus` (focus into a modal, Tab trapped, Escape, focus back), `useGlassSpotlight`, `useMinute` (the clock), `useThumb`, `useReducedMotion`, `useSkyTime` (the held noon, sunset or night for the sky setting) |
+| `hooks/*` | `useDialogFocus` (focus into a modal, Tab trapped, Escape, focus back), `useGlassSpotlight`, `useMinute` (the clock), `useThumb`, `useReducedMotion`, `useSkyTime` (the held noon, sunset or night for the sky setting), `useChunk` (a component from its own chunk, once it is wanted), `useScene` (the 3D scene that way, once the page has weather and has come in) |
 | `text` | `LangProvider`, `useLang`, `useUiText`: this package's words in 33 languages |
 | `last-sky` | `rememberSky`, `rememberLook`, `startTone`: what a page keeps for the next one's start |
-| `debug-menu`, `debug-menu/useSceneDebug` | the scene's debug menu (F7): weather presets, the time and date, every scene input, the cloud physics' pins and readout, the quality tier, the frame time, a forced lightning strike |
+| `debug-menu`, `debug-menu/useSceneDebug` | the scene's debug menu (F7): weather presets, the time and date, every scene input, the cloud physics' pins and readout, the quality tier, the frame time, a forced lightning strike; in a chunk of its own, loaded as it first opens |
 | `source` | the repository's address, which both apps link to |
 | `assets/icon.svg` | the apps' icon: the weather icons' partly cloudy sky on a dark glass tile |
 
@@ -85,7 +85,7 @@ The page's first paint then matches the scene that is about to come in, not a da
 src/
 ├── styles/        _base (tokens, reset, the scene behind the page, the look's settings), _glass, _tokens
 ├── fonts.ts, icons.tsx, text.tsx, locales/, presence.tsx, last-sky.ts, source.ts
-├── hooks/         useDialogFocus, useGlassSpotlight, useMinute, useThumb, useReducedMotion, useSkyTime
+├── hooks/         useDialogFocus, useGlassSpotlight, useMinute, useThumb, useReducedMotion, useSkyTime, useChunk, useScene
 ├── controls/, glass-dialog/, place-picker/, loader/, ticker/
 ├── settings/      model.ts, SettingsTabs, SettingsRows
 └── debug-menu/
