@@ -4,6 +4,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { thirdPartyLicences } from "../../packages/ui/licences.ts";
 import { skyScript } from "../../packages/ui/skyScript.ts";
+import { woff2Only } from "../../packages/ui/woff2Only.ts";
 import { weatherShape } from "../../packages/weather/shape.ts";
 
 // Name and version from the manifest: under `pnpm dev` there is no extension to ask.
@@ -45,6 +46,7 @@ export default defineConfig({
   plugins: [
     react(),
     skyScript(),
+    woff2Only(),
     thirdPartyLicences([{ name: "Tabler Icons: the coffee cup", identifier: "MIT", file: "tabler-icons.txt" }]),
     firefoxBuild(),
   ],

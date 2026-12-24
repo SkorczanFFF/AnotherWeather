@@ -2,6 +2,10 @@
 
 Notable changes to the extension, newest first. Versions follow the stores, the Chrome Web Store and Edge Add-ons (`public/manifest.json`); the scene's own changes are in [the web app's changelog](../web/CHANGELOG.md), as both draw it from `@aw/scene`.
 
+## Unreleased
+
+- The package is smaller, 2.5 MB unpacked for 3.0: without the fonts' WOFF copies, which no supported browser loads.
+
 ## 1.0.7 — 2026-12-24
 
 - Smoothness offers 60 fps and still: auto and 30 fps are gone, and every quality draws 60 (Medium, Low, Lite and Potato drew 30). A stored auto or 30 starts at 60, or still where the system reduces motion ([the web app's changelog](../web/CHANGELOG.md)).

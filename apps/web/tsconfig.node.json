@@ -19,6 +19,7 @@
     "vite.config.ts",
     "../../packages/weather/shape.ts",
     "../../packages/ui/skyScript.ts",
+    "../../packages/ui/woff2Only.ts",
     "../../packages/ui/licences.ts"
   ]
 }

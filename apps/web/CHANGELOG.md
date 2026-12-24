@@ -65,6 +65,7 @@ Notable changes, newest first. Dates are commit dates; history before 2026-10 is
 - The 2D noise texture is baked only when frost or the potato deck first shows; the star field no longer reshuffles on resize.
 
 ### Changed (UI)
+- Both builds leave out the fonts' WOFF copies: every browser the apps support reads WOFF2.
 - The page scrolls and changes its ink with far fewer hitches on a slow phone. As it scrolled, choosing the ink sorted the pixels behind every card in every frame; it now counts them in 256 steps of brightness (the same ink in 4794 of 4800 made-up regions, the rest at the very threshold). Every card's place is read before any style is written, and the remembered sky's colours (`--last-sky`), written on `<html>`, no longer restyle the whole page. On Low, Lite and Potato the ink and its halo change at once: their transition repainted each card for 20 to 45 frames. Measured 24.12 on Low, the CPU slowed 4×, a 200 Hz display: a scroll draws 130–140 fps (67 before) with 25–27 gaps over 25 ms (213), a sky turned to night 3–4 (21–26).
 - On Low too the glass goes without its backdrop blur, as on Lite and Potato: the browser blurred the moving sky anew under every card in every frame. Low is where Android phones start: on a Poco X5 5G it drew 50 fps, unevenly, with the blur and an even 60 without (24.12).
 - Where the glass can't blur, the navbar's controls turn opaque once the page scrolls: the text of the cards passing under the search read through it. At rest over the sky they are as clear as the cards.

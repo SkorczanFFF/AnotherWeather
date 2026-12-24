@@ -90,6 +90,7 @@ src/
 ├── settings/      model.ts, SettingsTabs, SettingsRows
 └── debug-menu/
 sky.js, skyScript.ts     the start script and the Vite plugin that serves it
+woff2Only.ts             the Vite plugin that leaves the fonts' WOFF copies out of the build
 licences.ts, licences/   the Vite plugin that writes the build's third-party licences, and the texts packages don't publish
 assets/icon.svg
 ```
